@@ -29,7 +29,7 @@ xs = [p[0] for p in RAW.values()]
 ys = [p[1] for p in RAW.values()]
 k = 0.80
 cx0, cy0 = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-P = {n: (500 + (x - cx0) * k, 500 + (y - cy0) * k) for n, (x, y) in RAW.items()}
+P = {n: (485 + (x - cx0) * k, 500 + (y - cy0) * k) for n, (x, y) in RAW.items()}
 
 
 def f(v):
@@ -53,10 +53,11 @@ def mark(fg, gold, variant, halo=True, heavy=1.0):
     s = []
     gx, gy = P["g"]
     if halo and variant >= 2:
-        op = 0.22 if variant == 2 else 0.34
+        op = 0.22 if variant == 2 else 0.52
         s.append(f'<defs><radialGradient id="h{variant}"><stop offset="0" stop-color="{gold}" stop-opacity="{op}"/>'
+                 f'<stop offset=".45" stop-color="{gold}" stop-opacity="{op * .42:.3f}"/>'
                  f'<stop offset="1" stop-color="{gold}" stop-opacity="0"/></radialGradient></defs>')
-        s.append(f'<circle cx="{f(gx)}" cy="{f(gy)}" r="{150 if variant == 2 else 190}" fill="url(#h{variant})"/>')
+        s.append(f'<circle cx="{f(gx)}" cy="{f(gy)}" r="{150 if variant == 2 else 235}" fill="url(#h{variant})"/>')
     if variant >= 2:
         # 内部互联：节点之间的细线，像数据之间的关系
         for a, b in [("p2", "p4"), ("p1", "p5"), ("p3", "p1"), ("p4", "p6"), ("p5", "p7"), ("p2", "p6")]:

@@ -14,7 +14,7 @@ LOGO_OUT.mkdir(parents=True, exist_ok=True)
 
 # (标题, 说明, 源图片)  —— 最新的放最前面
 ROUNDS = [
-    ("定稿 · 标志与带字组合", "标志定稿为第 3、4、5 种（圆角方徽章 / 圆形徽章 / 反色版）。带字组合：czon agent 大小写对比（推荐全小写），以及 AI Native · 先行一步 的两行、完整横排、竖排三种搭配。全部文件在仓库 素材/logo/定稿/ 下，文字已转为路径。",
+    ("定稿 · 标志与带字组合", "标志定稿为第 3、4、5 种（圆角方徽章 / 圆形徽章 / 反色版）。带字组合：czon agent（全小写），以及 AI Native · 先人一步 的两行、完整横排、竖排三种搭配。金色光晕已加强。全部文件在仓库 素材/logo/定稿/ 下，文字已转为路径。",
      "定稿/preview.png", "final.png"),
     ("第三轮 · 保留白色节点：在白纸上怎么显示", "白色直接放在白纸上是白叠白，看不见。这里是保留白色的五种做法：深色细描边 / 太空灰描边 / 深色徽章（方、圆）/ 反色版，每种都放在四种底色上。",
      "方案v3/白色节点/preview.png", "v3-white-nodes.png"),
@@ -31,7 +31,18 @@ ROUNDS = [
     ("原稿", "参照对象。", "logo.png", "original.png"),
 ]
 
-items = []
+# 动效：直接引用动画 SVG 与 MP4
+ANIM = LOGO_SRC / "定稿" / "动效"
+for n in ("墨黑", "夜空渐变", "白底"):
+    shutil.copyfile(ANIM / f"动效-{n}-循环.svg", LOGO_OUT / f"anim-{n}.svg")
+for n in ("墨黑", "夜空渐变"):
+    for ext in ("mp4", "gif"):
+        shutil.copyfile(ANIM / f"动效-{n}-循环.{ext}", LOGO_OUT / f"anim-{n}.{ext}")
+anim_cells = "".join(f'<figure><img src="anim-{n}.svg" alt="{n}"><figcaption>{n}</figcaption></figure>'
+                     for n in ("墨黑", "夜空渐变", "白底"))
+items = [f"""<section><h2>定稿 · 标志动效</h2><p>数据信号从最下面的节点出发，沿着节点逐个点亮；内部细线从先亮的节点渐亮到后亮的节点；最后金色节点亮起，光晕绽放并轻轻呼吸，然后回到沉默，循环播放。
+下载：<a href="anim-墨黑.mp4">墨黑 MP4</a> · <a href="anim-墨黑.gif">墨黑 GIF</a> · <a href="anim-夜空渐变.mp4">夜空 MP4</a> · <a href="anim-夜空渐变.gif">夜空 GIF</a>（动画 SVG 与“播放一次”版本在仓库 素材/logo/定稿/动效/）</p>
+<div class="anim">{anim_cells}</div></section>"""]
 for title, desc, src, dst in ROUNDS:
     shutil.copyfile(LOGO_SRC / src, LOGO_OUT / dst)
     items.append(f'<section><h2>{title}</h2><p>{desc}</p><a href="{dst}"><img src="{dst}" alt="{title}"></a></section>')
@@ -44,6 +55,7 @@ section{border-top:2px solid #16181D;padding:22px 0 40px;} h2{font-size:24px;mar
 section p{color:#55524C;font-size:16px;margin:0 0 16px;line-height:1.6;}
 img{width:100%;display:block;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.08);}
 a.back{color:#55524C;font-size:15px;text-decoration:none;}
+.anim{display:flex;gap:20px;flex-wrap:wrap;} .anim figure{margin:0;} .anim img{width:360px;height:360px;box-shadow:none;border-radius:8px;} figcaption{color:#55524C;margin-top:6px;}
 """
 
 (LOGO_OUT / "index.html").write_text(f"""<!DOCTYPE html>
