@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""czon logo 定稿：标志三种形式 + 带字组合。
+
+需要 fontTools 和两个 OFL 字体（Manrope、Noto Sans SC）。字体路径用环境变量指定：
+    FONT_DIR=/path/to/fonts  python3 scripts/build_logo_final.py
+输出：素材/logo/定稿/
+"""
+import os
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build_logo_v3 as L  # noqa: E402
+from textpath import TextPath  # noqa: E402
+
+FONT_DIR = pathlib.Path(os.environ["FONT_DIR"])
+OUT = L.OUT.parent / "定稿"
+(OUT / "标志").mkdir(parents=True, exist_ok=True)
+(OUT / "组合").mkdir(parents=True, exist_ok=True)
+
+WHITE, INK, GOLD = "#F2F1EC", "#16181D", "#E9A92E"
+GRAY, GRAY_D = "#7A7F8A", "#9CA2AD"   # 浅底 / 深底上的次要文字
+
+EN = {w: TextPath(FONT_DIR / "Manrope.ttf", w) for w in (300, 400, 500, 600, 700)}
+ZH = {w: TextPath(FONT_DIR / "NotoSansSC.ttf", w) for w in (300, 400, 500)}
+
+
+def f(v):
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+
+
+# ---------- 标志（1000×1000 内容） ----------
+def mark_body(style, on_dark):
+    """style: badge-square / badge-circle / plain（反色版：浅底墨黑，深底白）。"""
+    if style == "plain":
+        return L.mark(WHITE if on_dark else INK, GOLD, 3)
+    inner = f'<g transform="translate(170 170) scale(0.66)">{L.mark(WHITE, GOLD, 3)}</g>'
+    if style == "badge-circle":
+        return f'<circle cx="500" cy="500" r="470" fill="{INK}"/>' + inner
+    return f'<rect x="30" y="30" width="940" height="940" rx="210" fill="{INK}"/>' + inner
+
+
+def svg(body, w, h, bg=None):
+    rect = f'<rect width="{f(w)}" height="{f(h)}" fill="{bg}"/>' if bg else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(w)} {f(h)}" width="{f(w)}" height="{f(h)}">'
+            f"{rect}{body}</svg>")
+
+
+STYLES = {"badge-square": "徽章-圆角方", "badge-circle": "徽章-圆形", "plain": "反色"}
+for st, zh in STYLES.items():
+    (OUT / "标志" / f"{zh}-浅底用.svg").write_text(svg(mark_body(st, False), 1000, 1000), encoding="utf-8")
+    if st == "plain":
+        (OUT / "标志" / f"{zh}-深底用.svg").write_text(svg(mark_body(st, True), 1000, 1000), encoding="utf-8")
+
+
+# ---------- 组合 ----------
+def place_mark(style, on_dark, x, y, size):
+    if style == "plain":  # 无徽章时标志四周留白较多，放大一档与文字平衡
+        x, y, size = x - size * 0.08, y - size * 0.08, size * 1.16
+    s = size / 1000
+    return f'<g transform="translate({f(x)} {f(y)}) scale({s:.4f})">{mark_body(style, on_dark)}</g>'
+
+
+def p(d, color):
+    return f'<path d="{d}" fill="{color}"/>'
+
+
+def name_parts(case):
+    return {"lower": ("czon", "agent"), "title": ("Czon", "Agent"), "upper": ("CZON", "AGENT")}[case]
+
+
+def wordmark(case, x, baseline, size, on_dark):
+    """czon agent 字标：czon 粗，agent 细且偏灰。返回 (svg, 宽度)。"""
+    a, b = name_parts(case)
+    tr = 0.06 if case == "upper" else -0.01
+    main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
+    wa = 700 if case != "upper" else 600
+    wb = 400 if case != "upper" else 300
+    d1, w1 = EN[wa].path(a, size, x, baseline, tr)
+    gap = size * (0.28 if case != "upper" else 0.36)
+    d2, w2 = EN[wb].path(b, size, x + w1 + gap, baseline, tr)
+    return p(d1, main) + p(d2, sub), w1 + gap + w2
+
+
+def lockup_name(case, style, on_dark):
+    """横排：标志 + czon agent。"""
+    H = 240
+    m = H
+    size = 120
+    cap = EN[700].xh * size / EN[700].upm if case == "lower" else EN[700].cap * size / EN[700].upm
+    baseline = H / 2 + cap / 2
+    pad = 40
+    wm, ww = wordmark(case, m + 56 + pad, baseline, size, on_dark)
+    W = pad + m + 56 + ww + pad
+    return svg(place_mark(style, on_dark, pad, 0, m) + wm, W, H, None), W, H
+
+
+def lockup_slogan_stack(style, on_dark):
+    """横排：标志 + 两行（AI Native / 先行一步）。"""
+    H, pad = 240, 40
+    main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
+    x = pad + H + 56
+    d1, w1 = EN[600].path("AI Native", 92, x, 112, -0.01)
+    d2, w2 = ZH[400].path("先行一步", 60, x + 2, 196, 0.22)
+    W = x + max(w1, w2) + pad
+    return svg(place_mark(style, on_dark, pad, 0, H) + p(d1, main) + p(d2, sub), W, H), W, H
+
+
+def lockup_full(style, on_dark):
+    """横排：标志 + czon agent，下方小字 AI Native · 先行一步。"""
+    H, pad = 260, 40
+    main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
+    x = pad + H + 56
+    wm, ww = wordmark("lower", x, 128, 112, on_dark)
+    d1, w1 = EN[500].path("AI Native", 40, x + 4, 204, 0.02)
+    dot_x = x + 4 + w1 + 20
+    d2, w2 = ZH[400].path("先行一步", 40, dot_x + 30, 204, 0.18)
+    dot = f'<circle cx="{f(dot_x + 9)}" cy="190" r="5" fill="{GOLD}"/>'
+    W = x + max(ww, w1 + 50 + w2) + pad
+    return svg(place_mark(style, on_dark, pad, 0, H) + wm + p(d1, sub) + dot + p(d2, sub), W, H), W, H
+
+
+def lockup_vertical(style, on_dark):
+    """竖排：标志在上，czon agent 居中，下方 AI Native · 先行一步。"""
+    main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
+    W = 900
+    m = 320
+    body = place_mark(style, on_dark, (W - m) / 2, 40, m)
+    _, ww = wordmark("lower", 0, 0, 104, on_dark)
+    wm, _ = wordmark("lower", (W - ww) / 2, 40 + m + 130, 104, on_dark)
+    w1 = EN[500].width("AI Native", 38, 0.02)
+    w2 = ZH[400].width("先行一步", 38, 0.18)
+    tot = w1 + 50 + w2
+    x0 = (W - tot) / 2
+    d1, _ = EN[500].path("AI Native", 38, x0, 40 + m + 210, 0.02)
+    d2, _ = ZH[400].path("先行一步", 38, x0 + w1 + 50, 40 + m + 210, 0.18)
+    dot = f'<circle cx="{f(x0 + w1 + 25)}" cy="{f(40 + m + 197)}" r="5" fill="{GOLD}"/>'
+    H = 40 + m + 250
+    return svg(body + wm + p(d1, sub) + dot + p(d2, sub), W, H), W, H
+
+
+# 保存组合文件
+files = {}
+for st, zh in STYLES.items():
+    for dark in ((False, True) if st == "plain" else (False,)):
+        tag = f"{zh}-{'深底用' if dark else '浅底用'}"
+        for case in ("lower", "title", "upper"):
+            files[f"czon-agent-{case}-{tag}"] = lockup_name(case, st, dark)
+        files[f"AI-Native-{tag}"] = lockup_slogan_stack(st, dark)
+        files[f"完整横排-{tag}"] = lockup_full(st, dark)
+        files[f"完整竖排-{tag}"] = lockup_vertical(st, dark)
+for name, (s, _, _) in files.items():
+    (OUT / "组合" / f"{name}.svg").write_text(s, encoding="utf-8")
+
+
+# ---------- 预览页 ----------
+def tile(content, bg, w=None):
+    style = f"background:{bg};" + (f"width:{w}px;" if w else "")
+    return f'<div class="tile" style="{style}">{content}</div>'
+
+
+def scaled(s, w, h, target_h):
+    return s.replace(f'width="{f(w)}" height="{f(h)}"', f'width="{f(w * target_h / h)}" height="{target_h}"', 1)
+
+
+DARKBG = "#0E0F13"
+sec = []
+
+def mark_tile(st, dark, cap):
+    m = svg(mark_body(st, dark), 1000, 1000).replace('width="1000" height="1000"', 'width="200" height="200"', 1)
+    return f'<div class="cell">{tile(m, DARKBG if dark else "#FFFFFF")}<div class="cap">{cap}</div></div>'
+
+
+marks_html = "".join(mark_tile(st, False, f"{zh} · 浅底") for st, zh in STYLES.items()) + mark_tile("plain", True, "反色 · 深底")
+sec.append(f"<section><h2>一、标志定稿</h2><p>第 3、4、5 种：圆角方徽章、圆形徽章、反色版（浅底墨黑 / 深底白）。</p><div class='row'>{marks_html}</div></section>")
+
+case_desc = {"lower": "全小写 czon agent（推荐）", "title": "首字母大写 Czon Agent", "upper": "全大写 CZON AGENT"}
+rows = []
+for case in ("lower", "title", "upper"):
+    s1, w, h = lockup_name(case, "plain", False)
+    s2, _, _ = lockup_name(case, "plain", True)
+    s3, _, _ = lockup_name(case, "badge-square", False)
+    rows.append(f"<h3>{case_desc[case]}</h3><div class='row'>"
+                f"{tile(scaled(s1, w, h, 90), '#FFFFFF')}{tile(scaled(s2, w, h, 90), DARKBG)}{tile(scaled(s3, w, h, 90), '#FFFFFF')}</div>")
+sec.append("<section><h2>二、czon agent 字标 · 大小写对比</h2><p>czon 用粗体，agent 用常规体并偏灰：产品名是 czon，agent 说明它是什么。依次是反色版浅底、深底、徽章版。</p>"
+           + "".join(rows) + "</section>")
+
+rows = []
+for title, fn in (("标志 + AI Native / 先行一步（两行）", lockup_slogan_stack),
+                  ("标志 + czon agent + AI Native · 先行一步（完整横排）", lockup_full)):
+    s1, w, h = fn("plain", False)
+    s2, _, _ = fn("plain", True)
+    s3, _, _ = fn("badge-circle", False)
+    rows.append(f"<h3>{title}</h3><div class='row'>{tile(scaled(s1, w, h, 100), '#FFFFFF')}"
+                f"{tile(scaled(s2, w, h, 100), DARKBG)}{tile(scaled(s3, w, h, 100), '#FFFFFF')}</div>")
+s1, w, h = lockup_vertical("plain", False)
+s2, _, _ = lockup_vertical("plain", True)
+s3, _, _ = lockup_vertical("badge-square", False)
+rows.append(f"<h3>竖排（封面、海报、易拉宝）</h3><div class='row'>{tile(scaled(s1, w, h, 300), '#FFFFFF')}"
+            f"{tile(scaled(s2, w, h, 300), DARKBG)}{tile(scaled(s3, w, h, 300), '#FFFFFF')}</div>")
+sec.append("<section><h2>三、带标语 · AI Native 先行一步</h2><p>依次是反色版浅底、深底、徽章版。</p>" + "".join(rows) + "</section>")
+
+page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>czon logo 定稿</title>
+<style>
+body{{margin:0;padding:40px 48px;background:#DDDAD3;color:#16181D;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;width:1500px;}}
+h1{{font-size:30px;margin:0 0 20px;}} section{{margin-bottom:34px;}} h2{{font-size:22px;margin:0 0 4px;}} h3{{font-size:16px;margin:16px 0 8px;color:#33312D;}}
+section p{{margin:0 0 10px;font-size:14px;color:#55524C;}}
+.row{{display:flex;gap:14px;flex-wrap:wrap;}} .tile{{padding:26px 30px;border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(0,0,0,.06);}}
+.cap{{font-size:13px;color:#55524C;margin-top:6px;}}
+</style></head><body><h1>czon logo 定稿</h1>{''.join(sec)}</body></html>"""
+(OUT / "preview.html").write_text(page, encoding="utf-8")
+print("ok", len(files), "个组合文件")
