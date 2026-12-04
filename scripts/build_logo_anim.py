@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""czon 标志动效：数据信号从最下面的节点出发，一个个点亮，最后金色节点亮起并发出光晕。
+"""czon 标志动效：从空白开始，数据信号从最下面的节点出发，一点点把图标画出来，最后金色节点亮起并发出光晕。
 
 动画写成 SVG 内嵌 CSS，网页、电子资料可直接使用。
 每个动画元素的进度由 CSS 变量 --t 偏移，便于逐帧截图导出 GIF / MP4。
@@ -70,14 +70,7 @@ def build(fg, bg_svg, loop=True, size=1000):
     s = [bg_svg]
     gx, gy = L.P["g"]
 
-    # 底层：沉默的数据（暗）
-    for a, b in zip(ORDER[:-2], ORDER[1:-1]):
-        s.append(L.line(a, b, fg, 21, 0.2))
-    s.append(L.line("p3", "g", GOLD, 21, 0.25))
-    for n, r in SIZES.items():
-        x, y = L.P[n]
-        s.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{r}" fill="{fg}" fill-opacity=".2"/>')
-    s.append(f'<circle cx="{f(gx)}" cy="{f(gy)}" r="54" fill="{GOLD}" fill-opacity=".3"/>')
+    # 不预设任何线和节点：图标从空白开始被一点点画出来
 
     fade = [(FADE_S, {"opacity": 1}), (FADE_E, {"opacity": 0}), (T, {"opacity": 0})]
 

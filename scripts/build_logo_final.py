@@ -139,6 +139,69 @@ def lockup_vertical(style, on_dark):
     return svg(body + wm + p(d1, sub) + dot + p(d2, sub), W, H), W, H
 
 
+def lockup_slogan_row(style, on_dark, zh_text="先人一步"):
+    """一行：标志 + AI Native · 先人一步。"""
+    H, pad = 240, 40
+    main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
+    x = pad + H + 56
+    size = 96
+    base = H / 2 + EN[600].cap * size / EN[600].upm / 2
+    d1, w1 = EN[600].path("AI Native", size, x, base, -0.01)
+    dx = x + w1 + 34
+    dot = f'<circle cx="{f(dx + 10)}" cy="{f(H / 2)}" r="10" fill="{GOLD}"/>'
+    d2, w2 = ZH[400].path(zh_text, size * 0.92, dx + 54, base + 4, 0.08)
+    W = dx + 54 + w2 + pad
+    return svg(place_mark(style, on_dark, pad, 0, H) + p(d1, main) + dot + p(d2, sub), W, H), W, H
+
+
+# 5×7 点阵字形
+DOT_FONT = {
+    "C": [".###.", "#...#", "#....", "#....", "#....", "#...#", ".###."],
+    "Z": ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"],
+    "O": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+    "N": ["#...#", "##..#", "##..#", "#.#.#", "#..##", "#..##", "#...#"],
+    "A": [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+    "G": [".###.", "#...#", "#....", "#.###", "#...#", "#...#", ".###."],
+    "E": ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+    "T": ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+}
+
+
+def dot_text(text, x, y, pitch, r, color, ghost=None):
+    """点阵文字：亮的点用 color，不亮的位置画极淡的点（ghost），像一块点阵屏。返回 (svg, 宽度)。"""
+    out = []
+    cx = x
+    for ch in text:
+        if ch == " ":
+            cx += pitch * 3
+            continue
+        rows = DOT_FONT[ch]
+        for j, row in enumerate(rows):
+            for i, c in enumerate(row):
+                px, py = cx + i * pitch + pitch / 2, y + j * pitch + pitch / 2
+                if c == "#":
+                    out.append(f'<circle cx="{f(px)}" cy="{f(py)}" r="{f(r)}" fill="{color}"/>')
+                elif ghost:
+                    out.append(f'<circle cx="{f(px)}" cy="{f(py)}" r="{f(r * .55)}" fill="{ghost}"/>')
+        cx += pitch * 6
+    return "".join(out), cx - x - pitch
+
+
+def lockup_dot(style, on_dark, ghost=True):
+    """标志 + 点阵 CZON AGENT。"""
+    H, pad = 240, 40
+    main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
+    gh = ("#2A2D35" if on_dark else "#E6E4DF") if ghost else None
+    pitch = 17.5
+    r = 6.6
+    y = (H - 7 * pitch) / 2
+    x = pad + H + 56
+    s1, w1 = dot_text("CZON", x, y, pitch, r, main, gh)
+    s2, w2 = dot_text("AGENT", x + w1 + pitch * 3, y, pitch, r, sub, gh)
+    W = x + w1 + pitch * 3 + w2 + pad
+    return svg(place_mark(style, on_dark, pad, 0, H) + s1 + s2, W, H), W, H
+
+
 # 保存组合文件
 files = {}
 for st, zh in STYLES.items():
@@ -148,6 +211,9 @@ for st, zh in STYLES.items():
         files[f"AI-Native-{tag}"] = lockup_slogan_stack(st, dark)
         files[f"完整横排-{tag}"] = lockup_full(st, dark)
         files[f"完整竖排-{tag}"] = lockup_vertical(st, dark)
+        files[f"一行标语-{tag}"] = lockup_slogan_row(st, dark)
+        files[f"点阵-CZON-AGENT-{tag}"] = lockup_dot(st, dark)
+        files[f"点阵-CZON-AGENT-无底点-{tag}"] = lockup_dot(st, dark, ghost=False)
 for name, (s, _, _) in files.items():
     (OUT / "组合" / f"{name}.svg").write_text(s, encoding="utf-8")
 
@@ -193,7 +259,22 @@ s2, _, _ = lockup_vertical("plain", True)
 s3, _, _ = lockup_vertical("badge-square", False)
 rows.append(f"<h3>竖排（封面、海报、易拉宝）</h3><div class='row'>{tile(scaled(s1, w, h, 300), '#FFFFFF')}"
             f"{tile(scaled(s2, w, h, 300), DARKBG)}{tile(scaled(s3, w, h, 300), '#FFFFFF')}</div>")
+s1, w, h = lockup_slogan_row("plain", False)
+s2, _, _ = lockup_slogan_row("plain", True)
+s3, _, _ = lockup_slogan_row("badge-square", False)
+rows.insert(0, f"<h3>一行：标志 + AI Native · 先人一步</h3><div class='row'>{tile(scaled(s1, w, h, 90), '#FFFFFF')}"
+            f"{tile(scaled(s2, w, h, 90), DARKBG)}{tile(scaled(s3, w, h, 90), '#FFFFFF')}</div>")
 sec.append("<section><h2>三、带标语 · AI Native 先人一步</h2><p>依次是反色版浅底、深底、徽章版。</p>" + "".join(rows) + "</section>")
+
+drows = []
+for ghost, label in ((True, "带底点（点阵屏效果）"), (False, "不带底点（只有亮点）")):
+    s1, w, h = lockup_dot("plain", False, ghost)
+    s2, _, _ = lockup_dot("plain", True, ghost)
+    s3, _, _ = lockup_dot("badge-square", False, ghost)
+    drows.append(f"<h3>{label}</h3><div class='row'>{tile(scaled(s1, w, h, 90), '#FFFFFF')}"
+                 f"{tile(scaled(s2, w, h, 90), DARKBG)}{tile(scaled(s3, w, h, 90), '#FFFFFF')}</div>")
+sec.append("<section><h2>四、点阵字标 · CZON AGENT</h2><p>字母由 5×7 的圆点组成，与标志里的节点是同一种语言。CZON 为主色，AGENT 偏灰。依次是反色版浅底、深底、徽章版。</p>"
+           + "".join(drows) + "</section>")
 
 page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>czon logo 定稿</title>
 <style>
