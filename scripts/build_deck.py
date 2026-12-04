@@ -7,6 +7,7 @@ import html
 import json
 import pathlib
 import re
+import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "deck"
@@ -15,12 +16,23 @@ OUT = ROOT / "docs" / "deck" / "index.html"
 deck = json.loads((SRC / "deck.json").read_text(encoding="utf-8"))
 css = (SRC / "deck.css").read_text(encoding="utf-8")
 
+BRAND = ('<div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div>')
 slides = []
-for sid in deck["order"]:
+total = len(deck["order"])
+for n, sid in enumerate(deck["order"], 1):
     text = (SRC / "slides" / f"{sid}.html").read_text(encoding="utf-8").strip()
     # 演讲备注不在页面上显示
     text = re.sub(r"<aside>.*?</aside>", "", text, flags=re.S)
-    slides.append(text)
+    # 每页加点阵纹理；除封面、结尾外加页眉标志和页码
+    head, rest = text.split(">", 1)
+    chrome = '<div class="dots"></div>'
+    if "nochrome" not in head:
+        chrome += BRAND + f'<div class="pageno">{n:02d} / {total:02d}</div>'
+    slides.append(head + ">" + chrome + rest)
+
+# 图片素材
+if (SRC / "assets").exists():
+    shutil.copytree(SRC / "assets", OUT.parent / "assets", dirs_exist_ok=True)
 
 font_links = "\n".join(
     f'<link rel="stylesheet" href="{html.escape(f["href"])}">'
@@ -31,15 +43,15 @@ font_links = "\n".join(
 # 国内访问 Google Fonts 不稳定时，回退到系统自带的中文字体
 fallback_css = """
 section{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;}
-.epi,.big,.cell h3,.kw h3,.close{font-family:'Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;}
+.epi,.big,.close,.cover-line{font-family:'Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;}
 """
 
 player_css = """
-html,body{margin:0;height:100%;background:#0d0e11;overflow:hidden;}
+html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 #stage{pointer-events:none;position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;}
 #stage>section{position:absolute;inset:0;box-sizing:border-box;width:1920px;height:1080px;display:none;}
 #stage>section.active{display:flex;}
-#hud{position:fixed;right:20px;bottom:14px;font:13px/1 'Space Grotesk',Arial,sans-serif;color:#8a8579;letter-spacing:.1em;user-select:none;}
+#hud{display:none;position:fixed;right:20px;bottom:14px;font:13px/1 'Manrope',Arial,sans-serif;color:#8a8579;letter-spacing:.1em;user-select:none;}
 #nav{position:fixed;inset:0;display:flex;}
 #nav div{flex:1;cursor:pointer;}
 """

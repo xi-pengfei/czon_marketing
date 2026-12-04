@@ -6,70 +6,211 @@
 <title>czon 公司及产品介绍</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;display=swap">
-<style>:root{--ink:#16181D;--paper:#F4F1EA;--paper2:#E9E3D6;--red:#B23F29;--red2:#E3694F;--soft:#55524C;--softd:#B9B3A6;--line:#CFC7B7;}
-section{padding:128px;background:var(--paper);color:var(--ink);font-family:'Noto Sans SC','PingFang SC',Arial,sans-serif;display:flex;flex-direction:column;}
-section.dark{background:var(--ink);color:var(--paper);}
-section.warm{background:var(--paper2);}
-section.accent{background:var(--red);color:var(--paper);}
-.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:0.2em;color:var(--red);margin:0 0 36px;}
-.dark .eyebrow{color:var(--red2);}
-.epi{font-family:'Noto Serif SC',Georgia,serif;font-size:64px;line-height:1.3;font-weight:600;margin:0 0 36px;color:var(--ink);}
-.lead{font-size:30px;line-height:1.6;color:var(--soft);margin:0;max-width:1400px;}
-.spacer{flex:1;}
-.grid{display:grid;border-top:2px solid var(--ink);}
-.g3{grid-template-columns:repeat(3,1fr);}
-.g4{grid-template-columns:repeat(4,1fr);}
-.cell{padding:32px 40px 0 0;}
-.cell .k{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:0.12em;color:var(--red);margin:0 0 12px;}
-.cell h3{font-family:'Noto Serif SC',Georgia,serif;font-size:30px;font-weight:700;margin:0 0 14px;color:var(--ink);}
-.cell .d{font-size:24px;line-height:1.6;color:var(--soft);margin:0;}
-.close{font-family:'Noto Serif SC',Georgia,serif;font-size:30px;font-weight:600;color:var(--ink);margin:48px 0 0;}
-.close .hl{color:var(--red);}
-.big{font-family:'Noto Serif SC',Georgia,serif;font-size:64px;line-height:1.5;font-weight:600;margin:0;}
-.mark{font-family:'Space Grotesk',Arial,sans-serif;font-size:120px;font-weight:700;letter-spacing:-0.02em;line-height:1;margin:0;}
-.sub{font-size:40px;font-weight:500;margin:24px 0 0;}
-.meta{font-size:24px;color:var(--softd);margin:0;}
-.bar{width:96px;height:6px;background:var(--red2);margin:0 0 48px;}
-.shot{border:2px dashed var(--line);background:var(--paper2);display:flex;align-items:center;justify-content:center;}
-.shot p{font-size:24px;color:var(--soft);margin:0;}
-.two{display:flex;gap:80px;flex:1;}
-.two .col{flex:1;display:flex;flex-direction:column;}
-.kw{border-top:2px solid var(--ink);padding:24px 0;}
-.kw h3{font-family:'Noto Serif SC',Georgia,serif;font-size:30px;font-weight:700;margin:0 0 8px;}
-.kw .d{font-size:24px;line-height:1.6;color:var(--soft);margin:0;}
-.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
-.logo{height:150px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;background:var(--paper);}
-.logo p{font-size:24px;color:var(--soft);margin:0;}
-.step{font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;color:var(--red);margin:0 0 16px;line-height:1;}
-@keyframes rise{from{opacity:0;transform:translateY(24px);}}
-@keyframes fadein{from{opacity:0;}}
-.eyebrow{animation:fadein .5s ease-out both;}
-.epi{animation:rise .6s ease-out both;}
-.lead{animation:rise .6s .15s ease-out both;}
-.grid .cell,.kw,.logo{animation:rise .5s ease-out both;}
-.grid .cell:nth-child(1){animation-delay:.25s;}
-.grid .cell:nth-child(2){animation-delay:.35s;}
-.grid .cell:nth-child(3){animation-delay:.45s;}
-.grid .cell:nth-child(4){animation-delay:.55s;}
-.grid .cell:nth-child(5){animation-delay:.6s;}
-.grid .cell:nth-child(6){animation-delay:.65s;}
-.grid .cell:nth-child(7){animation-delay:.7s;}
-.grid .cell:nth-child(8){animation-delay:.75s;}
-.close{animation:fadein .6s .6s ease-out both;}
-.big.l1{animation:rise .5s ease-out both;}
-.big.l2{animation:rise .5s .3s ease-out both;}
-.big.l3{animation:rise .5s .6s ease-out both;}
-.dark .big .hl{color:var(--red2);}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap">
+<style>/* czon 演示 · “夜空星图”视觉系统
+   深色底 + 夜空蓝光 + 金色光源 + 点阵纹理 + 发丝边框玻璃卡片 */
+:root{
+  --bg:#0A0B10; --white:#F2F1EC; --gray:#A3A8B3; --dim:#6E7382;
+  --gold:#E9A92E; --gold2:#F4C46B;
+  --line:rgba(255,255,255,.09); --glass:rgba(255,255,255,.035); --glass2:rgba(255,255,255,.06);
+}
+section{
+  position:relative; overflow:hidden; box-sizing:border-box;
+  padding:150px 150px 150px; display:flex; flex-direction:column;
+  color:var(--white); font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;
+  background:
+    radial-gradient(900px 640px at 100% 0%, rgba(233,169,46,.10), transparent 70%),
+    radial-gradient(1300px 900px at 0% 0%, rgba(40,66,132,.34), transparent 70%),
+    linear-gradient(180deg,#0D0F16 0%,#08090D 100%);
+}
+/* 背景变体 */
+section.sky{
+  background:
+    radial-gradient(1100px 800px at 72% 46%, rgba(233,169,46,.13), transparent 65%),
+    radial-gradient(1500px 1100px at 40% 40%, #1A2C57 0%, rgba(14,24,52,.6) 45%, transparent 75%),
+    linear-gradient(180deg,#0A1022 0%,#05070F 100%);
+}
+section.glow-bl{
+  background:
+    radial-gradient(1000px 700px at 0% 100%, rgba(233,169,46,.10), transparent 70%),
+    radial-gradient(1400px 900px at 100% 0%, rgba(40,66,132,.32), transparent 70%),
+    linear-gradient(180deg,#0D0F16 0%,#08090D 100%);
+}
+section.slate{
+  background:
+    radial-gradient(1200px 800px at 50% 0%, rgba(60,80,130,.30), transparent 70%),
+    linear-gradient(180deg,#12141B 0%,#0B0C11 100%);
+}
+section.gold{
+  background:
+    radial-gradient(1300px 900px at 50% 55%, rgba(233,169,46,.22), transparent 65%),
+    radial-gradient(1600px 1100px at 50% 50%, #1A2C57 0%, transparent 70%),
+    linear-gradient(180deg,#0A1022 0%,#04060D 100%);
+}
+
+/* 点阵纹理层：向四周淡出 */
+.dots{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(circle, rgba(255,255,255,.11) 1.3px, transparent 1.8px);
+  background-size:36px 36px; background-position:18px 18px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 45%, #000 15%, transparent 78%);
+          mask-image:radial-gradient(ellipse 75% 65% at 50% 45%, #000 15%, transparent 78%);
+}
+/* 星图装饰：放大的标志线条，极淡 */
+.deco{ position:absolute; z-index:0; pointer-events:none; opacity:.09; }
+section > *:not(.dots):not(.deco):not(.brand):not(.pageno):not(.foot){ position:relative; z-index:1; }
+
+/* 页眉页脚 */
+.brand{ position:absolute; top:58px; right:150px; z-index:2; display:flex; align-items:center; gap:12px;
+  font-family:'Manrope',Arial,sans-serif; font-weight:700; font-size:24px; color:var(--white); letter-spacing:-.01em; }
+.brand img{ width:40px; height:40px; }
+.brand span b{ font-weight:400; color:var(--gray); }
+.pageno{ position:absolute; bottom:58px; right:150px; z-index:2; font-family:'Manrope',Arial,sans-serif; font-size:20px; color:var(--dim); letter-spacing:.12em; }
+.foot{ position:absolute; bottom:58px; left:150px; z-index:2; font-size:20px; color:var(--dim); letter-spacing:.06em; }
+
+/* 文字层级 */
+.eyebrow{ display:flex; align-items:center; gap:14px; margin:0 0 30px;
+  font-family:'Manrope',Arial,sans-serif; font-size:22px; font-weight:700; letter-spacing:.26em; color:var(--gold); }
+.eyebrow i{ width:10px; height:10px; border-radius:50%; background:var(--gold); box-shadow:0 0 18px 4px rgba(233,169,46,.55); }
+.epi{ margin:0 0 30px; font-family:'Noto Serif SC','Songti SC','STSong',Georgia,serif; font-size:72px; line-height:1.22; font-weight:600;
+  background:linear-gradient(180deg,#FFFFFF 0%,#C9CCD4 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lead{ margin:0; font-size:30px; line-height:1.7; color:var(--gray); max-width:1380px; }
+.close{ margin:40px 0 0; font-family:'Noto Serif SC','Songti SC','STSong',Georgia,serif; font-size:34px; font-weight:600; color:var(--white); }
+.hl{ color:var(--gold); }
+.spacer{ flex:1; }
+
+/* 玻璃卡片 */
+.cards{ display:grid; gap:24px; }
+.c3{ grid-template-columns:repeat(3,1fr); } .c4{ grid-template-columns:repeat(4,1fr); }
+.card{ position:relative; background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border:1px solid var(--line); border-radius:22px; padding:38px 36px 42px; box-shadow:inset 0 1px 0 rgba(255,255,255,.06); }
+.card::before{ content:""; position:absolute; left:36px; right:36px; top:-1px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,169,46,.7),transparent); }
+.card .k{ margin:0 0 18px; font-family:'Manrope',Arial,sans-serif; font-size:19px; font-weight:700; letter-spacing:.2em; color:var(--gold); }
+.card h3{ margin:0 0 14px; font-size:34px; font-weight:700; color:var(--white); letter-spacing:.01em; }
+.card .d{ margin:0; font-size:24px; line-height:1.7; color:var(--gray); }
+.card .ico{ width:56px; height:56px; margin:0 0 22px; }
+
+/* 封面 */
+.cover-mark{ position:absolute; right:110px; top:50%; width:760px; height:760px; margin-top:-380px; z-index:1; }
+.mark-word{ margin:0; font-family:'Manrope',Arial,sans-serif; font-size:160px; font-weight:700; letter-spacing:-.04em; line-height:1; color:var(--white); }
+.cover-sub{ margin:28px 0 0; font-size:44px; font-weight:500; color:var(--white); letter-spacing:.04em; }
+.cover-line{ margin:22px 0 0; font-family:'Noto Serif SC','Songti SC',Georgia,serif; font-size:38px; color:var(--gray); }
+.cover-meta{ margin:0; font-size:22px; color:var(--dim); letter-spacing:.12em; }
+.goldbar{ width:88px; height:4px; border-radius:2px; background:linear-gradient(90deg,var(--gold),rgba(233,169,46,0)); margin:0 0 44px; }
+
+/* 开篇 / 结尾的大字 */
+.big{ margin:0; font-family:'Noto Serif SC','Songti SC','STSong',Georgia,serif; font-size:84px; line-height:1.55; font-weight:600; color:var(--white); }
+
+/* 产品窗口 */
+.two{ display:flex; gap:72px; flex:1; min-height:0; }
+.two .col{ flex:1; display:flex; flex-direction:column; min-width:0; }
+.kw{ display:flex; gap:22px; align-items:baseline; padding:24px 0; border-top:1px solid var(--line); }
+.kw .n{ font-family:'Manrope',Arial,sans-serif; font-size:22px; font-weight:700; color:var(--gold); letter-spacing:.1em; }
+.kw h3{ margin:0 0 6px; font-size:30px; font-weight:700; }
+.kw .d{ margin:0; font-size:24px; color:var(--gray); line-height:1.6; }
+.window{ flex:1; border-radius:22px; border:1px solid rgba(255,255,255,.12); background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  box-shadow:0 40px 120px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08); display:flex; flex-direction:column; overflow:hidden; }
+.window .bar{ display:flex; align-items:center; gap:10px; padding:18px 22px; border-bottom:1px solid var(--line); font-family:'Manrope',Arial,sans-serif; font-size:18px; color:var(--dim); }
+.window .bar i{ width:12px; height:12px; border-radius:50%; background:rgba(255,255,255,.16); }
+.window .bar span{ margin-left:14px; }
+.window .live{ margin-left:auto; display:flex; align-items:center; gap:8px; color:var(--gold); letter-spacing:.14em; }
+.window .live::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--gold); box-shadow:0 0 12px 3px rgba(233,169,46,.6); }
+.window .body{ flex:1; display:flex; align-items:center; justify-content:center; }
+.ph{ margin:0; font-size:24px; color:var(--dim); border:1px dashed rgba(255,255,255,.18); border-radius:14px; padding:22px 30px; }
+
+/* 连接：中心辐射图 */
+.hub{ position:relative; height:440px; margin-top:10px; }
+.hub svg.lines{ position:absolute; inset:0; width:100%; height:100%; }
+.hub .core{ position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-family:'Manrope',Arial,sans-serif; font-weight:700; font-size:36px; color:#1A1204;
+  background:radial-gradient(circle at 40% 35%, #FFD98C, var(--gold) 60%, #B97C12);
+  box-shadow:0 0 0 12px rgba(233,169,46,.12), 0 0 80px 30px rgba(233,169,46,.35); }
+.node{ position:absolute; width:300px; margin-left:-150px; margin-top:-48px; padding:16px 22px; box-sizing:border-box; border-radius:16px;
+  background:rgba(16,19,28,.86); border:1px solid rgba(255,255,255,.12); box-shadow:inset 0 1px 0 rgba(255,255,255,.06); }
+.node .t{ display:flex; align-items:baseline; gap:12px; }
+.node .t em{ font-style:normal; font-size:20px; color:var(--gold); }
+.node .t b{ font-size:28px; font-weight:700; }
+.node .s{ margin-top:4px; font-size:20px; color:var(--gray); }
+
+/* 开始：时间线 */
+.steps{ position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; padding-top:70px; }
+.steps .track{ position:absolute; left:28px; right:28px; top:27px; height:2px; background:rgba(255,255,255,.12); }
+.steps .track b{ position:absolute; left:0; top:0; bottom:0; width:100%; background:linear-gradient(90deg,var(--gold),rgba(233,169,46,.25)); }
+.step .dot{ position:absolute; top:12px; width:32px; height:32px; margin-left:12px; border-radius:50%; background:var(--bg);
+  border:2px solid var(--gold); box-shadow:0 0 20px 4px rgba(233,169,46,.35); }
+.step .dot::after{ content:""; position:absolute; inset:8px; border-radius:50%; background:var(--gold); }
+.step .num{ font-family:'Manrope',Arial,sans-serif; font-size:64px; font-weight:700; color:var(--white); opacity:.9; margin:0 0 6px; letter-spacing:-.02em; }
+
+/* 客户 */
+.logos{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.logo{ height:170px; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  display:flex; align-items:center; justify-content:center; }
+.logo p{ margin:0; font-size:24px; color:var(--dim); }
+.tags{ margin:44px 0 0; font-size:24px; color:var(--gray); letter-spacing:.12em; }
+
+/* 结尾 */
+.end-lock{ height:120px; }
+.contact{ margin:0; font-size:24px; color:var(--gray); letter-spacing:.04em; }
+
+/* 动效：进场 */
+@keyframes rise{ from{ opacity:0; transform:translateY(28px); } }
+@keyframes fade{ from{ opacity:0; } }
+@keyframes grow{ from{ transform:scaleX(0); } }
+@keyframes pop{ 0%{ opacity:0; transform:scale(.4); } 60%{ opacity:1; transform:scale(1.25); } }
+@keyframes drift{ from{ opacity:0; transform:scale(1.06); } }
+.eyebrow{ animation:fade .6s ease-out both; }
+.epi{ animation:rise .7s .05s ease-out both; }
+.lead{ animation:rise .7s .18s ease-out both; }
+.close{ animation:fade .8s .9s ease-out both; }
+.deco{ animation:drift 1.6s ease-out both; }
+.cards > *, .logos > *, .kw{ animation:rise .6s ease-out both; }
+.cards > *:nth-child(1), .logos > *:nth-child(1), .kw:nth-of-type(1){ animation-delay:.3s; }
+.cards > *:nth-child(2), .logos > *:nth-child(2), .kw:nth-of-type(2){ animation-delay:.42s; }
+.cards > *:nth-child(3), .logos > *:nth-child(3), .kw:nth-of-type(3){ animation-delay:.54s; }
+.cards > *:nth-child(4), .logos > *:nth-child(4){ animation-delay:.66s; }
+.logos > *:nth-child(5){ animation-delay:.78s; } .logos > *:nth-child(6){ animation-delay:.9s; }
+.window{ animation:rise .9s .35s ease-out both; }
+.big.l1{ animation:rise .8s .1s ease-out both; } .big.l2{ animation:rise .8s .7s ease-out both; } .big.l3{ animation:rise .8s 1.3s ease-out both; }
+.hub .core{ animation:pop .7s .2s ease-out both; }
+.hub .node{ animation:fade .5s ease-out both; }
+.hub svg.lines line{ stroke-dasharray:800; animation:draw 1s ease-out both; }
+@keyframes draw{ from{ stroke-dashoffset:800; } to{ stroke-dashoffset:0; } }
+.steps .track b{ transform-origin:left; animation:grow 1.6s .3s ease-out both; }
+.step{ animation:rise .6s ease-out both; }
+.step:nth-of-type(2){ animation-delay:.3s; } .step:nth-of-type(3){ animation-delay:.7s; } .step:nth-of-type(4){ animation-delay:1.1s; } .step:nth-of-type(5){ animation-delay:1.5s; }
+.cover-text > *{ animation:rise .8s ease-out both; }
+.cover-text > *:nth-child(2){ animation-delay:.15s; } .cover-text > *:nth-child(3){ animation-delay:.3s; } .cover-text > *:nth-child(4){ animation-delay:.45s; }
+
+/* 补充 */
+.kw > div{ flex:1; }
+.step{ position:relative; }
+.steps{ padding-top:84px; }
+.steps .track{ top:38px; }
+.step .dot{ top:-62px; left:0; margin-left:0; }
+.step h3{ margin:0 0 12px; font-size:36px; font-weight:700; }
+.step .d{ margin:0; font-size:24px; line-height:1.7; color:var(--gray); padding-right:20px; }
+.end-row{ display:flex; justify-content:space-between; align-items:center; padding-top:36px; border-top:1px solid var(--line); }
+.end-lock{ height:96px; }
+#end .big{ font-size:88px; line-height:1.5; }
+.cover-text, .cover-meta{ position:relative; z-index:2; }
+.cover-meta{ animation:fade 1s .9s ease-out both; }
+#cover .cover-mark{ position:absolute; }
+.node{ width:340px; margin-left:-170px; margin-top:-40px; padding:13px 22px; }
+.node .t b{ font-size:26px; white-space:nowrap; }
+.node .s{ font-size:19px; }
+.node{ background:#10131C; }
+#cover .cover-mark{ width:900px; height:900px; margin-top:-450px; right:60px; }
+.cover-meta{ text-transform:none; }
 
 section{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;}
-.epi,.big,.cell h3,.kw h3,.close{font-family:'Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;}
+.epi,.big,.close,.cover-line{font-family:'Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;}
 
-html,body{margin:0;height:100%;background:#0d0e11;overflow:hidden;}
+html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 #stage{pointer-events:none;position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;}
 #stage>section{position:absolute;inset:0;box-sizing:border-box;width:1920px;height:1080px;display:none;}
 #stage>section.active{display:flex;}
-#hud{position:fixed;right:20px;bottom:14px;font:13px/1 'Space Grotesk',Arial,sans-serif;color:#8a8579;letter-spacing:.1em;user-select:none;}
+#hud{display:none;position:fixed;right:20px;bottom:14px;font:13px/1 'Manrope',Arial,sans-serif;color:#8a8579;letter-spacing:.1em;user-select:none;}
 #nav{position:fixed;inset:0;display:flex;}
 #nav div{flex:1;cursor:pointer;}
 </style>
@@ -77,17 +218,22 @@ html,body{margin:0;height:100%;background:#0d0e11;overflow:hidden;}
 <body>
 <div id="nav"><div id="prev"></div><div id="next"></div></div>
 <div id="stage">
-<section id="cover" class="dark" data-transition="fade">
+<section id="cover" class="sky nochrome" data-transition="fade"><div class="dots"></div>
+<img class="deco" src="assets/deco.svg" alt="" style="width:1500px;left:-520px;top:-260px;opacity:.05;">
+<img class="cover-mark" src="assets/mark-anim.svg" alt="czon 标志">
 <div class="spacer"></div>
-<div class="bar"></div>
-<h1 class="mark">czon</h1>
-<p class="sub">企业智能体</p>
-<p class="sub" style="font-family:'Noto Serif SC',Georgia,serif;color:var(--softd);">让数据开口，也让它去做事。</p>
+<div class="cover-text">
+<div class="goldbar"></div>
+<h1 class="mark-word">czon</h1>
+<p class="cover-sub">企业智能体</p>
+<p class="cover-line">让数据开口，也让它去做事。</p>
+</div>
 <div class="spacer"></div>
-<p class="meta">公司及产品介绍 · 2026</p>
+<p class="cover-meta">公司及产品介绍 · 2026　　AI Native · 先人一步</p>
 
 </section>
-<section id="opening" class="dark" data-transition="fade">
+<section id="opening" class="sky" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">02 / 13</div>
+<img class="deco" src="assets/deco.svg" alt="" style="width:1100px;right:-260px;top:-80px;">
 <div class="spacer"></div>
 <p class="big l1">企业的一切，最终都会沉淀为数据。</p>
 <p class="big l2">数据从不说谎，它只是一直沉默。</p>
@@ -95,119 +241,111 @@ html,body{margin:0;height:100%;background:#0d0e11;overflow:hidden;}
 <div class="spacer"></div>
 
 </section>
-<section id="gap" data-transition="fade">
-<p class="eyebrow">01 · 断层</p>
+<section id="gap" class="slate" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">03 / 13</div>
+<p class="eyebrow"><i></i>01 · 断层</p>
 <h2 class="epi">通用的智能，解决不了具体的企业。</h2>
 <p class="lead">大模型读过整个互联网，却没读过你的一张单据。</p>
 <div class="spacer"></div>
-<div class="grid g3">
-<div class="cell"><h3>数据进不来</h3><p class="d">业务数据在 ERP、MES、WMS 等系统里，模型看不见。</p></div>
-<div class="cell"><h3>权限说不清</h3><p class="d">谁能查什么、能做什么，模型不知道。</p></div>
-<div class="cell"><h3>流程走不通</h3><p class="d">一次报价、一张凭证要经过多个系统和审批，模型办不完。</p></div>
+<div class="cards c3">
+<div class="card"><p class="k">DATA</p><h3>数据进不来</h3><p class="d">业务数据在 ERP、MES、WMS 等系统里，模型看不见。</p></div>
+<div class="card"><p class="k">PERMISSION</p><h3>权限说不清</h3><p class="d">谁能查什么、能做什么，模型不知道。</p></div>
+<div class="card"><p class="k">PROCESS</p><h3>流程走不通</h3><p class="d">一次报价、一张凭证要经过多个系统和审批，模型办不完。</p></div>
 </div>
 <p class="close">企业需要的不是一个更聪明的聊天框，而是一个<span class="hl">懂规矩、能办事</span>的智能体。</p>
 
 </section>
-<section id="product" data-transition="fade">
-<p class="eyebrow">02 · CZON AGENT</p>
+<section id="product" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">04 / 13</div>
+<p class="eyebrow"><i></i>02 · CZON AGENT</p>
 <h2 class="epi">克制，是企业级智能的最高形式。</h2>
 <div class="two">
 <div class="col">
-<p class="lead">czon agent 是开源的企业级智能体。内核极简，能力由技能（Skills）即插即用：接入哪个系统、处理哪类业务，就装上对应的技能。</p>
+<p class="lead" style="font-size:27px;">czon agent 是开源的企业级智能体。内核极简，能力由技能（Skills）即插即用：接入哪个系统、处理哪类业务，就装上对应的技能。</p>
 <div class="spacer"></div>
-<div class="kw"><h3>极简内核</h3><p class="d">只保留对话、执行、权限、审计等核心能力</p></div>
-<div class="kw"><h3>即插即用</h3><p class="d">业务能力以技能为单位加载、停用、迭代</p></div>
-<div class="kw" style="padding-bottom:0;"><h3>企业级治理</h3><p class="d">账号、角色、额度、日志，一应俱全</p></div>
+<div class="kw"><span class="n">01</span><div><h3>极简内核</h3><p class="d">只保留对话、执行、权限、审计等核心能力</p></div></div>
+<div class="kw"><span class="n">02</span><div><h3>即插即用</h3><p class="d">业务能力以技能为单位加载、停用、迭代</p></div></div>
+<div class="kw" style="padding-bottom:0;"><span class="n">03</span><div><h3>企业级治理</h3><p class="d">账号、角色、额度、日志，一应俱全</p></div></div>
 </div>
-<div class="col shot"><p>[czon agent 工作台截图]</p></div>
+<div class="col" style="flex:1.25;"><div class="window"><div class="bar"><i></i><i></i><i></i><span>czon agent · 工作台</span><b class="live">LIVE</b></div><div class="body"><p class="ph">[czon agent 工作台截图]</p></div></div></div>
 </div>
 
 </section>
-<section id="connect" data-transition="fade">
-<p class="eyebrow">03 · 连接</p>
+<section id="connect" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">05 / 13</div>
+<p class="eyebrow"><i></i>03 · 连接</p>
 <h2 class="epi">数据在哪里，智能体就在哪里。</h2>
 <p class="lead">不迁移数据，不推翻系统。czon 通过技能连接企业现有系统，在原有的数据和流程上工作。</p>
 <div class="spacer"></div>
-<div class="grid g4">
-<div class="cell" style="padding-bottom:32px;"><p class="k">经营</p><h3>ERP</h3><p class="d">金蝶等</p></div>
-<div class="cell" style="padding-bottom:32px;"><p class="k">人事</p><h3>HR</h3><p class="d">组织与人员</p></div>
-<div class="cell" style="padding-bottom:32px;"><p class="k">客户</p><h3>CRM</h3><p class="d">客户与商机</p></div>
-<div class="cell" style="padding-bottom:32px;"><p class="k">供应</p><h3>SRM</h3><p class="d">采购与供应商</p></div>
-<div class="cell" style="border-top:1px solid var(--line);"><p class="k">仓储</p><h3>WMS</h3><p class="d">库存与出入库</p></div>
-<div class="cell" style="border-top:1px solid var(--line);"><p class="k">生产</p><h3>MES</h3><p class="d">工单与产线</p></div>
-<div class="cell" style="border-top:1px solid var(--line);"><p class="k">协同</p><h3>钉钉 · 企业微信</h3><p class="d">审批与消息</p></div>
-<div class="cell" style="border-top:1px solid var(--line);"><p class="k">外部平台</p><h3>电商 · 众筹</h3><p class="d">海外订单与履约</p></div>
-</div>
-<p class="close">查询、汇总、生成单据、跨系统同步，在<span class="hl">一次对话</span>里完成。</p>
+<div class="hub" style="height:440px;"><svg class="lines" viewBox="0 0 1620 440"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="110.0" y1="0" x2="1510.0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#E9A92E" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient></defs><line x1="810" y1="220" x2="250" y2="52" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.50s"/><circle cx="250" cy="52" r="4" fill="#E9A92E"/><line x1="810" y1="220" x2="160" y2="164" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.58s"/><circle cx="160" cy="164" r="4" fill="#E9A92E"/><line x1="810" y1="220" x2="160" y2="276" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.66s"/><circle cx="160" cy="276" r="4" fill="#E9A92E"/><line x1="810" y1="220" x2="250" y2="388" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.74s"/><circle cx="250" cy="388" r="4" fill="#E9A92E"/><line x1="810" y1="220" x2="1370" y2="52" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.82s"/><circle cx="1370" cy="52" r="4" fill="#E9A92E"/><line x1="810" y1="220" x2="1460" y2="164" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.90s"/><circle cx="1460" cy="164" r="4" fill="#E9A92E"/><line x1="810" y1="220" x2="1460" y2="276" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.98s"/><circle cx="1460" cy="276" r="4" fill="#E9A92E"/><line x1="810" y1="220" x2="1370" y2="388" stroke="url(#lg)" stroke-width="2" style="animation-delay:1.06s"/><circle cx="1370" cy="388" r="4" fill="#E9A92E"/></svg><div class="core">czon</div><div class="node" style="left:250px;top:52px;animation-delay:0.80s"><div class="t"><b>ERP</b><em>经营</em></div><div class="s">金蝶等</div></div><div class="node" style="left:160px;top:164px;animation-delay:0.88s"><div class="t"><b>HR</b><em>人事</em></div><div class="s">组织与人员</div></div><div class="node" style="left:160px;top:276px;animation-delay:0.96s"><div class="t"><b>CRM</b><em>客户</em></div><div class="s">客户与商机</div></div><div class="node" style="left:250px;top:388px;animation-delay:1.04s"><div class="t"><b>SRM</b><em>供应</em></div><div class="s">采购与供应商</div></div><div class="node" style="left:1370px;top:52px;animation-delay:1.12s"><div class="t"><b>WMS</b><em>仓储</em></div><div class="s">库存与出入库</div></div><div class="node" style="left:1460px;top:164px;animation-delay:1.20s"><div class="t"><b>MES</b><em>生产</em></div><div class="s">工单与产线</div></div><div class="node" style="left:1460px;top:276px;animation-delay:1.28s"><div class="t"><b>钉钉 · 企业微信</b><em>协同</em></div><div class="s">审批与消息</div></div><div class="node" style="left:1370px;top:388px;animation-delay:1.36s"><div class="t"><b>电商 · 众筹</b><em>外部平台</em></div><div class="s">海外订单与履约</div></div></div>
+<div class="spacer"></div>
+<p class="close" style="margin-top:10px;">查询、汇总、生成单据、跨系统同步，在<span class="hl">一次对话</span>里完成。</p>
 
 </section>
-<section id="skills" data-transition="fade">
-<p class="eyebrow">04 · 技能</p>
+<section id="skills" class="glow-bl" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">06 / 13</div>
+<p class="eyebrow"><i></i>04 · 技能</p>
 <h2 class="epi">经验一旦被写下，就不再只属于一个人。</h2>
 <p class="lead">每个技能都是一段写清楚的业务经验：什么时候触发，读取哪些数据，按什么规则处理，交付什么结果。</p>
 <div class="spacer"></div>
-<div class="grid g3">
-<div class="cell"><p class="k">PLUG &amp; PLAY</p><h3>即插即用</h3><p class="d">技能装上就能用，停用不影响其他能力。</p></div>
-<div class="cell"><p class="k">BY CONVERSATION</p><h3>对话创建</h3><p class="d">业务人员描述流程，技能创建助手生成可验证的草稿，管理员审核后上线。</p></div>
-<div class="cell"><p class="k">ACCUMULATE</p><h3>持续沉淀</h3><p class="d">技能越多，组织的经验越完整，也越不依赖某一个人。</p></div>
+<div class="cards c3">
+<div class="card"><p class="k">PLUG &amp; PLAY</p><h3>即插即用</h3><p class="d">技能装上就能用，停用不影响其他能力。</p></div>
+<div class="card"><p class="k">BY CONVERSATION</p><h3>对话创建</h3><p class="d">业务人员描述流程，技能创建助手生成可验证的草稿，管理员审核后上线。</p></div>
+<div class="card"><p class="k">ACCUMULATE</p><h3>持续沉淀</h3><p class="d">技能越多，组织的经验越完整，也越不依赖某一个人。</p></div>
 </div>
 
 </section>
-<section id="permission" data-transition="fade">
-<p class="eyebrow">05 · 权限</p>
+<section id="permission" class="slate" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">07 / 13</div>
+<p class="eyebrow"><i></i>05 · 权限</p>
 <h2 class="epi">能力可以共享，权限必须归人。</h2>
 <p class="lead">每一次查询和执行，都要核对是谁、能看什么、能做什么。</p>
 <div class="spacer"></div>
-<div class="grid g4">
-<div class="cell"><p class="k">ROLE</p><h3>角色</h3><p class="d">按角色限定可用的技能、工具和模型。</p></div>
-<div class="cell"><p class="k">QUOTA</p><h3>额度</h3><p class="d">部门和个人分别设置月度 Token 额度，用量清楚可查。</p></div>
-<div class="cell"><p class="k">ISOLATION</p><h3>隔离</h3><p class="d">会话与成果文件按用户隔离，别人看不到。</p></div>
-<div class="cell"><p class="k">AUDIT</p><h3>审计</h3><p class="d">用户、角色、模型的每一次变更都有记录。</p></div>
+<div class="cards c4">
+<div class="card"><p class="k">ROLE</p><h3>角色</h3><p class="d">按角色限定可用的技能、工具和模型。</p></div>
+<div class="card"><p class="k">QUOTA</p><h3>额度</h3><p class="d">部门和个人分别设置月度 Token 额度，用量清楚可查。</p></div>
+<div class="card"><p class="k">ISOLATION</p><h3>隔离</h3><p class="d">会话与成果文件按用户隔离，别人看不到。</p></div>
+<div class="card"><p class="k">AUDIT</p><h3>审计</h3><p class="d">用户、角色、模型的每一次变更都有记录。</p></div>
 </div>
 
 </section>
-<section id="entry" data-transition="fade">
-<p class="eyebrow">06 · 入口</p>
+<section id="entry" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">08 / 13</div>
+<p class="eyebrow"><i></i>06 · 入口</p>
 <h2 class="epi">智能不该只住在一个对话框里。</h2>
 <p class="lead">同一套能力，出现在员工工作的每一个地方。</p>
 <div class="spacer"></div>
-<div class="grid g4">
-<div class="cell"><p class="k">WEB</p><h3>网页工作台</h3><p class="d">日常办公的主入口</p></div>
-<div class="cell"><p class="k">MOBILE</p><h3>手机 App</h3><p class="d">随时提问，查看任务进度</p></div>
-<div class="cell"><p class="k">VOICE</p><h3>语音设备</h3><p class="d">开口即可办事</p></div>
-<div class="cell"><p class="k">DISPLAY</p><h3>大屏模式</h3><p class="d">进度播报与语音摘要</p></div>
+<div class="cards c4">
+<div class="card"><p class="k">WEB</p><h3>网页工作台</h3><p class="d">日常办公的主入口</p></div>
+<div class="card"><p class="k">MOBILE</p><h3>手机 App</h3><p class="d">随时提问，查看任务进度</p></div>
+<div class="card"><p class="k">VOICE</p><h3>语音设备</h3><p class="d">开口即可办事</p></div>
+<div class="card"><p class="k">DISPLAY</p><h3>大屏模式</h3><p class="d">进度播报与语音摘要</p></div>
 </div>
 <p class="close">同一个账号、同一套权限，在哪里提问，面对的都是<span class="hl">同一个智能体</span>。</p>
 
 </section>
-<section id="trust" data-transition="fade">
-<p class="eyebrow">07 · 可信</p>
+<section id="trust" class="glow-bl" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">09 / 13</div>
+<p class="eyebrow"><i></i>07 · 可信</p>
 <h2 class="epi">看得见，才信得过。</h2>
 <div class="spacer"></div>
-<div class="grid g3">
-<div class="cell"><p class="k">OPEN SOURCE</p><h3>开源</h3><p class="d">代码公开，可以审计。<br>github.com/xi-pengfei/czon_agent</p></div>
-<div class="cell"><p class="k">PRIVATE</p><h3>私有部署</h3><p class="d">支持 Ubuntu、Windows、macOS，数据留在企业自己的环境里。</p></div>
-<div class="cell"><p class="k">MODEL</p><h3>模型自主</h3><p class="d">兼容 OpenAI 接口的模型都能接入，按任务选用；密钥加密保存在本地。</p></div>
+<div class="cards c3">
+<div class="card"><p class="k">OPEN SOURCE</p><h3>开源</h3><p class="d">代码公开，可以审计。<br><span style="color:var(--white);font-family:Manrope,Arial,sans-serif;font-size:21px;">github.com/xi-pengfei/czon_agent</span></p></div>
+<div class="card"><p class="k">PRIVATE</p><h3>私有部署</h3><p class="d">支持 Ubuntu、Windows、macOS，数据留在企业自己的环境里。</p></div>
+<div class="card"><p class="k">MODEL</p><h3>模型自主</h3><p class="d">兼容 OpenAI 接口的模型都能接入，按任务选用；密钥加密保存在本地。</p></div>
 </div>
 <p class="close">智能体可以替你做事，但<span class="hl">规则始终由你来定</span>。</p>
 
 </section>
-<section id="scenes" data-transition="fade">
-<p class="eyebrow">08 · 场景</p>
+<section id="scenes" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">10 / 13</div>
+<p class="eyebrow"><i></i>08 · 场景</p>
 <h2 class="epi">答案，本来就在你的数据里。</h2>
 <p class="lead">智能体所做的每一件事，都从企业自己的数据出发。</p>
 <div class="spacer"></div>
-<div class="grid g4">
-<div class="cell"><p class="k">ASK</p><h3>问数</h3><p class="d">直接问业务系统：订单、库存、回款、交期。答案取自实时数据，并给出口径。</p></div>
-<div class="cell"><p class="k">READ</p><h3>读数</h3><p class="d">以企业数据为中心做经营分析，每个结论都能追溯到系统里的记录。</p></div>
-<div class="cell"><p class="k">ACT</p><h3>办事</h3><p class="d">按企业规则生成报价、单据和凭证，写回业务系统。</p></div>
-<div class="cell"><p class="k">FLOW</p><h3>流转</h3><p class="d">订单、出库、凭证在 ERP、电商平台、审批系统之间自动同步。</p></div>
+<div class="cards c4">
+<div class="card"><p class="k">ASK</p><h3>问数</h3><p class="d">直接问业务系统：订单、库存、回款、交期。答案取自实时数据，并给出口径。</p></div>
+<div class="card"><p class="k">READ</p><h3>读数</h3><p class="d">以企业数据为中心做经营分析，每个结论都能追溯到系统里的记录。</p></div>
+<div class="card"><p class="k">ACT</p><h3>办事</h3><p class="d">按企业规则生成报价、单据和凭证，写回业务系统。</p></div>
+<div class="card"><p class="k">FLOW</p><h3>流转</h3><p class="d">订单、出库、凭证在 ERP、电商平台、审批系统之间自动同步。</p></div>
 </div>
 <p class="close">不靠模型的常识，<span class="hl">只靠你的数据</span>。</p>
 
 </section>
-<section id="clients" class="warm" data-transition="fade">
-<p class="eyebrow">09 · 客户</p>
+<section id="clients" class="slate" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">11 / 13</div>
+<p class="eyebrow"><i></i>09 · 客户</p>
 <h2 class="epi">他们已经开始。</h2>
 <div class="spacer"></div>
 <div class="logos">
@@ -218,29 +356,34 @@ html,body{margin:0;height:100%;background:#0d0e11;overflow:hidden;}
 <div class="logo"><p>[客户 logo 5]</p></div>
 <div class="logo"><p>[客户 logo 6]</p></div>
 </div>
-<p class="close" style="font-family:'Noto Sans SC',Arial,sans-serif;font-size:24px;font-weight:500;color:var(--soft);">装备制造 · 高校科研 · 轨道交通 · 工业自动化 · 跨境电商</p>
+<p class="tags">装备制造 · 高校科研 · 轨道交通 · 工业自动化 · 跨境电商</p>
 
 </section>
-<section id="start" data-transition="fade">
-<p class="eyebrow">10 · 开始</p>
+<section id="start" class="glow-bl" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/mark.svg" alt=""><span>czon <b>agent</b></span></div><div class="pageno">12 / 13</div>
+<p class="eyebrow"><i></i>10 · 开始</p>
 <h2 class="epi">先跑通一件事，再改变一群人。</h2>
 <div class="spacer"></div>
-<div class="grid g4">
-<div class="cell"><p class="step">01</p><h3>诊断</h3><p class="d">梳理系统、数据与权限，选定一个高频业务。</p></div>
-<div class="cell"><p class="step">02</p><h3>技能</h3><p class="d">把业务规则写成技能，接入现有系统。</p></div>
-<div class="cell"><p class="step">03</p><h3>试点</h3><p class="d">用真实业务跑通全程，记录效果与成本。</p></div>
-<div class="cell"><p class="step">04</p><h3>推广</h3><p class="d">按实际效果扩大岗位和场景。</p></div>
+<div class="steps">
+<div class="track"><b></b></div>
+<div class="step"><span class="dot"></span><p class="num">01</p><h3>诊断</h3><p class="d">梳理系统、数据与权限，选定一个高频业务。</p></div>
+<div class="step"><span class="dot"></span><p class="num">02</p><h3>技能</h3><p class="d">把业务规则写成技能，接入现有系统。</p></div>
+<div class="step"><span class="dot"></span><p class="num">03</p><h3>试点</h3><p class="d">用真实业务跑通全程，记录效果与成本。</p></div>
+<div class="step"><span class="dot"></span><p class="num">04</p><h3>推广</h3><p class="d">按实际效果扩大岗位和场景。</p></div>
 </div>
+<div class="spacer"></div>
 
 </section>
-<section id="end" class="accent">
+<section id="end" class="gold nochrome"><div class="dots"></div>
+<img class="deco" src="assets/deco.svg" alt="" style="width:1300px;left:50%;top:50%;margin:-650px 0 0 -650px;opacity:.06;">
 <div class="spacer"></div>
+<div style="text-align:center;">
 <p class="big l1">数据从不说谎。</p>
 <p class="big l2">现在，它可以开口了。</p>
+</div>
 <div class="spacer"></div>
-<div style="display:flex;justify-content:space-between;align-items:flex-end;">
-<p class="mark" style="font-size:64px;">czon</p>
-<p class="meta" style="color:var(--paper);">[官网] · [联系方式] · github.com/xi-pengfei/czon_agent</p>
+<div class="end-row">
+<img class="end-lock" src="assets/lockup-full.svg" alt="czon agent · AI Native 先人一步">
+<p class="contact">[官网]　·　[联系方式]　·　github.com/xi-pengfei/czon_agent</p>
 </div>
 
 </section>
