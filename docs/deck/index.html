@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>czon 公司及产品介绍</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;display=swap">
+<style>:root{--ink:#16181D;--paper:#F4F1EA;--paper2:#E9E3D6;--red:#B23F29;--red2:#E3694F;--soft:#55524C;--softd:#B9B3A6;--line:#CFC7B7;}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'Noto Sans SC','PingFang SC',Arial,sans-serif;display:flex;flex-direction:column;}
+section.dark{background:var(--ink);color:var(--paper);}
+section.warm{background:var(--paper2);}
+section.accent{background:var(--red);color:var(--paper);}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:0.2em;color:var(--red);margin:0 0 36px;}
+.dark .eyebrow{color:var(--red2);}
+.epi{font-family:'Noto Serif SC',Georgia,serif;font-size:64px;line-height:1.3;font-weight:600;margin:0 0 36px;color:var(--ink);}
+.lead{font-size:30px;line-height:1.6;color:var(--soft);margin:0;max-width:1400px;}
+.spacer{flex:1;}
+.grid{display:grid;border-top:2px solid var(--ink);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+.cell{padding:32px 40px 0 0;}
+.cell .k{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:0.12em;color:var(--red);margin:0 0 12px;}
+.cell h3{font-family:'Noto Serif SC',Georgia,serif;font-size:30px;font-weight:700;margin:0 0 14px;color:var(--ink);}
+.cell .d{font-size:24px;line-height:1.6;color:var(--soft);margin:0;}
+.close{font-family:'Noto Serif SC',Georgia,serif;font-size:30px;font-weight:600;color:var(--ink);margin:48px 0 0;}
+.close .hl{color:var(--red);}
+.big{font-family:'Noto Serif SC',Georgia,serif;font-size:64px;line-height:1.5;font-weight:600;margin:0;}
+.mark{font-family:'Space Grotesk',Arial,sans-serif;font-size:120px;font-weight:700;letter-spacing:-0.02em;line-height:1;margin:0;}
+.sub{font-size:40px;font-weight:500;margin:24px 0 0;}
+.meta{font-size:24px;color:var(--softd);margin:0;}
+.bar{width:96px;height:6px;background:var(--red2);margin:0 0 48px;}
+.shot{border:2px dashed var(--line);background:var(--paper2);display:flex;align-items:center;justify-content:center;}
+.shot p{font-size:24px;color:var(--soft);margin:0;}
+.two{display:flex;gap:80px;flex:1;}
+.two .col{flex:1;display:flex;flex-direction:column;}
+.kw{border-top:2px solid var(--ink);padding:24px 0;}
+.kw h3{font-family:'Noto Serif SC',Georgia,serif;font-size:30px;font-weight:700;margin:0 0 8px;}
+.kw .d{font-size:24px;line-height:1.6;color:var(--soft);margin:0;}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+.logo{height:150px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;background:var(--paper);}
+.logo p{font-size:24px;color:var(--soft);margin:0;}
+.step{font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;font-weight:700;color:var(--red);margin:0 0 16px;line-height:1;}
+@keyframes rise{from{opacity:0;transform:translateY(24px);}}
+@keyframes fadein{from{opacity:0;}}
+.eyebrow{animation:fadein .5s ease-out both;}
+.epi{animation:rise .6s ease-out both;}
+.lead{animation:rise .6s .15s ease-out both;}
+.grid .cell,.kw,.logo{animation:rise .5s ease-out both;}
+.grid .cell:nth-child(1){animation-delay:.25s;}
+.grid .cell:nth-child(2){animation-delay:.35s;}
+.grid .cell:nth-child(3){animation-delay:.45s;}
+.grid .cell:nth-child(4){animation-delay:.55s;}
+.grid .cell:nth-child(5){animation-delay:.6s;}
+.grid .cell:nth-child(6){animation-delay:.65s;}
+.grid .cell:nth-child(7){animation-delay:.7s;}
+.grid .cell:nth-child(8){animation-delay:.75s;}
+.close{animation:fadein .6s .6s ease-out both;}
+.big.l1{animation:rise .5s ease-out both;}
+.big.l2{animation:rise .5s .3s ease-out both;}
+.big.l3{animation:rise .5s .6s ease-out both;}
+.dark .big .hl{color:var(--red2);}
+
+section{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;}
+.epi,.big,.cell h3,.kw h3,.close{font-family:'Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;}
+
+html,body{margin:0;height:100%;background:#0d0e11;overflow:hidden;}
+#stage{pointer-events:none;position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;}
+#stage>section{position:absolute;inset:0;box-sizing:border-box;width:1920px;height:1080px;display:none;}
+#stage>section.active{display:flex;}
+#hud{position:fixed;right:20px;bottom:14px;font:13px/1 'Space Grotesk',Arial,sans-serif;color:#8a8579;letter-spacing:.1em;user-select:none;}
+#nav{position:fixed;inset:0;display:flex;}
+#nav div{flex:1;cursor:pointer;}
+</style>
+</head>
+<body>
+<div id="nav"><div id="prev"></div><div id="next"></div></div>
+<div id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<div class="bar"></div>
+<h1 class="mark">czon</h1>
+<p class="sub">企业智能体</p>
+<p class="sub" style="font-family:'Noto Serif SC',Georgia,serif;color:var(--softd);">让数据开口，也让它去做事。</p>
+<div class="spacer"></div>
+<p class="meta">公司及产品介绍 · 2026</p>
+
+</section>
+<section id="opening" class="dark" data-transition="fade">
+<div class="spacer"></div>
+<p class="big l1">企业的一切，最终都会沉淀为数据。</p>
+<p class="big l2">数据从不说谎，它只是一直沉默。</p>
+<p class="big l3"><span class="hl">czon</span>，让数据开口，也让它去做事。</p>
+<div class="spacer"></div>
+
+</section>
+<section id="gap" data-transition="fade">
+<p class="eyebrow">01 · 断层</p>
+<h2 class="epi">通用的智能，解决不了具体的企业。</h2>
+<p class="lead">大模型读过整个互联网，却没读过你的一张单据。</p>
+<div class="spacer"></div>
+<div class="grid g3">
+<div class="cell"><h3>数据进不来</h3><p class="d">业务数据在 ERP、MES、WMS 等系统里，模型看不见。</p></div>
+<div class="cell"><h3>权限说不清</h3><p class="d">谁能查什么、能做什么，模型不知道。</p></div>
+<div class="cell"><h3>流程走不通</h3><p class="d">一次报价、一张凭证要经过多个系统和审批，模型办不完。</p></div>
+</div>
+<p class="close">企业需要的不是一个更聪明的聊天框，而是一个<span class="hl">懂规矩、能办事</span>的智能体。</p>
+
+</section>
+<section id="product" data-transition="fade">
+<p class="eyebrow">02 · CZON AGENT</p>
+<h2 class="epi">克制，是企业级智能的最高形式。</h2>
+<div class="two">
+<div class="col">
+<p class="lead">czon agent 是开源的企业级智能体。内核极简，能力由技能（Skills）即插即用：接入哪个系统、处理哪类业务，就装上对应的技能。</p>
+<div class="spacer"></div>
+<div class="kw"><h3>极简内核</h3><p class="d">只保留对话、执行、权限、审计等核心能力</p></div>
+<div class="kw"><h3>即插即用</h3><p class="d">业务能力以技能为单位加载、停用、迭代</p></div>
+<div class="kw" style="padding-bottom:0;"><h3>企业级治理</h3><p class="d">账号、角色、额度、日志，一应俱全</p></div>
+</div>
+<div class="col shot"><p>[czon agent 工作台截图]</p></div>
+</div>
+
+</section>
+<section id="connect" data-transition="fade">
+<p class="eyebrow">03 · 连接</p>
+<h2 class="epi">数据在哪里，智能体就在哪里。</h2>
+<p class="lead">不迁移数据，不推翻系统。czon 通过技能连接企业现有系统，在原有的数据和流程上工作。</p>
+<div class="spacer"></div>
+<div class="grid g4">
+<div class="cell" style="padding-bottom:32px;"><p class="k">经营</p><h3>ERP</h3><p class="d">金蝶等</p></div>
+<div class="cell" style="padding-bottom:32px;"><p class="k">人事</p><h3>HR</h3><p class="d">组织与人员</p></div>
+<div class="cell" style="padding-bottom:32px;"><p class="k">客户</p><h3>CRM</h3><p class="d">客户与商机</p></div>
+<div class="cell" style="padding-bottom:32px;"><p class="k">供应</p><h3>SRM</h3><p class="d">采购与供应商</p></div>
+<div class="cell" style="border-top:1px solid var(--line);"><p class="k">仓储</p><h3>WMS</h3><p class="d">库存与出入库</p></div>
+<div class="cell" style="border-top:1px solid var(--line);"><p class="k">生产</p><h3>MES</h3><p class="d">工单与产线</p></div>
+<div class="cell" style="border-top:1px solid var(--line);"><p class="k">协同</p><h3>钉钉 · 企业微信</h3><p class="d">审批与消息</p></div>
+<div class="cell" style="border-top:1px solid var(--line);"><p class="k">外部平台</p><h3>电商 · 众筹</h3><p class="d">海外订单与履约</p></div>
+</div>
+<p class="close">查询、汇总、生成单据、跨系统同步，在<span class="hl">一次对话</span>里完成。</p>
+
+</section>
+<section id="skills" data-transition="fade">
+<p class="eyebrow">04 · 技能</p>
+<h2 class="epi">经验一旦被写下，就不再只属于一个人。</h2>
+<p class="lead">每个技能都是一段写清楚的业务经验：什么时候触发，读取哪些数据，按什么规则处理，交付什么结果。</p>
+<div class="spacer"></div>
+<div class="grid g3">
+<div class="cell"><p class="k">PLUG &amp; PLAY</p><h3>即插即用</h3><p class="d">技能装上就能用，停用不影响其他能力。</p></div>
+<div class="cell"><p class="k">BY CONVERSATION</p><h3>对话创建</h3><p class="d">业务人员描述流程，技能创建助手生成可验证的草稿，管理员审核后上线。</p></div>
+<div class="cell"><p class="k">ACCUMULATE</p><h3>持续沉淀</h3><p class="d">技能越多，组织的经验越完整，也越不依赖某一个人。</p></div>
+</div>
+
+</section>
+<section id="permission" data-transition="fade">
+<p class="eyebrow">05 · 权限</p>
+<h2 class="epi">能力可以共享，权限必须归人。</h2>
+<p class="lead">每一次查询和执行，都要核对是谁、能看什么、能做什么。</p>
+<div class="spacer"></div>
+<div class="grid g4">
+<div class="cell"><p class="k">ROLE</p><h3>角色</h3><p class="d">按角色限定可用的技能、工具和模型。</p></div>
+<div class="cell"><p class="k">QUOTA</p><h3>额度</h3><p class="d">部门和个人分别设置月度 Token 额度，用量清楚可查。</p></div>
+<div class="cell"><p class="k">ISOLATION</p><h3>隔离</h3><p class="d">会话与成果文件按用户隔离，别人看不到。</p></div>
+<div class="cell"><p class="k">AUDIT</p><h3>审计</h3><p class="d">用户、角色、模型的每一次变更都有记录。</p></div>
+</div>
+
+</section>
+<section id="entry" data-transition="fade">
+<p class="eyebrow">06 · 入口</p>
+<h2 class="epi">智能不该只住在一个对话框里。</h2>
+<p class="lead">同一套能力，出现在员工工作的每一个地方。</p>
+<div class="spacer"></div>
+<div class="grid g4">
+<div class="cell"><p class="k">WEB</p><h3>网页工作台</h3><p class="d">日常办公的主入口</p></div>
+<div class="cell"><p class="k">MOBILE</p><h3>手机 App</h3><p class="d">随时提问，查看任务进度</p></div>
+<div class="cell"><p class="k">VOICE</p><h3>语音设备</h3><p class="d">开口即可办事</p></div>
+<div class="cell"><p class="k">DISPLAY</p><h3>大屏模式</h3><p class="d">进度播报与语音摘要</p></div>
+</div>
+<p class="close">同一个账号、同一套权限，在哪里提问，面对的都是<span class="hl">同一个智能体</span>。</p>
+
+</section>
+<section id="trust" data-transition="fade">
+<p class="eyebrow">07 · 可信</p>
+<h2 class="epi">看得见，才信得过。</h2>
+<div class="spacer"></div>
+<div class="grid g3">
+<div class="cell"><p class="k">OPEN SOURCE</p><h3>开源</h3><p class="d">代码公开，可以审计。<br>github.com/xi-pengfei/czon_agent</p></div>
+<div class="cell"><p class="k">PRIVATE</p><h3>私有部署</h3><p class="d">支持 Ubuntu、Windows、macOS，数据留在企业自己的环境里。</p></div>
+<div class="cell"><p class="k">MODEL</p><h3>模型自主</h3><p class="d">兼容 OpenAI 接口的模型都能接入，按任务选用；密钥加密保存在本地。</p></div>
+</div>
+<p class="close">智能体可以替你做事，但<span class="hl">规则始终由你来定</span>。</p>
+
+</section>
+<section id="scenes" data-transition="fade">
+<p class="eyebrow">08 · 场景</p>
+<h2 class="epi">答案，本来就在你的数据里。</h2>
+<p class="lead">智能体所做的每一件事，都从企业自己的数据出发。</p>
+<div class="spacer"></div>
+<div class="grid g4">
+<div class="cell"><p class="k">ASK</p><h3>问数</h3><p class="d">直接问业务系统：订单、库存、回款、交期。答案取自实时数据，并给出口径。</p></div>
+<div class="cell"><p class="k">READ</p><h3>读数</h3><p class="d">以企业数据为中心做经营分析，每个结论都能追溯到系统里的记录。</p></div>
+<div class="cell"><p class="k">ACT</p><h3>办事</h3><p class="d">按企业规则生成报价、单据和凭证，写回业务系统。</p></div>
+<div class="cell"><p class="k">FLOW</p><h3>流转</h3><p class="d">订单、出库、凭证在 ERP、电商平台、审批系统之间自动同步。</p></div>
+</div>
+<p class="close">不靠模型的常识，<span class="hl">只靠你的数据</span>。</p>
+
+</section>
+<section id="clients" class="warm" data-transition="fade">
+<p class="eyebrow">09 · 客户</p>
+<h2 class="epi">他们已经开始。</h2>
+<div class="spacer"></div>
+<div class="logos">
+<div class="logo"><p>[客户 logo 1]</p></div>
+<div class="logo"><p>[客户 logo 2]</p></div>
+<div class="logo"><p>[客户 logo 3]</p></div>
+<div class="logo"><p>[客户 logo 4]</p></div>
+<div class="logo"><p>[客户 logo 5]</p></div>
+<div class="logo"><p>[客户 logo 6]</p></div>
+</div>
+<p class="close" style="font-family:'Noto Sans SC',Arial,sans-serif;font-size:24px;font-weight:500;color:var(--soft);">装备制造 · 高校科研 · 轨道交通 · 工业自动化 · 跨境电商</p>
+
+</section>
+<section id="start" data-transition="fade">
+<p class="eyebrow">10 · 开始</p>
+<h2 class="epi">先跑通一件事，再改变一群人。</h2>
+<div class="spacer"></div>
+<div class="grid g4">
+<div class="cell"><p class="step">01</p><h3>诊断</h3><p class="d">梳理系统、数据与权限，选定一个高频业务。</p></div>
+<div class="cell"><p class="step">02</p><h3>技能</h3><p class="d">把业务规则写成技能，接入现有系统。</p></div>
+<div class="cell"><p class="step">03</p><h3>试点</h3><p class="d">用真实业务跑通全程，记录效果与成本。</p></div>
+<div class="cell"><p class="step">04</p><h3>推广</h3><p class="d">按实际效果扩大岗位和场景。</p></div>
+</div>
+
+</section>
+<section id="end" class="accent">
+<div class="spacer"></div>
+<p class="big l1">数据从不说谎。</p>
+<p class="big l2">现在，它可以开口了。</p>
+<div class="spacer"></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;">
+<p class="mark" style="font-size:64px;">czon</p>
+<p class="meta" style="color:var(--paper);">[官网] · [联系方式] · github.com/xi-pengfei/czon_agent</p>
+</div>
+
+</section>
+</div>
+<div id="hud"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')],hud=document.getElementById('hud'),st=document.getElementById('stage');
+let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`;}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('active',j===i));hud.textContent=`${i+1} / ${S.length}`;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1);}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1);}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(i+(d<0?1:-1));tx=null;});
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
