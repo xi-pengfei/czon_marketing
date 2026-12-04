@@ -4,12 +4,16 @@ czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和
 
 **在线展示**：https://xi-pengfei.github.io/czon_marketing/
 
+- logo 评审：https://xi-pengfei.github.io/czon_marketing/logo/
+- 网页版演示：https://xi-pengfei.github.io/czon_marketing/deck/
+
 ## 目录
 
 | 目录 | 内容 |
 |---|---|
 | `docs/` | GitHub Pages 站点根目录（构建产物，不要手动改） |
 | `docs/deck/` | 网页版演示 |
+| `docs/logo/` | logo 评审页（由 `scripts/build_site.py` 生成） |
 | `deck/` | 演示源文件：`deck.json` 是页序，`deck.css` 是共用样式，`slides/` 每页一个文件 |
 | `文案/` | 逐页文案 |
 | `素材/` | 你提供的素材，需求见 [素材/需求清单.md](素材/需求清单.md) |

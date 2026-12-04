@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""生成在线展示站（docs/）：首页 + logo 评审页。演示页由 build_deck.py 生成。
+
+用法：python3 scripts/build_site.py
+"""
+import pathlib
+import shutil
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+LOGO_SRC = ROOT / "素材" / "logo"
+LOGO_OUT = DOCS / "logo"
+LOGO_OUT.mkdir(parents=True, exist_ok=True)
+
+# (标题, 说明, 源图片)  —— 最新的放最前面
+ROUNDS = [
+    ("第三轮 · 节点与线条颜色", "同一颜色放在白纸、米白、太空灰底、黑底上的对比，每格标出对比度（≥3 为清楚）。推荐太空灰 #7A7F8A。",
+     "方案v3/节点颜色/preview.png", "v3-node-color.png"),
+    ("第三轮 · 底色效果图", "V3 在 8 种底色上的场景效果：官网首屏、App 图标、浏览器标签页。",
+     "方案v3/底色/效果图/00-总览.png", "v3-bg-mockups.png"),
+    ("第三轮 · 基于原稿精修", "V1 精修 / V2 互联 / V3 光芒。已选定 V3 方向。",
+     "方案v3/preview.png", "v3.png"),
+    ("第二轮 · 抽象符号（已否）", "星火 / 唤醒 / 汇流。反馈：像卡通，不如原稿。",
+     "方案v2/preview.png", "v2.png"),
+    ("第一轮 · C 字形与字标（已否）", "节点 C / 开口的 C / 数据流 C。反馈：变成了形状，不需要 C 和 zon。",
+     "方案/preview.png", "v1.png"),
+    ("原稿", "参照对象。", "logo.png", "original.png"),
+]
+
+items = []
+for title, desc, src, dst in ROUNDS:
+    shutil.copyfile(LOGO_SRC / src, LOGO_OUT / dst)
+    items.append(f'<section><h2>{title}</h2><p>{desc}</p><a href="{dst}"><img src="{dst}" alt="{title}"></a></section>')
+
+STYLE = """
+body{margin:0;background:#F4F1EA;color:#16181D;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;}
+main{max-width:1200px;margin:0 auto;padding:48px 32px;}
+h1{font-size:40px;margin:0 0 8px;} .lead{color:#55524C;font-size:17px;margin:0 0 36px;}
+section{border-top:2px solid #16181D;padding:22px 0 40px;} h2{font-size:24px;margin:0 0 6px;}
+section p{color:#55524C;font-size:16px;margin:0 0 16px;line-height:1.6;}
+img{width:100%;display:block;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.08);}
+a.back{color:#55524C;font-size:15px;text-decoration:none;}
+"""
+
+(LOGO_OUT / "index.html").write_text(f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>czon · logo 评审</title><style>{STYLE}</style></head><body><main>
+<a class="back" href="../">← 返回</a>
+<h1>czon logo 评审</h1>
+<p class="lead">按时间倒序，最新一轮在最上面。点击图片可查看原图。</p>
+{''.join(items)}
+</main></body></html>""", encoding="utf-8")
+
+(DOCS / "index.html").write_text(f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>czon · 市场物料</title>
+<style>
+body{{margin:0;min-height:100vh;background:#F4F1EA;color:#16181D;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;display:flex;align-items:center;justify-content:center;}}
+main{{max-width:720px;width:100%;padding:48px;}}
+h1{{font-family:Arial,sans-serif;font-size:64px;margin:0 0 8px;letter-spacing:-.02em;}}
+p{{color:#55524C;font-size:18px;line-height:1.7;}}
+a.card{{display:block;border-top:2px solid #16181D;padding:20px 0;color:#16181D;text-decoration:none;font-size:22px;}}
+a.card span{{display:block;color:#55524C;font-size:15px;margin-top:6px;}}
+a.card:hover{{color:#B23F29;}}
+</style></head><body><main>
+<h1>czon</h1>
+<p>市场物料展示页</p>
+<a class="card" href="logo/">logo 评审<span>各轮方案与对比图，最新一轮在最上面</span></a>
+<a class="card" href="deck/">公司及产品介绍 · 网页版演示<span>方向键 / 点击左右翻页，按 F 全屏</span></a>
+</main></body></html>""", encoding="utf-8")
+print("已生成 docs/index.html 和 docs/logo/")
