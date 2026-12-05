@@ -99,14 +99,25 @@ def lockup_name(case, style, on_dark):
 
 
 def lockup_slogan_stack(style, on_dark):
-    """横排：标志 + 两行（AI Native / 先人一步）。"""
+    """横排：标志 + 两行（AI Native / 先人一步）。两行等宽左右对齐，“先人一步”与“AI Native”同等分量。"""
     H, pad = 240, 40
     main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
-    x = pad + H + 56
-    d1, w1 = EN[600].path("AI Native", 92, x, 112, -0.01)
-    d2, w2 = ZH[400].path("先人一步", 60, x + 2, 196, 0.22)
+    x = pad + H + 50
+    s1 = 90
+    w1 = EN[600].width("AI Native", s1, -0.01)
+    tr = 0.10
+    s2 = w1 / ZH[500].width("先人一步", 100, tr) * 100      # 让四个字与 AI Native 等宽
+    cap = EN[600].cap * s1 / EN[600].upm
+    zh_h = s2 * 0.86                                            # 中文字面高度约 0.86 em
+    gap = s1 * 0.26
+    top = (H - (cap + gap + zh_h)) / 2
+    b1 = top + cap
+    b2 = b1 + gap + zh_h - s2 * 0.06
+    d1, _ = EN[600].path("AI Native", s1, x, b1, -0.01)
+    d2, w2 = ZH[500].path("先人一步", s2, x + 2, b2, tr)
     W = x + max(w1, w2) + pad
-    return svg(place_mark(style, on_dark, pad, 0, H) + p(d1, main) + p(d2, sub), W, H), W, H
+    zh_col = main if on_dark else INK
+    return svg(place_mark(style, on_dark, pad, 0, H) + p(d1, main) + p(d2, zh_col), W, H), W, H
 
 
 def lockup_full(style, on_dark):
@@ -114,11 +125,11 @@ def lockup_full(style, on_dark):
     H, pad = 260, 40
     main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
     x = pad + H + 56
-    wm, ww = wordmark("lower", x, 128, 112, on_dark)
-    d1, w1 = EN[500].path("AI Native", 40, x + 4, 204, 0.02)
-    dot_x = x + 4 + w1 + 20
-    d2, w2 = ZH[400].path("先人一步", 40, dot_x + 30, 204, 0.18)
-    dot = f'<circle cx="{f(dot_x + 9)}" cy="190" r="5" fill="{GOLD}"/>'
+    wm, ww = wordmark("lower", x, 124, 112, on_dark)
+    d1, w1 = EN[500].path("AI Native", 48, x + 4, 214, 0.02)
+    dot_x = x + 4 + w1 + 22
+    d2, w2 = ZH[500].path("先人一步", 48, dot_x + 34, 216, 0.12)
+    dot = f'<circle cx="{f(dot_x + 10)}" cy="197" r="6" fill="{GOLD}"/>'
     W = x + max(ww, w1 + 50 + w2) + pad
     return svg(place_mark(style, on_dark, pad, 0, H) + wm + p(d1, sub) + dot + p(d2, sub), W, H), W, H
 
@@ -131,14 +142,14 @@ def lockup_vertical(style, on_dark):
     body = place_mark(style, on_dark, (W - m) / 2, 40, m)
     _, ww = wordmark("lower", 0, 0, 104, on_dark)
     wm, _ = wordmark("lower", (W - ww) / 2, 40 + m + 130, 104, on_dark)
-    w1 = EN[500].width("AI Native", 38, 0.02)
-    w2 = ZH[400].width("先人一步", 38, 0.18)
+    w1 = EN[500].width("AI Native", 46, 0.02)
+    w2 = ZH[500].width("先人一步", 46, 0.12)
     tot = w1 + 50 + w2
     x0 = (W - tot) / 2
-    d1, _ = EN[500].path("AI Native", 38, x0, 40 + m + 210, 0.02)
-    d2, _ = ZH[400].path("先人一步", 38, x0 + w1 + 50, 40 + m + 210, 0.18)
-    dot = f'<circle cx="{f(x0 + w1 + 25)}" cy="{f(40 + m + 197)}" r="5" fill="{GOLD}"/>'
-    H = 40 + m + 250
+    d1, _ = EN[500].path("AI Native", 46, x0, 40 + m + 216, 0.02)
+    d2, _ = ZH[500].path("先人一步", 46, x0 + w1 + 50, 40 + m + 218, 0.12)
+    dot = f'<circle cx="{f(x0 + w1 + 25)}" cy="{f(40 + m + 199)}" r="6" fill="{GOLD}"/>'
+    H = 40 + m + 262
     return svg(body + wm + p(d1, sub) + dot + p(d2, sub), W, H), W, H
 
 
@@ -152,9 +163,9 @@ def lockup_slogan_row(style, on_dark, zh_text="先人一步"):
     d1, w1 = EN[600].path("AI Native", size, x, base, -0.01)
     dx = x + w1 + 34
     dot = f'<circle cx="{f(dx + 10)}" cy="{f(H / 2)}" r="10" fill="{GOLD}"/>'
-    d2, w2 = ZH[400].path(zh_text, size * 0.92, dx + 54, base + 4, 0.08)
+    d2, w2 = ZH[500].path(zh_text, size, dx + 54, base + 6, 0.08)
     W = dx + 54 + w2 + pad
-    return svg(place_mark(style, on_dark, pad, 0, H) + p(d1, main) + dot + p(d2, sub), W, H), W, H
+    return svg(place_mark(style, on_dark, pad, 0, H) + p(d1, main) + dot + p(d2, main), W, H), W, H
 
 
 # 5×7 点阵字形
@@ -194,7 +205,7 @@ def lockup_dot(style, on_dark, ghost=True):
     """标志 + 点阵 CZON AGENT。"""
     H, pad = 240, 40
     main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
-    gh = ("#2A2D35" if on_dark else "#E6E4DF") if ghost else None
+    gh = ("#5544A8" if on_dark else "#E4E0F0") if ghost else None
     pitch = 17.5
     r = 6.6
     y = (H - 7 * pitch) / 2

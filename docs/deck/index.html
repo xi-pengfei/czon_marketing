@@ -23,7 +23,7 @@
 /* ---------- 内容页（默认）---------- */
 section{
   position:relative; overflow:hidden; box-sizing:border-box;
-  padding:150px 150px 150px; display:flex; flex-direction:column;
+  padding:150px 150px 130px; display:flex; flex-direction:column; justify-content:center;
   font-family:var(--zh); background:var(--paper); color:var(--ink);
   --white:var(--ink); --gray:var(--sub); --dim:var(--mute); --line:rgba(60,40,140,.12); --gold:var(--violet);
 }
@@ -46,28 +46,30 @@ section.nowm::after{ display:none; }
 section > *:not(.dots):not(.deco):not(.brand):not(.pageno):not(.foot):not(.cover-mark){ position:relative; z-index:1; }
 
 /* 页眉页脚 */
-.brand{ position:absolute; top:40px; right:140px; z-index:3; display:flex; align-items:center; }
-.brand img{ height:64px; width:auto; display:block; }
-.pageno{ position:absolute; bottom:56px; right:150px; z-index:3; font-family:var(--en); font-size:20px; color:var(--dim); letter-spacing:.12em; }
+.brand{ position:absolute; top:38px; right:136px; z-index:3; display:flex; align-items:center; }
+.brand img{ height:76px; width:auto; display:block; }
+.pageno{ position:absolute; bottom:50px; right:150px; z-index:3; font-family:var(--en); font-size:20px; color:var(--dim); letter-spacing:.12em; }
 
 /* 文字层级 */
 .eyebrow{ display:flex; align-items:center; gap:12px; margin:0 0 26px; font-family:var(--en); font-size:22px; font-weight:700; letter-spacing:.24em; color:var(--gold); }
 .eyebrow i{ width:10px; height:10px; border-radius:50%; background:var(--gold); }
 .epi{ margin:0 0 24px; font-size:66px; line-height:1.3; font-weight:700; color:var(--white); letter-spacing:.01em; }
-.lead{ margin:0; font-size:30px; line-height:1.7; color:var(--gray); max-width:1400px; }
-.close{ margin:38px 0 0; font-size:32px; font-weight:700; color:var(--white); }
+.lead{ margin:0; font-size:30px; line-height:1.7; color:var(--gray); max-width:1440px; }
+.close{ margin:44px 0 0; font-size:34px; font-weight:700; color:var(--white); }
 .hl{ color:var(--gold); }
 .spacer{ flex:1; }
+/* 白页：内容成组居中，标题与内容之间留固定的呼吸，不再上下各一半、中间一大片空白 */
+section:not(.grad):not(.sky):not(.gold) .spacer{ flex:0 1 84px; }
 
 /* 卡片 */
 .cards{ display:grid; gap:24px; }
 .c3{ grid-template-columns:repeat(3,1fr); } .c4{ grid-template-columns:repeat(4,1fr); }
-.card{ position:relative; background:#FFFFFF; border:1px solid rgba(90,60,200,.08); border-radius:18px; padding:36px 34px 40px;
+.card{ position:relative; background:#FFFFFF; border:1px solid rgba(90,60,200,.08); border-radius:18px; padding:40px 38px 44px;
   box-shadow:0 18px 44px rgba(60,40,140,.08); }
 .card::before{ content:""; display:block; width:44px; height:4px; border-radius:2px; background:var(--strip); margin-bottom:22px; }
-.card .k{ margin:0 0 12px; font-family:var(--en); font-size:17px; font-weight:700; letter-spacing:.2em; color:var(--violet); }
-.card h3{ margin:0 0 12px; font-size:34px; font-weight:700; color:var(--ink); }
-.card .d{ margin:0; font-size:23px; line-height:1.7; color:var(--sub); }
+.card .k{ margin:0 0 12px; font-family:var(--en); font-size:18px; font-weight:700; letter-spacing:.2em; color:var(--violet); }
+.card h3{ margin:0 0 14px; font-size:36px; font-weight:700; color:var(--ink); }
+.card .d{ margin:0; font-size:25px; line-height:1.7; color:var(--sub); }
 .grad .card, .sky .card, .gold .card{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.22); box-shadow:none; }
 .grad .card h3, .sky .card h3, .gold .card h3{ color:#fff; } .grad .card .d, .sky .card .d, .gold .card .d{ color:rgba(255,255,255,.8); }
 
@@ -156,19 +158,57 @@ section > *:not(.dots):not(.deco):not(.brand):not(.pageno):not(.foot):not(.cover
 .cover-text > *{ animation:rise .8s ease-out both; }
 .cover-text > *:nth-child(2){ animation-delay:.15s; } .cover-text > *:nth-child(3){ animation-delay:.3s; } .cover-text > *:nth-child(4){ animation-delay:.45s; }
 
-html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
-#stage{pointer-events:none;position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;}
+html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
+body.idle{cursor:none;}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
 #stage>section{position:absolute;inset:0;box-sizing:border-box;width:1920px;height:1080px;display:none;}
 #stage>section.active{display:flex;}
-#hud{display:none;position:fixed;right:20px;bottom:14px;font:13px/1 'Manrope',Arial,sans-serif;color:#8a8579;letter-spacing:.1em;user-select:none;}
-#nav{position:fixed;inset:0;display:flex;}
+#nav{position:fixed;inset:0;display:flex;z-index:5;}
 #nav div{flex:1;cursor:pointer;}
+#nav #prev{flex:0 0 30%;}
+/* 进度条：品牌渐变 */
+#prog{position:fixed;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,#58C1CB,#5B53D9 40%,#7232DF);z-index:9;transition:width .35s ease;}
+/* 控制条：鼠标移动时出现 */
+#bar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;
+  background:rgba(18,10,51,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);
+  color:#fff;z-index:10;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-size:14px;}
+body.ui #bar{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+#bar button{all:unset;cursor:pointer;height:36px;min-width:36px;padding:0 10px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;color:rgba(255,255,255,.88);box-sizing:border-box;}
+#bar button:hover{background:rgba(255,255,255,.12);color:#fff;}
+#bar .n{font-family:Arial,sans-serif;letter-spacing:.08em;min-width:78px;text-align:center;color:rgba(255,255,255,.7);}
+#bar .sep{width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 4px;}
+#bar kbd{font:11px Arial;padding:1px 5px;border-radius:4px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.6);}
+/* 总览 */
+#grid{position:fixed;inset:0;z-index:20;background:#120A33;overflow:auto;display:none;padding:56px 64px 80px;box-sizing:border-box;}
+body.overview #grid{display:block;}
+#grid>h2{margin:0 0 24px;color:#fff;font-size:20px;font-weight:700;letter-spacing:.04em;}
+#grid>h2 span{color:rgba(255,255,255,.5);font-weight:400;font-size:14px;margin-left:12px;}
+#grid .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
+#grid .t{cursor:pointer;}
+#grid .f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s;background:#F7F6FB;}
+#grid .t:hover .f{transform:translateY(-3px);} #grid .t.cur .f{outline-color:#7B3FE6;}
+#grid .f>div{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none;}
+#grid .f section{display:flex !important;position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;}
+#grid .f section *{animation:none !important;}
+#grid .c{margin-top:8px;color:rgba(255,255,255,.72);font-size:13px;display:flex;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#grid .c b{font-family:Arial;color:#fff;}
+/* 讲稿 */
+#notes{position:fixed;left:24px;top:24px;max-width:560px;z-index:12;padding:16px 20px;border-radius:12px;background:rgba(18,10,51,.88);color:#fff;
+  font-size:16px;line-height:1.7;border:1px solid rgba(255,255,255,.12);display:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+#notes b{display:block;font-size:12px;letter-spacing:.2em;color:#C9C2E8;margin-bottom:6px;font-family:Arial;}
+body.shownotes #notes{display:block;}
+/* 首次提示 */
+#tip{position:fixed;left:50%;top:28px;transform:translateX(-50%);z-index:11;padding:10px 18px;border-radius:999px;background:rgba(18,10,51,.8);
+  color:rgba(255,255,255,.85);font-size:14px;border:1px solid rgba(255,255,255,.12);transition:opacity .6s;}
+#tip.hide{opacity:0;pointer-events:none;}
+@media (max-width:700px){#bar .hide-s{display:none;} #tip{display:none;}}
+@media print{#bar,#prog,#nav,#tip,#notes,#grid{display:none !important;}}
 </style>
 </head>
 <body>
 <div id="nav"><div id="prev"></div><div id="next"></div></div>
 <div id="stage">
-<section id="cover" class="grad nochrome" data-transition="fade"><div class="dots"></div>
+<section id="cover" class="grad nochrome" data-transition="fade" data-notes="封面。czon，企业智能体。左上角标志从空白开始绘制，最后金色节点亮起。" data-title="czon agent"><div class="dots"></div>
 <img class="cover-mark" src="assets/mark-anim.svg" alt="czon 标志">
 <div class="spacer"></div>
 <div class="cover-text">
@@ -181,7 +221,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 <p class="cover-meta">公司及产品介绍 · 2026</p>
 
 </section>
-<section id="opening" class="grad" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">02 / 13</div>
+<section id="opening" class="grad" data-transition="fade" data-notes="开篇三句，逐句出现。不展开解释，停顿后进入下一页。" data-title="企业的一切，最终都会沉淀为数据。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">02 / 13</div>
 <div class="spacer"></div>
 <p class="big l1">企业的一切，最终都会沉淀为数据。</p>
 <p class="big l2">数据从不说谎，它只是一直沉默。</p>
@@ -189,7 +229,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 <div class="spacer"></div>
 
 </section>
-<section id="gap" class="slate" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">03 / 13</div>
+<section id="gap" class="slate" data-transition="fade" data-notes="通用大模型的三个断点：数据、权限、流程。" data-title="通用的智能，解决不了具体的企业。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">03 / 13</div>
 <p class="eyebrow"><i></i>01 · 断层</p>
 <h2 class="epi">通用的智能，解决不了具体的企业。</h2>
 <p class="lead">大模型读过整个互联网，却没读过你的一张单据。</p>
@@ -202,7 +242,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 <p class="close">企业需要的不是一个更聪明的聊天框，而是一个<span class="hl">懂规矩、能办事</span>的智能体。</p>
 
 </section>
-<section id="product" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">04 / 13</div>
+<section id="product" data-transition="fade" data-notes="产品定义：极简内核 + 即插即用的技能 + 企业级治理。右侧放产品截图。" data-title="克制，是企业级智能的最高形式。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">04 / 13</div>
 <p class="eyebrow"><i></i>02 · CZON AGENT</p>
 <h2 class="epi">克制，是企业级智能的最高形式。</h2>
 <div class="two">
@@ -217,7 +257,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 </div>
 
 </section>
-<section id="connect" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">05 / 13</div>
+<section id="connect" data-transition="fade" data-notes="连接企业现有系统，不迁移、不推翻。" data-title="数据在哪里，智能体就在哪里。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">05 / 13</div>
 <p class="eyebrow"><i></i>03 · 连接</p>
 <h2 class="epi">数据在哪里，智能体就在哪里。</h2>
 <p class="lead">不迁移数据，不推翻系统。czon 通过技能连接企业现有系统，在原有的数据和流程上工作。</p>
@@ -227,7 +267,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 <p class="close" style="margin-top:10px;">查询、汇总、生成单据、跨系统同步，在<span class="hl">一次对话</span>里完成。</p>
 
 </section>
-<section id="skills" class="glow-bl" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">06 / 13</div>
+<section id="skills" class="glow-bl" data-transition="fade" data-notes="技能 = 被写下的业务经验。" data-title="经验一旦被写下，就不再只属于一个人。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">06 / 13</div>
 <p class="eyebrow"><i></i>04 · 技能</p>
 <h2 class="epi">经验一旦被写下，就不再只属于一个人。</h2>
 <p class="lead">每个技能都是一段写清楚的业务经验：什么时候触发，读取哪些数据，按什么规则处理，交付什么结果。</p>
@@ -239,7 +279,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 </div>
 
 </section>
-<section id="permission" class="slate" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">07 / 13</div>
+<section id="permission" class="slate" data-transition="fade" data-notes="共享的是能力，权限始终落到每个人。" data-title="能力可以共享，权限必须归人。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">07 / 13</div>
 <p class="eyebrow"><i></i>05 · 权限</p>
 <h2 class="epi">能力可以共享，权限必须归人。</h2>
 <p class="lead">每一次查询和执行，都要核对是谁、能看什么、能做什么。</p>
@@ -252,7 +292,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 </div>
 
 </section>
-<section id="entry" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">08 / 13</div>
+<section id="entry" data-transition="fade" data-notes="多入口，一套权限。" data-title="智能不该只住在一个对话框里。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">08 / 13</div>
 <p class="eyebrow"><i></i>06 · 入口</p>
 <h2 class="epi">智能不该只住在一个对话框里。</h2>
 <p class="lead">同一套能力，出现在员工工作的每一个地方。</p>
@@ -266,7 +306,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 <p class="close">同一个账号、同一套权限，在哪里提问，面对的都是<span class="hl">同一个智能体</span>。</p>
 
 </section>
-<section id="trust" class="glow-bl" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">09 / 13</div>
+<section id="trust" class="glow-bl" data-transition="fade" data-notes="开源、私有部署、模型自主。" data-title="看得见，才信得过。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">09 / 13</div>
 <p class="eyebrow"><i></i>07 · 可信</p>
 <h2 class="epi">看得见，才信得过。</h2>
 <div class="spacer"></div>
@@ -278,7 +318,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 <p class="close">智能体可以替你做事，但<span class="hl">规则始终由你来定</span>。</p>
 
 </section>
-<section id="scenes" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">10 / 13</div>
+<section id="scenes" data-transition="fade" data-notes="四类场景都以企业数据为中心。待参考视频内容细化。" data-title="答案，本来就在你的数据里。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">10 / 13</div>
 <p class="eyebrow"><i></i>08 · 场景</p>
 <h2 class="epi">答案，本来就在你的数据里。</h2>
 <p class="lead">智能体所做的每一件事，都从企业自己的数据出发。</p>
@@ -292,7 +332,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 <p class="close">不靠模型的常识，<span class="hl">只靠你的数据</span>。</p>
 
 </section>
-<section id="clients" class="slate" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">11 / 13</div>
+<section id="clients" class="slate" data-transition="fade" data-notes="只展示 logo，不展开项目描述。logo 露出需逐家确认授权。客户名单见 素材/内部资料/客户清单.md（不上传）。" data-title="他们已经开始。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">11 / 13</div>
 <p class="eyebrow"><i></i>09 · 客户</p>
 <h2 class="epi">他们已经开始。</h2>
 <div class="spacer"></div>
@@ -307,7 +347,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 <p class="tags">装备制造 · 高校科研 · 轨道交通 · 工业自动化 · 跨境电商</p>
 
 </section>
-<section id="start" class="glow-bl" data-transition="fade"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">12 / 13</div>
+<section id="start" class="glow-bl" data-transition="fade" data-notes="落地四步。" data-title="先跑通一件事，再改变一群人。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native 先人一步"></div><div class="pageno">12 / 13</div>
 <p class="eyebrow"><i></i>10 · 开始</p>
 <h2 class="epi">先跑通一件事，再改变一群人。</h2>
 <div class="spacer"></div>
@@ -321,7 +361,7 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 <div class="spacer"></div>
 
 </section>
-<section id="end" class="grad nochrome"><div class="dots"></div>
+<section id="end" class="grad nochrome" data-notes="收尾，回到开篇。" data-title="数据从不说谎。"><div class="dots"></div>
 <div class="spacer"></div>
 <div style="text-align:center;">
 <p class="big l1">数据从不说谎。</p>
@@ -335,17 +375,56 @@ html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 
 </section>
 </div>
-<div id="hud"></div>
+<div id="prog"></div>
+<div id="tip">← → 翻页 · G 总览 · N 讲稿 · F 全屏</div>
+<div id="notes"><b>讲稿</b><span id="nt"></span></div>
+<div id="grid"><h2>全部页面<span>点击跳转 · Esc 返回</span></h2><div class="g"></div><button class="x" style="all:unset;position:fixed;top:18px;right:28px;cursor:pointer;color:#fff;font-size:30px;">×</button></div>
+<div id="bar">
+<button data-a="prev" title="上一页（←）">‹</button><span class="n" id="cnt"></span><button data-a="next" title="下一页（→）">›</button>
+<span class="sep"></span>
+<button data-a="grid" title="总览（G）">▦ <span class="hide-s">总览</span></button>
+<button data-a="notes" class="hide-s" title="讲稿（N）">✎ 讲稿</button>
+<button data-a="fs" title="全屏（F）">⤢ <span class="hide-s">全屏</span></button>
+</div>
 <script>
-const S=[...document.querySelectorAll('#stage>section')],hud=document.getElementById('hud'),st=document.getElementById('stage');
-let i=0;
+const S=[...document.querySelectorAll('#stage>section')],st=document.getElementById('stage'),B=document.body;
+const N=S.map(s=>s.dataset.notes||''),T=S.map(s=>s.dataset.title||'');
+let i=0,timer;
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`;}
-function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('active',j===i));hud.textContent=`${i+1} / ${S.length}`;history.replaceState(null,'','#'+(i+1));}
-addEventListener('resize',fit);
-addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1);}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1);}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('active',j===i));
+  document.getElementById('cnt').textContent=`${String(i+1).padStart(2,'0')} / ${String(S.length).padStart(2,'0')}`;
+  document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';
+  document.getElementById('nt').textContent=N[i]||'（本页没有讲稿）';
+  document.querySelectorAll('#grid .t').forEach((t,j)=>t.classList.toggle('cur',j===i));
+  history.replaceState(null,'','#'+(i+1));}
+function ui(){B.classList.add('ui');B.classList.remove('idle');clearTimeout(timer);timer=setTimeout(()=>{if(!document.querySelector('#bar:hover')){B.classList.remove('ui');if(document.fullscreenElement)B.classList.add('idle');}},2200);}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+function ov(on){B.classList.toggle('overview',on);if(on){buildGrid();const c=document.querySelector('#grid .t.cur');c&&c.scrollIntoView({block:'center'});}}
+let built=false;
+function buildGrid(){if(built){scaleGrid();return;}built=true;const g=document.querySelector('#grid .g');
+  S.forEach((s,j)=>{const t=document.createElement('div');t.className='t';const f=document.createElement('div');f.className='f';const w=document.createElement('div');
+    w.appendChild(s.cloneNode(true));f.appendChild(w);t.appendChild(f);const c=document.createElement('div');c.className='c';
+    c.innerHTML=`<b>${String(j+1).padStart(2,'0')}</b><span></span>`;c.querySelector('span').textContent=T[j];t.appendChild(c);
+    t.onclick=()=>{go(j);ov(false);};g.appendChild(t);});
+  go(i);requestAnimationFrame(scaleGrid);}
+function scaleGrid(){document.querySelectorAll('#grid .f').forEach(f=>{f.firstChild.style.transform=`scale(${f.clientWidth/1920})`;});}
+addEventListener('resize',()=>{fit();if(built)scaleGrid();});
+addEventListener('mousemove',ui);
+addEventListener('keydown',e=>{const k=e.key;
+  if(B.classList.contains('overview')){if(k==='Escape'||k==='g'||k==='G')ov(false);return;}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();go(i+1);}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();go(i-1);}
+  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+  else if(k==='f'||k==='F')fs();else if(k==='g'||k==='G'||k==='Escape'&&!document.fullscreenElement)ov(true);
+  else if(k==='n'||k==='N')B.classList.toggle('shownotes');
+  else if(/^[0-9]$/.test(k)){/* 数字+回车跳页 */}});
+let buf='',bt;addEventListener('keydown',e=>{if(/^[0-9]$/.test(e.key)){buf+=e.key;clearTimeout(bt);bt=setTimeout(()=>{go(parseInt(buf)-1);buf='';},700);}});
 document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
-let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(i+(d<0?1:-1));tx=null;});
+document.querySelectorAll('#bar [data-a]').forEach(b=>b.onclick=e=>{e.stopPropagation();({prev:()=>go(i-1),next:()=>go(i+1),grid:()=>ov(true),notes:()=>B.classList.toggle('shownotes'),fs})[b.dataset.a]();});
+document.querySelector('#grid .x').onclick=()=>ov(false);
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(tx===null||B.classList.contains('overview'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(i+(d<0?1:-1));tx=null;});
 fit();go((parseInt(location.hash.slice(1))||1)-1);
+const tip=document.getElementById('tip');ui();setTimeout(()=>tip.classList.add('hide'),4500);
 </script>
 </body>
 </html>

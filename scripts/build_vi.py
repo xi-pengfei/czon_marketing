@@ -97,7 +97,7 @@ page("base", head("01 · 基本规范 · 标志", "标志：位置与禁用") + 
 <div class="col" style="flex:1.1;">
 <p class="label">固定位置</p>
 <div class="rule"><b>封面</b>标志放左上角，播放“从空白开始绘制”的动效；下方放品牌名和标题。</div>
-<div class="rule"><b>内页</b>右上角，标语组合（两行）：标志 + AI Native / 先人一步，高 64 px，距上 40 px、距右 140 px；渐变页用深底版，白页用浅底版。</div>
+<div class="rule"><b>内页</b>右上角，标语组合（两行）：标志 + AI Native / 先人一步，高 76 px，距上 38 px、距右 136 px；两行等宽对齐，“先人一步”与“AI Native”同等分量；渐变页用深底版，白页用浅底版。</div>
 <div class="rule"><b>结尾页</b>左下角，完整横排组合：标志 + czon agent + AI Native · 先人一步。</div>
 <div class="rule"><b>合作页</b>与客户、伙伴标志并排时，高度一致，用细竖线分隔。</div>
 </div>
