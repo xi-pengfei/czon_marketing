@@ -171,6 +171,7 @@ SCENES = [
     scene("chapter-dark", "dark", cx=1500, cy=420, scale=2.6, ax=-.1, ay=.9, az=.15, focus=140, dof=.03, field_n=30, seed=3, glow=.8),
     # 结尾页：居中、稍远
     scene("end-dark", "dark", cx=960, cy=320, scale=.5, ax=-.3, ay=.6, az=-.04, focus=0, dof=.012, field_n=60, seed=11, bloom=(1080, 170)),
+    scene("end-light", "light", cx=960, cy=320, scale=.5, ax=-.3, ay=.6, az=-.04, focus=0, dof=.012, field_n=60, seed=11, bloom=(1080, 170)),
     # 内页：只留角落里虚化的星座，几乎看不见
     scene("inner-dark", "dark", cx=2080, cy=1180, scale=1.4, ax=-.1, ay=.7, az=.3, focus=-2000, dof=.012, field_n=24, seed=5, glow=.5),
     # 浅色版：珍珠白

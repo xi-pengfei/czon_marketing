@@ -145,13 +145,17 @@ def inner(light=False):
     return slide("inner-light.jpg" if light else "inner-dark.jpg", watermark(light) + brand(light) + content(light), light)
 
 
-def end():
-    return slide("end-dark.jpg", f"""
+def end(light=False):
+    sub = "#5B6170" if light else GRAY
+    lock = "lockup-full-light.svg" if light else "lockup-full.svg"
+    line = "rgba(22,24,29,.12)" if light else "rgba(255,255,255,.12)"
+    gold = "#B87A0E" if light else GOLD
+    return slide("end-light.jpg" if light else "end-dark.jpg", f"""
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:240px;">
 <p style="margin:0;font-size:76px;font-weight:600;letter-spacing:.02em;">数据从不说谎。</p>
-<p style="margin:18px 0 0;font-size:76px;font-weight:600;letter-spacing:.02em;">现在，它可以<span style="color:{GOLD}">开口</span>了。</p></div>
-<div style="position:absolute;left:150px;right:150px;bottom:70px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.12);padding-top:30px;">
-<img src="{img('lockup-full.svg')}" style="height:84px;"><p style="margin:0;font-size:24px;color:{GRAY};">[官网] · [联系方式] · github.com/xi-pengfei/czon_agent</p></div>""")
+<p style="margin:18px 0 0;font-size:76px;font-weight:600;letter-spacing:.02em;">现在，它可以<span style="color:{gold}">开口</span>了。</p></div>
+<div style="position:absolute;left:150px;right:150px;bottom:70px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid {line};padding-top:30px;">
+<img src="{img(lock)}" style="height:84px;"><p style="margin:0;font-size:24px;color:{sub};">[官网] · [联系方式] · github.com/xi-pengfei/czon_agent</p></div>""", light)
 
 
 MOCKS = [("m1-cover-dark", cover(), "封面 · 深色"), ("m2-chapter-dark", chapter(), "章节页 · 深色"),
@@ -159,6 +163,22 @@ MOCKS = [("m1-cover-dark", cover(), "封面 · 深色"), ("m2-chapter-dark", cha
          ("m5-cover-light", cover(True), "封面 · 浅色"), ("m6-inner-light", inner(True), "内页 · 浅色（右下角标志水印）")]
 for name, html, _ in MOCKS:
     shoot(name, html)
+
+REVIEW_SETS = {"dark": [], "light": []}
+for theme, light in (("dark", False), ("light", True)):
+    for kind, fn in (("cover", cover), ("chapter", chapter), ("inner", inner), ("end", end)):
+        n = f"r-{theme}-{kind}"
+        shoot(n, fn(light))
+        REVIEW_SETS[theme].append(n)
+FONT_SETS = {}
+for fk, fam in (("misans", "MiSans,Manrope,sans-serif"), ("harmony", "HarmonyOS,Manrope,sans-serif")):
+    FONT = fam
+    FONT_SETS[fk] = []
+    for kind, fn in (("cover", cover), ("inner", inner), ("end", end)):
+        n = f"rf-{fk}-{kind}"
+        shoot(n, fn())
+        FONT_SETS[fk].append(n)
+FONT = "MiSans,Manrope,sans-serif"
 
 # ---------------- 字体对比 ----------------
 FONTS = [
@@ -207,7 +227,7 @@ img{{width:100%;display:block;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,
 figcaption{{color:#55524C;font-size:15px;margin-top:8px;line-height:1.6;}} a{{color:#55524C;}}
 table{{border-collapse:collapse;width:100%;font-size:15px;}} td{{border-top:1px solid #D8D3C8;padding:10px 8px;vertical-align:top;}} td:first-child{{width:180px;font-weight:700;}}
 </style></head><body><main>
-<a href="../">← 返回视觉规范 v1</a>
+<a href="../">← 返回视觉规范 v1</a>　·　<a href="../review/"><b>去确认三个问题 →</b></a>
 <h1>视觉规范 v2 · 方向稿</h1>
 <p class="lead">参考金蝶模板后的调整：<b>背景</b>从“深色渐变 + 点阵”（到处都能看到）改成 czon 独有的 <b>3D 数据星座</b>；<b>标志水印</b>保留并用到内页；<b>字体</b>从宋体换成更现代的无衬线体。确认方向后，再把规范手册和演示整体换成新版。</p>
 
@@ -229,3 +249,59 @@ table{{border-collapse:collapse;width:100%;font-size:15px;}} td{{border-top:1px 
 <div class="g">{font_html}</div></section>
 </main></body></html>""", encoding="utf-8")
 print("ok", OUT)
+
+# ---------------- 审查页：三个待确认问题 ----------------
+REV = ROOT / "docs" / "vi" / "review"
+REV.mkdir(parents=True, exist_ok=True)
+LABEL = {"cover": "封面", "chapter": "章节页", "inner": "内页", "end": "结尾页"}
+
+
+def col(names, title, note):
+    imgs = "".join(f"<figure><img src='../explore/{n}.png'><figcaption>{LABEL[n.split('-')[-1]]}</figcaption></figure>" for n in names)
+    return f"<div class='col'><h3>{title}</h3><p class='n'>{note}</p>{imgs}</div>"
+
+
+(REV / "index.html").write_text(f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>czon 视觉规范 v2 · 待确认</title><style>
+body{{margin:0;background:#F4F1EA;color:#16181D;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;}}
+main{{max-width:1500px;margin:0 auto;padding:44px 32px 90px;}} h1{{font-size:38px;margin:0 0 8px;}}
+.lead{{color:#55524C;font-size:17px;line-height:1.8;margin:0 0 26px;}}
+section{{border-top:3px solid #16181D;padding:24px 0 40px;}}
+h2{{font-size:28px;margin:0 0 6px;}} h2 span{{display:inline-block;background:#16181D;color:#F4F1EA;font-size:15px;padding:4px 10px;border-radius:4px;margin-right:10px;vertical-align:4px;}}
+.q{{color:#55524C;font-size:16px;line-height:1.8;margin:0 0 20px;}}
+.two{{display:grid;grid-template-columns:1fr 1fr;gap:28px;}}
+.col h3{{font-size:22px;margin:0 0 4px;}} .col .n{{color:#55524C;font-size:15px;line-height:1.7;margin:0 0 14px;min-height:52px;}}
+figure{{margin:0 0 16px;}} img{{width:100%;display:block;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08);}}
+figcaption{{color:#7A766E;font-size:14px;margin-top:6px;}}
+.rec{{background:#16181D;color:#F4F1EA;border-radius:10px;padding:16px 20px;font-size:16px;line-height:1.8;margin-top:6px;}}
+.rec b{{color:#F4C46B;}} .done{{background:#E5EFE6;border-radius:10px;padding:16px 20px;font-size:16px;line-height:1.8;}}
+a{{color:#55524C;}}
+</style></head><body><main>
+<a href="../explore/">← 方向稿全文</a>
+<h1>视觉规范 v2 · 待你确认</h1>
+<p class="lead">左右并排对比，选好后告诉我每题的答案（例如：1 选深色、2 选 MiSans）。确认后我把规范手册和公司介绍演示整体换成新版。</p>
+
+<section><h2><span>问题 1</span>3D 数据星座：深色还是浅色做主版？</h2>
+<p class="q">同一套内容、同一个 3D 星座，只换底色。主版用于大多数场合；另一套作为辅助（例如打印、白天强光会议室）。</p>
+<div class="two">
+{col(REVIEW_SETS["dark"], "A · 深色（深海蓝）", "投影、大屏、发布会上更有冲击力；金色节点的光最明显。")}
+{col(REVIEW_SETS["light"], "B · 浅色（珍珠白）", "更清爽、像金蝶那样“亮”；适合打印和信息多的页面，但金色光感弱一些。")}
+</div>
+<div class="rec">我的建议：<b>深色做主版</b>，浅色做辅助版。czon 的标志本身就是“暗处被点亮”的意象，深色最能表达；浅色版保留给打印和投标文件。</div>
+</section>
+
+<section><h2><span>问题 2</span>字体：MiSans 还是 HarmonyOS Sans？</h2>
+<p class="q">两款都可免费商用。左右是同样三页，只换中文字体（英文与数字都用 Manrope）。</p>
+<div class="two">
+{col(FONT_SETS["misans"], "A · MiSans（小米）", "字面开阔、笔画利落，有 10 个字重，标题和正文层次更细。")}
+{col(FONT_SETS["harmony"], "B · HarmonyOS Sans（华为）", "更方正、理性，略显严肃；字重 6 个。")}
+</div>
+<div class="rec">我的建议：<b>MiSans</b>。字重更全，大标题有力量、正文更舒展，和 Manrope 搭在一起更协调。</div>
+</section>
+
+<section><h2><span>问题 3</span>金蝶模板文件</h2>
+<div class="done">已处理：文件已从公开仓库移到本地的 <code>素材/内部资料/</code>（这个文件夹不会上传），本机仍可正常打开、我也能继续读取参考。<br>
+注意：它在 git 的历史记录里仍能被找到。如果要彻底清除，需要改写仓库历史并强制推送，你同意的话我再做。</div>
+</section>
+</main></body></html>""", encoding="utf-8")
+print("review ok")
