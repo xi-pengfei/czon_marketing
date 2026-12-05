@@ -80,7 +80,12 @@ page("base", head("01 · 基本规范 · 标志", "标志：数据点亮的那�
 <div class="col"><div class="logo-tile wt"><img src="assets/badge.svg" style="height:170px;"><span class="cap">徽章版 · 图标 / 头像</span></div></div>
 <div class="col" style="flex:1.6;"><div class="logo-tile dk" style="flex-direction:column;gap:26px;"><img src="assets/lockup.svg" style="height:96px;"><img src="assets/dot.svg" style="height:70px;"><span class="cap">字标 · 全小写 czon agent / 点阵 CZON AGENT</span></div></div>
 </div>
-<div class="row" style="margin-top:34px;gap:60px;">
+<div class="row" style="gap:22px;margin-top:22px;">
+<div class="col"><div class="logo-tile dk" style="height:150px;"><img src="assets/slogan-stack.svg" style="height:84px;"><span class="cap">标语组合（两行）· 深底 —— 页面右上角</span></div></div>
+<div class="col"><div class="logo-tile lt" style="height:150px;"><img src="assets/slogan-stack-light.svg" style="height:84px;"><span class="cap">标语组合（两行）· 浅底 —— 页面右上角</span></div></div>
+<div class="col"><div class="logo-tile dk" style="height:150px;"><img src="assets/lockup-full.svg" style="height:84px;"><span class="cap">完整横排 —— 结尾页</span></div></div>
+</div>
+<div class="row" style="margin-top:22px;gap:60px;">
 <div class="col"><div class="rule"><b>安全距离</b>四周至少留出一个金色节点直径的空白。</div></div>
 <div class="col"><div class="rule"><b>最小尺寸</b>屏幕上标志高度不小于 24 px；印刷不小于 8 mm。</div></div>
 <div class="col"><div class="rule"><b>文件</b>素材/logo/定稿/，文字已转路径，可直接使用。</div></div>
@@ -91,8 +96,8 @@ page("base", head("01 · 基本规范 · 标志", "标志：位置与禁用") + 
 <div class="row" style="gap:40px;">
 <div class="col" style="flex:1.1;">
 <p class="label">固定位置</p>
-<div class="rule"><b>封面</b>大标志放右侧，播放“从空白开始绘制”的动效；左侧放品牌名和标题。</div>
-<div class="rule"><b>内页</b>右上角，小标志 + czon agent，高 40 px，距上 58 px、距右 150 px。</div>
+<div class="rule"><b>封面</b>标志放左上角，播放“从空白开始绘制”的动效；下方放品牌名和标题。</div>
+<div class="rule"><b>内页</b>右上角，标语组合（两行）：标志 + AI Native / 先人一步，高 64 px，距上 40 px、距右 140 px；渐变页用深底版，白页用浅底版。</div>
 <div class="rule"><b>结尾页</b>左下角，完整横排组合：标志 + czon agent + AI Native · 先人一步。</div>
 <div class="rule"><b>合作页</b>与客户、伙伴标志并排时，高度一致，用细竖线分隔。</div>
 </div>
@@ -105,7 +110,7 @@ page("base", head("01 · 基本规范 · 标志", "标志：位置与禁用") + 
 </div>
 <div class="row" style="gap:16px;margin-top:16px;">
 <div class="col"><div class="logo-tile wt dont"><img src="assets/mark.svg" style="height:150px;"><span class="no x">✕</span><span class="cap">深底版放在白底上</span></div></div>
-<div class="col"><div class="logo-tile dk dont"><img src="assets/mark.svg" style="height:150px;filter:drop-shadow(0 12px 10px rgba(0,0,0,.9)) drop-shadow(0 0 30px #5B8DEF);"><span class="no x">✕</span><span class="cap">加投影、发光</span></div></div>
+<div class="col"><div class="logo-tile dk dont"><img src="assets/mark.svg" style="height:150px;filter:drop-shadow(0 12px 10px rgba(0,0,0,.9)) drop-shadow(0 0 30px #58C1CB);"><span class="no x">✕</span><span class="cap">加投影、发光</span></div></div>
 <div class="col"><div class="logo-tile dont" style="background:repeating-linear-gradient(45deg,#7a4b2a 0 30px,#2a6a7a 30px 60px);"><img src="assets/mark.svg" style="height:150px;"><span class="no x">✕</span><span class="cap" style="color:#fff;">放在花哨的图片上</span></div></div>
 </div>
 </div>

@@ -18,8 +18,11 @@ OUT = L.OUT.parent / "定稿"
 (OUT / "标志").mkdir(parents=True, exist_ok=True)
 (OUT / "组合").mkdir(parents=True, exist_ok=True)
 
-WHITE, INK, GOLD = "#F2F1EC", "#16181D", "#E9A92E"
-GRAY, GRAY_D = "#7A7F8A", "#9CA2AD"   # 浅底 / 深底上的次要文字
+WHITE, INK, GOLD = "#FFFFFF", "#1B1630", "#E9A92E"   # 视觉规范 v3：白 / 墨紫 / 标志金
+GRAY, GRAY_D = "#5D5873", "#C9C2E8"   # 浅底 / 深底上的次要文字（灰紫 / 淡紫）
+# 徽章底色：深紫渐变（与演示的渐变页一致）
+BADGE = ('<defs><linearGradient id="czbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A2BB8"/>'
+         '<stop offset=".5" stop-color="#3A1D96"/><stop offset="1" stop-color="#211058"/></linearGradient></defs>')
 
 EN = {w: TextPath(FONT_DIR / "Manrope.ttf", w) for w in (300, 400, 500, 600, 700)}
 ZH = {w: TextPath(FONT_DIR / "NotoSansSC.ttf", w) for w in (300, 400, 500)}
@@ -36,8 +39,8 @@ def mark_body(style, on_dark):
         return L.mark(WHITE if on_dark else INK, GOLD, 3)
     inner = f'<g transform="translate(170 170) scale(0.66)">{L.mark(WHITE, GOLD, 3)}</g>'
     if style == "badge-circle":
-        return f'<circle cx="500" cy="500" r="470" fill="{INK}"/>' + inner
-    return f'<rect x="30" y="30" width="940" height="940" rx="210" fill="{INK}"/>' + inner
+        return BADGE + '<circle cx="500" cy="500" r="470" fill="url(#czbg)"/>' + inner
+    return BADGE + '<rect x="30" y="30" width="940" height="940" rx="210" fill="url(#czbg)"/>' + inner
 
 
 def svg(body, w, h, bg=None):
@@ -228,7 +231,7 @@ def scaled(s, w, h, target_h):
     return s.replace(f'width="{f(w)}" height="{f(h)}"', f'width="{f(w * target_h / h)}" height="{target_h}"', 1)
 
 
-DARKBG = "#0E0F13"
+DARKBG = "linear-gradient(135deg,#4A2BB8,#3A1D96 45%,#211058)"
 sec = []
 
 def mark_tile(st, dark, cap):
@@ -237,7 +240,7 @@ def mark_tile(st, dark, cap):
 
 
 marks_html = "".join(mark_tile(st, False, f"{zh} · 浅底") for st, zh in STYLES.items()) + mark_tile("plain", True, "反色 · 深底")
-sec.append(f"<section><h2>一、标志定稿</h2><p>第 3、4、5 种：圆角方徽章、圆形徽章、反色版（浅底墨黑 / 深底白）。</p><div class='row'>{marks_html}</div></section>")
+sec.append(f"<section><h2>一、标志定稿</h2><p>第 3、4、5 种：圆角方徽章、圆形徽章、反色版（浅底墨紫 / 深底白）。徽章底为深紫渐变，与视觉规范 v3 一致。</p><div class='row'>{marks_html}</div></section>")
 
 rows = []
 s1, w, h = lockup_name("lower", "plain", False)
@@ -278,7 +281,7 @@ sec.append("<section><h2>四、点阵字标 · CZON AGENT</h2><p>字母由 5×7 
 
 page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>czon logo 定稿</title>
 <style>
-body{{margin:0;padding:40px 48px;background:#DDDAD3;color:#16181D;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;width:1500px;}}
+body{{margin:0;padding:40px 48px;background:#F7F6FB;color:#1B1630;font-family:'PingFang SC','Microsoft YaHei',Arial,sans-serif;width:1500px;}}
 h1{{font-size:30px;margin:0 0 20px;}} section{{margin-bottom:34px;}} h2{{font-size:22px;margin:0 0 4px;}} h3{{font-size:16px;margin:16px 0 8px;color:#33312D;}}
 section p{{margin:0 0 10px;font-size:14px;color:#55524C;}}
 .row{{display:flex;gap:14px;flex-wrap:wrap;}} .tile{{padding:26px 30px;border-radius:6px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(0,0,0,.06);}}

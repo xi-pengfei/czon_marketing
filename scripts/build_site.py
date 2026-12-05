@@ -14,7 +14,7 @@ LOGO_OUT.mkdir(parents=True, exist_ok=True)
 
 # (标题, 说明, 源图片)  —— 最新的放最前面
 ROUNDS = [
-    ("定稿 · 标志与带字组合", "标志定稿为第 3、4、5 种（圆角方徽章 / 圆形徽章 / 反色版）。带字组合：czon agent（全小写）；AI Native · 先人一步 的一行、两行、完整横排、竖排；点阵字标 CZON AGENT（带底点 / 不带底点）。金色光晕已加强。全部文件在仓库 素材/logo/定稿/ 下，文字已转为路径。",
+    ("定稿 · 标志与带字组合（已按视觉规范 v3 深紫更新）", "标志定稿为第 3、4、5 种（圆角方徽章 / 圆形徽章 / 反色版）；徽章底改为深紫渐变，浅底版节点为墨紫 #1B1630。演示每页右上角用“标志 + AI Native / 先人一步”两行组合。带字组合：czon agent（全小写）；AI Native · 先人一步 的一行、两行、完整横排、竖排；点阵字标 CZON AGENT（带底点 / 不带底点）。金色光晕已加强。全部文件在仓库 素材/logo/定稿/ 下，文字已转为路径。",
      "定稿/preview.png", "final.png"),
     ("第三轮 · 保留白色节点：在白纸上怎么显示", "白色直接放在白纸上是白叠白，看不见。这里是保留白色的五种做法：深色细描边 / 太空灰描边 / 深色徽章（方、圆）/ 反色版，每种都放在四种底色上。",
      "方案v3/白色节点/preview.png", "v3-white-nodes.png"),
@@ -33,15 +33,15 @@ ROUNDS = [
 
 # 动效：直接引用动画 SVG 与 MP4
 ANIM = LOGO_SRC / "定稿" / "动效"
-for n in ("墨黑", "夜空渐变", "白底"):
+for n in ("墨紫", "深紫渐变", "白底"):
     shutil.copyfile(ANIM / f"动效-{n}-循环.svg", LOGO_OUT / f"anim-{n}.svg")
-for n in ("墨黑", "夜空渐变"):
+for n in ("墨紫", "深紫渐变"):
     for ext in ("mp4", "gif"):
         shutil.copyfile(ANIM / f"动效-{n}-循环.{ext}", LOGO_OUT / f"anim-{n}.{ext}")
 anim_cells = "".join(f'<figure><img src="anim-{n}.svg" alt="{n}"><figcaption>{n}</figcaption></figure>'
-                     for n in ("墨黑", "夜空渐变", "白底"))
+                     for n in ("墨紫", "深紫渐变", "白底"))
 items = [f"""<section><h2>定稿 · 标志动效</h2><p>画面从空白开始，不预设任何线和节点。数据信号从最下面的节点出发，一点一点把图标画出来；内部细线从先亮的节点渐亮到后亮的节点；最后金色节点亮起，光晕绽放并轻轻呼吸，然后淡出回到空白，循环播放。
-下载：<a href="anim-墨黑.mp4">墨黑 MP4</a> · <a href="anim-墨黑.gif">墨黑 GIF</a> · <a href="anim-夜空渐变.mp4">夜空 MP4</a> · <a href="anim-夜空渐变.gif">夜空 GIF</a>（动画 SVG 与“播放一次”版本在仓库 素材/logo/定稿/动效/）</p>
+下载：<a href="anim-深紫渐变.mp4">深紫 MP4</a> · <a href="anim-深紫渐变.gif">深紫 GIF</a> · <a href="anim-墨紫.mp4">墨紫 MP4</a> · <a href="anim-墨紫.gif">墨紫 GIF</a>（动画 SVG 与“播放一次”版本在仓库 素材/logo/定稿/动效/）</p>
 <div class="anim">{anim_cells}</div></section>"""]
 for title, desc, src, dst in ROUNDS:
     shutil.copyfile(LOGO_SRC / src, LOGO_OUT / dst)
@@ -85,7 +85,7 @@ a.card:hover{{color:#B23F29;}}
 <a class="card" href="deck/">公司及产品介绍 · 网页版演示<span>方向键 / 点击左右翻页，按 F 全屏</span></a>
 <a class="card" href="vi/">czon 视觉规范 v3（已定 C 方案 · 深紫）<span>标志、色彩、字体、背景、版式、图表与图标的使用规则</span></a>
 <a class="card" href="vi/v3/">视觉规范 v3 · 方案对比<span>A 全谱 / B 蓝紫 / C 深紫，已选 C</span></a>
-<a class="card" href="vi/review/">视觉规范 v2 · 审查页（3D 方向已否）<span>深色 / 浅色主版、MiSans / HarmonyOS 字体</span></a>
-<a class="card" href="vi/explore/">视觉规范 v2 · 方向稿<span>3D 数据星座主视觉、标志水印、字体对比</span></a>
+<a class="card" href="vi/review/">视觉规范 v2 · 审查页（3D 方向已否，存档）<span>深色 / 浅色主版、MiSans / HarmonyOS 字体</span></a>
+<a class="card" href="vi/explore/">视觉规范 v2 · 方向稿（存档）<span>3D 数据星座主视觉、标志水印、字体对比</span></a>
 </main></body></html>""", encoding="utf-8")
 print("已生成 docs/index.html 和 docs/logo/")

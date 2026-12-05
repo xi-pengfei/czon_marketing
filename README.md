@@ -8,6 +8,14 @@ czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和
 - 网页版演示：https://xi-pengfei.github.io/czon_marketing/deck/
 - 视觉规范：https://xi-pengfei.github.io/czon_marketing/vi/
 
+## 视觉规范要点（v3 · 深紫）
+
+- 渐变页（封面、开篇、章节、结尾）：深紫渐变 + 白色标志线稿水印；内容页：珍珠白 #F7F6FB + 顶部青→紫渐变色带 + 右下角紫色标志水印。
+- 每页右上角：标志 + AI Native / 先人一步（两行组合）；结尾页用完整横排组合。
+- 强调色 czon 紫 #5B2BC9；金色 #E9A92E 只属于标志节点。
+- 字体只用系统自带：中文微软雅黑，英文数字 Arial，兜底黑体。不用 3D、纯色平铺、衬线字体。
+- 标志文件与配色说明：[素材/logo/定稿/README.md](素材/logo/定稿/README.md)
+
 ## 目录
 
 | 目录 | 内容 |
@@ -28,6 +36,9 @@ czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和
 ```bash
 python3 scripts/build_deck.py
 python3 scripts/build_vi.py   # 视觉规范手册
+# 标志文件（需要 Manrope、Noto Sans SC 字体，仅生成时用，不提交）
+FONT_DIR=<字体目录> python3 scripts/build_logo_final.py
+python3 scripts/build_logo_anim.py
 ```
 
 它会重新生成 `docs/deck/index.html`，提交推送后在线页面随之更新。

@@ -38,8 +38,8 @@ def render(title, sections, css, faces, out, assets=()):
         chrome = '<div class="dots"></div>'
         if "nochrome" not in head:
             dark = any(c in head for c in ('"grad', ' grad', '"sky', ' sky', '"gold', ' gold'))
-            mark = "mark.svg" if dark else "mark-light.svg"
-            chrome += (f'<div class="brand"><img src="assets/{mark}" alt=""><span>czon <b>agent</b></span></div>'
+            mark = "slogan-stack.svg" if dark else "slogan-stack-light.svg"  # 右上角：标志 + AI Native / 先人一步（两行）
+            chrome += (f'<div class="brand"><img src="assets/{mark}" alt="czon · AI Native 先人一步"></div>'
                        f'<div class="pageno">{n:02d} / {total:02d}</div>')
         slides.append(head + ">" + chrome + rest)
     page = f"""<!DOCTYPE html>

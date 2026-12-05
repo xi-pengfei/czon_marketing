@@ -39,10 +39,8 @@ section.nowm::after{ display:none; }
 section > *:not(.dots):not(.deco):not(.brand):not(.pageno):not(.foot):not(.cover-mark){ position:relative; z-index:1; }
 
 /* 页眉页脚 */
-.brand{ position:absolute; top:52px; right:150px; z-index:3; display:flex; align-items:center; gap:12px;
-  font-family:var(--en); font-weight:700; font-size:24px; color:var(--white); }
-.brand img{ width:40px; height:40px; }
-.brand span b{ font-weight:400; color:var(--gray); }
+.brand{ position:absolute; top:40px; right:140px; z-index:3; display:flex; align-items:center; }
+.brand img{ height:64px; width:auto; display:block; }
 .pageno{ position:absolute; bottom:56px; right:150px; z-index:3; font-family:var(--en); font-size:20px; color:var(--dim); letter-spacing:.12em; }
 
 /* 文字层级 */

@@ -17,7 +17,7 @@ import build_logo_v3 as L  # noqa: E402
 OUT = L.OUT.parent / "定稿" / "动效"
 OUT.mkdir(parents=True, exist_ok=True)
 
-WHITE, INK, GOLD = "#F2F1EC", "#16181D", "#E9A92E"
+WHITE, INK, GOLD = "#FFFFFF", "#1B1630", "#E9A92E"
 SIZES = {"p3": 40, "p2": 37, "p1": 39, "p4": 39, "p5": 37, "p6": 37, "p7": 33}
 INNER = [("p2", "p4"), ("p1", "p5"), ("p3", "p1"), ("p4", "p6"), ("p5", "p7"), ("p2", "p6")]
 GOLD_LINKS = ["p2", "p5"]
@@ -126,9 +126,11 @@ def build(fg, bg_svg, loop=True, size=1000):
 
 
 BG = {
-    "墨黑": (WHITE, f'<rect width="1000" height="1000" fill="{INK}"/>'),
-    "夜空渐变": (WHITE, '<defs><radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1A2C57"/>'
-                    '<stop offset="1" stop-color="#060A17"/></radialGradient></defs><rect width="1000" height="1000" fill="url(#bg)"/>'),
+    "墨紫": (WHITE, f'<rect width="1000" height="1000" fill="{INK}"/>'),
+    "深紫渐变": (WHITE, '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A2BB8"/>'
+                    '<stop offset=".45" stop-color="#3A1D96"/><stop offset="1" stop-color="#211058"/></linearGradient>'
+                    '<radialGradient id="bg2" cx="100%" cy="0%" r="80%"><stop offset="0" stop-color="#7B3FE6"/><stop offset="1" stop-color="#7B3FE6" stop-opacity="0"/></radialGradient></defs>'
+                    '<rect width="1000" height="1000" fill="url(#bg)"/><rect width="1000" height="1000" fill="url(#bg2)"/>'),
     "白底": (INK, '<rect width="1000" height="1000" fill="#FFFFFF"/>'),
     "透明-深底用": (WHITE, ""),
 }
@@ -138,9 +140,9 @@ for name, (fg, bg) in BG.items():
 
 # 预览页
 cards = "".join(f'<figure><img src="动效-{n}-循环.svg"><figcaption>{n} · 循环</figcaption></figure>'
-                for n in ("墨黑", "夜空渐变", "白底"))
+                for n in ("墨紫", "深紫渐变", "白底"))
 (OUT / "preview.html").write_text(f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>czon 标志动效</title>
-<style>body{{margin:0;padding:40px;background:#DDDAD3;font-family:'PingFang SC',Arial,sans-serif;}}
+<style>body{{margin:0;padding:40px;background:#F7F6FB;font-family:'PingFang SC',Arial,sans-serif;}}
 .g{{display:flex;gap:24px;flex-wrap:wrap;}} figure{{margin:0;}} img{{width:360px;height:360px;display:block;border-radius:8px;}}
 figcaption{{margin-top:8px;color:#33312D;}}</style></head><body><h1>czon 标志动效</h1><div class="g">{cards}</div></body></html>""",
                                   encoding="utf-8")
