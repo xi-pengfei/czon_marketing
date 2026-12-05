@@ -6,6 +6,7 @@ czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和
 
 - logo 评审：https://xi-pengfei.github.io/czon_marketing/logo/
 - 网页版演示：https://xi-pengfei.github.io/czon_marketing/deck/
+- 视觉规范：https://xi-pengfei.github.io/czon_marketing/vi/
 
 ## 目录
 
@@ -13,6 +14,7 @@ czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和
 |---|---|
 | `docs/` | GitHub Pages 站点根目录（构建产物，不要手动改） |
 | `docs/deck/` | 网页版演示 |
+| `docs/vi/` | 视觉规范手册（由 `scripts/build_vi.py` 生成，样式在 `vi/vi.css`） |
 | `docs/logo/` | logo 评审页（由 `scripts/build_site.py` 生成） |
 | `deck/` | 演示源文件：`deck.json` 是页序，`deck.css` 是共用样式，`slides/` 每页一个文件 |
 | `文案/` | 逐页文案 |
@@ -25,6 +27,7 @@ czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和
 
 ```bash
 python3 scripts/build_deck.py
+python3 scripts/build_vi.py   # 视觉规范手册
 ```
 
 它会重新生成 `docs/deck/index.html`，提交推送后在线页面随之更新。
