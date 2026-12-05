@@ -4,10 +4,7 @@ import re
 import shutil
 
 # 国内访问 Google Fonts 不稳定时，回退到系统自带的中文字体
-fallback_css = """
-section{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',Arial,sans-serif;}
-.epi,.big,.close,.cover-line{font-family:'Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif;}
-"""
+fallback_css = ""  # 字体只用系统自带（见 deck.css 的 --zh / --en）
 player_css = """
 html,body{margin:0;height:100%;background:#05060A;overflow:hidden;}
 #stage{pointer-events:none;position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;}
@@ -40,7 +37,8 @@ def render(title, sections, css, faces, out, assets=()):
         head, rest = text.split(">", 1)
         chrome = '<div class="dots"></div>'
         if "nochrome" not in head:
-            mark = "mark-light.svg" if "light" in head else "mark.svg"
+            dark = any(c in head for c in ('"grad', ' grad', '"sky', ' sky', '"gold', ' gold'))
+            mark = "mark.svg" if dark else "mark-light.svg"
             chrome += (f'<div class="brand"><img src="assets/{mark}" alt=""><span>czon <b>agent</b></span></div>'
                        f'<div class="pageno">{n:02d} / {total:02d}</div>')
         slides.append(head + ">" + chrome + rest)

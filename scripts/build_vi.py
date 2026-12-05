@@ -18,7 +18,7 @@ OUT = ROOT / "docs" / "vi" / "index.html"
 deck = json.loads((ROOT / "deck" / "deck.json").read_text(encoding="utf-8"))
 css = (ROOT / "deck" / "deck.css").read_text(encoding="utf-8") + (ROOT / "vi" / "vi.css").read_text(encoding="utf-8")
 
-GOLD, SKY, TEAL, VIOLET, GRAY = "#E9A92E", "#5B8DEF", "#3FB8AF", "#8E82E8", "#6E7382"
+GOLD, SKY, TEAL, VIOLET, GRAY = "#5B2BC9", "#4A89D1", "#58C1CB", "#A066CB", "#C9C4D8"  # GOLD = 图表重点色（czon 紫）
 S = []
 
 
@@ -34,15 +34,13 @@ def head(eyebrow, title, lead=""):
 
 
 # ================= 封面 / 目录 =================
-page("sky nochrome", """
-<img class="deco" src="assets/deco.svg" alt="" style="width:1500px;left:-520px;top:-260px;opacity:.05;">
-<img class="cover-mark" src="assets/mark-anim.svg" alt="" style="position:absolute;">
+page("grad nochrome", """
+<img class="cover-mark" src="assets/mark-anim.svg" alt="">
 <div class="spacer"></div>
 <div class="cover-text">
-<div class="goldbar"></div>
-<p class="eyebrow" style="margin-bottom:18px;">VISUAL IDENTITY · PRESENTATION</p>
-<h1 class="mark-word" style="font-size:120px;">czon 视觉规范</h1>
-<p class="cover-sub" style="font-size:38px;">演示文稿与电子资料 · v1.0</p>
+<p class="cover-kicker">VISUAL IDENTITY · v3</p>
+<h1 class="mark-word" style="font-size:130px;">czon 视觉规范</h1>
+<p class="cover-sub" style="font-size:40px;">演示文稿与电子资料</p>
 <p class="cover-line">一套规则，让每一页都像同一家公司做的。</p>
 </div>
 <div class="spacer"></div>
@@ -52,16 +50,15 @@ page("base", head("CONTENTS · 目录", "目录") + """
 <div class="spacer"></div>
 <div class="toc">
 <a><span class="n">01</span><div><h3>基本规范</h3><p>标志 · 色彩 · 字体 · 背景 · 辅助图形 · 线条 · 网格 · 文案</p></div></a>
-<a><span class="n">02</span><div><h3>版式</h3><p>封面 · 目录 · 章节页 · 内容页 · 浅色页 · 结尾页</p></div></a>
+<a><span class="n">02</span><div><h3>版式</h3><p>封面 · 章节页 · 内容页 · 渐变内容页 · 金句页 · 结尾页</p></div></a>
 <a><span class="n">03</span><div><h3>图形与图表</h3><p>架构图 · 流程 · 时间轴 · 图表 · 关键数字</p></div></a>
 <a><span class="n">04</span><div><h3>图标</h3><p>线性图标库与绘制规则</p></div></a>
 </div>
 <div class="spacer"></div>""")
 
 
-def chapter(num, title, en, items, cls="sky"):
+def chapter(num, title, en, items, cls="grad"):
     page(cls, f"""
-<img class="deco" src="assets/deco.svg" alt="" style="width:1250px;right:-300px;top:-120px;opacity:.10;">
 <div class="spacer"></div>
 <p class="ch-num">{num}</p>
 <h2 class="ch-t">{title}</h2>
@@ -75,7 +72,7 @@ chapter("01", "基本规范", "FOUNDATIONS", "标志　色彩　字体　背景�
 
 # --- 标志 ---
 page("base", head("01 · 基本规范 · 标志", "标志：数据点亮的那一刻",
-                  "七个节点连成一个 C，代表互联的企业数据；末端的金色节点代表被点亮的智能。金色节点是整个品牌唯一的光源。") + """
+                  "七个节点连成一个 C，代表互联的企业数据；末端的金色节点代表被点亮的智能。金色节点是整个品牌唯一的金色。") + """
 <div class="spacer"></div>
 <div class="row" style="gap:22px;">
 <div class="col"><div class="logo-tile dk"><img src="assets/mark.svg" style="height:220px;"><span class="cap">反色版 · 深底</span></div></div>
@@ -115,138 +112,138 @@ page("base", head("01 · 基本规范 · 标志", "标志：位置与禁用") + 
 </div>""")
 
 # --- 色彩 ---
-def sw(name, hexv, use, bg, fg="#F2F1EC", sm=""):
+def sw(name, hexv, use, bg, fg="#FFFFFF", sm=""):
     return (f'<div class="col"><div class="sw {sm}"><div class="c" style="background:{bg};"><span style="color:{fg};">{hexv}</span></div>'
             f'<div class="i"><h4>{name}</h4><p>{use}</p></div></div></div>')
 
 
-page("base", head("01 · 基本规范 · 色彩", "色彩：一片夜空，一处光",
-                  "深色是底，金色是光。金色只用来标出一页里最重要的那一个点，面积不超过 5%。") + f"""
+page("base", head("01 · 基本规范 · 色彩", "色彩：一道从青到紫的光",
+                  "主色是一条渐变：从青、蓝过渡到紫，最终落在深紫。紫色是 czon 的主色；金色只属于标志的那个节点。") + f"""
 <div class="spacer"></div>
+<p class="label">品牌渐变</p>
+<div class="sw" style="margin-bottom:26px;"><div class="c" style="height:110px;background:linear-gradient(90deg,#58C1CB,#4A89D1 28%,#5B53D9 52%,#7232DF 76%,#3A1D96);"><span style="color:#fff;">#58C1CB → #4A89D1 → #5B53D9 → #7232DF → #3A1D96</span></div></div>
 <p class="label">主色</p>
-<div class="row" style="gap:22px;">
-{sw("墨黑 Ink", "#0E0F13", "标准底色；印刷品、徽章底、浅底上的节点（#16181D）。", "#0E0F13")}
-{sw("夜空蓝 Night", "#1A2C57", "渐变底色的中心色，向 #060A17 过渡。屏幕主视觉、封面、章节页。", "radial-gradient(circle at 40% 40%,#1A2C57,#060A17)")}
-{sw("信号金 Signal", "#E9A92E", "唯一的强调色：关键词、关键路径、编号、金色节点。亮部 #F4C46B。", "radial-gradient(circle at 70% 30%,#F4C46B,#E9A92E 60%,#C98C16)", "#1A1204")}
+<div class="row" style="gap:18px;">
+{sw("czon 紫", "#5B2BC9", "主色：强调文字、编号、图表重点、按钮。", "#5B2BC9", sm="sm")}
+{sw("深紫", "#211058", "渐变的终点，封面、章节页的暗部。", "#211058", sm="sm")}
+{sw("亮紫", "#7232DF", "渐变高光、图形点缀。", "#7232DF", sm="sm")}
+{sw("青", "#58C1CB", "渐变起点，只在角落透出。", "#58C1CB", sm="sm")}
+{sw("蓝", "#4A89D1", "渐变过渡色、图表第二组。", "#4A89D1", sm="sm")}
 </div>
-<p class="label" style="margin-top:34px;">辅助色</p>
-<div class="row" style="gap:16px;">
-{sw("暖白", "#F2F1EC", "深底上的标题与正文", "#F2F1EC", "#16181D", "sm")}
-{sw("纸白", "#F5F4EF", "浅色版底色", "#F5F4EF", "#16181D", "sm")}
-{sw("雾灰", "#A3A8B3", "深底上的次要文字", "#A3A8B3", "#16181D", "sm")}
-{sw("石灰", "#6E7382", "注释、页码、不可点状态", "#6E7382", "#F2F1EC", "sm")}
-{sw("深金", "#B87A0E", "浅底上的金色文字", "#B87A0E", "#F2F1EC", "sm")}
-</div>
-<div class="row" style="margin-top:30px;align-items:center;gap:30px;">
-<p class="label" style="margin:0;white-space:nowrap;">面积比例</p>
-<div class="ratio" style="flex:1;"><div style="width:70%;background:#0E0F13;"></div><div style="width:18%;background:#1A2C57;"></div><div style="width:8%;background:#F2F1EC;"></div><div style="width:4%;background:#E9A92E;"></div></div>
-<p class="note" style="white-space:nowrap;">墨黑 70 · 夜空蓝 18 · 暖白 8 · 信号金 4</p>
+<p class="label" style="margin-top:24px;">中性色与标志金</p>
+<div class="row" style="gap:18px;">
+{sw("珍珠白", "#F7F6FB", "内容页底色", "#F7F6FB", "#1B1630", "sm")}
+{sw("墨紫", "#1B1630", "标题与正文", "#1B1630", sm="sm")}
+{sw("灰紫", "#5D5873", "导语、说明文字", "#5D5873", sm="sm")}
+{sw("浅灰紫", "#9C97AE", "注释、页码", "#9C97AE", sm="sm")}
+{sw("标志金", "#E9A92E", "只用于标志金色节点；渐变页上的关键词可用 #F4C46B", "#E9A92E", "#1B1630", "sm")}
 </div>""")
 
-page("base", head("01 · 基本规范 · 色彩", "数据配色：金色只给最重要的那一组",
-                  "图表最多用 5 种颜色。需要突出的那一组用信号金，其余按顺序取用；对比的“基准”一律用石灰。") + f"""
+page("base", head("01 · 基本规范 · 色彩", "数据配色：紫色给最重要的那一组",
+                  "图表最多用 5 种颜色。需要突出的那一组用 czon 紫，其余按顺序取用；对比的“基准”一律用浅灰紫。") + f"""
 <div class="spacer"></div>
 <div class="row" style="gap:18px;">
-{sw("① 信号金", "#E9A92E", "重点数据、本方、本期", "#E9A92E", "#1A1204", "sm")}
-{sw("② 天蓝", "#5B8DEF", "第二组数据", "#5B8DEF", "#F2F1EC", "sm")}
-{sw("③ 青绿", "#3FB8AF", "第三组 / 正向变化", "#3FB8AF", "#F2F1EC", "sm")}
-{sw("④ 雾紫", "#8E82E8", "第四组数据", "#8E82E8", "#F2F1EC", "sm")}
-{sw("⑤ 石灰", "#6E7382", "基准、往期、其他", "#6E7382", "#F2F1EC", "sm")}
+{sw("① czon 紫", "#5B2BC9", "重点数据、本方、本期", "#5B2BC9")}
+{sw("② 蓝", "#4A89D1", "第二组数据", "#4A89D1")}
+{sw("③ 青", "#58C1CB", "第三组 / 正向变化", "#58C1CB")}
+{sw("④ 丁香紫", "#A066CB", "第四组数据", "#A066CB")}
+{sw("⑤ 浅灰紫", "#C9C4D8", "基准、往期、其他", "#C9C4D8", "#1B1630")}
 </div>
 <div class="row" style="margin-top:40px;gap:60px;">
-<div class="col"><div class="rule"><span class="ok">✓</span>一张图只有一个金色，眼睛知道先看哪里。</div><div class="rule"><span class="ok">✓</span>负向、风险用 #EB5757，只在确有风险时出现。</div></div>
-<div class="col"><div class="rule"><span class="no">✕</span>不用彩虹色、不用 3D、不加阴影和渐变填充。</div><div class="rule"><span class="no">✕</span>不用常见的科技蓝作主色，避免与通用模板撞色。</div></div>
+<div class="col"><div class="rule"><span class="ok">✓</span>一张图只高亮一组，眼睛知道先看哪里。</div><div class="rule"><span class="ok">✓</span>负向、风险用 #E5484D，只在确有风险时出现。</div></div>
+<div class="col"><div class="rule"><span class="no">✕</span>不用彩虹色、不用 3D、不加阴影。</div><div class="rule"><span class="no">✕</span>金色不进图表，金色只属于标志。</div></div>
 </div>""")
 
 # --- 字体 ---
+ZHF = "&quot;Microsoft YaHei&quot;,&quot;PingFang SC&quot;,SimHei,sans-serif"
 TY = [
-    ("封面品牌", '<span style="font-family:Manrope,Arial;font-size:64px;font-weight:700;letter-spacing:-.03em;">czon</span>', "Manrope Bold", "160 px · 80 pt", "字距 -4%"),
-    ("引言标题", '<span style="font-family:\'Noto Serif SC\',\'Songti SC\',serif;font-size:44px;font-weight:600;">数据从不说谎，它只是一直沉默。</span>', "思源宋体 SemiBold", "72 px · 36 pt", "行距 1.22"),
-    ("规范 / 图表标题", '<span style="font-size:34px;font-weight:700;">数据配色</span>', "思源黑体 Bold", "52 px · 26 pt", "行距 1.3"),
-    ("导语", '<span style="font-size:26px;color:var(--gray);">不迁移数据，不推翻系统。</span>', "思源黑体 Regular", "30 px · 15 pt", "行距 1.7"),
-    ("卡片标题", '<span style="font-size:30px;font-weight:700;">即插即用</span>', "思源黑体 Bold", "34 px · 17 pt", "行距 1.3"),
-    ("正文", '<span style="font-size:22px;color:var(--gray);">技能装上就能用，停用不影响其他能力。</span>', "思源黑体 Regular", "24 px · 12 pt", "行距 1.7"),
-    ("标签", '<span style="font-family:Manrope,Arial;font-size:19px;font-weight:700;letter-spacing:.26em;color:var(--gold);">03 · CONNECT</span>', "Manrope Bold 大写", "22 px · 11 pt", "字距 26%"),
-    ("注释 / 页码", '<span style="font-size:18px;color:var(--dim);">数据来源：示例</span>', "思源黑体 Regular", "20 px · 10 pt", "—"),
+    ("封面标题", '<span style="font-family:Arial;font-size:60px;font-weight:700;letter-spacing:-.02em;">czon agent</span>', "Arial Bold / 微软雅黑 Bold", "150 px · 54–60 pt", "—"),
+    ("页面标题", '<span style="font-size:40px;font-weight:700;">数据在哪里，智能体就在哪里。</span>', "微软雅黑 Bold", "66 px · 32–36 pt", "行距 1.3"),
+    ("金句", '<span style="font-size:40px;font-weight:700;">数据从不说谎。</span>', "微软雅黑 Bold", "80 px · 40 pt", "行距 1.6"),
+    ("导语", '<span style="font-size:26px;color:var(--gray);">不迁移数据，不推翻系统。</span>', "微软雅黑 常规", "30 px · 16 pt", "行距 1.7"),
+    ("卡片标题", '<span style="font-size:30px;font-weight:700;">即插即用</span>', "微软雅黑 Bold", "34 px · 17 pt", "行距 1.3"),
+    ("正文", '<span style="font-size:22px;color:var(--gray);">技能装上就能用，停用不影响其他能力。</span>', "微软雅黑 常规", "24 px · 12 pt", "行距 1.5–1.7"),
+    ("标签", '<span style="font-family:Arial;font-size:19px;font-weight:700;letter-spacing:.24em;color:var(--gold);">03 · CONNECT</span>', "Arial Bold 大写", "22 px · 11 pt", "字距 24%"),
+    ("注释 / 页码", '<span style="font-size:18px;color:var(--dim);">数据来源：示例</span>', "微软雅黑 常规", "20 px · 10 pt", "—"),
 ]
 rows = "".join(f'<tr><td>{a}</td><td class="s">{b}</td><td>{c}</td><td class="m">{d}</td><td>{e}</td></tr>' for a, b, c, d, e in TY)
-page("base", head("01 · 基本规范 · 字体", "字体：宋体说观点，黑体讲事实") + f"""
+page("base", head("01 · 基本规范 · 字体", "字体：只用电脑自带的") + f"""
 <div class="spacer"></div>
 <table class="ty">{rows}</table>
 <div class="spacer"></div>
-<p class="note">中文：思源宋体 / 思源黑体（Noto Serif SC / Noto Sans SC，免费可商用）；电脑未安装时回退为 宋体 / 微软雅黑。英文与数字：Manrope，回退 Arial。
-PPT 尺寸 16:9（33.867 × 19.05 cm），1 pt ≈ 2 px（按 1920 宽计）。全文只用这三款字体。</p>""")
+<p class="note">中文：微软雅黑（Windows 自带；Mac 装了 Office 也有；网页上 Mac 显示为苹方），兜底黑体。英文与数字：Arial。不需要安装任何字体，发给谁打开都一样。
+标志与带字组合中的 czon agent 已转为图形，不受字体影响。PPT 尺寸 16:9，1 pt ≈ 2 px（按 1920 宽计）。</p>""")
 
 # --- 背景 ---
 def thumb(cls, name, use, extra=""):
-    return f'<div class="thumb bgv {cls}"><div class="dots"></div>{extra}<b>{name}</b><em>{use}</em></div>'
+    return f'<div class="thumb bgv {cls}">{extra}<b>{name}</b><em>{use}</em></div>'
 
 
-DECO_T = '<img src="assets/deco.svg" style="width:70%;right:-14%;top:-14%;opacity:.12;">'
-page("base", head("01 · 基本规范 · 背景", "背景：不用纯色平铺",
-                  "所有背景都由三层叠成：深色渐变底 + 一处光源 + 极淡的点阵。光源的位置随页面轮换，避免每页一样。") + f"""
+STRIP = '<div style="position:absolute;left:0;right:0;top:0;height:5px;background:var(--strip);"></div>'
+WM_V = '<img src="assets/deco-violet.svg" style="width:48%;right:-10%;bottom:-26%;opacity:.08;">'
+WM_W = '<img src="assets/deco-line.svg" style="width:72%;right:-18%;top:-28%;opacity:.16;">'
+page("base", head("01 · 基本规范 · 背景", "背景：两种，只有两种",
+                  "渐变页给情绪，白页给内容。不用纯色平铺，不用照片做底，不用 3D 效果。") + f"""
 <div class="spacer"></div>
-<div class="thumbs">
-{thumb("sky", "夜空 sky", "封面、开篇、章节页", DECO_T)}
-{thumb("base", "默认 base", "内容页 · 光在右上")}
-{thumb("glow-bl", "反光 glow-bl", "内容页 · 光在左下")}
-{thumb("slate", "石板 slate", "内容页 · 光在顶部，信息密集时用")}
-{thumb("gold", "金光 gold", "结尾页、金句页", DECO_T)}
-{thumb("light", "浅色 light", "打印、报告、表格多的页面")}
+<div class="thumbs" style="grid-template-columns:repeat(2,1fr);gap:40px;">
+{thumb("grad", "渐变页", "封面、开篇、章节页、金句页、结尾页 · 深紫渐变 + 标志线稿水印", WM_W)}
+{thumb("light", "内容页", "其余所有页面 · 珍珠白 + 顶部渐变色带 + 右下角标志水印", STRIP + WM_V)}
 </div>
-<div class="spacer"></div>
-<p class="note">点阵：36 px 间距、1.3 px 圆点、白色 11% 不透明度，从中心向四周淡出。相邻两页不要用同一种背景。</p>""")
+<div class="row" style="margin-top:30px;gap:60px;">
+<div class="col"><div class="rule"><b>渐变页</b>深紫 #211058 → #3A1D96 → #4A2BB8 斜向渐变；右上角透出亮紫 #7B3FE6，左下角透出青 #58C1CB。</div></div>
+<div class="col"><div class="rule"><b>内容页</b>底色 #F7F6FB；顶部 10 px 渐变色带（与导航栏一致）；水印用紫色线稿，不透明度 7%。</div></div>
+</div>""")
 
 # --- 辅助图形 ---
-page("base", head("01 · 基本规范 · 辅助图形", "辅助图形：星图",
-                  "从标志里拆出的线稿：节点、细线和一个金点。它是 czon 的“云朵”，在封面、章节页、结尾页上以不同的裁切出现。") + """
+page("base", head("01 · 基本规范 · 辅助图形", "辅助图形：标志线稿水印",
+                  "从标志拆出的线稿：节点和细线。它是 czon 的“云朵”，每一页都有，但永远不抢内容。") + """
 <div class="spacer"></div>
 <div class="row" style="gap:30px;align-items:stretch;">
-<div class="box" style="flex:none;width:460px;display:flex;align-items:center;justify-content:center;"><img src="assets/deco.svg" style="width:380px;opacity:.85;"></div>
+<div class="box" style="flex:none;width:420px;display:flex;align-items:center;justify-content:center;"><img src="assets/deco-violet.svg" style="width:340px;opacity:.9;"></div>
 <div class="col"><div class="thumbs" style="grid-template-columns:repeat(2,1fr);gap:20px;">
-<div class="thumb bgv sky"><img src="assets/deco.svg" style="width:110%;left:-38%;top:-30%;opacity:.07;"><b>封面 · 左上大幅出血</b><em>不透明度 5–7%</em></div>
-<div class="thumb bgv sky"><img src="assets/deco.svg" style="width:75%;right:-18%;top:-12%;opacity:.12;"><b>章节页 · 右侧出血</b><em>不透明度 10%</em></div>
-<div class="thumb bgv gold"><img src="assets/deco.svg" style="width:72%;left:14%;top:-14%;opacity:.08;"><b>结尾页 · 居中</b><em>不透明度 6–8%</em></div>
-<div class="thumb bgv base"><img src="assets/deco.svg" style="width:60%;right:-20%;top:-8%;opacity:.09;"><b>开篇 / 金句页 · 右侧</b><em>不透明度 9%</em></div>
+<div class="thumb bgv grad"><img src="assets/deco-line.svg" style="width:78%;right:-18%;top:-30%;opacity:.16;"><b>封面 / 章节页 · 右上出血</b><em>白色线稿 · 14–16%</em></div>
+<div class="thumb bgv grad"><img src="assets/deco-line.svg" style="width:70%;left:15%;top:-10%;opacity:.12;"><b>金句 / 结尾页 · 居中</b><em>白色线稿 · 12%</em></div>
+<div class="thumb bgv light"><div style="position:absolute;left:0;right:0;top:0;height:5px;background:var(--strip);"></div><img src="assets/deco-violet.svg" style="width:48%;right:-10%;bottom:-26%;opacity:.08;"><b style="color:#1B1630">内容页 · 右下角</b><em style="color:#5D5873">紫色线稿 · 7%</em></div>
+<div class="thumb bgv light"><div style="position:absolute;left:0;right:0;top:0;height:5px;background:var(--strip);"></div><b style="color:#1B1630">表格很多的页面 · 可去掉</b><em style="color:#5D5873">内容优先</em></div>
 </div></div>
 </div>
 <div class="row" style="margin-top:28px;gap:60px;">
-<div class="col"><div class="rule"><span class="ok">✓</span>可以放大、裁切、出血；必须保持原比例。</div></div>
-<div class="col"><div class="rule"><span class="no">✕</span>不要压在正文下面，不要超过 12% 不透明度，内容页不用。</div></div>
+<div class="col"><div class="rule"><span class="ok">✓</span>可以放大、裁切、出血；保持原比例。</div></div>
+<div class="col"><div class="rule"><span class="no">✕</span>不压在正文下面，渐变页不超过 16%、内容页不超过 8% 不透明度。</div></div>
 </div>""")
 
 # --- 线条与箭头 ---
 def demo_line(kind):
     if kind == "hair":
-        return '<line x1="20" y1="40" x2="380" y2="40" stroke="#F2F1EC" stroke-opacity=".12" stroke-width="1"/>'
+        return '<line x1="20" y1="40" x2="380" y2="40" stroke="#1B1630" stroke-opacity=".12" stroke-width="1"/>'
     if kind == "link":
-        return ('<line x1="30" y1="40" x2="370" y2="40" stroke="#F2F1EC" stroke-opacity=".45" stroke-width="2"/>'
-                '<circle cx="30" cy="40" r="6" fill="#F2F1EC"/><circle cx="370" cy="40" r="6" fill="#F2F1EC"/>')
+        return ('<line x1="30" y1="40" x2="370" y2="40" stroke="#1B1630" stroke-opacity=".45" stroke-width="2"/>'
+                '<circle cx="30" cy="40" r="6" fill="#1B1630"/><circle cx="370" cy="40" r="6" fill="#1B1630"/>')
     if kind == "key":
-        return ('<line x1="30" y1="40" x2="352" y2="40" stroke="#E9A92E" stroke-width="3"/>'
-                '<circle cx="30" cy="40" r="6" fill="#F2F1EC"/><path d="M350 31 L368 40 L350 49 Z" fill="#E9A92E"/>')
+        return ('<line x1="30" y1="40" x2="352" y2="40" stroke="#5B2BC9" stroke-width="3"/>'
+                '<circle cx="30" cy="40" r="6" fill="#1B1630"/><path d="M350 31 L368 40 L350 49 Z" fill="#5B2BC9"/>')
     if kind == "flow":
-        return ('<line x1="20" y1="40" x2="352" y2="40" stroke="#F2F1EC" stroke-opacity=".55" stroke-width="2"/>'
-                '<path d="M350 32 L366 40 L350 48" fill="none" stroke="#F2F1EC" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+        return ('<line x1="20" y1="40" x2="352" y2="40" stroke="#1B1630" stroke-opacity=".55" stroke-width="2"/>'
+                '<path d="M350 32 L366 40 L350 48" fill="none" stroke="#1B1630" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
     if kind == "dash":
-        return ('<line x1="20" y1="40" x2="352" y2="40" stroke="#F2F1EC" stroke-opacity=".45" stroke-width="2" stroke-dasharray="8 8"/>'
-                '<path d="M350 32 L366 40 L350 48" fill="none" stroke="#F2F1EC" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+        return ('<line x1="20" y1="40" x2="352" y2="40" stroke="#1B1630" stroke-opacity=".45" stroke-width="2" stroke-dasharray="8 8"/>'
+                '<path d="M350 32 L366 40 L350 48" fill="none" stroke="#1B1630" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
     if kind == "grad":
-        return ('<defs><linearGradient id="gl"><stop offset="0" stop-color="#F2F1EC" stop-opacity=".2"/><stop offset=".5" stop-color="#E9A92E"/>'
-                '<stop offset="1" stop-color="#F2F1EC" stop-opacity=".2"/></linearGradient></defs>'
+        return ('<defs><linearGradient id="gl"><stop offset="0" stop-color="#58C1CB" stop-opacity=".5"/><stop offset=".5" stop-color="#5B2BC9"/>'
+                '<stop offset="1" stop-color="#7232DF" stop-opacity=".5"/></linearGradient></defs>'
                 '<line x1="20" y1="40" x2="380" y2="40" stroke="url(#gl)" stroke-width="2"/>')
 
 
-LINES = [("hair", "分隔线", "1 px · 暖白 12%", "卡片边框、列表分隔、页脚线"),
-         ("link", "连接线", "2 px · 暖白 45% · 两端圆点", "系统之间的关系；圆点呼应标志节点"),
-         ("key", "关键路径", "3 px · 信号金 · 实心箭头", "一页只有一条，表示最重要的流向"),
-         ("flow", "流程箭头", "2 px · 暖白 55% · 开口箭头", "步骤之间的先后顺序"),
+LINES = [("hair", "分隔线", "1 px · 墨紫 12%", "卡片边框、列表分隔、页脚线"),
+         ("link", "连接线", "2 px · 墨紫 45% · 两端圆点", "系统之间的关系；圆点呼应标志节点"),
+         ("key", "关键路径", "3 px · czon 紫 · 实心箭头", "一页只有一条，表示最重要的流向"),
+         ("flow", "流程箭头", "2 px · 墨紫 55% · 开口箭头", "步骤之间的先后顺序"),
          ("dash", "可选 / 异步", "2 px 虚线 8-8", "可选步骤、异步回写、未来规划"),
-         ("grad", "辐射线", "2 px · 两端淡出、中间金色", "以 czon 为中心连向各系统")]
+         ("grad", "辐射线", "2 px · 青 → 紫渐变", "以 czon 为中心连向各系统")]
 cells = "".join(f'<div class="box" style="padding:22px 26px;"><svg viewBox="0 0 400 80" style="width:100%;height:70px;">{demo_line(k)}</svg>'
-                f'<h4 style="margin:6px 0 4px;font-size:26px;">{n}</h4><p class="note" style="color:var(--gold);font-family:Manrope,Arial;">{spec}</p>'
+                f'<h4 style="margin:6px 0 4px;font-size:26px;">{n}</h4><p class="note" style="color:var(--gold);font-family:Arial;">{spec}</p>'
                 f'<p class="note">{use}</p></div>' for k, n, spec, use in LINES)
-page("slate", head("01 · 基本规范 · 线条与箭头", "线条：像数据在节点之间流动") + f"""
+page("base", head("01 · 基本规范 · 线条与箭头", "线条：像数据在节点之间流动") + f"""
 <div class="spacer"></div>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;">{cells}</div>
 <div class="spacer"></div>
@@ -262,7 +259,7 @@ page("base", head("01 · 基本规范 · 网格", "网格：留白比内容更�
 <span class="tag" style="left:10px;top:30px;">150</span><span class="tag" style="right:10px;top:30px;">150</span>
 <span class="tag" style="left:80px;top:48px;">150 · 页眉标志在 58</span>
 <span class="tag" style="left:80px;bottom:48px;">150 · 页码在 58</span>
-<span class="tag" style="left:50%;top:50%;transform:translate(-50%,-50%);background:#0E0F13;padding:6px 12px;border-radius:6px;">内容区 1620 × 780 · 12 栏 · 栏间距 24</span>
+<span class="tag" style="left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:6px 12px;border-radius:6px;">内容区 1620 × 780 · 12 栏 · 栏间距 24</span>
 </div>
 <div class="col">
 <div class="rule"><b>画布</b>1920 × 1080（16:9）。</div>
@@ -275,7 +272,7 @@ page("base", head("01 · 基本规范 · 网格", "网格：留白比内容更�
 <div class="spacer"></div>""")
 
 # --- 文案 ---
-page("glow-bl", head("01 · 基本规范 · 文案", "文案：标题是一句判断，不是一个名词") + """
+page("base", head("01 · 基本规范 · 文案", "文案：标题是一句判断，不是一个名词") + """
 <div class="spacer"></div>
 <div class="row" style="gap:40px;">
 <div class="col">
@@ -293,7 +290,7 @@ page("glow-bl", head("01 · 基本规范 · 文案", "文案：标题是一句�
 <p class="note">书写：中文全角标点；中英文、中文与数字之间加空格；数字用阿拉伯数字；产品名写作 czon / czon agent，全小写。</p>""")
 
 # ================= 02 版式 =================
-chapter("02", "版式", "LAYOUTS", "封面　目录　章节页　内容页　浅色页　金句页　结尾页")
+chapter("02", "版式", "LAYOUTS", "封面　章节页　内容页　渐变内容页　金句页　结尾页")
 
 page("base", head("02 · 版式 · 内容页 A", "这里是引言式标题，一句话说清观点。",
                   "这里是导语，补充说明标题，不超过两行。卡片用于并列的 3–4 个要点。") + """
@@ -303,9 +300,9 @@ page("base", head("02 · 版式 · 内容页 A", "这里是引言式标题，一
 <div class="card"><p class="k">KEYWORD</p><h3>要点标题</h3><p class="d">要点说明，一到两句话，不超过三行。</p></div>
 <div class="card"><p class="k">KEYWORD</p><h3>要点标题</h3><p class="d">要点说明，一到两句话，不超过三行。</p></div>
 </div>
-<p class="close">收束句放在卡片下方，用<span class="hl">金色</span>标出关键词。</p>""", "标签 → 引言标题 → 导语 → 卡片 → 收束句。")
+<p class="close">收束句放在卡片下方，用<span class="hl">紫色</span>标出关键词。</p>""", "标签 → 引言标题 → 导语 → 卡片 → 收束句。")
 
-page("glow-bl", head("02 · 版式 · 内容页 B", "左边讲道理，右边给证据。") + """
+page("base", head("02 · 版式 · 内容页 B", "左边讲道理，右边给证据。") + """
 <div class="two" style="margin-top:20px;">
 <div class="col">
 <p class="lead" style="font-size:27px;">左栏占 5 份：导语与 3 个编号要点。右栏占 7 份：产品截图、照片或图表。</p>
@@ -317,7 +314,7 @@ page("glow-bl", head("02 · 版式 · 内容页 B", "左边讲道理，右边给
 <div class="col" style="flex:1.4;"><div class="window"><div class="bar"><i></i><i></i><i></i><span>产品截图统一放在窗口框里</span><b class="live">LIVE</b></div><div class="body"><p class="ph">[截图 / 图片]</p></div></div></div>
 </div>""")
 
-page("slate", head("02 · 版式 · 内容页 C", "关键数字，单独占一页。") + """
+page("grad", head("02 · 版式 · 内容页 C", "关键数字，单独占一页。") + """
 <div class="spacer"></div>
 <div class="kpi">
 <div><p class="v">00<small>%</small></p><h3>指标名称</h3><p>一句话说明这个数字从哪来、意味着什么。</p></div>
@@ -325,33 +322,30 @@ page("slate", head("02 · 版式 · 内容页 C", "关键数字，单独占一�
 <div><p class="v">00<small>倍</small></p><h3>指标名称</h3><p>一句话说明这个数字从哪来、意味着什么。</p></div>
 </div>
 <div class="spacer"></div>
-<p class="note">数字用 Manrope Bold，单位用信号金、字号约为数字的 1/3。每个数字必须注明来源和口径。</p>""")
+<p class="note">数字用 Arial Bold，单位用 czon 紫、字号约为数字的 1/3。每个数字必须注明来源和口径。</p>""")
 
-page("light", head("02 · 版式 · 浅色页", "浅色页：用于打印和信息密集的内容。",
-                   "结构与深色页完全一致，只换底色和文字色。金色文字改用深金 #B87A0E 以保证可读。") + """
+page("grad", head("02 · 版式 · 渐变内容页", "内容很少、需要气势时，用渐变页。",
+                  "结构与白页一致，卡片换成半透明白；强调词用浅金 #F4C46B。一份文稿里不超过三分之一的页面用渐变。") + """
 <div class="spacer"></div>
-<div class="cards c4">
-<div class="card"><p class="k">WHEN</p><h3>打印</h3><p class="d">投标书、方案书、打印讲义。</p></div>
-<div class="card"><p class="k">WHEN</p><h3>表格多</h3><p class="d">报价、参数、对比清单。</p></div>
-<div class="card"><p class="k">WHEN</p><h3>白天会议室</h3><p class="d">投影偏暗、环境光强时。</p></div>
-<div class="card"><p class="k">NOT</p><h3>不要混用</h3><p class="d">一份文稿只用一种：深色或浅色。</p></div>
+<div class="cards c3">
+<div class="card"><p class="k" style="color:#F4C46B;">WHEN</p><h3>开场与收尾</h3><p class="d">开篇、章节之间、结尾。</p></div>
+<div class="card"><p class="k" style="color:#F4C46B;">WHEN</p><h3>一个大观点</h3><p class="d">三条以内的核心主张。</p></div>
+<div class="card"><p class="k" style="color:#F4C46B;">NOT</p><h3>不放密集内容</h3><p class="d">表格、图表、长段落都放白页。</p></div>
 </div>
-<p class="close">标志换成浅底版，<span class="hl">其余规则不变</span>。</p>""")
+<p class="close">情绪交给渐变，<span class="hl">事实交给白页</span>。</p>""")
 
-page("sky", """
-<img class="deco" src="assets/deco.svg" alt="" style="width:1100px;right:-260px;top:-80px;">
+page("grad", """
 <p class="eyebrow"><i></i>02 · 版式 · 金句页</p>
 <div class="spacer"></div>
 <p class="big l1">这里是一句金句，</p>
 <p class="big l2">只有一句，<span class="hl">没有别的</span>。</p>
 <div class="spacer"></div>
-<p class="note">用于开篇、章节之间的停顿。宋体 84 px，最多三行，逐句出现。</p>""")
+<p class="note" style="color:rgba(255,255,255,.7)">用于开篇、章节之间的停顿。微软雅黑 Bold 80 px，最多三行，逐句出现。</p>""")
 
-page("gold nochrome", """
-<img class="deco" src="assets/deco.svg" alt="" style="width:1300px;left:50%;top:50%;margin:-650px 0 0 -650px;opacity:.06;">
+page("grad nochrome", """
 <p class="eyebrow"><i></i>02 · 版式 · 结尾页</p>
 <div class="spacer"></div>
-<div style="text-align:center;"><p class="big l1">结尾回到开篇的那句话。</p><p class="big l2" style="color:var(--gray);font-size:60px;">谢谢</p></div>
+<div style="text-align:center;"><p class="big l1">结尾回到开篇的那句话。</p><p class="big l2" style="opacity:.8;font-size:60px;">谢谢</p></div>
 <div class="spacer"></div>
 <div class="end-row"><img class="end-lock" src="assets/lockup-full.svg" alt=""><p class="contact">[官网]　·　[联系方式]　·　github.com/xi-pengfei/czon_agent</p></div>""")
 
@@ -370,11 +364,11 @@ page("base", head("03 · 图形 · 架构图", "架构图：自上而下，czon 
 <div class="layer"><div class="name"><b>企业系统</b><span>SYSTEMS</span></div><div class="body"><div class="chip sub">ERP</div><div class="chip sub">HR</div><div class="chip sub">CRM</div><div class="chip sub">SRM</div><div class="chip sub">WMS</div><div class="chip sub">MES</div><div class="chip sub">钉钉 / 企微</div></div></div>
 </div>
 <div class="spacer"></div>
-<p class="note">一级：层名称（黑体 Bold 24）＋英文标签；二级：模块块（22）；三级：子模块（19，灰色）。核心层用金色描边，其余层只用分隔线。各层左右对齐、等高。</p>""", "架构图示例，可直接替换内容。")
+<p class="note">一级：层名称（微软雅黑 Bold 24）＋英文标签；二级：模块块（22）；三级：子模块（19，灰色）。核心层用渐变填充，其余层用白底卡片。各层左右对齐、等高。</p>""", "架构图示例，可直接替换内容。")
 
-ARROW = '<svg class="ar" viewBox="0 0 64 40"><line x1="10" y1="20" x2="50" y2="20" stroke="#F2F1EC" stroke-opacity=".55" stroke-width="2"/><path d="M44 12 L54 20 L44 28" fill="none" stroke="#F2F1EC" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-KEYAR = '<svg class="ar" viewBox="0 0 64 40"><line x1="10" y1="20" x2="48" y2="20" stroke="#E9A92E" stroke-width="3"/><path d="M46 11 L58 20 L46 29 Z" fill="#E9A92E"/></svg>'
-page("glow-bl", head("03 · 图形 · 流程与时间轴", "流程：从左到右，关键一步用金色") + f"""
+ARROW = '<svg class="ar" viewBox="0 0 64 40"><line x1="10" y1="20" x2="50" y2="20" stroke="#1B1630" stroke-opacity=".55" stroke-width="2"/><path d="M44 12 L54 20 L44 28" fill="none" stroke="#1B1630" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+KEYAR = '<svg class="ar" viewBox="0 0 64 40"><line x1="10" y1="20" x2="48" y2="20" stroke="#5B2BC9" stroke-width="3"/><path d="M46 11 L58 20 L46 29 Z" fill="#5B2BC9"/></svg>'
+page("base", head("03 · 图形 · 流程与时间轴", "流程：从左到右，关键一步用紫色") + f"""
 <div class="spacer"></div>
 <div class="flow">
 <div class="st"><b>STEP 01</b><h4>步骤名称</h4><p>一句话说明这一步做什么。</p></div>{ARROW}
@@ -386,7 +380,7 @@ page("glow-bl", head("03 · 图形 · 流程与时间轴", "流程：从左到�
 <div class="steps">
 <div class="track"><b></b></div>
 <div class="step"><span class="dot"></span><p class="num" style="font-size:44px;">2024</p><h3 style="font-size:28px;">节点事件</h3><p class="d" style="font-size:20px;">时间轴用于里程碑与落地路径。</p></div>
-<div class="step"><span class="dot"></span><p class="num" style="font-size:44px;">2025</p><h3 style="font-size:28px;">节点事件</h3><p class="d" style="font-size:20px;">节点用金色圆环，轨道金色渐隐。</p></div>
+<div class="step"><span class="dot"></span><p class="num" style="font-size:44px;">2025</p><h3 style="font-size:28px;">节点事件</h3><p class="d" style="font-size:20px;">节点用紫色圆环，轨道用品牌渐变。</p></div>
 <div class="step"><span class="dot"></span><p class="num" style="font-size:44px;">2026</p><h3 style="font-size:28px;">节点事件</h3><p class="d" style="font-size:20px;">最多 6 个节点，等距排列。</p></div>
 <div class="step"><span class="dot"></span><p class="num" style="font-size:44px;">NEXT</p><h3 style="font-size:28px;">未来规划</h3><p class="d" style="font-size:20px;">未发生的节点可用虚线表示。</p></div>
 </div>
@@ -399,14 +393,14 @@ def bar_chart():
     out = ['<svg viewBox="0 0 520 300">']
     for i in range(5):
         y = 260 - i * 55
-        out.append(f'<line x1="40" y1="{y}" x2="510" y2="{y}" stroke="#F2F1EC" stroke-opacity="{.25 if i == 0 else .08}"/>')
-        out.append(f'<text x="30" y="{y + 5}" fill="#6E7382" font-size="14" text-anchor="end" font-family="Manrope,Arial">{i * 25}</text>')
+        out.append(f'<line x1="40" y1="{y}" x2="510" y2="{y}" stroke="#1B1630" stroke-opacity="{.25 if i == 0 else .08}"/>')
+        out.append(f'<text x="30" y="{y + 5}" fill="#9C97AE" font-size="14" text-anchor="end" font-family="Arial">{i * 25}</text>')
     for k, (a, b) in enumerate(vals):
         x = 70 + k * 115
-        out.append(f'<rect x="{x}" y="{260 - a * 2.2:.0f}" width="34" height="{a * 2.2:.0f}" rx="4" fill="#6E7382"/>')
-        out.append(f'<rect x="{x + 40}" y="{260 - b * 2.2:.0f}" width="34" height="{b * 2.2:.0f}" rx="4" fill="#E9A92E"/>')
-        out.append(f'<text x="{x + 37}" y="288" fill="#A3A8B3" font-size="15" text-anchor="middle" font-family="Manrope,Arial">Q{k + 1}</text>')
-    out.append('<text x="{0}" y="{1}" fill="#F4C46B" font-size="16" font-weight="700" text-anchor="middle" font-family="Manrope,Arial">86</text>'.format(70 + 3 * 115 + 57, 260 - 86 * 2.2 - 10))
+        out.append(f'<rect x="{x}" y="{260 - a * 2.2:.0f}" width="34" height="{a * 2.2:.0f}" rx="4" fill="#C9C4D8"/>')
+        out.append(f'<rect x="{x + 40}" y="{260 - b * 2.2:.0f}" width="34" height="{b * 2.2:.0f}" rx="4" fill="#5B2BC9"/>')
+        out.append(f'<text x="{x + 37}" y="288" fill="#5D5873" font-size="15" text-anchor="middle" font-family="Arial">Q{k + 1}</text>')
+    out.append('<text x="{0}" y="{1}" fill="#5B2BC9" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial">86</text>'.format(70 + 3 * 115 + 57, 260 - 86 * 2.2 - 10))
     out.append('</svg>')
     return "".join(out)
 
@@ -419,14 +413,14 @@ def line_chart():
     out = ['<svg viewBox="0 0 520 300">']
     for i in range(5):
         y = 260 - i * 55
-        out.append(f'<line x1="40" y1="{y}" x2="510" y2="{y}" stroke="#F2F1EC" stroke-opacity="{.25 if i == 0 else .08}"/>')
-    out.append('<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A92E" stop-opacity=".28"/><stop offset="1" stop-color="#E9A92E" stop-opacity="0"/></linearGradient></defs>')
+        out.append(f'<line x1="40" y1="{y}" x2="510" y2="{y}" stroke="#1B1630" stroke-opacity="{.25 if i == 0 else .08}"/>')
+    out.append('<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B2BC9" stop-opacity=".22"/><stop offset="1" stop-color="#5B2BC9" stop-opacity="0"/></linearGradient></defs>')
     out.append(f'<polygon points="50,260 {pts(a)} {50 + 7 * 64},260" fill="url(#ar)"/>')
     out.append(f'<polyline points="{pts(b)}" fill="none" stroke="#5B8DEF" stroke-width="2.5" stroke-linejoin="round"/>')
-    out.append(f'<polyline points="{pts(a)}" fill="none" stroke="#E9A92E" stroke-width="3" stroke-linejoin="round"/>')
-    out.append(f'<circle cx="{50 + 7 * 64}" cy="{260 - 70 * 3}" r="7" fill="#E9A92E"/><circle cx="{50 + 7 * 64}" cy="{260 - 70 * 3}" r="16" fill="#E9A92E" fill-opacity=".2"/>')
+    out.append(f'<polyline points="{pts(a)}" fill="none" stroke="#5B2BC9" stroke-width="3" stroke-linejoin="round"/>')
+    out.append(f'<circle cx="{50 + 7 * 64}" cy="{260 - 70 * 3}" r="7" fill="#5B2BC9"/><circle cx="{50 + 7 * 64}" cy="{260 - 70 * 3}" r="16" fill="#5B2BC9" fill-opacity=".2"/>')
     for i in range(8):
-        out.append(f'<text x="{50 + i * 64}" y="288" fill="#A3A8B3" font-size="14" text-anchor="middle" font-family="Manrope,Arial">{i + 1}月</text>')
+        out.append(f'<text x="{50 + i * 64}" y="288" fill="#5D5873" font-size="14" text-anchor="middle" font-family="Arial">{i + 1}月</text>')
     out.append('</svg>')
     return "".join(out)
 
@@ -442,12 +436,12 @@ def donut():
         ln = c * v / 100
         out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{col}" stroke-width="30" stroke-dasharray="{ln - 4:.1f} {c - ln + 4:.1f}" stroke-dashoffset="{-off:.1f}" transform="rotate(-90 {cx} {cy})"/>')
         off += ln
-    out.append(f'<text x="{cx}" y="{cy + 4}" fill="#F2F1EC" font-size="48" font-weight="700" text-anchor="middle" font-family="Manrope,Arial">46%</text>')
-    out.append(f'<text x="{cx}" y="{cy + 34}" fill="#A3A8B3" font-size="16" text-anchor="middle">重点项</text>')
+    out.append(f'<text x="{cx}" y="{cy + 4}" fill="#1B1630" font-size="48" font-weight="700" text-anchor="middle" font-family="Arial">46%</text>')
+    out.append(f'<text x="{cx}" y="{cy + 34}" fill="#5D5873" font-size="16" text-anchor="middle">重点项</text>')
     for k, (v, col) in enumerate(parts):
         y = 80 + k * 46
-        out.append(f'<rect x="320" y="{y - 12}" width="14" height="14" rx="3" fill="{col}"/><text x="346" y="{y}" fill="#A3A8B3" font-size="17">类别 {k + 1}</text>'
-                   f'<text x="500" y="{y}" fill="#F2F1EC" font-size="17" text-anchor="end" font-family="Manrope,Arial">{v}%</text>')
+        out.append(f'<rect x="320" y="{y - 12}" width="14" height="14" rx="3" fill="{col}"/><text x="346" y="{y}" fill="#5D5873" font-size="17">类别 {k + 1}</text>'
+                   f'<text x="500" y="{y}" fill="#1B1630" font-size="17" text-anchor="end" font-family="Arial">{v}%</text>')
     out.append('</svg>')
     return "".join(out)
 
@@ -457,10 +451,10 @@ def hbar():
     out = ['<svg viewBox="0 0 520 300">']
     for k, (n, v, col) in enumerate(rows):
         y = 30 + k * 54
-        out.append(f'<text x="0" y="{y + 20}" fill="#A3A8B3" font-size="17">{n}</text>')
-        out.append(f'<rect x="90" y="{y + 4}" width="380" height="22" rx="4" fill="#F2F1EC" fill-opacity=".05"/>')
+        out.append(f'<text x="0" y="{y + 20}" fill="#5D5873" font-size="17">{n}</text>')
+        out.append(f'<rect x="90" y="{y + 4}" width="380" height="22" rx="4" fill="#1B1630" fill-opacity=".05"/>')
         out.append(f'<rect x="90" y="{y + 4}" width="{380 * v / 100:.0f}" height="22" rx="4" fill="{col}"/>')
-        out.append(f'<text x="{90 + 380 * v / 100 + 10:.0f}" y="{y + 21}" fill="{"#F4C46B" if col == GOLD else "#A3A8B3"}" font-size="16" font-family="Manrope,Arial">{v}</text>')
+        out.append(f'<text x="{90 + 380 * v / 100 + 10:.0f}" y="{y + 21}" fill="{"#5B2BC9" if col == GOLD else "#5D5873"}" font-size="16" font-family="Arial">{v}</text>')
     out.append('</svg>')
     return "".join(out)
 
@@ -474,8 +468,8 @@ LEG3 = f'<div class="legend"><span><i style="background:{GOLD}"></i>重点序列
 page("base", head("03 · 图表", "图表：去掉一切装饰，只留下数据") + f"""
 <div class="spacer"></div>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;">
-{chart("柱状图", "对比：本期用金色，基准用石灰", bar_chart(), LEG2)}
-{chart("折线图", "趋势：重点序列加淡金面积", line_chart(), LEG3)}
+{chart("柱状图", "对比：本期用紫色，基准用浅灰紫", bar_chart(), LEG2)}
+{chart("折线图", "趋势：重点序列加淡紫面积", line_chart(), LEG3)}
 {chart("环形图", "构成：最多 4 段，中心写结论", donut())}
 {chart("条形图", "排名：只高亮第一名", hbar())}
 </div>
@@ -486,10 +480,10 @@ page("base", head("03 · 图表", "图表：去掉一切装饰，只留下数据
 <p class="note" style="margin-top:14px;">示意数据，仅用于展示样式。</p>""")
 
 # ================= 04 图标 =================
-chapter("04", "图标", "ICONS", "线性图标　一个金色节点")
+chapter("04", "图标", "ICONS", "线性图标　一个紫色节点")
 
 ST = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'
-G = "#E9A92E"
+G = "#5B2BC9"
 ICONS = [
     ("数据", f'<ellipse cx="24" cy="11" rx="14" ry="5" {ST}/><path d="M10 11v26c0 2.8 6.3 5 14 5s14-2.2 14-5V11" {ST}/><path d="M10 24c0 2.8 6.3 5 14 5s14-2.2 14-5" {ST}/><circle cx="34" cy="36" r="2.6" fill="{G}"/>'),
     ("连接", f'<path d="M12 36 24 18 36 12M12 36 36 30M24 18 36 30" {ST}/><circle cx="12" cy="36" r="4" {ST}/><circle cx="24" cy="18" r="4" {ST}/><circle cx="36" cy="30" r="4" {ST}/><circle cx="37" cy="11" r="4" fill="{G}"/>'),
@@ -526,20 +520,20 @@ page("base", head("04 · 图标 · 图标库", "图标：线条和节点，与�
 <div class="spacer"></div>""", "27 个常用图标。")
 
 big = ICONS[1][1]
-page("slate", head("04 · 图标 · 绘制规则", "绘制规则") + f"""
+page("base", head("04 · 图标 · 绘制规则", "绘制规则") + f"""
 <div class="spacer"></div>
 <div class="row" style="gap:60px;align-items:center;">
 <div class="box" style="flex:none;width:520px;height:520px;padding:0;position:relative;display:flex;align-items:center;justify-content:center;
-background-image:linear-gradient(rgba(242,241,236,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(242,241,236,.06) 1px,transparent 1px);background-size:10.83px 10.83px;">
-<div style="position:absolute;inset:43px;border:1px dashed rgba(233,169,46,.5);"></div>
-<svg viewBox="0 0 48 48" style="width:520px;height:520px;color:#F2F1EC;">{big}</svg>
-<span class="tag" style="position:absolute;left:12px;top:10px;font-family:Manrope,Arial;font-size:15px;color:#F4C46B;">48 × 48 · 安全区 4</span>
+background-image:linear-gradient(rgba(91,43,201,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(91,43,201,.08) 1px,transparent 1px);background-size:10.83px 10.83px;">
+<div style="position:absolute;inset:43px;border:1px dashed rgba(91,43,201,.5);"></div>
+<svg viewBox="0 0 48 48" style="width:520px;height:520px;color:#1B1630;">{big}</svg>
+<span class="tag" style="position:absolute;left:12px;top:10px;font-family:Arial;font-size:15px;color:#5B2BC9;">48 × 48 · 安全区 4</span>
 </div>
 <div class="col">
 <div class="rule"><b>网格</b>48 × 48，四周留 4 的安全区。</div>
 <div class="rule"><b>线条</b>2.2 线宽（按 48 计），圆头、圆角，不填充。</div>
-<div class="rule"><b>金色节点</b>每个图标最多一个金色实心圆点，标出“被点亮”的部分。</div>
-<div class="rule"><b>颜色</b>线条用暖白（深底）或墨黑（浅底）；不做多色、不做渐变。</div>
+<div class="rule"><b>强调节点</b>每个图标最多一个 czon 紫实心圆点，标出“被点亮”的部分。</div>
+<div class="rule"><b>颜色</b>线条用墨紫（白页）或白色（渐变页）；不做多色、不做渐变。</div>
 <div class="rule"><b>尺寸</b>常用 48 / 64 / 96 px；同一页图标尺寸一致。</div>
 <div class="rule"><b>文件</b>源码在 scripts/build_vi.py 的 ICONS 中，可导出为 SVG。</div>
 </div>
@@ -547,12 +541,11 @@ background-image:linear-gradient(rgba(242,241,236,.06) 1px,transparent 1px),line
 <div class="spacer"></div>""")
 
 # ================= 结尾 =================
-page("gold nochrome", """
-<img class="deco" src="assets/deco.svg" alt="" style="width:1300px;left:50%;top:50%;margin:-650px 0 0 -650px;opacity:.06;">
+page("grad nochrome", """
 <div class="spacer"></div>
 <div style="text-align:center;"><p class="big l1">规则让每一页像同一家公司，</p><p class="big l2">留白让每一页像<span class="hl">我们自己</span>。</p></div>
 <div class="spacer"></div>
-<div class="end-row"><img class="end-lock" src="assets/lockup-full.svg" alt=""><p class="contact">czon 视觉规范 v1.0 · 2026</p></div>""")
+<div class="end-row"><img class="end-lock" src="assets/lockup-full.svg" alt=""><p class="contact">czon 视觉规范 v3 · 2026</p></div>""")
 
 n = render("czon 视觉规范", S, css, deck.get("faces", {}), OUT, [ROOT / "deck" / "assets"])
 print(f"已生成 {OUT.relative_to(ROOT)}，共 {n} 页")

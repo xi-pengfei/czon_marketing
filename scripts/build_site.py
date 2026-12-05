@@ -83,9 +83,9 @@ a.card:hover{{color:#B23F29;}}
 <p>市场物料展示页</p>
 <a class="card" href="logo/">logo 评审<span>各轮方案与对比图，最新一轮在最上面</span></a>
 <a class="card" href="deck/">公司及产品介绍 · 网页版演示<span>方向键 / 点击左右翻页，按 F 全屏</span></a>
-<a class="card" href="vi/v3/">视觉规范 v3 · 待确认<span>青→蓝→紫渐变三种方案、浅色内页、系统通用字体</span></a>
+<a class="card" href="vi/">czon 视觉规范 v3（已定 C 方案 · 深紫）<span>标志、色彩、字体、背景、版式、图表与图标的使用规则</span></a>
+<a class="card" href="vi/v3/">视觉规范 v3 · 方案对比<span>A 全谱 / B 蓝紫 / C 深紫，已选 C</span></a>
 <a class="card" href="vi/review/">视觉规范 v2 · 审查页（3D 方向已否）<span>深色 / 浅色主版、MiSans / HarmonyOS 字体</span></a>
 <a class="card" href="vi/explore/">视觉规范 v2 · 方向稿<span>3D 数据星座主视觉、标志水印、字体对比</span></a>
-<a class="card" href="vi/">czon 视觉规范 v1.0<span>标志、色彩、字体、背景、版式、图表与图标的使用规则</span></a>
 </main></body></html>""", encoding="utf-8")
 print("已生成 docs/index.html 和 docs/logo/")
