@@ -2,7 +2,7 @@
 """效果页：右上角“AI Native / Data to Done”两行组合 + 封面顶部小字 AI NATIVE · DATA TO DONE。
 
     FONT_DIR=/path/to/fonts python3 scripts/build_tagline_preview.py
-输出：docs/logo/tagline/（两套可翻页的试样演示 l1/ l2/，以及对比页 index.html）
+输出：docs/logo/tagline/（两套可翻页的试样演示 w5/ w4/ w3/，以及对比页 index.html）
 不改动正式演示 deck/。
 """
 import json
@@ -22,7 +22,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT_DIR = pathlib.Path(os.environ["FONT_DIR"])
 OUT = ROOT / "docs" / "logo" / "tagline"
 OUT.mkdir(parents=True, exist_ok=True)
-EN = TextPath(FONT_DIR / "Manrope.ttf", 600)
+FONTS = {w: TextPath(FONT_DIR / "Manrope.ttf", w) for w in (300, 400, 500)}
+EN = FONTS[400]
 WHITE, INK, GOLD = "#FFFFFF", "#1B1630", "#E9A92E"
 L1, L2 = "AI Native", "Data to Done"
 
@@ -47,25 +48,24 @@ def text(s, size, left, baseline, tr, color):
     return f'<path d="{d}" fill="{color}"/>'
 
 
-def lockup(dark, mode):
-    """标志在上，两行字在下，同字号、各自自然宽度、左对齐。
-    mode="left"：标志也左对齐（标志左边缘与文字左边缘对齐）。
-    mode="center"：标志居中于文字块上方，文字左对齐。"""
+def lockup(dark, weight):
+    """标志在上居中，两行字在下，同字号、各自自然宽度、居中对齐。weight：Manrope 字重。"""
+    global EN
+    EN = FONTS[weight]
     c = WHITE if dark else INK
     M, pad, top, gap, lg, s1 = 270, 30, 20, 30, 20, 62
     e1, e2 = ink(L1, s1, 0), ink(L2, s1, 0)
-    w = max(e1[2] - e1[0], e2[2] - e2[0])
+    w1, w2 = e1[2] - e1[0], e2[2] - e2[0]
     h1, h2 = e1[3] - e1[1], e2[3] - e2[1]
     k = M * 1.16 / 1000
     ink_l, ink_r = 132 * k, 838 * k                    # 标志节点墨迹的左右边缘（相对标志框）
-    W = max(w, ink_r - ink_l) + pad * 2
+    W = max(w1, w2, ink_r - ink_l) + pad * 2
     H = top + M + gap + h1 + lg + h2 + top
-    x = pad
-    mx = x - ink_l if mode == "left" else x + w / 2 - (ink_l + ink_r) / 2
+    mx = W / 2 - (ink_l + ink_r) / 2
     y = top + M + gap
     m = f'<g transform="translate({f(mx)} {f(top - M * 0.08)}) scale({k:.4f})">{L.mark(c, GOLD, 3)}</g>'
-    t1 = text(L1, s1, x, y - e1[1], 0, c)
-    t2 = text(L2, s1, x, y + h1 + lg - e2[1], 0, c)
+    t1 = text(L1, s1, (W - w1) / 2, y - e1[1], 0, c)
+    t2 = text(L2, s1, (W - w2) / 2, y + h1 + lg - e2[1], 0, c)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(W)} {f(H)}" width="{f(W)}" height="{f(H)}">'
             f"{m}{t1}{t2}</svg>")
 
@@ -82,13 +82,14 @@ pages = [("封面：副标题保留原文，顶部小字改为 AI NATIVE · DATA
          ("白色内容页 · 右上角", slide["product"]),
          ("紫色渐变页 · 右上角", slide["opening"])]
 
-VARIANTS = [("l1", "甲 · 两行左对齐，标志也左对齐", "left"),
-            ("l2", "乙 · 两行左对齐，标志居中", "center")]
+VARIANTS = [("w5", "甲 · 居中，Medium（中等，比上一版细一档）", 500),
+            ("w4", "乙 · 居中，Regular（常规）", 400),
+            ("w3", "丙 · 居中，Light（细）", 300)]
 
-for old in ("h1", "h2"):
+for old in ("h1", "h2", "l1", "l2"):
     if (OUT / old).exists():
         shutil.rmtree(OUT / old)
-for old in OUT.glob("h[12]-*"):
+for old in list(OUT.glob("h[12]-*")) + list(OUT.glob("l[12]-*")):
     old.unlink()
 
 for key, _, mode in VARIANTS:
@@ -106,7 +107,7 @@ for key, _, mode in VARIANTS:
     (OUT / f"{key}-深底.svg").write_text(lockup(True, mode), encoding="utf-8")
 print("ok", [t for t, _ in pages])
 
-# ---------- 对比页（截图由无头浏览器另外生成：{l1,l2}-{1..4}.jpg） ----------
+# ---------- 对比页（截图由无头浏览器另外生成：{w5,w4,w3}-{1..4}.jpg） ----------
 DARKBG = "linear-gradient(135deg,#4A2BB8,#3A1D96 45%,#211058)"
 secs = []
 for key, title, mode in VARIANTS:
@@ -115,7 +116,7 @@ for key, title, mode in VARIANTS:
     secs.append(f"""<section><h2>右上角 · {title}</h2>
 <div class="tiles"><div class="tile">{lockup(False, mode)}</div><div class="tile" style="background:{DARKBG}">{lockup(True, mode)}</div></div>
 <div class="shots">{shots}</div><p class="note"><a href="{key}/">打开可翻页的试样 →</a>（← → 翻页，F 全屏）</p></section>""")
-secs.insert(0, f"""<section><h2>封面</h2><p class="note">副标题保留“企业智能体 / 让数据开口，也让它去做事。”，只把顶部小字改为 AI NATIVE · DATA TO DONE。</p><div class="shots two"><figure><a href="l1/#1"><img src="l1-1.jpg" alt=""></a></figure></div></section>""")
+secs.insert(0, f"""<section><h2>封面</h2><p class="note">副标题保留“企业智能体 / 让数据开口，也让它去做事。”，只把顶部小字改为 AI NATIVE · DATA TO DONE。</p><div class="shots two"><figure><a href="w4/#1"><img src="w4-1.jpg" alt=""></a></figure></div></section>""")
 (OUT / "index.html").write_text(f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>czon · AI Native / Data to Done 效果</title><style>
 body{{margin:0;background:#F7F6FB;color:#1B1630;font-family:"Microsoft YaHei","PingFang SC",SimHei,sans-serif;}}

@@ -40,7 +40,7 @@ for n in ("墨紫", "深紫渐变"):
         shutil.copyfile(ANIM / f"动效-{n}-循环.{ext}", LOGO_OUT / f"anim-{n}.{ext}")
 anim_cells = "".join(f'<figure><img src="anim-{n}.svg" alt="{n}"><figcaption>{n}</figcaption></figure>'
                      for n in ("墨紫", "深紫渐变", "白底"))
-items = ["""<section><h2>待定 · AI Native / Data to Done 效果</h2><p>右上角“标志在上，AI Native / Data to Done 两行左对齐”（标志左对齐 / 居中两版）；封面副标题保留原文，顶部小字改为 AI NATIVE · DATA TO DONE。<a href="tagline/">打开效果页 →</a></p></section>""",
+items = ["""<section><h2>待定 · AI Native / Data to Done 效果</h2><p>右上角“标志在上，AI Native / Data to Done 两行居中”，三种字重（中等 / 常规 / 细）；封面副标题保留原文，顶部小字改为 AI NATIVE · DATA TO DONE。<a href="tagline/">打开效果页 →</a></p></section>""",
          """<section><h2>右上角标语组合的排法（过程稿）</h2><p>“AI Native / 先人一步”两行版看着上下不协调，这里对比了现状和四种经典排法，每种都放进白页和紫页看实际效果。<a href="slogan/">打开对比页 →</a></p></section>""",
          f"""<section><h2>定稿 · 标志动效</h2><p>画面从空白开始，不预设任何线和节点。数据信号从最下面的节点出发，一点一点把图标画出来；内部细线从先亮的节点渐亮到后亮的节点；最后金色节点亮起，光晕绽放并轻轻呼吸，然后淡出回到空白，循环播放。
 下载：<a href="anim-深紫渐变.mp4">深紫 MP4</a> · <a href="anim-深紫渐变.gif">深紫 GIF</a> · <a href="anim-墨紫.mp4">墨紫 MP4</a> · <a href="anim-墨紫.gif">墨紫 GIF</a>（动画 SVG 与“播放一次”版本在仓库 素材/logo/定稿/动效/）</p>
@@ -84,7 +84,7 @@ a.card:hover{{color:#B23F29;}}
 <h1>czon</h1>
 <p>市场物料展示页</p>
 <a class="card" href="logo/">logo 评审<span>各轮方案与对比图，最新一轮在最上面</span></a>
-<a class="card" href="logo/tagline/">AI Native / Data to Done · 效果（待选）<span>右上角两行左对齐（标志左对齐 / 居中）+ 封面顶部小字</span></a>
+<a class="card" href="logo/tagline/">AI Native / Data to Done · 效果（待选）<span>右上角两行居中，三种字重对比 + 封面顶部小字</span></a>
 <a class="card" href="logo/slogan/">右上角标语组合 · 排版方案（过程稿）<span>现状 / A 眉题式 / B 双语标准字式 / C 一行竖线 / D 只放标志</span></a>
 <a class="card" href="deck/">公司及产品介绍 · 网页版演示<span>方向键 / 点击左右翻页，按 F 全屏</span></a>
 <a class="card" href="vi/">czon 视觉规范 v3（已定 C 方案 · 深紫）<span>标志、色彩、字体、背景、版式、图表与图标的使用规则</span></a>
