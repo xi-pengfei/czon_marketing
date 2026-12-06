@@ -1,0 +1,17 @@
+<section id="evidence" data-transition="fade">
+<p class="eyebrow"><i></i>01 · 判断 · 证据</p>
+<h2 class="epi">企业 AI 卡住的，不是模型，是上下文。</h2>
+<p class="lead s">同一个问题，财务和销售该看的资料不一样；“销售额”含不含税、算不算退货，要按公司的口径。这些都不在模型里。</p>
+<div class="spacer" style="flex:0 1 40px;"></div>
+<div class="ev">
+<div class="bignum"><div class="v">5<small>%</small></div><p class="k">企业自建的生成式 AI 工具，<br>真正走到生产的比例。</p><p class="s">报告把原因归到企业怎么用，而不是模型好不好。</p></div>
+<div class="bars"><h4>让模型直接回答企业数据问题，准确率取决于有没有“口径”</h4><p class="u">问企业数据库的问题，回答正确的比例</p>
+<div class="bar-row"><div class="lb">直接对数据库写 SQL<span>GPT-4，没有业务语义</span></div><div class="tr"><b style="width:16%"></b></div><div class="vl">16%</div></div>
+<div class="bar-row"><div class="lb">配上业务本体与映射<span>告诉模型对象和关系</span></div><div class="tr"><b style="width:54%"></b></div><div class="vl">54%</div></div>
+<div class="bar-row hi"><div class="lb">按写好的口径计算<span>语义层覆盖到的问题</span></div><div class="tr"><b style="width:96%"></b></div><div class="vl" style="font-size:24px;">接近全对</div></div>
+<div class="so"><b>SO WHAT</b><span>换更强的模型，多半还是答错。答案在企业自己的数据、口径和权限里。</span></div>
+</div>
+</div>
+<p class="src-note"><b>来源</b>MIT《The GenAI Divide》2025；data.world 2023 年 Text-to-SQL 基准研究；dbt Labs 2026 年语义层对比测试。数据转引自 KnowFlow《我们为什么在 DeepSeek Harness 上做企业级私有化 Harness》。</p>
+<aside>证据页：瓶颈在上下文。5% 是 MIT 报告的数字；16% → 54% → 接近全对，说明口径（语义）决定准确率。</aside>
+</section>
