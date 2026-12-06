@@ -188,15 +188,16 @@ STRIP = '<div style="position:absolute;left:0;right:0;top:0;height:5px;backgroun
 WM_V = '<img src="assets/deco-violet.svg" style="width:48%;right:-10%;bottom:-26%;opacity:.08;">'
 WM_W = '<img src="assets/deco-line.svg" style="width:72%;right:-18%;top:-28%;opacity:.16;">'
 page("base", head("01 · 基本规范 · 背景", "背景：两种，只有两种",
-                  "渐变页给情绪，白页给内容。不用纯色平铺，不用照片做底，不用 3D 效果。") + f"""
+                  "渐变页给情绪，白页给内容；两种页面上的卡片都是毛玻璃。不用纯色平铺，不用照片做底，不用 3D 效果。") + f"""
 <div class="spacer"></div>
 <div class="thumbs" style="grid-template-columns:repeat(2,1fr);gap:40px;">
-{thumb("grad", "渐变页", "封面、开篇、章节页、金句页、结尾页 · 深色底 + 斜向色带光带 + 细颗粒 + 标志线稿水印", WM_W)}
-{thumb("light", "内容页", "其余所有页面 · 珍珠白 + 顶部渐变色带 + 右下角标志水印", STRIP + WM_V)}
+{thumb("grad", "渐变页", "封面、开篇、章节页、金句页、结尾页 · 色带四色满版渐变 + 细颗粒 + 标志线稿水印", WM_W)}
+{thumb("light", "内容页", "其余所有页面 · 珍珠白 + 淡淡的品牌色光 + 顶部渐变色带 + 右下角标志水印", STRIP + WM_V)}
 </div>
-<div class="row" style="margin-top:30px;gap:60px;">
-<div class="col"><div class="rule"><b>渐变页</b>深色底 #22124F → #140A33；一道斜向光带用色带四色（青 #3FA9B8 → 蓝紫 #4F63D6 → 紫 #6A3BDB → 深紫 #3A1D96），从左下斜向右上（约 −11°），柔化 46 px，对应 Data to Done；全页叠一层细颗粒。渐变不铺满整页，避免“AI 霓虹”感。</div></div>
-<div class="col"><div class="rule"><b>内容页</b>底色 #F7F6FB；顶部 10 px 渐变色带（与导航栏一致）；水印用紫色线稿，不透明度 7%。</div></div>
+<div class="row" style="margin-top:30px;gap:48px;">
+<div class="col"><div class="rule"><b>渐变页</b>色带四色满版渐变（28°）：青 #58C1CB → 蓝紫 #5B6BE0 → 紫 #7232DF → 深紫 #3A1D96 → #211058，从左下到右上，对应 Data to Done；叠细颗粒。</div></div>
+<div class="col"><div class="rule"><b>内容页</b>底色 #F7F6FB，铺三团很淡的青、紫、蓝光，让玻璃有颜色可透；顶部 10 px 渐变色带；紫色线稿水印 5%。</div></div>
+<div class="col"><div class="rule"><b>毛玻璃</b>卡片、窗口、封面文字区、尾页底栏：白 42%（渐变页 7%）、背景模糊 28 px、1 px 白色亮边、圆角 26 px。导出 PPT 时退化为半透明白块。</div></div>
 </div>""")
 
 # --- 辅助图形 ---
@@ -330,7 +331,7 @@ page("grad", head("02 · 版式 · 内容页 C", "关键数字，单独占一页
 <p class="note">数字用 Arial Bold，单位用 czon 紫、字号约为数字的 1/3。每个数字必须注明来源和口径。</p>""")
 
 page("grad", head("02 · 版式 · 渐变内容页", "内容很少、需要气势时，用渐变页。",
-                  "结构与白页一致，卡片换成半透明白；强调词用浅金 #F4C46B。一份文稿里不超过三分之一的页面用渐变。") + """
+                  "结构与白页一致，卡片换成更透的毛玻璃（白 7%）；强调词用浅金 #F4C46B。一份文稿里不超过三分之一的页面用渐变。") + """
 <div class="spacer"></div>
 <div class="cards c3">
 <div class="card"><p class="k" style="color:#F4C46B;">WHEN</p><h3>开场与收尾</h3><p class="d">开篇、章节之间、结尾。</p></div>

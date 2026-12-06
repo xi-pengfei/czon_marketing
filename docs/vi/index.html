@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>czon 视觉规范</title>
 
-<style>/* czon 演示 · 视觉规范 v3（C 方案：深紫渐变）
-   渐变页（封面 / 开篇 / 章节 / 金句 / 结尾）：深色底 + 斜向色带光带 + 细颗粒 + 白字 + 标志线稿水印
-   内容页：珍珠白 + 顶部渐变色带 + 右下角标志水印 + 墨色文字，强调色为紫
+<style>/* czon 演示 · 视觉规范 v4（色带满版 + 毛玻璃）
+   渐变页（封面 / 开篇 / 章节 / 金句 / 结尾）：色带四色满版渐变 + 细颗粒 + 白字 + 标志线稿水印；封面文字区、尾页底栏为毛玻璃
+   内容页：珍珠白上铺三团淡淡的品牌色光 + 顶部渐变色带 + 右下角标志水印；卡片、窗口为毛玻璃；墨色文字，强调色为紫
    字体：只用电脑自带字体 —— 中文 微软雅黑（Mac 为苹方），英文数字 Arial，兜底黑体 */
 :root{
   --violet:#5B2BC9; --violet2:#7232DF; --deep:#211058; --teal:#58C1CB; --blue:#4A89D1;
@@ -16,10 +16,11 @@
          radial-gradient(1400px 1000px at 100% 0%,#7B3FE6 0%,transparent 70%),
          linear-gradient(135deg,#4A2BB8 0%,#3A1D96 45%,#211058 100%);
   --strip:linear-gradient(90deg,#58C1CB,#5B53D9 30%,#7232DF 60%,#3A1D96);
-  /* 渐变页背景（甲 1）：深色底 + 一道斜向光带（见 section.grad::before）+ 细颗粒 */
+  /* 渐变页背景：色带四色满版，从左下（青，数据）到右上（深紫，办成），叠细颗粒 */
   --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='.5'/></svg>");
-  --page-dark:var(--grain),linear-gradient(160deg,#22124F,#140A33);
-  --band:linear-gradient(90deg,#3FA9B8,#4F63D6 30%,#6A3BDB 62%,#3A1D96);
+  --page-dark:var(--grain),linear-gradient(28deg,#58C1CB 0%,#5B6BE0 24%,#5B53D9 40%,#7232DF 64%,#3A1D96 86%,#211058 100%);
+  /* 毛玻璃：半透明 + 背景模糊提饱和 + 1 px 亮边 + 顶部高光 */
+  --glass-blur:blur(28px) saturate(170%);
   --zh:"Microsoft YaHei","PingFang SC","Heiti SC",SimHei,sans-serif;
   --en:Arial,"Microsoft YaHei","PingFang SC",sans-serif;
 }
@@ -40,12 +41,10 @@ section.grad, section.sky, section.gold{
   background:var(--page-dark); color:#FFFFFF;
   --white:#FFFFFF; --gray:rgba(255,255,255,.80); --dim:rgba(255,255,255,.6); --line:rgba(255,255,255,.22); --gold:var(--gold-on-dark);
 }
-/* 斜向光带：从左下（青，数据）到右上（紫，办成），对应 Data to Done */
-section.grad::before, section.sky::before, section.gold::before{ content:""; position:absolute; left:-15%; right:auto; width:130%; top:62%; height:42%;
-  transform:rotate(-11deg); background:var(--band); filter:blur(46px); opacity:.85; z-index:0; }
+section.grad::before, section.sky::before, section.gold::before{ display:none; }
 section.grad::after, section.sky::after, section.gold::after{ background-image:url(assets/deco-line.svg); opacity:.14; width:1300px; height:1300px; right:-330px; bottom:auto; top:-300px; }
 section.nowm::after{ display:none; }
-.bgv.base, .bgv.light{ background:var(--paper); } .bgv.grad, .bgv.sky, .bgv.gold{ background:var(--page-dark); }
+.bgv.base, .bgv.light{ background:radial-gradient(60% 60% at 8% 92%,rgba(88,193,203,.30),transparent 70%),radial-gradient(60% 70% at 92% 10%,rgba(114,50,223,.26),transparent 70%),var(--paper); } .bgv.grad, .bgv.sky, .bgv.gold{ background:var(--page-dark); }
 
 .dots{ display:none; }
 .deco{ position:absolute; z-index:0; pointer-events:none; opacity:.14; }
@@ -163,6 +162,43 @@ section:not(.grad):not(.sky):not(.gold) .spacer{ flex:0 1 84px; }
 .step:nth-of-type(2){ animation-delay:.3s; } .step:nth-of-type(3){ animation-delay:.7s; } .step:nth-of-type(4){ animation-delay:1.1s; } .step:nth-of-type(5){ animation-delay:1.5s; }
 .cover-text > *{ animation:rise .8s ease-out both; }
 .cover-text > *:nth-child(2){ animation-delay:.15s; } .cover-text > *:nth-child(3){ animation-delay:.3s; } .cover-text > *:nth-child(4){ animation-delay:.45s; }
+
+/* ---------- 毛玻璃 ----------
+   玻璃后面必须有颜色：渐变页透出满版色带；内容页在珍珠白上铺三团很淡的青、紫、蓝光。
+   注意：毛玻璃依赖浏览器，导出 PPT / 打印时退化为半透明白块。 */
+section:not(.grad):not(.sky):not(.gold){
+  background:
+    radial-gradient(900px 700px at 8% 92%, rgba(88,193,203,.30), transparent 70%),
+    radial-gradient(1000px 800px at 92% 10%, rgba(114,50,223,.26), transparent 70%),
+    radial-gradient(700px 600px at 60% 70%, rgba(74,137,209,.18), transparent 70%),
+    var(--paper);
+}
+section:not(.grad):not(.sky):not(.gold)::after{ opacity:.05; }
+.card, .window, .node, .logo{
+  background:rgba(255,255,255,.42);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  border:1px solid rgba(255,255,255,.75); border-radius:26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(90,60,200,.06), 0 24px 60px rgba(60,40,140,.10);
+}
+.card::before{ opacity:.85; }
+.window .bar{ background:rgba(255,255,255,.35); color:var(--ink); border-bottom:1px solid rgba(255,255,255,.7); }
+.window .bar i{ background:rgba(91,43,201,.35); }
+.window .live{ color:var(--violet); }
+.window .body{ background:transparent; }
+.grad .card, .sky .card, .gold .card{
+  background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 30px 80px rgba(0,0,0,.25);
+}
+#cover .cover-text{
+  align-self:flex-start; padding:56px 72px 60px; border-radius:36px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.20);
+  -webkit-backdrop-filter:blur(36px) saturate(160%); backdrop-filter:blur(36px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 40px 100px rgba(0,0,0,.28);
+}
+.end-row{ border-top:none; padding:26px 40px; border-radius:28px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(30px) saturate(160%); backdrop-filter:blur(30px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3); }
 /* czon 视觉规范手册：在 deck.css 之上补充浅色版与规范页组件 */
 
 /* v3：内容页默认就是浅色（见 deck.css），这里只补规范页组件 */
@@ -447,15 +483,16 @@ body.shownotes #notes{display:block;}
 <div class="spacer"></div>
 <p class="note">中文：微软雅黑（Windows 自带；Mac 装了 Office 也有；网页上 Mac 显示为苹方），兜底黑体。英文与数字：Arial。不需要安装任何字体，发给谁打开都一样。
 标志与带字组合中的 czon agent 已转为图形，不受字体影响。PPT 尺寸 16:9，1 pt ≈ 2 px（按 1920 宽计）。</p></section>
-<section class="base" data-notes="" data-title="背景：两种，只有两种"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">09 / 28</div><p class="eyebrow"><i></i>01 · 基本规范 · 背景</p><h2 class="spec-t">背景：两种，只有两种</h2><p class="spec-l">渐变页给情绪，白页给内容。不用纯色平铺，不用照片做底，不用 3D 效果。</p>
+<section class="base" data-notes="" data-title="背景：两种，只有两种"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">09 / 28</div><p class="eyebrow"><i></i>01 · 基本规范 · 背景</p><h2 class="spec-t">背景：两种，只有两种</h2><p class="spec-l">渐变页给情绪，白页给内容；两种页面上的卡片都是毛玻璃。不用纯色平铺，不用照片做底，不用 3D 效果。</p>
 <div class="spacer"></div>
 <div class="thumbs" style="grid-template-columns:repeat(2,1fr);gap:40px;">
-<div class="thumb bgv grad"><img src="assets/deco-line.svg" style="width:72%;right:-18%;top:-28%;opacity:.16;"><b>渐变页</b><em>封面、开篇、章节页、金句页、结尾页 · 深色底 + 斜向色带光带 + 细颗粒 + 标志线稿水印</em></div>
-<div class="thumb bgv light"><div style="position:absolute;left:0;right:0;top:0;height:5px;background:var(--strip);"></div><img src="assets/deco-violet.svg" style="width:48%;right:-10%;bottom:-26%;opacity:.08;"><b>内容页</b><em>其余所有页面 · 珍珠白 + 顶部渐变色带 + 右下角标志水印</em></div>
+<div class="thumb bgv grad"><img src="assets/deco-line.svg" style="width:72%;right:-18%;top:-28%;opacity:.16;"><b>渐变页</b><em>封面、开篇、章节页、金句页、结尾页 · 色带四色满版渐变 + 细颗粒 + 标志线稿水印</em></div>
+<div class="thumb bgv light"><div style="position:absolute;left:0;right:0;top:0;height:5px;background:var(--strip);"></div><img src="assets/deco-violet.svg" style="width:48%;right:-10%;bottom:-26%;opacity:.08;"><b>内容页</b><em>其余所有页面 · 珍珠白 + 淡淡的品牌色光 + 顶部渐变色带 + 右下角标志水印</em></div>
 </div>
-<div class="row" style="margin-top:30px;gap:60px;">
-<div class="col"><div class="rule"><b>渐变页</b>深色底 #22124F → #140A33；一道斜向光带用色带四色（青 #3FA9B8 → 蓝紫 #4F63D6 → 紫 #6A3BDB → 深紫 #3A1D96），从左下斜向右上（约 −11°），柔化 46 px，对应 Data to Done；全页叠一层细颗粒。渐变不铺满整页，避免“AI 霓虹”感。</div></div>
-<div class="col"><div class="rule"><b>内容页</b>底色 #F7F6FB；顶部 10 px 渐变色带（与导航栏一致）；水印用紫色线稿，不透明度 7%。</div></div>
+<div class="row" style="margin-top:30px;gap:48px;">
+<div class="col"><div class="rule"><b>渐变页</b>色带四色满版渐变（28°）：青 #58C1CB → 蓝紫 #5B6BE0 → 紫 #7232DF → 深紫 #3A1D96 → #211058，从左下到右上，对应 Data to Done；叠细颗粒。</div></div>
+<div class="col"><div class="rule"><b>内容页</b>底色 #F7F6FB，铺三团很淡的青、紫、蓝光，让玻璃有颜色可透；顶部 10 px 渐变色带；紫色线稿水印 5%。</div></div>
+<div class="col"><div class="rule"><b>毛玻璃</b>卡片、窗口、封面文字区、尾页底栏：白 42%（渐变页 7%）、背景模糊 28 px、1 px 白色亮边、圆角 26 px。导出 PPT 时退化为半透明白块。</div></div>
 </div></section>
 <section class="base" data-notes="" data-title="辅助图形：标志线稿水印"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">10 / 28</div><p class="eyebrow"><i></i>01 · 基本规范 · 辅助图形</p><h2 class="spec-t">辅助图形：标志线稿水印</h2><p class="spec-l">从标志拆出的线稿：节点和细线。它是 czon 的“云朵”，每一页都有，但永远不抢内容。</p>
 <div class="spacer"></div>
@@ -548,7 +585,7 @@ body.shownotes #notes{display:block;}
 </div>
 <div class="spacer"></div>
 <p class="note">数字用 Arial Bold，单位用 czon 紫、字号约为数字的 1/3。每个数字必须注明来源和口径。</p></section>
-<section class="grad" data-notes="" data-title="内容很少、需要气势时，用渐变页。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">18 / 28</div><p class="eyebrow"><i></i>02 · 版式 · 渐变内容页</p><h2 class="spec-t">内容很少、需要气势时，用渐变页。</h2><p class="spec-l">结构与白页一致，卡片换成半透明白；强调词用浅金 #F4C46B。一份文稿里不超过三分之一的页面用渐变。</p>
+<section class="grad" data-notes="" data-title="内容很少、需要气势时，用渐变页。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">18 / 28</div><p class="eyebrow"><i></i>02 · 版式 · 渐变内容页</p><h2 class="spec-t">内容很少、需要气势时，用渐变页。</h2><p class="spec-l">结构与白页一致，卡片换成更透的毛玻璃（白 7%）；强调词用浅金 #F4C46B。一份文稿里不超过三分之一的页面用渐变。</p>
 <div class="spacer"></div>
 <div class="cards c3">
 <div class="card"><p class="k" style="color:#F4C46B;">WHEN</p><h3>开场与收尾</h3><p class="d">开篇、章节之间、结尾。</p></div>
