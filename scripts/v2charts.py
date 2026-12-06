@@ -440,3 +440,27 @@ def loop(w=560, h=520):
         s += f'<text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anc}" font-size="18" font-weight="bold" fill="{INK}">{a}</text><text x="{tx:.0f}" y="{ty + 22:.0f}" text-anchor="{anc}" font-size="13" fill="{SUB}">{b}</text>'
     s += f'<text x="{cx}" y="{cy - 6}" text-anchor="middle" font-size="40" font-weight="bold" fill="{V2}">6%</text><text x="{cx}" y="{cy + 20}" text-anchor="middle" font-size="14" fill="{SUB}">人工改写率，上线首月 18%</text>'
     return uniq(s + "</svg>")
+
+
+def radial_bars(items, w=520, h=440):
+    """极坐标环形条（参照 ECharts polar bar）。items: [(标签, 值, 强调)]，由外向内；100% = 270°。"""
+    cx, cy = w / 2 + 60, h / 2 + 10
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    r0, step, sw = 190, 40, 24
+    for i, (lab, v, hot) in enumerate(items):
+        r = r0 - i * step
+        def pt(deg):
+            a = math.radians(deg - 90)
+            return cx + r * math.cos(a), cy + r * math.sin(a)
+        x0, y0 = pt(0)
+        xe, ye = pt(270)
+        s += f'<path d="M{x0:.1f} {y0:.1f} A{r} {r} 0 1 1 {xe:.1f} {ye:.1f}" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="{sw}" stroke-linecap="round"/>'
+        deg = 270 * v / 100
+        x1, y1 = pt(deg)
+        col = GOLD if hot else "#fff"
+        op = 1 if hot else (.62 - i * .12)
+        s += f'<path d="M{x0:.1f} {y0:.1f} A{r} {r} 0 {1 if deg > 180 else 0} 1 {x1:.1f} {y1:.1f}" fill="none" stroke="{col}" stroke-opacity="{op:.2f}" stroke-width="{sw}" stroke-linecap="round"/>'
+        s += f'<text x="{x0 - 18:.1f}" y="{y0 + 6:.1f}" text-anchor="end" font-size="15" fill="#fff" fill-opacity="{.95 if hot else .7}">{lab}<tspan dx="10" font-size="{19 if hot else 16}" font-weight="bold" fill="{col}">{v}%</tspan></text>'
+    s += f'<text x="{cx}" y="{cy + 14}" text-anchor="middle" font-size="54" font-weight="bold" fill="{GOLD}">+13</text>'
+    s += f'<text x="{cx}" y="{cy + 42}" text-anchor="middle" font-size="15" fill="#fff" fill-opacity=".75">个百分点 · 一年</text>'
+    return s + "</svg>"

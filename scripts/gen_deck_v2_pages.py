@@ -56,11 +56,12 @@ page("value", head("个人效率普遍提升，利润里的回报仍属少数",
 <div class="fig"><h4>每 100 家受访企业中</h4><p class="u">每个方阵代表 100 家企业，着色部分为符合条件的企业数</p>{dots}
 <p class="src"><b>来源</b>McKinsey《The state of AI in 2026: On the road to ROI》，全球 1,719 位受访者。</p></div>
 <div class="fig dark"><h4>大企业的智能体，正在走出试点</h4><p class="u">规模化部署智能体的企业占比</p>
-{slope([("营收 10 亿美元以上", 27, 40, True), ("其他企业", 22, 22, False)])}
+{radial_bars([("2026 · 大型企业", 40, True), ("2025 · 大型企业", 27, False), ("2026 · 其他企业", 22, False), ("2025 · 其他企业", 22, False)])}
+<p class="u" style="margin:4px 0 0;">大型企业指年营收 10 亿美元以上</p>
 <p class="note-dk">规模化的门槛在流程、数据与治理。知远驭盛的驻场工程师从一条业务流程做起，把智能体嵌进去，再向相邻岗位延伸。</p>
 <p class="src"><b>来源</b>同左。</p></div>
 </div></div>
-<aside>五个方阵从左到右读：个人体感到利润贡献，逐级收窄。右侧斜率图：大企业智能体规模化一年内从 27% 到 40%。</aside>''')
+<aside>五个方阵从左到右读：个人体感到利润贡献，逐级收窄。右侧环形条：大型企业规模化部署智能体一年内从 27% 到 40%，其他企业持平。</aside>''')
 
 page("trend", head("智能体正在改写企业软件，也会淘汰一批仓促上马的项目",
                    "Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体冲击；同时，四成以上的智能体项目将在 2027 年底前被取消。能留下来的，往往在成本、价值和风险上想在了前面。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
@@ -335,7 +336,7 @@ for r, a, b, c in CMP:
     cmp += f'<div class="cr">{r}</div><div class="cc">{harvey(a, 28)}</div><div class="cc">{harvey(b, 28)}</div><div class="cc hl">{harvey(c, 28)}</div>'
 cmp += '</div>'
 page("economics", head("智能体时代，企业为软件付费的方式在变",
-                       "Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到“智能体套利”冲击：智能体跨系统把事办完，人不必逐个打开软件界面。价值随之转向结果、知识和责任。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.15fr;">
+                       "Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体套利（agentic arbitrage）的冲击：智能体跨系统把事办完，人不必逐个打开软件界面。价值随之转向结果、知识和责任。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.15fr;">
 <div class="fig"><h4>当操作者变成智能体，账号的算术就变了</h4><p class="u">示意：一个客服团队部署智能体前后需要的系统账号</p>{seats}
 <div class="kp lt"><b>2,340<small>亿美元</small></b><span>到 2030 年受智能体冲击的企业应用软件支出，约占企业应用 SaaS 支出的 20%</span></div>
 <p class="src"><b>来源</b>Gartner 新闻稿《Gartner Says $234 Billion in Enterprise Application Software Spend Is at Risk from Agentic AI》。</p></div>

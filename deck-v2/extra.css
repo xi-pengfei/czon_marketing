@@ -558,3 +558,17 @@ section:not(.grad) .brand{ top:40px !important; }
 #opening .open-art{ position:absolute !important; }
 .fig svg.hv{ display:inline-block; }
 .chap{ justify-content:center !important; }
+/* 开源页：屋顶 · 支柱 · 地基 */
+#open .house{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; gap:14px; margin-top:36px; }
+#open .roof{ height:150px; clip-path:polygon(8% 100%,50% 0,92% 100%); background:rgba(255,255,255,.16); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:18px; }
+#open .roof b{ font-size:32px; } #open .roof span{ font-size:18px; color:rgba(255,255,255,.75); margin-top:4px; }
+#open .pillars{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; padding:0 8%; }
+#open .pillars div{ padding:28px 30px; border-radius:18px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); }
+#open .pillars i{ font-style:normal; font-family:var(--en); font-size:40px; font-weight:700; color:var(--gold-on-dark); }
+#open .pillars h3{ margin:8px 0 8px; font-size:30px; } #open .pillars p{ margin:0; font-size:18.5px; line-height:1.7; color:rgba(255,255,255,.8); }
+#open .base{ margin:0 4%; display:flex; align-items:center; gap:26px; padding:22px 34px; border-radius:16px; background:#fff; color:#211058; }
+#open .base b{ font-size:28px; } #open .base span{ font-size:18px; color:#5D5873; } #open .base em{ margin-left:auto; font-style:normal; font-family:var(--en); font-size:19px; color:#5B2BC9; font-weight:700; }
+/* 右上角横版标志 */
+.brand img{ height:58px !important; }
+section:not(.grad) .brand{ top:44px !important; }
+#value .fig:first-child > svg{ margin:auto 0; }
