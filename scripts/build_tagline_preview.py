@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""效果页：右上角“AI Native / Data to Done”两行组合 + 封面顶部小字 AI NATIVE · DATA TO DONE。
+"""效果页：右上角“标志 + 一行 AI Native  Data to Done”，封面顶部小字 AI Native · Data to Done。
 
     FONT_DIR=/path/to/fonts python3 scripts/build_tagline_preview.py
 输出：docs/logo/tagline/（两套可翻页的试样演示 a/ b/ c/，以及对比页 index.html）
@@ -52,7 +52,7 @@ MARK_PX = 70   # 标志在页面右上角的显示大小（px，1920 宽页面�
 
 
 def lockup(dark, mode):
-    """标志在上居中，下方一行 AI Native · Data to Done，居中。mode = (字重, 字号)。"""
+    """标志在上居中，下方一行 AI Native  Data to Done（中间留空，不加圆点），居中。mode = (字重, 字号)。"""
     global EN
     weight, s1 = mode
     EN = FONTS[weight]
@@ -60,8 +60,7 @@ def lockup(dark, mode):
     M, pad, top, gap = 270, 30, 20, 28
     e1, e2 = ink(L1, s1, 0), ink(L2, s1, 0)
     w1, w2 = e1[2] - e1[0], e2[2] - e2[0]
-    sp = s1 * 0.42                                      # 金色圆点两侧的间距
-    r = s1 * 0.07
+    sp = s1 * 0.32                                      # 两段之间的空隙（sp × 2）
     tw = w1 + sp * 2 + w2
     th = max(e1[3], e2[3]) - min(e1[1], e2[1])
     k = M * 1.16 / 1000
@@ -71,18 +70,16 @@ def lockup(dark, mode):
     mx = W / 2 - (ink_l + ink_r) / 2
     base = top + M + gap - min(e1[1], e2[1])
     x = (W - tw) / 2
-    xh = EN.xh * s1 / EN.upm
     m = f'<g transform="translate({f(mx)} {f(top - M * 0.08)}) scale({k:.4f})">{L.mark(c, GOLD, 3)}</g>'
     t1 = text(L1, s1, x, base, 0, c)
-    dot = f'<circle cx="{f(x + w1 + sp)}" cy="{f(base - xh / 2)}" r="{f(r)}" fill="{GOLD}"/>'
     t2 = text(L2, s1, x + w1 + sp * 2, base, 0, c)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(W)} {f(H)}" width="{f(W)}" height="{f(H)}">'
-            f"{m}{t1}{dot}{t2}</svg>")
+            f"{m}{t1}{t2}</svg>")
 
 
 def css_for(mode):
     h = float(lockup(False, mode).split('viewBox="')[1].split('"')[0].split()[3])
-    return css + f"\n/* 试样：右上角改为上下结构 */\n.brand{{ top:28px; right:120px; }} .brand img{{ height:{h * MARK_PX / 270:.1f}px; }}\n"
+    return css + f"\n/* 试样：右上角改为上下结构 */\n.brand{{ top:28px; right:120px; }} .cover-kicker{{ letter-spacing:.04em; font-size:30px; }} .brand img{{ height:{h * MARK_PX / 270:.1f}px; }}\n"
 
 
 SRC = ROOT / "deck"
@@ -90,8 +87,8 @@ deck = json.loads((SRC / "deck.json").read_text(encoding="utf-8"))
 css = (SRC / "deck.css").read_text(encoding="utf-8")
 slide = {sid: (SRC / "slides" / f"{sid}.html").read_text(encoding="utf-8") for sid in deck["order"]}
 
-cover = slide["cover"].replace("AI NATIVE · 先人一步", "AI NATIVE · DATA TO DONE")
-pages = [("封面：副标题保留原文，顶部小字改为 AI NATIVE · DATA TO DONE", cover),
+cover = slide["cover"].replace("AI NATIVE · 先人一步", "AI Native · Data to Done")
+pages = [("封面：副标题保留原文，顶部小字改为 AI Native · Data to Done", cover),
          ("白色内容页 · 右上角", slide["gap"]),
          ("白色内容页 · 右上角", slide["product"]),
          ("紫色渐变页 · 右上角", slide["opening"])]
@@ -130,7 +127,7 @@ for key, title, mode in VARIANTS:
     secs.append(f"""<section><h2>右上角 · {title}</h2>
 <div class="tiles"><div class="tile">{lockup(False, mode)}</div><div class="tile" style="background:{DARKBG}">{lockup(True, mode)}</div></div>
 <div class="shots">{shots}</div><p class="note"><a href="{key}/">打开可翻页的试样 →</a>（← → 翻页，F 全屏）</p></section>""")
-secs.insert(0, f"""<section><h2>封面</h2><p class="note">副标题保留“企业智能体 / 让数据开口，也让它去做事。”，只把顶部小字改为 AI NATIVE · DATA TO DONE。</p><div class="shots two"><figure><a href="a/#1"><img src="a-1.jpg" alt=""></a></figure></div></section>""")
+secs.insert(0, f"""<section><h2>封面</h2><p class="note">副标题保留“企业智能体 / 让数据开口，也让它去做事。”，只把顶部小字改为 AI Native · Data to Done。</p><div class="shots two"><figure><a href="a/#1"><img src="a-1.jpg" alt=""></a></figure></div></section>""")
 (OUT / "index.html").write_text(f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>czon · AI Native / Data to Done 效果</title><style>
 body{{margin:0;background:#F7F6FB;color:#1B1630;font-family:"Microsoft YaHei","PingFang SC",SimHei,sans-serif;}}

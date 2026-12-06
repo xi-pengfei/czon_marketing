@@ -40,7 +40,7 @@ for n in ("墨紫", "深紫渐变"):
         shutil.copyfile(ANIM / f"动效-{n}-循环.{ext}", LOGO_OUT / f"anim-{n}.{ext}")
 anim_cells = "".join(f'<figure><img src="anim-{n}.svg" alt="{n}"><figcaption>{n}</figcaption></figure>'
                      for n in ("墨紫", "深紫渐变", "白底"))
-items = ["""<section><h2>待定 · AI Native / Data to Done 效果</h2><p>右上角“标志在上，下方一行 AI Native · Data to Done 居中”，两种字号、两种字重；封面副标题保留原文，顶部小字改为 AI NATIVE · DATA TO DONE。<a href="tagline/">打开效果页 →</a></p></section>""",
+items = ["""<section><h2>待定 · AI Native / Data to Done 效果</h2><p>右上角“标志在上，下方一行 AI Native  Data to Done 居中”，两种字号、两种字重；封面副标题保留原文，顶部小字改为 AI Native · Data to Done。<a href="tagline/">打开效果页 →</a></p></section>""",
          """<section><h2>右上角标语组合的排法（过程稿）</h2><p>“AI Native / 先人一步”两行版看着上下不协调，这里对比了现状和四种经典排法，每种都放进白页和紫页看实际效果。<a href="slogan/">打开对比页 →</a></p></section>""",
          f"""<section><h2>定稿 · 标志动效</h2><p>画面从空白开始，不预设任何线和节点。数据信号从最下面的节点出发，一点一点把图标画出来；内部细线从先亮的节点渐亮到后亮的节点；最后金色节点亮起，光晕绽放并轻轻呼吸，然后淡出回到空白，循环播放。
 下载：<a href="anim-深紫渐变.mp4">深紫 MP4</a> · <a href="anim-深紫渐变.gif">深紫 GIF</a> · <a href="anim-墨紫.mp4">墨紫 MP4</a> · <a href="anim-墨紫.gif">墨紫 GIF</a>（动画 SVG 与“播放一次”版本在仓库 素材/logo/定稿/动效/）</p>
