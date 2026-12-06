@@ -1,21 +1,9 @@
 <section id="fails" data-transition="fade">
-<p class="eyebrow"><i></i>02 · 症结 · 上下文</p>
-<h2 class="epi q">智能体在企业里答错，通常错在哪里？</h2>
-<p class="ans">多数错误出在<b>上下文</b>：资料没取全、叫法对不上、版本用错、口径没定。这四种情况，换更强的模型多半一样会错。</p>
-<div class="fail4">
-<div class="fig"><h3>条款被切碎</h3>
-<div class="ill"><span style="font-size:14px;">《宿舍管理细则》第 2.2 条 · 押金</span><div class="chunk hit" style="width:80%"></div><div class="chunk miss" style="width:92%"></div><div class="chunk miss" style="width:64%"></div><span style="font-size:13px;color:#C2410C;">只取回 1 / 3 段</span></div>
-<p>文档切块入库，检索只取回一块，回答缺了一半条件。</p></div>
-<div class="fig"><h3>叫法对不上</h3>
-<div class="ill"><span>员工问：<b style="color:var(--ink);">“报销要交哪些单据？”</b></span><span>制度里写：<b style="color:var(--ink);">“费用核销”</b></span><span style="font-size:13px;color:#C2410C;">检索未命中 → 回答“没有相关规定”</span></div>
-<p>员工的说法和文档的写法不一致，该找到的资料找不到。</p></div>
-<div class="fig"><h3>引了旧版本</h3>
-<div class="ill"><span><span class="vtag old">v2 · 已废止</span>　出差住宿 400 元 / 晚</span><span><span class="vtag new">v3 · 现行</span>　出差住宿 450 元 / 晚</span><span style="font-size:13px;color:#C2410C;">智能体引用了 v2</span></div>
-<p>制度改了三版，智能体还在引旧版，而且说得很肯定。</p></div>
-<div class="fig"><h3>口径没有定</h3>
-<div class="ill"><span>“上月毛利率多少？”</span><span><b style="color:#C2410C;font-size:22px;font-family:var(--en);">21.6%</b>　按下单日 · 含税</span><span><b style="color:#C2410C;font-size:22px;font-family:var(--en);">18.2%</b>　按开票日 · 未扣退货</span></div>
-<p>同一个问题问两遍，算出两个数，都像是对的。</p></div>
-</div>
-<p class="src-note"><b>来源</b>KnowFlow《我们为什么在 DeepSeek Harness 上做企业级私有化 Harness》，2026-11；示例为示意。</p>
-<aside>四种典型错误，全部是上下文问题。czon 的对应：整节读取与引用、同义词、版本管理、口径写进技能。</aside>
+<h2 class="epi">智能体在企业里答错，多半错在上下文</h2>
+<p class="ans">资料没取全、叫法对不上、版本用错、口径没定，这四种错误换更强的模型多半照样会犯。czon 在每一处都设了一道防线。</p>
+<div class="stage"><div class="fig" style="padding:22px 40px;">
+<div class="pairs"><div class="pr" style="padding:0 0 8px;"><div class="hd">常见错误</div><div></div><div class="hd">czon 的防线</div></div><div class="pr"><div class="p"><b>条款被切碎</b>文档切块入库，只取回一段，回答缺了一半条件</div><div class="ar">→</div><div class="s"><b>整节读取，引用原文</b>先看目录、按章节读全文；回答里的引用只能指向实际取回的原文</div></div><div class="pr"><div class="p"><b>叫法对不上</b>员工说“报销”，制度里写“费用核销”，资料找不到</div><div class="ar">→</div><div class="s"><b>同义词与术语表</b>现场叫法、俗称、编码写进知识卡，检索时自动对照</div></div><div class="pr"><div class="p"><b>引了旧版本</b>制度改了三版，智能体还在引用已废止的版本</div><div class="ar">→</div><div class="s"><b>版本与生效管理</b>每条知识标明版本、生效日期和负责人，过期自动下架</div></div><div class="pr"><div class="p"><b>口径没有定</b>同一个问题问两遍，算出两个数，都像是对的</div><div class="ar">→</div><div class="s"><b>口径写进技能</b>指标由业务部门确认后发布，按口径计算，结果可追溯</div></div></div>
+</div></div>
+<p class="src-note"><b>参考</b>错误类型归纳参考 KnowFlow《我们为什么在 DeepSeek Harness 上做企业级私有化 Harness》，2026-11。</p>
+<aside>左边是错误，右边是 czon 的机制。</aside>
 </section>

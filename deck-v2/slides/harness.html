@@ -1,19 +1,24 @@
 <section id="harness" data-transition="fade">
-<p class="eyebrow"><i></i>03 · 回答 · 证据</p>
-<h2 class="epi q">智能体的效果，来自模型本身，还是模型外面那一层？</h2>
-<p class="ans">不动模型，只改外面那层“壳”，专业任务得分就有两位数的提升。czon 的技能、口径、记忆和工具策略，正是这一层。</p>
-<div class="figs c2">
-<div class="fig"><h4>只优化外壳一步，同一模型的任务表现</h4><p class="u">相对基础版本的提升；模型：GLM-5、Gemini 3.5 Flash</p><svg viewBox="0 0 860 330" font-family="Arial,PingFang SC,Microsoft YaHei"><text x="0" y="64" font-size="21" fill="#1B1630">办公任务基准</text><rect x="230" y="36" width="460" height="46" rx="8" fill="url(#hg)"/><text x="706" y="70" font-size="34" font-weight="bold" fill="#5B2BC9">+11.5<tspan font-size="17" font-weight="normal" fill="#5D5873"> 分</tspan></text><text x="0" y="164" font-size="21" fill="#1B1630">法律任务通过率</text><rect x="230" y="136" width="472" height="46" rx="8" fill="url(#hg)"/><text x="718" y="170" font-size="34" font-weight="bold" fill="#5B2BC9">+11.8<tspan font-size="17" font-weight="normal" fill="#5D5873"> 个百分点</tspan></text><text x="0" y="264" font-size="21" fill="#1B1630">专业任务基准</text><rect x="230" y="236" width="180" height="46" rx="8" fill="url(#hg)"/><text x="426" y="270" font-size="34" font-weight="bold" fill="#5B2BC9">+4.5<tspan font-size="17" font-weight="normal" fill="#5D5873"> 分</tspan></text><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs></svg>
-<p class="src"><b>来源</b>Google Research 开源项目 Harness2（Apache 2.0），单步优化实测；公众号文章《谷歌开源 Harness2：不训模型，自动进化智能体外壳》，2026-11-24。</p></div>
-<div class="fig"><h4>“外壳”管什么，czon 对应什么</h4><p class="u">Harness：模型之外的运行层</p>
-<div style="display:grid;grid-template-columns:150px 1fr;row-gap:0;font-size:19px;line-height:1.5;">
-<div style="padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute);">提示与规则</div><div style="padding:14px 0;border-bottom:1px solid var(--line);"><b>技能卡</b>：触发条件、规则、边界</div>
-<div style="padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute);">上下文</div><div style="padding:14px 0;border-bottom:1px solid var(--line);"><b>口径与知识</b>：指标定义、有效版本</div>
-<div style="padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute);">工具</div><div style="padding:14px 0;border-bottom:1px solid var(--line);"><b>工具策略</b>：能调什么、何时需确认</div>
-<div style="padding:14px 0;border-bottom:1px solid var(--line);color:var(--mute);">记忆与经验</div><div style="padding:14px 0;border-bottom:1px solid var(--line);"><b>技能迭代</b>：调用记录与人工改写率</div>
-<div style="padding:14px 0;color:var(--mute);">任务分配</div><div style="padding:14px 0;"><b>内核调度</b>：多会话并行、可中断</div>
-</div>
-<p class="qt" style="margin-top:14px;font-size:19px;">模型决定能力的上限，外壳决定企业里能用到几分。</p></div>
-</div>
-<aside>证据页：Harness2 的实测说明“外壳”对效果的影响。注意单位：两项是“分”，法律一项是“百分点”。</aside>
+<h2 class="epi">同一个模型，换一层“外壳”，效果就不一样</h2>
+<p class="ans">Google 开源的 Harness2 不改模型，只优化模型外面的提示、记忆、工具和任务分配，专业任务就有两位数的提升。czon 的技能、口径和工具策略，正属于这一层。</p>
+<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
+<div class="fig"><h4>只优化外壳一步，相对基础版本的提升</h4><p class="u">模型：GLM-5、Gemini 3.5 Flash；注意单位不同</p>
+<div class="dls"><div class="dl"><div class="dv">+11.5<small>分</small></div><div class="dk">办公任务基准</div><div class="dn">得分提升</div>
+<svg viewBox="0 0 220 60"><path d="M0 52 C 60 50, 110 40, 150 24 S 200 6, 220 4" fill="none" stroke="url(#g-teal-8)" stroke-width="4" stroke-linecap="round"/>
+<defs><linearGradient id="g-teal-8" x1="0" x2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs></svg></div><div class="dl"><div class="dv">+11.8<small>个百分点</small></div><div class="dk">法律任务</div><div class="dn">通过率提升</div>
+<svg viewBox="0 0 220 60"><path d="M0 52 C 60 50, 110 40, 150 24 S 200 6, 220 4" fill="none" stroke="url(#g-teal-9)" stroke-width="4" stroke-linecap="round"/>
+<defs><linearGradient id="g-teal-9" x1="0" x2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs></svg></div><div class="dl"><div class="dv">+4.5<small>分</small></div><div class="dk">专业任务基准</div><div class="dn">得分提升</div>
+<svg viewBox="0 0 220 60"><path d="M0 52 C 60 50, 110 40, 150 24 S 200 6, 220 4" fill="none" stroke="url(#g-teal-10)" stroke-width="4" stroke-linecap="round"/>
+<defs><linearGradient id="g-teal-10" x1="0" x2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs></svg></div></div>
+<p class="src"><b>来源</b>Google Research 开源项目 Harness2（Apache 2.0）单步优化实测，据公众号文章《谷歌开源 Harness2：不训模型，自动进化智能体外壳》，2026-11-24。</p></div>
+<div class="fig"><h4>“外壳”的五个部分，在 czon 里是什么</h4><p class="u">模型之外的运行层</p>
+<div class="pairs">
+<div class="pr" style="padding:12px 0;"><div class="p"><b>提示与规则</b></div><div class="ar">→</div><div class="s"><b>技能卡</b>触发条件、规则、边界</div></div>
+<div class="pr" style="padding:12px 0;"><div class="p"><b>上下文</b></div><div class="ar">→</div><div class="s"><b>知识卡 · 指标卡</b>有效版本、计算口径</div></div>
+<div class="pr" style="padding:12px 0;"><div class="p"><b>工具</b></div><div class="ar">→</div><div class="s"><b>工具策略</b>能调什么、何时等人确认</div></div>
+<div class="pr" style="padding:12px 0;"><div class="p"><b>记忆与经验</b></div><div class="ar">→</div><div class="s"><b>技能迭代</b>调用记录、人工改写率</div></div>
+<div class="pr" style="padding:12px 0;"><div class="p"><b>任务分配</b></div><div class="ar">→</div><div class="s"><b>内核调度</b>多会话并行、可中断</div></div>
+</div></div>
+</div></div>
+<aside>证据：外壳对效果的影响。czon 的价值正在这一层：模型可以换，外壳是企业自己的资产。</aside>
 </section>

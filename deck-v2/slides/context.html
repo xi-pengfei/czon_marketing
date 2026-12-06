@@ -1,22 +1,16 @@
 <section id="context" data-transition="fade">
-<p class="eyebrow"><i></i>02 · 症结 · 口径</p>
-<h2 class="epi q">让 AI 直接回答企业数据问题，换个更强的模型，准确率能上去吗？</h2>
-<p class="ans">准确率的跃升来自<b>业务语义和指标口径</b>。同一组问题，补上语义从 16% 升到 54%，按定义好的口径计算接近全对。</p>
-<div class="figs c2">
-<div class="fig"><h4>同一组企业数据问题，三种回答方式的正确率</h4><p class="u">%，问题来自真实企业数据库</p>
-<div style="margin-top:8px;">
-<div class="bar-row"><div class="lb">模型直接编写 SQL<span>GPT-4，无业务语义</span></div><div class="tr"><b style="width:16%"></b></div><div class="vl">16%</div></div>
-<div class="bar-row"><div class="lb">补充业务对象与映射<span>本体 + 映射关系</span></div><div class="tr"><b style="width:54%"></b></div><div class="vl">54%</div></div>
-<div class="bar-row hi"><div class="lb">按语义层的指标口径计算<span>语义层已覆盖的问题</span></div><div class="tr"><b style="width:96%"></b></div><div class="vl">≈100%</div></div>
-<div style="display:flex;gap:14px;margin:4px 0 0 318px;font-size:16px;color:var(--violet);font-weight:700;"><span>+38 个百分点</span><span style="color:var(--mute);font-weight:400;">→</span><span>再 +40 余个百分点</span></div>
-</div>
-<p class="src"><b>来源</b>data.world，2023 年 Text-to-SQL 基准研究；dbt Labs，2026 年语义层对比测试。转引自 KnowFlow《我们为什么在 DeepSeek Harness 上做企业级私有化 Harness》，2026-11。</p></div>
-<div class="fig"><h4>比答错更危险的，是“看着像对的数”</h4><p class="u">两种失败方式的区别</p>
-<p class="qt">语义层算不出来，会直接报错；直接写 SQL 出错时，给出的是一个看着像对的数。对决策者来说，后一种才最危险。<cite>dbt Labs 测试结论，KnowFlow 转述</cite></p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;">
-<div style="padding:16px 18px;border-radius:14px;background:rgba(194,65,12,.07);"><b style="color:#C2410C;font-size:18px;">即兴写 SQL</b><p style="margin:6px 0 0;font-size:16px;line-height:1.6;color:var(--sub);">两次提问，两个数字<br>错了也查不出错在哪</p></div>
-<div style="padding:16px 18px;border-radius:14px;background:rgba(91,43,201,.07);"><b style="color:var(--violet);font-size:18px;">按口径计算</b><p style="margin:6px 0 0;font-size:16px;line-height:1.6;color:var(--sub);">问多少遍都是同一个数<br>错了能定位到哪条规则</p></div>
+<h2 class="epi">回答准不准，取决于口径和语义，换模型的作用有限</h2>
+<p class="ans">同一组企业数据问题，补上业务语义，正确率从 16% 升到 54%；按定义好的口径计算，接近全对。czon 把口径写进技能，走的正是这条路。</p>
+<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
+<div class="fig"><h4>让 AI 回答企业数据库里的问题，正确率如何一步步提升</h4><p class="u">%，同一组业务问题</p><svg viewBox="0 0 860 400" font-family="Arial,PingFang SC,Microsoft YaHei"><defs><linearGradient id="g-main-7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B53D9"/><stop offset="1" stop-color="#7232DF"/></linearGradient><linearGradient id="g-teal-7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#5B53D9"/></linearGradient></defs><line x1="70" y1="330.0" x2="840" y2="330.0" stroke="rgba(60,40,140,0.22)"/><text x="58" y="335.0" text-anchor="end" font-size="14" fill="#9C97AE">0</text><line x1="70" y1="255.0" x2="840" y2="255.0" stroke="rgba(60,40,140,0.08)"/><text x="58" y="260.0" text-anchor="end" font-size="14" fill="#9C97AE">25</text><line x1="70" y1="180.0" x2="840" y2="180.0" stroke="rgba(60,40,140,0.08)"/><text x="58" y="185.0" text-anchor="end" font-size="14" fill="#9C97AE">50</text><line x1="70" y1="105.0" x2="840" y2="105.0" stroke="rgba(60,40,140,0.08)"/><text x="58" y="110.0" text-anchor="end" font-size="14" fill="#9C97AE">75</text><line x1="70" y1="30.0" x2="840" y2="30.0" stroke="rgba(60,40,140,0.08)"/><text x="58" y="35.0" text-anchor="end" font-size="14" fill="#9C97AE">100</text><rect x="110" y="282.0" width="120" height="48.0" rx="6" fill="rgba(91,83,217,.30)"/><line x1="230" y1="282.0" x2="300" y2="282.0" stroke="#5D5873" stroke-dasharray="4 4"/><text x="170.0" y="270.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#1B1630">16%</text><text x="170.0" y="360" text-anchor="middle" font-size="17" fill="#1B1630">直接写 SQL</text><rect x="300" y="168.0" width="120" height="114.0" rx="6" fill="url(#g-teal-7)"/><line x1="420" y1="168.0" x2="490" y2="168.0" stroke="#5D5873" stroke-dasharray="4 4"/><text x="360.0" y="156.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#2E8C97">+38</text><text x="360.0" y="360" text-anchor="middle" font-size="17" fill="#1B1630">补业务语义</text><rect x="490" y="30.0" width="120" height="138.0" rx="6" fill="url(#g-teal-7)"/><line x1="610" y1="30.0" x2="680" y2="30.0" stroke="#5D5873" stroke-dasharray="4 4"/><text x="550.0" y="18.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#2E8C97">+46</text><text x="550.0" y="360" text-anchor="middle" font-size="17" fill="#1B1630">按口径计算</text><rect x="680" y="30.0" width="120" height="300.0" rx="6" fill="url(#g-main-7)"/><text x="740.0" y="18.0" text-anchor="middle" font-size="26" font-weight="bold" fill="#7232DF">≈100%</text><text x="740.0" y="360" text-anchor="middle" font-size="17" fill="#1B1630">结果</text><text x="360.0" y="382" text-anchor="middle" font-size="13" fill="#9C97AE">个百分点</text><text x="550.0" y="382" text-anchor="middle" font-size="13" fill="#9C97AE">个百分点</text></svg>
+<p class="src"><b>来源</b>data.world 2023 年 Text-to-SQL 基准研究（16%、54%）；dbt Labs 2026 年语义层测试（语义层覆盖的问题接近全对）。转引自 KnowFlow，2026-11。</p></div>
+<div class="fig"><h4>czon 的做法：先定口径，再去查数</h4><p class="u">指标卡由业务部门确认后发布</p>
+<div class="mock" style="flex:none;margin-top:4px;">
+<div class="top"><span class="ttl" style="margin:0;">指标 · 毛利率</span><span class="sp"></span><span class="pill">第 3 版</span><span class="st done">财务部已确认</span></div>
+<div style="padding:14px 20px 16px;"><table class="tbl" style="font-size:16px;">
+<tr><th style="width:90px;">公式</th><td>（收入 − 成本）÷ 收入</td></tr><tr><th>收入</th><td>不含税，扣除退货与折让</td></tr>
+<tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr><tr><th>期间</th><td>按开票日期；未结账月份标“预估”</td></tr></table></div></div>
+<p class="qt" style="margin-top:16px;font-size:18px;">直接写 SQL 出错时，给出的是一个看着像对的数；按口径计算，算不出就会直接报错。<cite>dbt Labs 测试结论</cite></p></div>
 </div></div>
-</div>
-<aside>证据：16% → 54% → 接近全对。注意单位是百分点。右侧讲“看着像对的数”的风险，引出 czon 的口径技能。</aside>
+<aside>瀑布图：16% → +38 个百分点 → +46 个百分点 → 接近全对。右侧是 czon 的指标卡。</aside>
 </section>
