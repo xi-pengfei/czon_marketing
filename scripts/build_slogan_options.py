@@ -158,10 +158,11 @@ def opt_v(dark, align):
     return svg(mark(dark, mx, top, M) + e + z, W, Ht)
 
 
-def opt_f(dark, equal):
+def opt_f(dark, equal, es=90, gap=34, lg=26):
     """居中上下结构，文字分两行：AI Native / 先人一步。equal=True 时“先人一步”用字距撑到与英文等宽（字号不变）。"""
     main, _ = col(dark)
-    M, es, zs = 270, 90, 82
+    M = 270
+    zs = es * 82 / 90
     eb = ink(EN[600], "AI Native", es, -0.01)
     ew = eb[2] - eb[0]
     ztr = fit_tracking(ZH[500], "先人一步", zs, ew) if equal else 0.06
@@ -169,7 +170,7 @@ def opt_f(dark, equal):
     zw = zb[2] - zb[0]
     eh, zh = eb[3] - eb[1], zb[3] - zb[1]
     W = max(ew, zw, M) + PAD * 2
-    top, gap, lg = 20, 34, 26
+    top = 20
     Ht = top + M + gap + eh + lg + zh + top
     y1 = top + M + gap
     e = text(EN[600], "AI Native", es, (W - ew) / 2, y1 - eb[1], -0.01, main)
@@ -185,6 +186,14 @@ def opt_f2(dark):
     return opt_f(dark, True)
 
 
+def opt_g1(dark):
+    return opt_f(dark, True, 64, 30, 20)
+
+
+def opt_g2(dark):
+    return opt_f(dark, True, 54, 28, 17)
+
+
 def opt_e1(dark):
     return opt_v(dark, "center")
 
@@ -194,6 +203,10 @@ def opt_e2(dark):
 
 
 NEW = [
+    ("g1", "G1 · 居中，两行等宽，字号缩小", opt_g1,
+     "在 F2 的基础上把字缩小约三成，两行仍然等宽（“先人一步”靠字距撑宽）。文字宽度比图标略宽一点。图标在角上的大小和 F 版相同，只有字变小。"),
+    ("g2", "G2 · 居中，两行等宽，字号再小", opt_g2,
+     "再小一档，文字宽度和图标差不多，整块更像一个竖版印章。"),
     ("f1", "F1 · 居中，文字两行，同样大小", opt_f1,
      "图标在上，下面分两行“AI Native / 先人一步”，都居中。两行字号按视觉大小一致（中文略小一号），各自自然宽度，不硬拉等宽。"),
     ("f2", "F2 · 居中，文字两行，等宽", opt_f2,
@@ -244,11 +257,12 @@ def hero(s, dark):
 secs = []
 for key, title, fn, desc in NEW:
     lt, dk = fn(False), fn(True)
-    bh = 66 if key.startswith("f") else 56
+    vh = lambda v: float(v.split('viewBox="')[1].split('"')[0].split()[3])
+    bh = round(66 * vh(lt) / vh(opt_f1(False)), 1) if key[0] in "fg" else 56
     (OUT / f"{key}-浅底.svg").write_text(lt, encoding="utf-8")
     (OUT / f"{key}-深底.svg").write_text(dk, encoding="utf-8")
-    secs.append(f"""<section id="{key}"><h2>{title} <span class="rec">{'新' if key.startswith('f') else '上一轮'}</span></h2><p>{desc}</p>
-<div class="big{' tall' if key.startswith('f') else ''}"><div class="tile">{lt}</div><div class="tile dk" style="background:{DARKBG}">{dk}</div></div>
+    secs.append(f"""<section id="{key}"><h2>{title} <span class="rec">{'新' if key[0] == 'g' else '上一轮'}</span></h2><p>{desc}</p>
+<div class="big{' tall' if key[0] in 'fg' else ''}"><div class="tile">{lt}</div><div class="tile dk" style="background:{DARKBG}">{dk}</div></div>
 <div class="pair">{slide(lt, False, bh, 15)}{slide(dk, True, bh, 15)}</div></section>""")
 cl, cd = opt_c(False), opt_c(True)
 secs.append(f"""<section id="c-big"><h2>C · 放大用在页面内容里 <span class="rec">新</span></h2><p>一行版不放角上，作为页面里的大元素使用，例如封面、章节页、尾页或海报中部。这里放在页面中间，宽度约占页面一半；页面右上角用上面的上下结构版。</p>
