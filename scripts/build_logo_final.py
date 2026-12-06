@@ -32,6 +32,33 @@ def f(v):
     return f"{v:.1f}".rstrip("0").rstrip(".")
 
 
+TAG1, TAG2 = "AI Native", "Data to Done"     # 标语：大小写固定，不改全大写；两段之间只留空隙，不加圆点
+
+
+def ink(tp, s, size, tr=0.0):
+    """文字墨迹范围 (左, 上, 右, 下)，原点 x=0、基线 y=0。"""
+    from fontTools.pens.boundsPen import BoundsPen
+    from fontTools.pens.transformPen import TransformPen
+    k = size / tp.upm
+    bp = BoundsPen(tp.gs)
+    cur = 0.0
+    for i, ch in enumerate(s):
+        g = tp.cmap[ord(ch)]
+        tp.gs[g].draw(TransformPen(bp, (k, 0, 0, -k, cur, 0)))
+        cur += tp.gs[g].width * k + (tr * size if i < len(s) - 1 else 0)
+    return bp.bounds
+
+
+def tagline(tp, size, x, baseline, color):
+    """一行标语 AI Native  Data to Done，x 为墨迹左边缘。返回 (svg, 墨迹宽度)。"""
+    e1, e2 = ink(tp, TAG1, size), ink(tp, TAG2, size)
+    gap = size * 0.64
+    d1, _ = tp.path(TAG1, size, x - e1[0], baseline)
+    x2 = x + (e1[2] - e1[0]) + gap
+    d2, _ = tp.path(TAG2, size, x2 - e2[0], baseline)
+    return p(d1, color) + p(d2, color), (x2 - x) + (e2[2] - e2[0])
+
+
 # ---------- 标志（1000×1000 内容） ----------
 def mark_body(style, on_dark):
     """style: badge-square / badge-circle / plain（反色版：浅底墨黑，深底白）。"""
@@ -99,73 +126,65 @@ def lockup_name(case, style, on_dark):
 
 
 def lockup_slogan_stack(style, on_dark):
-    """横排：标志 + 两行（AI Native / 先人一步）。两行等宽左右对齐，“先人一步”与“AI Native”同等分量。"""
-    H, pad = 240, 40
-    main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
-    x = pad + H + 50
-    s1 = 90
-    w1 = EN[600].width("AI Native", s1, -0.01)
-    tr = 0.10
-    s2 = w1 / ZH[500].width("先人一步", 100, tr) * 100      # 让四个字与 AI Native 等宽
-    cap = EN[600].cap * s1 / EN[600].upm
-    zh_h = s2 * 0.86                                            # 中文字面高度约 0.86 em
-    gap = s1 * 0.26
-    top = (H - (cap + gap + zh_h)) / 2
-    b1 = top + cap
-    b2 = b1 + gap + zh_h - s2 * 0.06
-    d1, _ = EN[600].path("AI Native", s1, x, b1, -0.01)
-    d2, w2 = ZH[500].path("先人一步", s2, x + 2, b2, tr)
-    W = x + max(w1, w2) + pad
-    zh_col = main if on_dark else INK
-    return svg(place_mark(style, on_dark, pad, 0, H) + p(d1, main) + p(d2, zh_col), W, H), W, H
+    """上下结构：标志居中在上，下方一行 AI Native  Data to Done 居中（Manrope 常规体）。
+    演示和资料每页右上角用这一款：标志显示约 70 px 高，文字约 12 px。"""
+    main = WHITE if on_dark else INK
+    M, pad, top, gap, size = 270, 30, 20, 28, 46
+    tp = EN[400]
+    e1, e2 = ink(tp, TAG1, size), ink(tp, TAG2, size)
+    tw = (e1[2] - e1[0]) + size * 0.64 + (e2[2] - e2[0])
+    asc, desc = min(e1[1], e2[1]), max(e1[3], e2[3])
+    k = M * 1.16 / 1000
+    ink_l, ink_r = 132 * k, 838 * k              # 标志节点墨迹左右边缘（相对标志框）
+    W = max(tw, ink_r - ink_l) + pad * 2
+    H = top + M + gap + (desc - asc) + top
+    mx = W / 2 - (ink_l + ink_r) / 2
+    if style == "plain":                         # 反色版：标志四周留白多，放大 1.16 倍并按节点墨迹居中
+        mark = f'<g transform="translate({f(mx)} {f(top - M * 0.08)}) scale({k:.4f})">{mark_body(style, on_dark)}</g>'
+    else:                                        # 徽章版：徽章本身有底，按方框居中
+        mark = f'<g transform="translate({f((W - M) / 2)} {f(top)}) scale({M / 1000:.4f})">{mark_body(style, on_dark)}</g>'
+    t, _ = tagline(tp, size, (W - tw) / 2, top + M + gap - asc, main)
+    return svg(mark + t, W, H), W, H
 
 
 def lockup_full(style, on_dark):
-    """横排：标志 + czon agent，下方小字 AI Native · 先人一步。"""
+    """横排：标志 + czon agent，下方小字 AI Native  Data to Done。"""
     H, pad = 260, 40
     main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
     x = pad + H + 56
     wm, ww = wordmark("lower", x, 124, 112, on_dark)
-    d1, w1 = EN[500].path("AI Native", 48, x + 4, 214, 0.02)
-    dot_x = x + 4 + w1 + 22
-    d2, w2 = ZH[500].path("先人一步", 48, dot_x + 34, 216, 0.12)
-    dot = f'<circle cx="{f(dot_x + 10)}" cy="197" r="6" fill="{GOLD}"/>'
-    W = x + max(ww, w1 + 50 + w2) + pad
-    return svg(place_mark(style, on_dark, pad, 0, H) + wm + p(d1, sub) + dot + p(d2, sub), W, H), W, H
+    t, tw = tagline(EN[400], 48, x + 4, 214, sub)
+    W = x + max(ww, tw + 4) + pad
+    return svg(place_mark(style, on_dark, pad, 0, H) + wm + t, W, H), W, H
 
 
 def lockup_vertical(style, on_dark):
-    """竖排：标志在上，czon agent 居中，下方 AI Native · 先人一步。"""
+    """竖排：标志在上，czon agent 居中，下方 AI Native  Data to Done。"""
     main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
     W = 900
     m = 320
     body = place_mark(style, on_dark, (W - m) / 2, 40, m)
     _, ww = wordmark("lower", 0, 0, 104, on_dark)
     wm, _ = wordmark("lower", (W - ww) / 2, 40 + m + 130, 104, on_dark)
-    w1 = EN[500].width("AI Native", 46, 0.02)
-    w2 = ZH[500].width("先人一步", 46, 0.12)
-    tot = w1 + 50 + w2
-    x0 = (W - tot) / 2
-    d1, _ = EN[500].path("AI Native", 46, x0, 40 + m + 216, 0.02)
-    d2, _ = ZH[500].path("先人一步", 46, x0 + w1 + 50, 40 + m + 218, 0.12)
-    dot = f'<circle cx="{f(x0 + w1 + 25)}" cy="{f(40 + m + 199)}" r="6" fill="{GOLD}"/>'
+    _, tw = tagline(EN[400], 44, 0, 0, sub)
+    t, _ = tagline(EN[400], 44, (W - tw) / 2, 40 + m + 216, sub)
     H = 40 + m + 262
-    return svg(body + wm + p(d1, sub) + dot + p(d2, sub), W, H), W, H
+    return svg(body + wm + t, W, H), W, H
 
 
-def lockup_slogan_row(style, on_dark, zh_text="先人一步"):
-    """一行：标志 + AI Native · 先人一步。"""
+def lockup_slogan_row(style, on_dark):
+    """一行：标志 ｜ AI Native  Data to Done。放大用在页面内容中（封面、章节页、海报中部）。"""
     H, pad = 240, 40
     main, sub = (WHITE, GRAY_D) if on_dark else (INK, GRAY)
     x = pad + H + 56
-    size = 96
-    base = H / 2 + EN[600].cap * size / EN[600].upm / 2
-    d1, w1 = EN[600].path("AI Native", size, x, base, -0.01)
-    dx = x + w1 + 34
-    dot = f'<circle cx="{f(dx + 10)}" cy="{f(H / 2)}" r="10" fill="{GOLD}"/>'
-    d2, w2 = ZH[500].path(zh_text, size, dx + 54, base + 6, 0.08)
-    W = dx + 54 + w2 + pad
-    return svg(place_mark(style, on_dark, pad, 0, H) + p(d1, main) + dot + p(d2, main), W, H), W, H
+    rule = f'<rect x="{f(x)}" y="{f(H * 0.26)}" width="3" height="{f(H * 0.48)}" fill="{sub}" opacity=".55"/>'
+    x += 3 + 56
+    size = 92
+    tp = EN[400]
+    e1 = ink(tp, TAG1, size)
+    t, tw = tagline(tp, size, x, H / 2 - (e1[1] + e1[3]) / 2, main)
+    W = x + tw + pad
+    return svg(place_mark(style, on_dark, pad, 0, H) + rule + t, W, H), W, H
 
 
 # 5×7 点阵字形
@@ -261,8 +280,8 @@ sec.append("<section><h2>二、czon agent 字标（全小写）</h2><p>czon 粗�
            f"{tile(scaled(s1, w, h, 90), '#FFFFFF')}{tile(scaled(s2, w, h, 90), DARKBG)}{tile(scaled(s3, w, h, 90), '#FFFFFF')}</div></section>")
 
 rows = []
-for title, fn in (("标志 + AI Native / 先人一步（两行）", lockup_slogan_stack),
-                  ("标志 + czon agent + AI Native · 先人一步（完整横排）", lockup_full)):
+for title, fn in (("标志在上 + 一行 AI Native  Data to Done（页面右上角）", lockup_slogan_stack),
+                  ("标志 + czon agent + AI Native  Data to Done（完整横排）", lockup_full)):
     s1, w, h = fn("plain", False)
     s2, _, _ = fn("plain", True)
     s3, _, _ = fn("badge-circle", False)
@@ -276,9 +295,9 @@ rows.append(f"<h3>竖排（封面、海报、易拉宝）</h3><div class='row'>{
 s1, w, h = lockup_slogan_row("plain", False)
 s2, _, _ = lockup_slogan_row("plain", True)
 s3, _, _ = lockup_slogan_row("badge-square", False)
-rows.insert(0, f"<h3>一行：标志 + AI Native · 先人一步</h3><div class='row'>{tile(scaled(s1, w, h, 90), '#FFFFFF')}"
+rows.insert(0, f"<h3>一行：标志 ｜ AI Native  Data to Done（放大用在页面内容中）</h3><div class='row'>{tile(scaled(s1, w, h, 90), '#FFFFFF')}"
             f"{tile(scaled(s2, w, h, 90), DARKBG)}{tile(scaled(s3, w, h, 90), '#FFFFFF')}</div>")
-sec.append("<section><h2>三、带标语 · AI Native 先人一步</h2><p>依次是反色版浅底、深底、徽章版。</p>" + "".join(rows) + "</section>")
+sec.append("<section><h2>三、带标语 · AI Native  Data to Done</h2><p>依次是反色版浅底、深底、徽章版。</p>" + "".join(rows) + "</section>")
 
 drows = []
 for ghost, label in ((True, "带底点（点阵屏效果）"), (False, "不带底点（只有亮点）")):

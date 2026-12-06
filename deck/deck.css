@@ -1,5 +1,5 @@
 /* czon 演示 · 视觉规范 v3（C 方案：深紫渐变）
-   渐变页（封面 / 开篇 / 章节 / 金句 / 结尾）：深紫渐变 + 白字 + 标志线稿水印
+   渐变页（封面 / 开篇 / 章节 / 金句 / 结尾）：深色底 + 斜向色带光带 + 细颗粒 + 白字 + 标志线稿水印
    内容页：珍珠白 + 顶部渐变色带 + 右下角标志水印 + 墨色文字，强调色为紫
    字体：只用电脑自带字体 —— 中文 微软雅黑（Mac 为苹方），英文数字 Arial，兜底黑体 */
 :root{
@@ -9,6 +9,10 @@
          radial-gradient(1400px 1000px at 100% 0%,#7B3FE6 0%,transparent 70%),
          linear-gradient(135deg,#4A2BB8 0%,#3A1D96 45%,#211058 100%);
   --strip:linear-gradient(90deg,#58C1CB,#5B53D9 30%,#7232DF 60%,#3A1D96);
+  /* 渐变页背景（甲 1）：深色底 + 一道斜向光带（见 section.grad::before）+ 细颗粒 */
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='.5'/></svg>");
+  --page-dark:var(--grain),linear-gradient(160deg,#22124F,#140A33);
+  --band:linear-gradient(90deg,#3FA9B8,#4F63D6 30%,#6A3BDB 62%,#3A1D96);
   --zh:"Microsoft YaHei","PingFang SC","Heiti SC",SimHei,sans-serif;
   --en:Arial,"Microsoft YaHei","PingFang SC",sans-serif;
 }
@@ -26,21 +30,23 @@ section::after{ content:""; position:absolute; right:-200px; bottom:-280px; widt
 
 /* ---------- 渐变页 ---------- */
 section.grad, section.sky, section.gold{
-  background:var(--grad); color:#FFFFFF;
+  background:var(--page-dark); color:#FFFFFF;
   --white:#FFFFFF; --gray:rgba(255,255,255,.80); --dim:rgba(255,255,255,.6); --line:rgba(255,255,255,.22); --gold:var(--gold-on-dark);
 }
-section.grad::before, section.sky::before, section.gold::before{ display:none; }
+/* 斜向光带：从左下（青，数据）到右上（紫，办成），对应 Data to Done */
+section.grad::before, section.sky::before, section.gold::before{ content:""; position:absolute; left:-15%; right:auto; width:130%; top:62%; height:42%;
+  transform:rotate(-11deg); background:var(--band); filter:blur(46px); opacity:.85; z-index:0; }
 section.grad::after, section.sky::after, section.gold::after{ background-image:url(assets/deco-line.svg); opacity:.14; width:1300px; height:1300px; right:-330px; bottom:auto; top:-300px; }
 section.nowm::after{ display:none; }
-.bgv.base, .bgv.light{ background:var(--paper); } .bgv.grad, .bgv.sky, .bgv.gold{ background:var(--grad); }
+.bgv.base, .bgv.light{ background:var(--paper); } .bgv.grad, .bgv.sky, .bgv.gold{ background:var(--page-dark); }
 
 .dots{ display:none; }
 .deco{ position:absolute; z-index:0; pointer-events:none; opacity:.14; }
 section > *:not(.dots):not(.deco):not(.brand):not(.pageno):not(.foot):not(.cover-mark){ position:relative; z-index:1; }
 
 /* 页眉页脚 */
-.brand{ position:absolute; top:38px; right:136px; z-index:3; display:flex; align-items:center; }
-.brand img{ height:76px; width:auto; display:block; }
+.brand{ position:absolute; top:28px; right:120px; z-index:3; display:flex; align-items:center; }
+.brand img{ height:96px; width:auto; display:block; }   /* 标志约 70 px 高，下方一行标语约 12 px */
 .pageno{ position:absolute; bottom:50px; right:150px; z-index:3; font-family:var(--en); font-size:20px; color:var(--dim); letter-spacing:.12em; }
 
 /* 文字层级 */
@@ -69,7 +75,7 @@ section:not(.grad):not(.sky):not(.gold) .spacer{ flex:0 1 84px; }
 /* 封面 */
 .cover-mark{ position:absolute; left:140px; top:100px; width:110px; height:110px; z-index:2; }
 .mark-word{ margin:0; font-family:var(--en); font-size:150px; font-weight:700; letter-spacing:-.03em; line-height:1; color:#fff; }
-.cover-kicker{ margin:0 0 26px; font-family:var(--en); font-size:26px; letter-spacing:.3em; color:rgba(255,255,255,.85); }
+.cover-kicker{ margin:0 0 26px; font-family:var(--en); font-size:30px; letter-spacing:.04em; color:rgba(255,255,255,.85); }   /* 标语大小写按原文，不加宽字距 */
 .cover-sub{ margin:34px 0 0; font-size:52px; font-weight:700; letter-spacing:.06em; color:#fff; }
 .cover-line{ margin:20px 0 0; font-size:34px; color:rgba(255,255,255,.82); letter-spacing:.04em; }
 .cover-meta{ margin:0; font-size:22px; color:rgba(255,255,255,.7); letter-spacing:.14em; }

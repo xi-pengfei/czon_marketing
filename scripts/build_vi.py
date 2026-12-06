@@ -81,8 +81,8 @@ page("base", head("01 · 基本规范 · 标志", "标志：数据点亮的那�
 <div class="col" style="flex:1.6;"><div class="logo-tile dk" style="flex-direction:column;gap:26px;"><img src="assets/lockup.svg" style="height:96px;"><img src="assets/dot.svg" style="height:70px;"><span class="cap">字标 · 全小写 czon agent / 点阵 CZON AGENT</span></div></div>
 </div>
 <div class="row" style="gap:22px;margin-top:22px;">
-<div class="col"><div class="logo-tile dk" style="height:150px;"><img src="assets/slogan-stack.svg" style="height:84px;"><span class="cap">标语组合（两行）· 深底 —— 页面右上角</span></div></div>
-<div class="col"><div class="logo-tile lt" style="height:150px;"><img src="assets/slogan-stack-light.svg" style="height:84px;"><span class="cap">标语组合（两行）· 浅底 —— 页面右上角</span></div></div>
+<div class="col"><div class="logo-tile dk" style="height:150px;"><img src="assets/slogan-stack.svg" style="height:84px;"><span class="cap">标语组合（标志在上 + 一行）· 深底 —— 页面右上角</span></div></div>
+<div class="col"><div class="logo-tile lt" style="height:150px;"><img src="assets/slogan-stack-light.svg" style="height:84px;"><span class="cap">标语组合（标志在上 + 一行）· 浅底 —— 页面右上角</span></div></div>
 <div class="col"><div class="logo-tile dk" style="height:150px;"><img src="assets/lockup-full.svg" style="height:84px;"><span class="cap">完整横排 —— 结尾页</span></div></div>
 </div>
 <div class="row" style="margin-top:22px;gap:60px;">
@@ -97,8 +97,8 @@ page("base", head("01 · 基本规范 · 标志", "标志：位置与禁用") + 
 <div class="col" style="flex:1.1;">
 <p class="label">固定位置</p>
 <div class="rule"><b>封面</b>标志放左上角，播放“从空白开始绘制”的动效；下方放品牌名和标题。</div>
-<div class="rule"><b>内页</b>右上角，标语组合（两行）：标志 + AI Native / 先人一步，高 76 px，距上 38 px、距右 136 px；两行等宽对齐，“先人一步”与“AI Native”同等分量；渐变页用深底版，白页用浅底版。</div>
-<div class="rule"><b>结尾页</b>左下角，完整横排组合：标志 + czon agent + AI Native · 先人一步。</div>
+<div class="rule"><b>内页</b>右上角，标语组合：标志在上，下方一行 AI Native  Data to Done，二者居中；整块高 96 px（标志约 70 px，文字约 12 px，Manrope 常规体），距上 28 px、距右 120 px。标语大小写按原文，不改全大写，两段之间只留空隙、不加圆点。渐变页用深底版，白页用浅底版。</div>
+<div class="rule"><b>结尾页</b>左下角，完整横排组合：标志 + czon agent + AI Native  Data to Done。<br><b>页面内容中</b>需要放大品牌时（封面、章节页、海报中部），用一行组合：标志 ｜ AI Native  Data to Done。</div>
 <div class="rule"><b>合作页</b>与客户、伙伴标志并排时，高度一致，用细竖线分隔。</div>
 </div>
 <div class="col" style="flex:1.4;">
@@ -191,11 +191,11 @@ page("base", head("01 · 基本规范 · 背景", "背景：两种，只有两�
                   "渐变页给情绪，白页给内容。不用纯色平铺，不用照片做底，不用 3D 效果。") + f"""
 <div class="spacer"></div>
 <div class="thumbs" style="grid-template-columns:repeat(2,1fr);gap:40px;">
-{thumb("grad", "渐变页", "封面、开篇、章节页、金句页、结尾页 · 深紫渐变 + 标志线稿水印", WM_W)}
+{thumb("grad", "渐变页", "封面、开篇、章节页、金句页、结尾页 · 深色底 + 斜向色带光带 + 细颗粒 + 标志线稿水印", WM_W)}
 {thumb("light", "内容页", "其余所有页面 · 珍珠白 + 顶部渐变色带 + 右下角标志水印", STRIP + WM_V)}
 </div>
 <div class="row" style="margin-top:30px;gap:60px;">
-<div class="col"><div class="rule"><b>渐变页</b>深紫 #211058 → #3A1D96 → #4A2BB8 斜向渐变；右上角透出亮紫 #7B3FE6，左下角透出青 #58C1CB。</div></div>
+<div class="col"><div class="rule"><b>渐变页</b>深色底 #22124F → #140A33；一道斜向光带用色带四色（青 #3FA9B8 → 蓝紫 #4F63D6 → 紫 #6A3BDB → 深紫 #3A1D96），从左下斜向右上（约 −11°），柔化 46 px，对应 Data to Done；全页叠一层细颗粒。渐变不铺满整页，避免“AI 霓虹”感。</div></div>
 <div class="col"><div class="rule"><b>内容页</b>底色 #F7F6FB；顶部 10 px 渐变色带（与导航栏一致）；水印用紫色线稿，不透明度 7%。</div></div>
 </div>""")
 

@@ -12,9 +12,11 @@
 ## 带字组合（`组合/`）
 
 - `czon-agent-*`：标志 + czon agent（全小写）
-- `AI-Native-*`：标志 + AI Native / 先人一步（两行）（两行等宽，“先人一步”与“AI Native”同宽同色）—— **演示和资料每页右上角用这一款**（渐变页用深底版，白页用浅底版）
-- `一行标语-*`：标志 + AI Native · 先人一步（一行）
-- `完整横排-*`：标志 + czon agent + AI Native · 先人一步 —— 结尾页
+- `AI-Native-*`：标志在上，下方一行 AI Native  Data to Done，居中（Manrope 常规体）—— **演示、PPT 和印刷品右上角用这一款**（渐变页用深底版，白页用浅底版）
+- `一行标语-*`：标志 ｜ AI Native  Data to Done（一行，中间细竖线）—— 放大用在页面内容中（封面、章节页、海报中部）
+- `完整横排-*`：标志 + czon agent + AI Native  Data to Done —— 结尾页
+
+标语大小写固定为 AI Native / Data to Done，不改全大写；两段之间只留空隙，不加圆点。
 - `完整竖排-*`：竖排，用于封面、海报、易拉宝
 - `点阵-CZON-AGENT-*`：标志 + 点阵字 CZON AGENT（5×7 圆点）；`无底点` 版只保留亮点
 
