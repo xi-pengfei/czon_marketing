@@ -572,3 +572,7 @@ section:not(.grad) .brand{ top:40px !important; }
 .brand img{ height:58px !important; }
 section:not(.grad) .brand{ top:44px !important; }
 #value .fig:first-child > svg{ margin:auto 0; }
+/* 场景卡：去掉自动引号与英文小标签，提问改为对话样式 */
+.smap q{ quotes:none; display:block; padding:6px 0 6px 14px; border-left:3px solid rgba(91,43,201,.35); }
+.smap q::before, .smap q::after{ content:none; }
+.smap .h em{ display:none; }

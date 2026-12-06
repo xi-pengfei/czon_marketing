@@ -1,6 +1,6 @@
 <section id="harness" data-transition="fade">
 <h2 class="epi">同一个模型，换一层外壳，效果和成本都不一样</h2>
-<p class="ans">斯坦福等机构的 Meta-Harness 研究固定底层模型，只优化模型之外的检索、记忆和上下文组织：准确率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。</p>
+<p class="ans">斯坦福等机构的 Meta-Harness 研究固定底层模型，只优化模型之外的运行框架（harness，即检索、记忆和上下文组织）：准确率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。</p>
 <div class="stage"><div class="figs" style="grid-template-columns:1.15fr 1fr;">
 <div class="fig"><h4>只改外壳，不改模型</h4><p class="u">在线文本分类任务，相对 ACE 方法</p>
 <div class="hx">
@@ -8,7 +8,7 @@
 <div class="hx-k"><div class="dv">1/4</div><p>所用上下文 token</p>
 <div class="tk"><span>ACE</span><i></i><i></i><i></i><i></i></div><div class="tk on"><span>新外壳</span><i></i></div></div>
 </div>
-<p class="note-lt">效果和成本都取决于外壳这一层：同样的模型，上下文组织得好，答得更准，花得更少。</p>
+<p class="note-lt">在模型不变的前提下，上下文的组织方式同时影响准确率与调用成本。</p>
 <p class="src"><b>来源</b>Lee 等，《Meta-Harness: End-to-End Optimization of Model Harnesses》，Stanford、MIT、KRAFTON，arXiv:2603.28052。</p></div>
 <div class="fig"><h4>外壳在 czon agent 中的五个部分</h4><p class="u">模型之外的运行层，属于企业自己的资产</p>
 <div class="pairs">

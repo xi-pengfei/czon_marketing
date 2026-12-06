@@ -355,7 +355,7 @@ def time_compare(w=1600, h=250):
     s += f'<rect x="{L}" y="146" width="{3 * sc:.0f}" height="52" rx="4" fill="url(#g-main)"/>'
     s += f'<rect x="{L + 3 * sc + 2:.0f}" y="146" width="{10 * sc:.0f}" height="52" rx="4" fill="{TEAL}"/>'
     s += f'<text x="{L + 13 * sc + 14:.0f}" y="168" font-size="15" fill="{INK}">自动读取核对 3′ ＋ 人工确认请购 10′</text>'
-    s += f'<text x="{L + 13 * sc + 14:.0f}" y="192" font-size="15" fill="{V2}" font-weight="bold">核对时间减少约 95%，人只做需要判断的那一步</text>'
+    s += f'<text x="{L + 13 * sc + 14:.0f}" y="192" font-size="15" fill="{V2}" font-weight="bold">核对时间减少约 95%，人员只处理需要判断的环节</text>'
     return uniq(s + "</svg>")
 
 

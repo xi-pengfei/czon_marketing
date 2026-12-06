@@ -52,7 +52,7 @@ dots = dot_multiples([(80, "个人效率提升\n受访者自评", False), (44, "
                       (37, "AI 带来任何\n息税前利润贡献", False), (6, "AI 贡献 5% 以上\n息税前利润", True)], w=1060, cell=16, gap=5)
 dots = dots.replace(ORANGE, DEEP)
 page("value", head("个人效率普遍提升，利润里的回报仍属少数",
-                   "八成受访者说 AI 提高了自己的效率，看到任何利润贡献的企业只有 37%，从 AI 获得 5% 以上息税前利润的仅 6%。差距出在把 AI 嵌进流程、推向整个组织的那一步。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.62fr 1fr;">
+                   "八成受访者说 AI 提高了自己的效率，看到任何利润贡献的企业只有 37%，从 AI 获得 5% 以上息税前利润的仅 6%。差距主要出现在把 AI 嵌入业务流程、推广到整个组织的阶段。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.62fr 1fr;">
 <div class="fig"><h4>每 100 家受访企业中</h4><p class="u">每个方阵代表 100 家企业，着色部分为符合条件的企业数</p>{dots}
 <p class="src"><b>来源</b>McKinsey《The state of AI in 2026: On the road to ROI》，全球 1,719 位受访者。</p></div>
 <div class="fig dark"><h4>大企业的智能体，正在走出试点</h4><p class="u">规模化部署智能体的企业占比</p>
@@ -64,7 +64,7 @@ page("value", head("个人效率普遍提升，利润里的回报仍属少数",
 <aside>五个方阵从左到右读：个人体感到利润贡献，逐级收窄。右侧环形条：大型企业规模化部署智能体一年内从 27% 到 40%，其他企业持平。</aside>''')
 
 page("trend", head("智能体正在改写企业软件，也会淘汰一批仓促上马的项目",
-                   "Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体冲击；同时，四成以上的智能体项目将在 2027 年底前被取消。能留下来的，往往在成本、价值和风险上想在了前面。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
+                   "Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体冲击；同时，四成以上的智能体项目将在 2027 年底前被取消。能够持续推进的项目，通常在立项时就对成本、价值和风险做了安排。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
 <div class="fig"><h4>标配化与淘汰同时发生</h4><p class="u">Gartner 预测</p>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
 {ring(33, "33%", "企业软件内置智能体能力", "2028 年｜2024 年不足 1%", size=250)}
@@ -78,13 +78,13 @@ page("trend", head("智能体正在改写企业软件，也会淘汰一批仓促
 <div class="ls"><i>2</i><div><b>从一个能度量的环节起步</b><span>先约定节省多少工时、减少哪类差错，再动手。</span></div></div>
 <div class="ls"><i>3</i><div><b>风险交给机制</b><span>权限随人走，对外和涉及资金的动作停下来等人确认，每一步留痕。</span></div></div>
 </div>
-<p class="note-lt">这三条，也是知远驭盛每个项目的开工前提。</p></div>
+<p class="note-lt">知远驭盛在每个项目启动前，会先与企业就这三点达成一致。</p></div>
 </div></div>
 <aside>左：三个圆环，两个讲标配化，一个讲淘汰。右：留下来的项目的共同点，产品设计隐含其中。</aside>''')
 
 # ================= 02 症结所在 =================
 page("context", head("回答准不准，取决于口径和语义",
-                     "同一组企业数据库问题，让模型直接写查询，正确率 16%；补上业务语义后升到 54%。把口径和业务对象写进技能，走的正是这条路。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.2fr 1fr;">
+                     "同一组企业数据库问题，让模型直接写查询，正确率 16%；补上业务语义后升到 54%。czon agent 将口径和业务对象写进技能，正是基于这一结论。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.2fr 1fr;">
 <div class="fig"><h4>用大模型回答企业数据库中的业务问题</h4><p class="u">正确率，%；同一组问题、同一个模型</p>{delta_cols(16, 54, "直接写 SQL", "补上业务语义")}
 <p class="src"><b>来源</b>Sequeda 等，《A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model's Accuracy for Question Answering on Enterprise SQL Databases》，data.world。</p></div>
 <div class="fig"><h4>口径先定义，再去查数</h4><p class="u">指标卡由业务部门确认后发布</p>
@@ -92,7 +92,7 @@ page("context", head("回答准不准，取决于口径和语义",
 <div class="top"><span class="ttl" style="margin:0;">指标 · 毛利率</span><span class="sp"></span><span class="pill">第 3 版</span><span class="st done">财务部已确认</span></div>
 <div style="padding:14px 20px 16px;"><table class="tbl" style="font-size:16px;">
 <tr><th style="width:90px;">公式</th><td>（收入 − 成本）÷ 收入</td></tr><tr><th>收入</th><td>不含税，扣除退货与折让</td></tr>
-<tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr><tr><th>期间</th><td>按开票日期；未结账月份标“预估”</td></tr></table></div></div>
+<tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr><tr><th>期间</th><td>按开票日期；未结账月份标注为预估</td></tr></table></div></div>
 <p class="note-lt" style="margin-top:18px;">每个结果都能追溯到一条计算规则；定义缺失时，系统会直接提示，而不会给出一个看似合理的数。</p></div>
 </div></div>
 <aside>差值引线：16% 到 54%，+38 个百分点。右侧为 czon agent 的指标卡。</aside>''')
@@ -104,7 +104,7 @@ page("fails", head("智能体在企业里答错，多半错在上下文",
                    "驻场中反复遇到四类错误：资料没取全、叫法对不上、版本用错、口径没定。它们集中在哪类资料里，就决定了知识先从哪里整理。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.6fr 1fr;">
 <div class="fig"><h4>四类错误在不同资料中的出现频度</h4><p class="u">知远驭盛驻场项目的现场记录归纳（示意）</p>{heatmap(ER, DC, HV)}
 <div class="legend"><span><i style="background:rgba(91,83,217,.22)"></i>低</span><span><i style="background:rgba(91,83,217,.55)"></i>中</span><span><i style="background:#211058"></i>高</span></div></div>
-<div class="fig dark"><h4>这张图，就是知识整理的施工图</h4><p class="u">每一类错误，都有对应的整理方法</p>
+<div class="fig dark"><h4>据此确定知识整理的先后顺序</h4><p class="u">每一类错误，都有对应的整理方法</p>
 <ol class="steps-dk">
 <li><b>口径先定</b>经营报表、主数据：指标卡由业务部门确认后发布</li>
 <li><b>建立术语表</b>作业指导书、图纸：现场叫法、俗称、编码对照</li>
@@ -130,7 +130,7 @@ page("iceberg", head("可靠的智能体，建在五层地基上",
 <aside>五层地基与三方分工（哈维球）。产品提供机制，驻场工程师把业务装进去，企业负责数据与确认。</aside>''')
 
 page("action", head("回答只是起点，把事办完才是价值",
-                    "以物料齐套排查为例：同一件事，人工跨四个系统要半天；智能体几分钟完成核对和派发，把时间留给需要判断的那一步。") + f'''<div class="stage">
+                    "以物料齐套排查为例：同一件事，人工跨四个系统要半天；智能体几分钟完成核对和派发，人员只需处理需要判断的环节。") + f'''<div class="stage">
 <div class="fig" style="padding:24px 34px 14px;"><h4>同一件事的耗时：下周 48 张工单的齐套排查</h4><p class="u">分钟；按驻场项目的测算口径（示意）</p>{time_compare()}</div>
 <div class="chev">
 <div class="cv"><b>提出任务</b><span>一句话说清要什么</span></div><div class="cv"><b>读取数据</b><span>工单、BOM、库存、在途</span></div>
@@ -146,7 +146,7 @@ page("os", head("把智能体当作一台操作系统来设计",
 <div class="fig" style="align-items:center;padding:16px;">{os_rings()}</div>
 <div class="tri">
 <div class="tr"><b>经济</b><p>模型从网关接入，可以按任务选用大小模型或企业自有模型，算力花在需要的地方。</p></div>
-<div class="tr"><b>安全</b><p>内核小而稳定，代码公开可审计；权限、额度和留痕都在内核统一校验，任何技能都绕不过去。</p></div>
+<div class="tr"><b>安全</b><p>内核小而稳定，代码公开可审计；权限、额度和留痕都在内核统一校验，所有技能调用均须经过。</p></div>
 <div class="tr"><b>演进</b><p>新业务只增加技能，内核跟随开源社区升级，企业的定制原样保留。</p></div>
 </div>
 </div></div>
@@ -169,14 +169,14 @@ page("arch", head("一层管一件事，数据始终留在企业边界内",
 <aside>架构蓝图：虚线框为企业边界。业务数据、技能、口径和日志都在框内；唯一的出口是模型网关，可以只接企业自有模型。</aside>''')
 
 page("harness", head("同一个模型，换一层外壳，效果和成本都不一样",
-                     "斯坦福等机构的 Meta-Harness 研究固定底层模型，只优化模型之外的检索、记忆和上下文组织：准确率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.15fr 1fr;">
+                     "斯坦福等机构的 Meta-Harness 研究固定底层模型，只优化模型之外的运行框架（harness，即检索、记忆和上下文组织）：准确率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.15fr 1fr;">
 <div class="fig"><h4>只改外壳，不改模型</h4><p class="u">在线文本分类任务，相对 ACE 方法</p>
 <div class="hx">
 <div class="hx-k"><div class="dv">+7.7<small>分</small></div><p>准确率提升</p></div>
 <div class="hx-k"><div class="dv">1/4</div><p>所用上下文 token</p>
 <div class="tk"><span>ACE</span><i></i><i></i><i></i><i></i></div><div class="tk on"><span>新外壳</span><i></i></div></div>
 </div>
-<p class="note-lt">效果和成本都取决于外壳这一层：同样的模型，上下文组织得好，答得更准，花得更少。</p>
+<p class="note-lt">在模型不变的前提下，上下文的组织方式同时影响准确率与调用成本。</p>
 <p class="src"><b>来源</b>Lee 等，《Meta-Harness: End-to-End Optimization of Model Harnesses》，Stanford、MIT、KRAFTON，arXiv:2603.28052。</p></div>
 <div class="fig"><h4>外壳在 czon agent 中的五个部分</h4><p class="u">模型之外的运行层，属于企业自己的资产</p>
 <div class="pairs">
@@ -213,12 +213,12 @@ page("connect", head("数据在哪里，智能体就在哪里",
 # ---- 技能 ----
 page("skills", head("经验一旦写下来，就成了组织的资产",
                     "驻场工程师和业务骨干一起，把老师傅脑子里的判断写成技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。人员变动，能力留下。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:.8fr 1.2fr;align-items:stretch;">
-<div class="fig" style="align-items:center;"><h4 style="align-self:flex-start;">一张技能卡的生命周期</h4><p class="u" style="align-self:flex-start;">以“交期答复”为例（示意）</p>{loop()}</div>
+<div class="fig" style="align-items:center;"><h4 style="align-self:flex-start;">一张技能卡的生命周期</h4><p class="u" style="align-self:flex-start;">以交期答复为例（示意）</p>{loop()}</div>
 __SKILLMOCK__
 </div></div>
 <aside>左：技能从访谈到迭代的闭环，中间是人工改写率的变化。右：技能卡本身。</aside>''')
 
-page("extend", head("每家企业都不一样，定制再多，内核照样升级",
+page("extend", head("每家企业都不一样，定制再多，内核也能持续升级",
                     "企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。客户越多，共享的内核越成熟，每家的定制都原样保留。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1fr;">
 <div class="fig"><h4>两种定制方式，升级成本的走向</h4><p class="u">示意</p>{lines_cost()}</div>
 <div class="fig"><h4>czon agent 的五个扩展点</h4><p class="u">核心不动，定制都在核心之外</p>
@@ -228,14 +228,14 @@ page("extend", head("每家企业都不一样，定制再多，内核照样升�
 </div></div>
 <aside>左：分支式定制的升级成本随客户数增长；扩展点方式基本持平。右：五个扩展点。</aside>''')
 
-page("metric", head("同一个问题，永远算出同一个数",
+page("metric", head("同一个问题，始终算出同一个数",
                     "模型临时编写查询时，同一个问题问两遍可能得出两个数。先在技能里定义口径，再按口径查询，结果才稳定、可追溯。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
-<div class="fig"><h4>“上个月毛利率是多少？”连续问 20 次</h4><p class="u">每个点代表一次回答（示意）</p>{strip()}
-<p class="note-lt">未定义口径时，差异来自“按下单还是开票日期”“含税与否”“是否扣退货”这些没人写下来的约定。</p></div>
+<div class="fig"><h4>同一问题（上月毛利率）连续提问 20 次</h4><p class="u">每个点代表一次回答（示意）</p>{strip()}
+<p class="note-lt">未定义口径时，差异来自下单日期与开票日期、是否含税、是否扣除退货等未成文的约定。</p></div>
 <div class="fig"><h4>写进技能的指标卡</h4><p class="u">财务部确认，第 3 版</p>
 <div class="mock" style="flex:none;"><div style="padding:14px 20px 16px;"><table class="tbl" style="font-size:16px;">
 <tr><th style="width:90px;">公式</th><td>（收入 − 成本）÷ 收入</td></tr><tr><th>收入</th><td>不含税，扣除退货与折让</td></tr>
-<tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr><tr><th>期间</th><td>按开票日期；未结账月份标“预估”</td></tr></table></div></div>
+<tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr><tr><th>期间</th><td>按开票日期；未结账月份标注为预估</td></tr></table></div></div>
 <div class="big-n"><b>19.4%</b><span>重复查询结果一致，<br>可追溯到每一条计算规则</span></div></div>
 </div></div>
 <aside>点图：未定义口径时回答分散在 17%–23%；定义后 20 次都是 19.4%。</aside>''')
@@ -247,7 +247,7 @@ cells = "".join(f'<div class="pm-h">{d}</div>' for d in DO)
 for r, row in zip(RO, PV):
     cells += f'<div class="pm-r">{r}</div>' + "".join(f'<div class="pm-c">{harvey(v, 28) if v else "<em>—</em>"}</div>' for v in row)
 page("permission", head("能力可以共享，权限必须归人",
-                        "同一个问题，不同角色问，得到的数据范围不同。权限在每次执行前由内核校验，跟着人走，任何技能都绕不过去。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.35fr 1fr;">
+                        "同一个问题，不同角色问，得到的数据范围不同。权限在每次执行前由内核校验，随人员角色生效，所有技能调用都须经过这一校验。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.35fr 1fr;">
 <div class="fig"><h4>角色 × 数据范围</h4><p class="u">某制造企业的授权矩阵（示意）</p>
 <div class="pm"><div></div>{cells}</div>
 <p class="src" style="padding-top:14px;">{harvey(4, 18)} 全部　{harvey(2, 18)} 本部门　{harvey(1, 18)} 仅汇总　— 无权限</p></div>
@@ -279,7 +279,7 @@ res = '''<div class="fence"><div class="fence-tag">企业环境</div>
 <div class="fz"><i>业务数据</i><i>技能与口径</i><i>知识库</i><i>会话与文件</i><i>审计日志</i><i>模型密钥 · 加密</i></div>
 <div class="fgw">模型网关<span>唯一出口 · 可完全内网</span></div></div>'''
 page("trust", head("看得见，才信得过",
-                   "企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。代码开源、私有部署、模型自选，三者缺一不可。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:.9fr 1.3fr;">
+                   "企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。代码开源、私有部署、模型自选，三者共同构成信任的基础。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:.9fr 1.3fr;">
 <div class="fig"><h4>数据收敛在企业边界内</h4><p class="u">部署在 Ubuntu、Windows 或 macOS，均在企业自己的环境</p>{res}
 <ul class="chk" style="margin-top:16px;"><li>代码公开，可自行审计</li><li>兼容 OpenAI 接口的模型都能接，也可只用企业自有模型</li></ul></div>
 __LOG__
@@ -288,7 +288,7 @@ __LOG__
 
 # ================= 04 落地场景 =================
 page("fde", head("开源产品，加一支懂业务的驻场团队",
-                 "通用智能体擅长开箱即用的办公场景。走进生产系统的那一段，需要有人在现场把业务、数据和规则接上。知远驭盛的驻场工程师与 czon agent 一起交付，产品提供机制，团队把企业的经验装进去。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
+                 "通用智能体擅长开箱即用的办公场景。进入生产系统的环节，需要有人在现场打通业务、数据和规则。知远驭盛的驻场工程师与 czon agent 一起交付，产品提供机制，团队把企业的经验写成技能。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
 <div class="fig"><h4>一个驻场小组，三种能力</h4><p class="u">每个项目由同一组人从诊断跟到上线</p>
 <div class="fde3">
 <div class="fd"><b>业务顾问</b><span>访谈岗位、梳理流程、定口径</span><em>懂行业</em></div>
@@ -315,7 +315,7 @@ page("priority", head("第一个场景，选价值高、数据已经就绪的那
 <div class="fig dark"><h4>制造与供应链，是智能体最先落地的领域之一</h4><p class="u">政策与市场都在指向同一个方向</p>
 <div class="kp"><b>530<small>亿美元</small></b><span>2030 年具备智能体能力的供应链管理软件支出（Gartner 预测）</span></div>
 <div class="kp"><b>100<small>项</small></b><span>国务院国资委发布的央企人工智能高价值场景</span></div>
-<p class="note-dk">清单能缩小范围；真正决定起点的，是自己的数据和系统。同一类场景，在不同企业的就绪度可能完全不同。</p>
+<p class="note-dk">清单有助于缩小范围，但起点最终取决于企业自身的数据与系统条件；同一类场景在不同企业的就绪度差异很大。</p>
 <p class="src"><b>来源</b>Gartner 新闻稿《Gartner Forecasts Supply Chain Management Software with Agentic AI Will Grow to $53 Billion in Spend by 2030》；国务院国资委。</p></div>
 </div></div>
 <aside>场景优先级矩阵为驻场诊断方法，位置为示意。右侧为政策与市场背景。</aside>''')
@@ -337,7 +337,7 @@ for r, a, b, c in CMP:
 cmp += '</div>'
 page("economics", head("智能体时代，企业为软件付费的方式在变",
                        "Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体套利（agentic arbitrage）的冲击：智能体跨系统把事办完，人不必逐个打开软件界面。价值随之转向结果、知识和责任。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.15fr;">
-<div class="fig"><h4>当操作者变成智能体，账号的算术就变了</h4><p class="u">示意：一个客服团队部署智能体前后需要的系统账号</p>{seats}
+<div class="fig"><h4>当操作者变成智能体，所需账号数量随之改变</h4><p class="u">示意：一个客服团队部署智能体前后需要的系统账号</p>{seats}
 <div class="kp lt"><b>2,340<small>亿美元</small></b><span>到 2030 年受智能体冲击的企业应用软件支出，约占企业应用 SaaS 支出的 20%</span></div>
 <p class="src"><b>来源</b>Gartner 新闻稿《Gartner Says $234 Billion in Enterprise Application Software Spend Is at Risk from Agentic AI》。</p></div>
 <div class="fig"><h4>三种路径，各有所长</h4><p class="u">按企业关心的六个维度比较（{harvey(4, 16)} 越满越有优势）</p>{cmp}
@@ -368,7 +368,7 @@ page("github", head("对智能体的理解，写在开源代码里",
 <aside>探索地图：哪些已在产品中，哪些在驻场项目中验证，哪些在跟踪研究。右侧为仓库信息。</aside>''')
 
 page("ready", head("先看清底子，再上智能",
-                   "项目开始前，驻场工程师用一周左右做就绪度评估，五个维度逐项打分。底子不足就直说，先补底子；该信息化团队做的事，不塞进一个 AI 项目。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.15fr;">
+                   "项目开始前，驻场工程师用一周左右做就绪度评估，五个维度逐项打分。基础不足的部分如实写进报告并建议先行补齐；属于信息化建设的工作，不纳入 AI 项目范围。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.15fr;">
 <div class="fig" style="align-items:center;"><h4 style="align-self:flex-start;">就绪度评估（示例）</h4><p class="u" style="align-self:flex-start;">某离散制造企业，5 分制</p>
 {radar(["数据", "口径", "权限", "知识", "价值"], [([4, 4, 4, 3.5, 4], V1, False, "试点门槛"), ([3.5, 2, 2.5, 1.5, 4.5], V2, True, "现状")])}
 <div class="legend"><span><i style="background:{V2}"></i>现状</span><span><i style="background:none;border:2px dashed {V1};"></i>试点门槛</span></div></div>
