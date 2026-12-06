@@ -1,12 +1,12 @@
 # PPT 素材库
 
-从 Obsidian 仓库导出，用于制作 PPT。仓库为公开仓库，图片为抓取的第三方图文原图，请注意版权与转载风险。
+从 Obsidian 仓库导出，用于制作 PPT。仓库为公开仓库，图片与视频为抓取的第三方内容，请注意版权与转载风险。
 
 ## 目录结构
 
 - `notes/`：原始 Obsidian Markdown 笔记，保留 `![[...]]` 内嵌语法。
-- `images/`：全部本地原图，按原笔记同名文件夹组织。
-- 本 `README.md`：GitHub 可直接渲染的索引与图片预览。
+- `images/`：全部本地图片、视频与字幕。
+- 本 `README.md`：GitHub 可直接渲染的索引与媒体预览。
 
 ## 导航
 
@@ -16,11 +16,11 @@
 ## 业务知识
 
 ### [FDE方案最坑的地方，没人问数据](notes/FDE%E6%96%B9%E6%A1%88%E6%9C%80%E5%9D%91%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%8C%E6%B2%A1%E4%BA%BA%E9%97%AE%E6%95%B0%E6%8D%AE.md)
-作者 @Breeze_南风 · 2026-11-04
+小红书图文 @Breeze_南风 · 2026-11-04
 
 原文：https://www.xiaohongshu.com/explore/6aeae08100000000150078d5?xsec_token=CBRsCjLZoSZC7r3SPuF2Y0y2D4gIj__tcNcQT2Nq4SuuE=&xsec_source=app_share
 
-<details><summary>查看原图（5 张）</summary>
+<details><summary>查看图片（5 张）</summary>
 
 ![01.jpg](images/FDE%E6%96%B9%E6%A1%88%E6%9C%80%E5%9D%91%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%8C%E6%B2%A1%E4%BA%BA%E9%97%AE%E6%95%B0%E6%8D%AE/01.jpg)
 ![02.jpg](images/FDE%E6%96%B9%E6%A1%88%E6%9C%80%E5%9D%91%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%8C%E6%B2%A1%E4%BA%BA%E9%97%AE%E6%95%B0%E6%8D%AE/02.jpg)
@@ -31,11 +31,11 @@
 </details>
 
 ### [Palantir让AI走向行动](notes/Palantir%E8%AE%A9AI%E8%B5%B0%E5%90%91%E8%A1%8C%E5%8A%A8.md)
-作者 @BG-VC · 2026-11-05
+小红书图文 @BG-VC · 2026-11-05
 
 原文：https://www.xiaohongshu.com/explore/6aebe24d000000001601238f?xsec_token=CBR7GE4aAkk6cqLeoCFDlOlxHECZIYY-8u3Au-1Lh7RL8=&xsec_source=app_share
 
-<details><summary>查看原图（1 张）</summary>
+<details><summary>查看图片（1 张）</summary>
 
 ![01.jpg](images/Palantir%E8%AE%A9AI%E8%B5%B0%E5%90%91%E8%A1%8C%E5%8A%A8/01.jpg)
 
@@ -44,7 +44,7 @@
 ### [制造业 Agent 全景图 - 9 个岗位拆给你看](notes/%E5%88%B6%E9%80%A0%E4%B8%9A%20Agent%20%E5%85%A8%E6%99%AF%E5%9B%BE%20-%209%20%E4%B8%AA%E5%B2%97%E4%BD%8D%E6%8B%86%E7%BB%99%E4%BD%A0%E7%9C%8B.md)
 原文：https://www.xiaohongshu.com/explore/6b092e42000000002b026820?xsec_token=CBIs6oEUkUkq_zFlEwJRvyzAdb5MkQvyCX8uh8OMYxQFg=&xsec_source=app_share
 
-<details><summary>查看原图（10 张）</summary>
+<details><summary>查看图片（10 张）</summary>
 
 ![01.jpg](images/%E5%88%B6%E9%80%A0%E4%B8%9A%20Agent%20%E5%85%A8%E6%99%AF%E5%9B%BE/01.jpg)
 ![02.jpg](images/%E5%88%B6%E9%80%A0%E4%B8%9A%20Agent%20%E5%85%A8%E6%99%AF%E5%9B%BE/02.jpg)
@@ -59,12 +59,27 @@
 
 </details>
 
+### [国资委100项AI应用场景，制造业先看哪些](notes/%E5%9B%BD%E8%B5%84%E5%A7%94100%E9%A1%B9AI%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8C%E5%88%B6%E9%80%A0%E4%B8%9A%E5%85%88%E7%9C%8B%E5%93%AA%E4%BA%9B.md)
+小红书视频 @工厂新知局 · 2026-12-04
+
+原文：https://www.xiaohongshu.com/discovery/item/6b1263c3000000000a03d198?app_platform=ios&app_version=9.57&share_from_user_hidden=true&xsec_source=app_share&type=video&xsec_token=CBUN2kWAESCji4dESyhSIuBJdROzjAkpBP7TpzVHGJNAI=&author_share=1&commentAnchorType=0&xhsshare=WeixinSession&shareRedId=ODdHM0dJSk02NzUyOTgwNjczOTc9Rjc7&apptime=1796526323&share_id=fecc197f50294e25abaa1a7d0d2e3891&track_code=6GDS6hP7JkO
+
+<details><summary>查看图片（1 张）</summary>
+
+![01.jpg](images/%E5%9B%BD%E8%B5%84%E5%A7%94100%E9%A1%B9AI%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8C%E5%88%B6%E9%80%A0%E4%B8%9A%E5%85%88%E7%9C%8B%E5%93%AA%E4%BA%9B/01.jpg)
+
+</details>
+
+视频：[video.mp4](images/%E5%9B%BD%E8%B5%84%E5%A7%94100%E9%A1%B9AI%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8C%E5%88%B6%E9%80%A0%E4%B8%9A%E5%85%88%E7%9C%8B%E5%93%AA%E4%BA%9B/video.mp4)
+
+字幕：[字幕.srt](images/%E5%9B%BD%E8%B5%84%E5%A7%94100%E9%A1%B9AI%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%EF%BC%8C%E5%88%B6%E9%80%A0%E4%B8%9A%E5%85%88%E7%9C%8B%E5%93%AA%E4%BA%9B/%E5%AD%97%E5%B9%95.srt)
+
 ### [工厂做AI知识库，资料必须这样整理！](notes/%E5%B7%A5%E5%8E%82%E5%81%9AAI%E7%9F%A5%E8%AF%86%E5%BA%93%EF%BC%8C%E8%B5%84%E6%96%99%E5%BF%85%E9%A1%BB%E8%BF%99%E6%A0%B7%E6%95%B4%E7%90%86%EF%BC%81.md)
-作者 @元序.AI · 2026-11-05
+小红书图文 @元序.AI · 2026-11-05
 
 原文：https://www.xiaohongshu.com/explore/6aec45d4000000000f0271fd?xsec_token=CB1HFoqDDj0rohbD8bArjNo6F8C5e9-ADQ_8WiuY3Bw-w=&xsec_source=app_share
 
-<details><summary>查看原图（6 张）</summary>
+<details><summary>查看图片（6 张）</summary>
 
 ![01.jpg](images/%E5%B7%A5%E5%8E%82%E5%81%9AAI%E7%9F%A5%E8%AF%86%E5%BA%93%EF%BC%8C%E8%B5%84%E6%96%99%E5%BF%85%E9%A1%BB%E8%BF%99%E6%A0%B7%E6%95%B4%E7%90%86%EF%BC%81/01.jpg)
 ![02.jpg](images/%E5%B7%A5%E5%8E%82%E5%81%9AAI%E7%9F%A5%E8%AF%86%E5%BA%93%EF%BC%8C%E8%B5%84%E6%96%99%E5%BF%85%E9%A1%BB%E8%BF%99%E6%A0%B7%E6%95%B4%E7%90%86%EF%BC%81/02.jpg)
@@ -75,14 +90,91 @@
 
 </details>
 
+### [当写代码变得便宜，软件行业会发生什么](notes/%E5%BD%93%E5%86%99%E4%BB%A3%E7%A0%81%E5%8F%98%E5%BE%97%E4%BE%BF%E5%AE%9C%EF%BC%8C%E8%BD%AF%E4%BB%B6%E8%A1%8C%E4%B8%9A%E4%BC%9A%E5%8F%91%E7%94%9F%E4%BB%80%E4%B9%88.md)
+微信公众号「架构师之道」 · 2026-12-05
+
+原文：https://mp.weixin.qq.com/s/57tx5OYgjhTk_mLcoGN93A
+
+<details><summary>查看图片（1 张）</summary>
+
+![01.jpg](images/%E5%BD%93%E5%86%99%E4%BB%A3%E7%A0%81%E5%8F%98%E5%BE%97%E4%BE%BF%E5%AE%9C%EF%BC%8C%E8%BD%AF%E4%BB%B6%E8%A1%8C%E4%B8%9A%E4%BC%9A%E5%8F%91%E7%94%9F%E4%BB%80%E4%B9%88/01.jpg)
+
+</details>
+
+### [我们为什么在 DeepSeek Harness 上做企业级私有化 Harness｜KnowWork](notes/%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%20DeepSeek%20Harness%20%E4%B8%8A%E5%81%9A%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%A7%81%E6%9C%89%E5%8C%96%20Harness%EF%BD%9CKnowWork.md)
+微信公众号「KnowFlow 企业知识库」 · 2026-11-27
+
+原文：https://mp.weixin.qq.com/s/E78vT8uxKvDv-uj7HgauKg
+
+<details><summary>查看图片（8 张）</summary>
+
+![01.jpg](images/%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%20DeepSeek%20Harness%20%E4%B8%8A%E5%81%9A%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%A7%81%E6%9C%89%E5%8C%96%20Harness%EF%BD%9CKnowWork/01.jpg)
+![02.jpg](images/%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%20DeepSeek%20Harness%20%E4%B8%8A%E5%81%9A%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%A7%81%E6%9C%89%E5%8C%96%20Harness%EF%BD%9CKnowWork/02.jpg)
+![03.jpg](images/%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%20DeepSeek%20Harness%20%E4%B8%8A%E5%81%9A%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%A7%81%E6%9C%89%E5%8C%96%20Harness%EF%BD%9CKnowWork/03.jpg)
+![04.jpg](images/%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%20DeepSeek%20Harness%20%E4%B8%8A%E5%81%9A%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%A7%81%E6%9C%89%E5%8C%96%20Harness%EF%BD%9CKnowWork/04.jpg)
+![05.jpg](images/%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%20DeepSeek%20Harness%20%E4%B8%8A%E5%81%9A%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%A7%81%E6%9C%89%E5%8C%96%20Harness%EF%BD%9CKnowWork/05.jpg)
+![06.jpg](images/%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%20DeepSeek%20Harness%20%E4%B8%8A%E5%81%9A%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%A7%81%E6%9C%89%E5%8C%96%20Harness%EF%BD%9CKnowWork/06.jpg)
+![07.jpg](images/%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%20DeepSeek%20Harness%20%E4%B8%8A%E5%81%9A%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%A7%81%E6%9C%89%E5%8C%96%20Harness%EF%BD%9CKnowWork/07.jpg)
+![08.jpg](images/%E6%88%91%E4%BB%AC%E4%B8%BA%E4%BB%80%E4%B9%88%E5%9C%A8%20DeepSeek%20Harness%20%E4%B8%8A%E5%81%9A%E4%BC%81%E4%B8%9A%E7%BA%A7%E7%A7%81%E6%9C%89%E5%8C%96%20Harness%EF%BD%9CKnowWork/08.jpg)
+
+</details>
+
+### [数字化工厂&智能制造系统蓝图架构（满分PPT）](notes/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89.md)
+微信公众号「数智化转型实战派」 · 2026-11-25
+
+原文：https://mp.weixin.qq.com/s/gnPZ1GqAGX_OoTBgAeIrYg
+
+<details><summary>查看图片（22 张）</summary>
+
+![01.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/01.jpg)
+![02.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/02.jpg)
+![03.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/03.jpg)
+![04.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/04.jpg)
+![05.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/05.jpg)
+![06.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/06.jpg)
+![07.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/07.jpg)
+![08.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/08.jpg)
+![09.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/09.jpg)
+![10.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/10.jpg)
+![11.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/11.jpg)
+![12.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/12.jpg)
+![13.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/13.jpg)
+![14.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/14.jpg)
+![15.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/15.jpg)
+![16.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/16.jpg)
+![17.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/17.jpg)
+![20.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/20.jpg)
+![21.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/21.jpg)
+![22.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/22.jpg)
+![23.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/23.jpg)
+![24.jpg](images/%E6%95%B0%E5%AD%97%E5%8C%96%E5%B7%A5%E5%8E%82%26%E6%99%BA%E8%83%BD%E5%88%B6%E9%80%A0%E7%B3%BB%E7%BB%9F%E8%93%9D%E5%9B%BE%E6%9E%B6%E6%9E%84%EF%BC%88%E6%BB%A1%E5%88%86PPT%EF%BC%89/24.jpg)
+
+</details>
+
+### [谷歌开源 Harness2：不训模型，自动进化智能体外壳](notes/%E8%B0%B7%E6%AD%8C%E5%BC%80%E6%BA%90%20Harness2%EF%BC%9A%E4%B8%8D%E8%AE%AD%E6%A8%A1%E5%9E%8B%EF%BC%8C%E8%87%AA%E5%8A%A8%E8%BF%9B%E5%8C%96%E6%99%BA%E8%83%BD%E4%BD%93%E5%A4%96%E5%A3%B3.md)
+微信公众号 · 2026-11-24
+
+原文：https://mp.weixin.qq.com/s/0GW-huCARkL93hvIFIDliQ?from=singlemessage&isappinstalled=0&scene=1&clicktime=1796559812&enterid=1796559812
+
 ## 设计排版
 
+### [drawio-skill 把代码库转成可编辑的架构图](notes/drawio-skill%20%E6%8A%8A%E4%BB%A3%E7%A0%81%E5%BA%93%E8%BD%AC%E6%88%90%E5%8F%AF%E7%BC%96%E8%BE%91%E7%9A%84%E6%9E%B6%E6%9E%84%E5%9B%BE.md)
+微信公众号文章 · 2026-12-04
+
+原文：https://mp.weixin.qq.com/s/iE_7-0G9pE-m_bsVzrmvsA
+
+<details><summary>查看图片（1 张）</summary>
+
+![01.jpg](images/drawio-skill%20%E6%8A%8A%E4%BB%A3%E7%A0%81%E5%BA%93%E8%BD%AC%E6%88%90%E5%8F%AF%E7%BC%96%E8%BE%91%E7%9A%84%E6%9E%B6%E6%9E%84%E5%9B%BE/01.jpg)
+
+</details>
+
 ### [“+10”到底是涨了多少？](notes/%E2%80%9C%2B10%E2%80%9D%E5%88%B0%E5%BA%95%E6%98%AF%E6%B6%A8%E4%BA%86%E5%A4%9A%E5%B0%91%EF%BC%9F.md)
-作者 @咨询与管理 · 2026-11-09
+小红书图文 @咨询与管理 · 2026-11-09
 
 原文：https://www.xiaohongshu.com/explore/6af11aec000000003401de5d?xsec_token=CBp80LfT3VLFZTe12FIxu-UZp-nX69VRI3kR4hKgXWfj4=&xsec_source=app_share
 
-<details><summary>查看原图（4 张）</summary>
+<details><summary>查看图片（4 张）</summary>
 
 ![01.jpg](images/%E2%80%9C%2B10%E2%80%9D%E5%88%B0%E5%BA%95%E6%98%AF%E6%B6%A8%E4%BA%86%E5%A4%9A%E5%B0%91%EF%BC%9F/01.jpg)
 ![02.jpg](images/%E2%80%9C%2B10%E2%80%9D%E5%88%B0%E5%BA%95%E6%98%AF%E6%B6%A8%E4%BA%86%E5%A4%9A%E5%B0%91%EF%BC%9F/02.jpg)
@@ -92,22 +184,22 @@
 </details>
 
 ### [公众号排版笔记【第57期】](notes/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%8E%92%E7%89%88%E7%AC%94%E8%AE%B0%E3%80%90%E7%AC%AC57%E6%9C%9F%E3%80%91.md)
-作者 @皮皮QAQ · 2026-11-03
+小红书图文 @皮皮QAQ · 2026-11-03
 
 原文：https://www.xiaohongshu.com/explore/6ae94ebc0000000003000de3?xsec_token=CBEM6IwC1TyUACFQP2Fn1mCPCMMk764LsVrf_Lv1MnXdE=&xsec_source=app_share
 
-<details><summary>查看原图（1 张）</summary>
+<details><summary>查看图片（1 张）</summary>
 
 ![01.jpg](images/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%8E%92%E7%89%88%E7%AC%94%E8%AE%B0%E3%80%90%E7%AC%AC57%E6%9C%9F%E3%80%91/01.jpg)
 
 </details>
 
 ### [把职场工作汇报写得像麦肯锡咨询一样专业](notes/%E6%8A%8A%E8%81%8C%E5%9C%BA%E5%B7%A5%E4%BD%9C%E6%B1%87%E6%8A%A5%E5%86%99%E5%BE%97%E5%83%8F%E9%BA%A6%E8%82%AF%E9%94%A1%E5%92%A8%E8%AF%A2%E4%B8%80%E6%A0%B7%E4%B8%93%E4%B8%9A.md)
-作者 @麦肯锡咨询ppt · 2025-12-31
+小红书图文 @麦肯锡咨询ppt · 2025-12-31
 
 原文：https://www.xiaohongshu.com/explore/6954ba510000000022039903?xsec_token=CByJAxkzMaE2gNGdJG1VYG8LWb_Bn7lC7HBV7xXhQPeSE=&xsec_source=app_share
 
-<details><summary>查看原图（15 张）</summary>
+<details><summary>查看图片（15 张）</summary>
 
 ![01.jpg](images/%E6%8A%8A%E8%81%8C%E5%9C%BA%E5%B7%A5%E4%BD%9C%E6%B1%87%E6%8A%A5%E5%86%99%E5%BE%97%E5%83%8F%E9%BA%A6%E8%82%AF%E9%94%A1%E5%92%A8%E8%AF%A2%E4%B8%80%E6%A0%B7%E4%B8%93%E4%B8%9A/01.jpg)
 ![02.jpg](images/%E6%8A%8A%E8%81%8C%E5%9C%BA%E5%B7%A5%E4%BD%9C%E6%B1%87%E6%8A%A5%E5%86%99%E5%BE%97%E5%83%8F%E9%BA%A6%E8%82%AF%E9%94%A1%E5%92%A8%E8%AF%A2%E4%B8%80%E6%A0%B7%E4%B8%93%E4%B8%9A/02.jpg)
@@ -128,11 +220,11 @@
 </details>
 
 ### [研究700页麦肯锡报告1 混排有无衬线字体](notes/%E7%A0%94%E7%A9%B6700%E9%A1%B5%E9%BA%A6%E8%82%AF%E9%94%A1%E6%8A%A5%E5%91%8A1%20%E6%B7%B7%E6%8E%92%E6%9C%89%E6%97%A0%E8%A1%AC%E7%BA%BF%E5%AD%97%E4%BD%93.md)
-作者 @嘻嘻有嘻嘻 · 2026-05-30
+小红书图文 @嘻嘻有嘻嘻 · 2026-05-30
 
 原文：https://www.xiaohongshu.com/explore/6a1a93db0000000008002f97?xsec_token=CBbNkmdngaKSlO2jf22o6dgeocvVhsjFd8OhLA57rPtr8=&xsec_source=app_share
 
-<details><summary>查看原图（5 张）</summary>
+<details><summary>查看图片（5 张）</summary>
 
 ![01.jpg](images/%E7%A0%94%E7%A9%B6700%E9%A1%B5%E9%BA%A6%E8%82%AF%E9%94%A1%E6%8A%A5%E5%91%8A1%20%E6%B7%B7%E6%8E%92%E6%9C%89%E6%97%A0%E8%A1%AC%E7%BA%BF%E5%AD%97%E4%BD%93/01.jpg)
 ![02.jpg](images/%E7%A0%94%E7%A9%B6700%E9%A1%B5%E9%BA%A6%E8%82%AF%E9%94%A1%E6%8A%A5%E5%91%8A1%20%E6%B7%B7%E6%8E%92%E6%9C%89%E6%97%A0%E8%A1%AC%E7%BA%BF%E5%AD%97%E4%BD%93/02.jpg)
@@ -143,11 +235,11 @@
 </details>
 
 ### [让 AI 做出麦肯锡级 PPT 封面](notes/%E8%AE%A9%20AI%20%E5%81%9A%E5%87%BA%E9%BA%A6%E8%82%AF%E9%94%A1%E7%BA%A7%20PPT%20%E5%B0%81%E9%9D%A2.md)
-作者 @前沿 AI 洞见 · 2026-06-04
+小红书图文 @前沿 AI 洞见 · 2026-06-04
 
 原文：https://www.xiaohongshu.com/explore/6a2170f70000000021017308?xsec_token=CBLRS8iAUfnR2RnZSkOMasO96R1UnLK0OccbhuuEuWIfY=&xsec_source=app_share
 
-<details><summary>查看原图（8 张）</summary>
+<details><summary>查看图片（8 张）</summary>
 
 ![01.jpg](images/%E8%AE%A9%20AI%20%E5%81%9A%E5%87%BA%E9%BA%A6%E8%82%AF%E9%94%A1%E7%BA%A7%20PPT%20%E5%B0%81%E9%9D%A2/01.jpg)
 ![02.jpg](images/%E8%AE%A9%20AI%20%E5%81%9A%E5%87%BA%E9%BA%A6%E8%82%AF%E9%94%A1%E7%BA%A7%20PPT%20%E5%B0%81%E9%9D%A2/02.jpg)
@@ -161,11 +253,11 @@
 </details>
 
 ### [跟麦肯锡学PPT信息可视化排版](notes/%E8%B7%9F%E9%BA%A6%E8%82%AF%E9%94%A1%E5%AD%A6PPT%E4%BF%A1%E6%81%AF%E5%8F%AF%E8%A7%86%E5%8C%96%E6%8E%92%E7%89%88.md)
-作者 @LightUp.ppt · 2024-02-22
+小红书图文 @LightUp.ppt · 2024-02-22
 
 原文：https://www.xiaohongshu.com/explore/65d6b37c0000000007027e65?xsec_token=CBRXqnxdU-tC8mXLffvB7DwcLBT0BJAmnjyzRM0j5xWIc=&xsec_source=app_share
 
-<details><summary>查看原图（9 张）</summary>
+<details><summary>查看图片（9 张）</summary>
 
 ![01.jpg](images/%E8%B7%9F%E9%BA%A6%E8%82%AF%E9%94%A1%E5%AD%A6PPT%E4%BF%A1%E6%81%AF%E5%8F%AF%E8%A7%86%E5%8C%96%E6%8E%92%E7%89%88/01.jpg)
 ![02.jpg](images/%E8%B7%9F%E9%BA%A6%E8%82%AF%E9%94%A1%E5%AD%A6PPT%E4%BF%A1%E6%81%AF%E5%8F%AF%E8%A7%86%E5%8C%96%E6%8E%92%E7%89%88/02.jpg)
@@ -180,14 +272,23 @@
 </details>
 
 ### [麦肯锡图表设计欣赏与技巧学习](notes/%E9%BA%A6%E8%82%AF%E9%94%A1%E5%9B%BE%E8%A1%A8%E8%AE%BE%E8%AE%A1%E6%AC%A3%E8%B5%8F%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%AD%A6%E4%B9%A0.md)
-作者 @Reddot · 2026-08-10
+小红书图文 @Reddot · 2026-08-10
 
 原文：https://www.xiaohongshu.com/explore/6a790cd3000000003301bcac?xsec_token=CBEMtwABYJ0XinovjcRU0cV2EYyHUg3i9nAmFYpUx7aIQ=&xsec_source=app_share
 
-<details><summary>查看原图（3 张）</summary>
+<details><summary>查看图片（3 张）</summary>
 
 ![01.jpg](images/%E9%BA%A6%E8%82%AF%E9%94%A1%E5%9B%BE%E8%A1%A8%E8%AE%BE%E8%AE%A1%E6%AC%A3%E8%B5%8F%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%AD%A6%E4%B9%A0/01.jpg)
 ![02.jpg](images/%E9%BA%A6%E8%82%AF%E9%94%A1%E5%9B%BE%E8%A1%A8%E8%AE%BE%E8%AE%A1%E6%AC%A3%E8%B5%8F%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%AD%A6%E4%B9%A0/02.jpg)
 ![03.jpg](images/%E9%BA%A6%E8%82%AF%E9%94%A1%E5%9B%BE%E8%A1%A8%E8%AE%BE%E8%AE%A1%E6%AC%A3%E8%B5%8F%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%AD%A6%E4%B9%A0/03.jpg)
 
 </details>
+
+## 其他 / 待补充
+
+### [业务知识 MOC](notes/%E4%B8%9A%E5%8A%A1%E7%9F%A5%E8%AF%86%20MOC.md)
+### [小红书商品页 68110300 - 待补充](notes/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E5%95%86%E5%93%81%E9%A1%B5%2068110300%20-%20%E5%BE%85%E8%A1%A5%E5%85%85.md)
+### [微信视频号 AWb6HcmRBV - 待补充](notes/%E5%BE%AE%E4%BF%A1%E8%A7%86%E9%A2%91%E5%8F%B7%20AWb6HcmRBV%20-%20%E5%BE%85%E8%A1%A5%E5%85%85.md)
+### [文案 MOC](notes/%E6%96%87%E6%A1%88%20MOC.md)
+### [设计排版 MOC](notes/%E8%AE%BE%E8%AE%A1%E6%8E%92%E7%89%88%20MOC.md)
+### [首页](notes/%E9%A6%96%E9%A1%B5.md)
