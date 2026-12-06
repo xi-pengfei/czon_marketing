@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""效果页：右上角“AI Native / Data to Done”两行组合 + 封面副标题“生为 AI，长于数据”。
+"""效果页：右上角“AI Native / Data to Done”两行组合 + 封面顶部小字 AI NATIVE · DATA TO DONE。
 
     FONT_DIR=/path/to/fonts python3 scripts/build_tagline_preview.py
-输出：docs/logo/tagline/（两套可翻页的试样演示 h1/ h2/，以及对比页 index.html）
+输出：docs/logo/tagline/（两套可翻页的试样演示 l1/ l2/，以及对比页 index.html）
 不改动正式演示 deck/。
 """
 import json
@@ -48,30 +48,24 @@ def text(s, size, left, baseline, tr, color):
 
 
 def lockup(dark, mode):
-    """标志居中在上，两行字在下且等宽。
-    mode="track"：两行同字号，AI Native 拉开字距与 Data to Done 等宽。
-    mode="size"：两行同字距，Data to Done 缩小字号与 AI Native 等宽。"""
+    """标志在上，两行字在下，同字号、各自自然宽度、左对齐。
+    mode="left"：标志也左对齐（标志左边缘与文字左边缘对齐）。
+    mode="center"：标志居中于文字块上方，文字左对齐。"""
     c = WHITE if dark else INK
-    M, pad, top, gap, lg = 270, 30, 20, 30, 20
-    s1 = s2 = 62
-    tr1 = tr2 = 0.0
-    w2 = ink(L2, s2, 0)
-    w2 = w2[2] - w2[0]
-    if mode == "track":
-        a, b = ink(L1, s1, 0), ink(L1, s1, 1)
-        tr1 = (w2 - (a[2] - a[0])) / ((b[2] - b[0]) - (a[2] - a[0]))
-    else:
-        b1 = ink(L1, s1, 0)
-        s2 = s2 * (b1[2] - b1[0]) / w2
-    e1, e2 = ink(L1, s1, tr1), ink(L2, s2, tr2)
-    w = e1[2] - e1[0]
+    M, pad, top, gap, lg, s1 = 270, 30, 20, 30, 20, 62
+    e1, e2 = ink(L1, s1, 0), ink(L2, s1, 0)
+    w = max(e1[2] - e1[0], e2[2] - e2[0])
     h1, h2 = e1[3] - e1[1], e2[3] - e2[1]
-    W = max(w, M) + pad * 2
+    k = M * 1.16 / 1000
+    ink_l, ink_r = 132 * k, 838 * k                    # 标志节点墨迹的左右边缘（相对标志框）
+    W = max(w, ink_r - ink_l) + pad * 2
     H = top + M + gap + h1 + lg + h2 + top
+    x = pad
+    mx = x - ink_l if mode == "left" else x + w / 2 - (ink_l + ink_r) / 2
     y = top + M + gap
-    m = f'<g transform="translate({f((W - M * 1.16) / 2)} {f(top - M * 0.08)}) scale({M * 1.16 / 1000:.4f})">{L.mark(c, GOLD, 3)}</g>'
-    t1 = text(L1, s1, (W - w) / 2, y - e1[1], tr1, c)
-    t2 = text(L2, s2, (W - (e2[2] - e2[0])) / 2, y + h1 + lg - e2[1], tr2, c)
+    m = f'<g transform="translate({f(mx)} {f(top - M * 0.08)}) scale({k:.4f})">{L.mark(c, GOLD, 3)}</g>'
+    t1 = text(L1, s1, x, y - e1[1], 0, c)
+    t2 = text(L2, s1, x, y + h1 + lg - e2[1], 0, c)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f(W)} {f(H)}" width="{f(W)}" height="{f(H)}">'
             f"{m}{t1}{t2}</svg>")
 
@@ -83,18 +77,19 @@ css += "\n/* 试样：右上角改为上下结构 */\n.brand{ top:26px; right:12
 slide = {sid: (SRC / "slides" / f"{sid}.html").read_text(encoding="utf-8") for sid in deck["order"]}
 
 cover = slide["cover"].replace("AI NATIVE · 先人一步", "AI NATIVE · DATA TO DONE")
-cover_a = cover.replace('<p class="cover-line">让数据开口，也让它去做事。</p>',
-                        '<p class="cover-line">生为 AI，长于数据。</p>')
-cover_b = cover.replace('<p class="cover-sub">企业智能体</p>',
-                        '<p class="cover-sub">生为 AI，长于数据</p>')
-pages = [("封面 · 甲：副标题替换“让数据开口……”那一行", cover_a),
-         ("封面 · 乙：副标题替换“企业智能体”，保留“让数据开口……”", cover_b),
+pages = [("封面：副标题保留原文，顶部小字改为 AI NATIVE · DATA TO DONE", cover),
          ("白色内容页 · 右上角", slide["gap"]),
          ("白色内容页 · 右上角", slide["product"]),
          ("紫色渐变页 · 右上角", slide["opening"])]
 
-VARIANTS = [("h1", "甲 · 同字号，AI Native 拉开字距与下一行等宽", "track"),
-            ("h2", "乙 · 同字距，Data to Done 略小一号与上一行等宽", "size")]
+VARIANTS = [("l1", "甲 · 两行左对齐，标志也左对齐", "left"),
+            ("l2", "乙 · 两行左对齐，标志居中", "center")]
+
+for old in ("h1", "h2"):
+    if (OUT / old).exists():
+        shutil.rmtree(OUT / old)
+for old in OUT.glob("h[12]-*"):
+    old.unlink()
 
 for key, _, mode in VARIANTS:
     d = OUT / key
@@ -111,17 +106,16 @@ for key, _, mode in VARIANTS:
     (OUT / f"{key}-深底.svg").write_text(lockup(True, mode), encoding="utf-8")
 print("ok", [t for t, _ in pages])
 
-# ---------- 对比页（截图由无头浏览器另外生成：{h1,h2}-{1..5}.jpg） ----------
+# ---------- 对比页（截图由无头浏览器另外生成：{l1,l2}-{1..4}.jpg） ----------
 DARKBG = "linear-gradient(135deg,#4A2BB8,#3A1D96 45%,#211058)"
 secs = []
 for key, title, mode in VARIANTS:
     shots = "".join(f'<figure><a href="{key}/#{n}"><img src="{key}-{n}.jpg" alt=""></a><figcaption>{cap}</figcaption></figure>'
-                    for n, (cap, _) in enumerate(pages, 1) if n >= 3)
+                    for n, (cap, _) in enumerate(pages, 1) if n >= 2)
     secs.append(f"""<section><h2>右上角 · {title}</h2>
 <div class="tiles"><div class="tile">{lockup(False, mode)}</div><div class="tile" style="background:{DARKBG}">{lockup(True, mode)}</div></div>
 <div class="shots">{shots}</div><p class="note"><a href="{key}/">打开可翻页的试样 →</a>（← → 翻页，F 全屏）</p></section>""")
-covers = "".join(f'<figure><a href="h1/#{n}"><img src="h1-{n}.jpg" alt=""></a><figcaption>{pages[n - 1][0]}</figcaption></figure>' for n in (1, 2))
-secs.insert(0, f"""<section><h2>封面 · 副标题“生为 AI，长于数据”</h2><p class="note">两版封面顶部小字都改为 AI NATIVE · DATA TO DONE。</p><div class="shots two">{covers}</div></section>""")
+secs.insert(0, f"""<section><h2>封面</h2><p class="note">副标题保留“企业智能体 / 让数据开口，也让它去做事。”，只把顶部小字改为 AI NATIVE · DATA TO DONE。</p><div class="shots two"><figure><a href="l1/#1"><img src="l1-1.jpg" alt=""></a></figure></div></section>""")
 (OUT / "index.html").write_text(f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>czon · AI Native / Data to Done 效果</title><style>
 body{{margin:0;background:#F7F6FB;color:#1B1630;font-family:"Microsoft YaHei","PingFang SC",SimHei,sans-serif;}}
