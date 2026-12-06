@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>czon · 背景试样 mesh-grain</title>
+<title>czon · 背景试样 band</title>
 
 <style>/* czon 演示 · 视觉规范 v3（C 方案：深紫渐变）
    渐变页（封面 / 开篇 / 章节 / 金句 / 结尾）：深紫渐变 + 白字 + 标志线稿水印
@@ -160,7 +160,8 @@ section:not(.grad):not(.sky):not(.gold) .spacer{ flex:0 1 84px; }
 
 .brand{ top:28px; right:120px; } .brand img{ height:96.4px; } .cover-kicker{ letter-spacing:.04em; font-size:30px; }
 
-section.grad, section.sky, section.gold{ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='.5'/></svg>"),radial-gradient(900px 700px at 8% 92%,rgba(88,193,203,.85),transparent 70%),radial-gradient(1200px 900px at 40% 45%,rgba(91,83,217,.85),transparent 70%),radial-gradient(900px 700px at 92% 8%,rgba(138,63,240,.9),transparent 70%),radial-gradient(800px 600px at 85% 95%,rgba(176,79,216,.45),transparent 70%),linear-gradient(135deg,#3A1D96,#211058); }
+section.grad, section.sky, section.gold{ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='.5'/></svg>"),linear-gradient(160deg,#22124F,#140A33); }
+section.grad::before{ display:block; content:''; position:absolute; left:-15%; width:130%; top:62%; height:42%; transform:rotate(-11deg); background:linear-gradient(90deg,#3FA9B8,#4F63D6 30%,#6A3BDB 62%,#3A1D96); filter:blur(46px); opacity:.85; z-index:0; }
 
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}

@@ -25,28 +25,33 @@ GRAIN = ("url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' 
          "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .22 0'/></filter>"
          "<rect width='240' height='240' filter='url(%23n)' opacity='.5'/></svg>\")")
 
+BAND = "linear-gradient(90deg,#3FA9B8,#4F63D6 30%,#6A3BDB 62%,#3A1D96)"   # 色带四色，青色压低饱和
+# (key, 标题, 说明, 背景, 额外 CSS)
 OPTIONS = [
-    ("now", "现状", "深紫线性渐变，左下一点青色、右上一点亮紫，整体偏暗、偏平。", None),
-    ("strip", "甲 · 横条同款渐变", "直接用页面顶部色带的四个颜色：青 → 蓝紫 → 紫 → 深紫，从左下斜向右上铺满。和内容页的色带是同一条“光”，整套演示更统一；颜色最鲜明。",
-     "linear-gradient(28deg,#58C1CB 0%,#5B6BE0 24%,#5B53D9 40%,#7232DF 64%,#3A1D96 86%,#211058 100%)"),
-    ("mesh", "乙 · 晕染（网格渐变）", "深紫底上铺几团柔和的色块：左下青、中间蓝紫、右上亮紫、右下一点品红，边缘互相化开，像水彩晕开。苹果、Stripe 一类发布会常用的效果，有层次但不刺眼。",
-     "radial-gradient(900px 700px at 8% 92%,rgba(88,193,203,.85),transparent 70%),"
-     "radial-gradient(1200px 900px at 40% 45%,rgba(91,83,217,.85),transparent 70%),"
-     "radial-gradient(900px 700px at 92% 8%,rgba(138,63,240,.9),transparent 70%),"
-     "radial-gradient(800px 600px at 85% 95%,rgba(176,79,216,.45),transparent 70%),"
-     "linear-gradient(135deg,#3A1D96,#211058)"),
-    ("mesh-grain", "丙 · 晕染 + 细颗粒", "在乙的基础上叠一层很细的颗粒，近看像磨砂纸、印刷品的质感，大面积渐变不会显得“塑料”。投影和打印都更耐看。",
-     None),
-    ("aurora", "丁 · 极光", "色块拉成斜向的光带，从左下扫到右上，青、蓝、紫依次过渡，中间留一道亮的“光束”，动感最强。",
-     "radial-gradient(1400px 380px at 30% 75%,rgba(88,193,203,.75),transparent 70%),"
-     "radial-gradient(1500px 420px at 60% 45%,rgba(91,107,224,.8),transparent 70%),"
-     "radial-gradient(1300px 400px at 85% 20%,rgba(150,70,240,.85),transparent 70%),"
-     "linear-gradient(160deg,#2A1478,#1A0C4A)"),
+    ("now", "对照 · 现状", "深紫线性渐变，偏暗、偏平。", None, ""),
+    ("strip", "对照 · 甲（上一版）", "色带四色满版铺开。鲜明，但整页都在发光，青紫霓虹感强，容易被看成“又一家 AI 公司”。",
+     "linear-gradient(28deg,#58C1CB 0%,#5B6BE0 24%,#5B53D9 40%,#7232DF 64%,#3A1D96 86%,#211058 100%)", ""),
+    ("band", "甲 1 · 深色底 + 一道斜向光带",
+     "参照 Stripe：渐变不当墙纸，而是收成一道有方向的光带，其余是安静的深色。光带从左下（青，数据）斜向右上（紫，办成），对应 Data to Done。叠一层细颗粒，去掉“塑料感”。",
+     GRAIN + ",linear-gradient(160deg,#22124F,#140A33)",
+     "section.grad::before{ display:block; content:''; position:absolute; left:-15%; width:130%; top:62%; height:42%; "
+     "transform:rotate(-11deg); background:" + BAND + "; filter:blur(46px); opacity:.85; z-index:0; }"),
+    ("deep", "甲 2 · 满版色带渐变，压暗、降饱和",
+     "保留甲的满版和方向，但把整体压暗两档、青色降饱和，只在左下角留一点青。亮度范围收窄后更像“深色里透出的光”，不再是彩虹。加细颗粒。",
+     GRAIN + ",radial-gradient(900px 600px at 0% 100%,rgba(63,169,184,.55),transparent 70%),"
+     "linear-gradient(28deg,#2B5E8C 0%,#3A3FA8 28%,#3F2499 52%,#2C1574 76%,#150A38 100%)", ""),
+    ("edge", "甲 3 · 深色底 + 底边宽色带",
+     "最克制：页面是安静的深紫，色带只出现在底边，向上化开约五分之一页。和白色内容页顶部的细色带是同一个元素，一上一下，形成固定的版式语言。IBM、SAP 这类企业软件常用“纯色 + 一个固定品牌元素”的做法。",
+     GRAIN + ",linear-gradient(180deg,#22124F,#160B3A)",
+     "section.grad::before{ display:block; content:''; position:absolute; left:0; right:0; top:auto; bottom:0; height:300px; "
+     "background:" + BAND + "; -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 35%,transparent 100%); "
+     "mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.55) 35%,transparent 100%); opacity:.9; z-index:0; }"),
 ]
-mesh = dict((k, b) for k, _, _, b in OPTIONS)["mesh"]
-OPTIONS[3] = OPTIONS[3][:3] + (GRAIN + "," + mesh,)
-# 极光的光带加旋转：用一个斜向的线性渐变叠在上面模拟光束
-OPTIONS[4] = OPTIONS[4][:3] + ("linear-gradient(28deg,transparent 30%,rgba(255,255,255,.08) 46%,transparent 58%)," + OPTIONS[4][3],)
+for old in ("mesh", "mesh-grain", "aurora"):
+    if (OUT / old).exists():
+        shutil.rmtree(OUT / old)
+    for q in OUT.glob(old + "-[0-9].jpg"):
+        q.unlink()
 
 deck = json.loads((SRC / "deck.json").read_text(encoding="utf-8"))
 css = (SRC / "deck.css").read_text(encoding="utf-8")
@@ -58,7 +63,7 @@ h = float((TAG / "a-浅底.svg").read_text(encoding="utf-8").split('viewBox="')[
 base_css = css + (f"\n.brand{{ top:28px; right:120px; }} .brand img{{ height:{h * 70 / 270:.1f}px; }}"
                   " .cover-kicker{ letter-spacing:.04em; font-size:30px; }\n")
 
-for key, _, _, bg in OPTIONS:
+for key, _, _, bg, extra in OPTIONS:
     d = OUT / key
     if d.exists():
         shutil.rmtree(d)
@@ -67,13 +72,13 @@ for key, _, _, bg in OPTIONS:
     shutil.copytree(SRC / "assets", tmp)
     shutil.copyfile(TAG / "a-深底.svg", tmp / "slogan-stack.svg")
     shutil.copyfile(TAG / "a-浅底.svg", tmp / "slogan-stack-light.svg")
-    c = base_css + (f"\nsection.grad, section.sky, section.gold{{ background:{bg}; }}\n" if bg else "")
+    c = base_css + (f"\nsection.grad, section.sky, section.gold{{ background:{bg}; }}\n{extra}\n" if bg else "")
     render("czon · 背景试样 " + key, [p for _, p in pages], c, {}, d / "index.html", [tmp])
     shutil.rmtree(tmp)
 
 STRIP = "linear-gradient(90deg,#58C1CB,#5B53D9 30%,#7232DF 60%,#3A1D96)"
 secs = []
-for key, title, desc, _ in OPTIONS:
+for key, title, desc, _, _ in OPTIONS:
     shots = "".join(f'<figure><a href="{key}/#{n}"><img src="{key}-{n}.jpg" alt=""></a><figcaption>{cap}</figcaption></figure>'
                     for n, (cap, _) in enumerate(pages, 1))
     secs.append(f"""<section><h2>{title}</h2><p class="note">{desc}</p><div class="shots">{shots}</div>
@@ -88,6 +93,6 @@ h1{{font-size:34px;margin:10px 0 10px;}} section{{border-top:2px solid #1B1630;p
 .shots{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}}
 figure{{margin:0;}} figure img{{width:100%;display:block;border-radius:6px;}} figcaption{{color:#5D5873;font-size:14px;margin-top:6px;}}
 </style></head><body><main><a class="back" href="../../">← 返回首页</a>
-<h1>渐变页背景 · 效果</h1><p class="note">封面、开篇、尾页等渐变页的背景对比。内容页（白底）不变。下面是页面顶部那条色带，作为参照：</p><div class="strip"></div>
+<h1>渐变页背景 · 甲的优化</h1><p class="note">你选了甲（横条同款渐变）。为了不显得“AI 味”过重，参照成熟企业软件品牌的做法做了三个优化方向：渐变收成有方向的光带、整体压暗降饱和、纯色加固定品牌元素；都加了细颗粒。只影响封面、开篇、尾页等渐变页，白色内容页不变。内容页（白底）不变。下面是页面顶部那条色带，作为参照：</p><div class="strip"></div>
 {''.join(secs)}</main></body></html>""", encoding="utf-8")
 print("ok")
