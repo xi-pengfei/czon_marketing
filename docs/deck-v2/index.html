@@ -450,6 +450,19 @@ section:not(.grad):not(.sky):not(.gold)::after{ opacity:.05; }
 .wave{ display:flex; align-items:center; gap:4px; height:40px; margin:6px 0 10px; }
 .wave i{ width:5px; border-radius:3px; background:var(--violet); opacity:.7; }
 
+/* ---------- v2.1 咨询式写法：结论式标题字号收小，执行摘要 ---------- */
+section:not(.grad):not(.sky):not(.gold) .epi{ font-size:52px; line-height:1.35; margin-bottom:18px; }
+.exec{ display:flex; flex-direction:column; border-top:2px solid var(--ink); }
+.exec .r{ display:grid; grid-template-columns:210px 1fr; gap:36px; padding:26px 0; border-bottom:1px solid var(--line); align-items:baseline; }
+.exec .tg{ font-family:var(--en); font-size:18px; font-weight:700; letter-spacing:.16em; color:var(--violet); }
+.exec .tg b{ display:block; margin-top:6px; font-family:var(--zh); font-size:26px; letter-spacing:.04em; color:var(--ink); }
+.exec h3{ margin:0 0 8px; font-size:28px; line-height:1.45; }
+.exec p{ margin:0; font-size:21px; line-height:1.7; color:var(--sub); }
+.causes{ display:flex; flex-direction:column; gap:14px; }
+.causes > div{ display:grid; grid-template-columns:64px 1fr; gap:18px; padding:20px 26px; border-radius:18px; background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.8); box-shadow:0 10px 30px rgba(60,40,140,.06); }
+.causes .no{ font-family:var(--en); font-size:40px; font-weight:700; color:rgba(91,43,201,.3); line-height:1; }
+.causes b{ display:block; font-size:25px; margin-bottom:4px; } .causes span{ font-size:19px; line-height:1.65; color:var(--sub); }
+
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
@@ -513,126 +526,108 @@ body.shownotes #notes{display:block;}
 <p class="cover-meta">知远驭盛 · 公司及产品介绍 · 2026</p>
 
 </section>
-<section id="opening" class="grad" data-transition="fade" data-notes="开篇三句，逐句出现。不展开解释，停顿后进入下一页。" data-title="企业的一切，最终都会沉淀为数据。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">02 / 26</div>
-<div class="spacer"></div>
-<p class="big l1">企业的一切，最终都会沉淀为数据。</p>
-<p class="big l2">数据从不说谎，它只是一直沉默。</p>
-<p class="big l3"><span class="hl">czon</span>，让数据开口，也让它去做事。</p>
-<div class="spacer"></div>
-
-</section>
-<section id="gap" class="slate" data-transition="fade" data-notes="通用大模型的三个断点：数据、权限、流程。" data-title="通用的智能，解决不了具体的企业。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">03 / 26</div>
-<p class="eyebrow"><i></i>01 · 判断 · 断层</p>
-<h2 class="epi">通用的智能，解决不了具体的企业。</h2>
-<p class="lead">大模型读过整个互联网，却没读过你的一张单据。</p>
-<div class="spacer"></div>
-<div class="cards c3">
-<div class="card"><p class="k">DATA</p><h3>数据进不来</h3><p class="d">业务数据在 ERP、MES、WMS 等系统里，模型看不见。</p></div>
-<div class="card"><p class="k">PERMISSION</p><h3>权限说不清</h3><p class="d">谁能查什么、能做什么，模型不知道。</p></div>
-<div class="card"><p class="k">PROCESS</p><h3>流程走不通</h3><p class="d">一次报价、一张凭证要经过多个系统和审批，模型办不完。</p></div>
+<section id="summary" data-transition="fade" data-notes="执行摘要：一页讲清全部结论，后面四章分别展开。" data-title="企业 AI 要创造价值，需要读懂企业数据、在规则内办事的智能体"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">02 / 26</div>
+<p class="eyebrow"><i></i>执行摘要</p>
+<h2 class="epi">企业 AI 要创造价值，需要读懂企业数据、在规则内办事的智能体</h2>
+<div class="spacer" style="flex:0 1 30px;"></div>
+<div class="exec">
+<div class="r"><div class="tg">01<b>挑战</b></div><div><h3>多数企业 AI 项目停留在试点阶段，主要障碍在数据和管理层面</h3><p>原因集中在三个方面：业务数据难以接入，指标口径不统一，权限和责任界定不清。</p></div></div>
+<div class="r"><div class="tg">02<b>方案</b></div><div><h3>czon agent 连接企业现有系统，把业务规则写成可审核的技能</h3><p>智能体在权限范围内完成查询、分析和单据处理，对外和涉及财务的操作须经人工确认，全程留存记录。</p></div></div>
+<div class="r"><div class="tg">03<b>场景</b></div><div><h3>已在装备制造、轨道交通、高校科研、跨境电商等领域落地</h3><p>覆盖数据查询、经营分析、交期答复、物料齐套和跨系统单据流转等场景。</p></div></div>
+<div class="r"><div class="tg">04<b>路径</b></div><div><h3>从一个高频业务起步，两到三个月完成首个试点，再按效果推广</h3><p>核心代码开源，可私有部署；企业的数据和业务规则始终留在企业内部。</p></div></div>
 </div>
-<p class="close">企业需要的不是一个更聪明的聊天框，而是一个<span class="hl">懂规矩、能办事</span>的智能体。</p>
 
 </section>
-<section id="evidence" data-transition="fade" data-notes="证据页：瓶颈在上下文。5% 是 MIT 报告的数字；16% → 54% → 接近全对，说明口径（语义）决定准确率。" data-title="企业 AI 卡住的，不是模型，是上下文。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">04 / 26</div>
-<p class="eyebrow"><i></i>01 · 判断 · 证据</p>
-<h2 class="epi">企业 AI 卡住的，不是模型，是上下文。</h2>
-<p class="lead s">同一个问题，财务和销售该看的资料不一样；“销售额”含不含税、算不算退货，要按公司的口径。这些都不在模型里。</p>
-<div class="spacer" style="flex:0 1 40px;"></div>
+<section id="agenda" data-transition="fade" data-notes="目录。" data-title="本报告分四个部分"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">03 / 26</div>
+<p class="eyebrow"><i></i>目录</p>
+<h2 class="epi">本报告分四个部分</h2>
+<div class="spacer" style="flex:0 1 30px;"></div>
+<div class="exec">
+<div class="r"><div class="tg">01<b>挑战</b></div><div><h3>企业 AI 难以进入日常生产的原因</h3><p>试点多、投产少的现状，以及数据、口径、权限三方面的障碍</p></div></div>
+<div class="r"><div class="tg">02<b>方案</b></div><div><h3>czon agent 的架构与关键能力</h3><p>分层架构、系统连接、技能、指标口径、权限、操作边界、多渠道入口、运行记录</p></div></div>
+<div class="r"><div class="tg">03<b>场景</b></div><div><h3>制造企业的典型应用与客户</h3><p>订单交期、物料齐套、经营分析、跨系统流转</p></div></div>
+<div class="r"><div class="tg">04<b>实施</b></div><div><h3>评估、试点与推广路径</h3><p>启动前评估、实施周期、开源与部署方式</p></div></div>
+</div>
+
+</section>
+<section id="evidence" data-transition="fade" data-notes="挑战一：试点多、投产少。三个原因：数据接入、指标口径、权限与责任。" data-title="多数企业的 AI 项目停留在试点阶段，很少进入日常生产"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">04 / 26</div>
+<p class="eyebrow"><i></i>01 · 挑战</p>
+<h2 class="epi">多数企业的 AI 项目停留在试点阶段，很少进入日常生产</h2>
+<div class="spacer" style="flex:0 1 36px;"></div>
 <div class="ev">
-<div class="bignum"><div class="v">5<small>%</small></div><p class="k">企业自建的生成式 AI 工具，<br>真正走到生产的比例。</p><p class="s">报告把原因归到企业怎么用，而不是模型好不好。</p></div>
-<div class="bars"><h4>让模型直接回答企业数据问题，准确率取决于有没有“口径”</h4><p class="u">问企业数据库的问题，回答正确的比例</p>
-<div class="bar-row"><div class="lb">直接对数据库写 SQL<span>GPT-4，没有业务语义</span></div><div class="tr"><b style="width:16%"></b></div><div class="vl">16%</div></div>
-<div class="bar-row"><div class="lb">配上业务本体与映射<span>告诉模型对象和关系</span></div><div class="tr"><b style="width:54%"></b></div><div class="vl">54%</div></div>
-<div class="bar-row hi"><div class="lb">按写好的口径计算<span>语义层覆盖到的问题</span></div><div class="tr"><b style="width:96%"></b></div><div class="vl" style="font-size:24px;">接近全对</div></div>
-<div class="so"><b>SO WHAT</b><span>换更强的模型，多半还是答错。答案在企业自己的数据、口径和权限里。</span></div>
+<div class="bignum"><div class="v">5<small>%</small></div><p class="k">企业自建的生成式 AI 工具中，<br>进入生产环境的比例</p><p class="s">报告认为，差距主要来自企业的使用方式，与模型质量关系不大。</p></div>
+<div class="causes">
+<div><span class="no">01</span><div><b>业务数据难以接入</b><span>订单、库存、成本分散在 ERP、MES、WMS 等系统中，通用模型无法直接读取。</span></div></div>
+<div><span class="no">02</span><div><b>指标口径不统一</b><span>“销售额”是否含税、是否扣除退货，各部门算法不同，模型无从判断。</span></div></div>
+<div><span class="no">03</span><div><b>权限和责任界定不清</b><span>谁能查看哪些数据、哪些操作需要人工确认，缺少事先约定。</span></div></div>
 </div>
 </div>
-<p class="src-note"><b>来源</b>MIT《The GenAI Divide》2025；data.world 2023 年 Text-to-SQL 基准研究；dbt Labs 2026 年语义层对比测试。数据转引自 KnowFlow《我们为什么在 DeepSeek Harness 上做企业级私有化 Harness》。</p>
+<p class="src-note"><b>来源</b>MIT《The GenAI Divide》2025，转引自 KnowFlow《我们为什么在 DeepSeek Harness 上做企业级私有化 Harness》。</p>
 
 </section>
-<section id="iceberg" data-transition="fade" data-notes="企业 AI 的真实分层：从下往上搭。czon 从业务系统接起，口径写进技能，最后才是对话。" data-title="很多方案，只画了最上面那一层。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">05 / 26</div>
-<p class="eyebrow"><i></i>01 · 判断 · 底子</p>
-<h2 class="epi">很多方案，只画了最上面那一层。</h2>
+<section id="context" data-transition="fade" data-notes="挑战二：口径决定准确率。16% → 54% → 接近全部正确。" data-title="回答是否准确，主要取决于数据口径，模型本身的影响有限"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">05 / 26</div>
+<p class="eyebrow"><i></i>01 · 挑战</p>
+<h2 class="epi">回答是否准确，主要取决于数据口径，模型本身的影响有限</h2>
+<div class="spacer" style="flex:0 1 36px;"></div>
+<div class="bars">
+<h4>让模型回答企业数据库中的问题，不同方法的正确率</h4><p class="u">同一组业务问题，按三种方式回答</p>
+<div class="bar-row"><div class="lb">模型直接编写查询语句<span>未提供业务语义（GPT-4）</span></div><div class="tr"><b style="width:16%"></b></div><div class="vl">16%</div></div>
+<div class="bar-row"><div class="lb">补充业务对象与映射关系<span>告诉模型表与业务对象的对应关系</span></div><div class="tr"><b style="width:54%"></b></div><div class="vl">54%</div></div>
+<div class="bar-row hi"><div class="lb">按预先定义的指标口径计算<span>语义层已覆盖的问题</span></div><div class="tr"><b style="width:96%"></b></div><div class="vl">≈100%</div></div>
+<div class="so"><b>启示</b><span>提升企业 AI 的可靠性，优先投入数据口径和业务语义，收效明显高于更换模型。</span></div>
+</div>
+<p class="src-note"><b>来源</b>data.world 2023 年 Text-to-SQL 基准研究；dbt Labs 2026 年语义层对比测试。转引自 KnowFlow《我们为什么在 DeepSeek Harness 上做企业级私有化 Harness》。</p>
+
+</section>
+<section id="iceberg" data-transition="fade" data-notes="企业 AI 的五层结构，建设顺序自下而上。" data-title="可靠的智能体需要自下而上建设，从业务系统和数据口径做起"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">06 / 26</div>
+<p class="eyebrow"><i></i>01 · 挑战</p>
+<h2 class="epi">可靠的智能体需要自下而上建设，从业务系统和数据口径做起</h2>
 <div class="row2 wide" style="flex-direction:row-reverse;">
 <div class="l" style="flex:0 0 470px;justify-content:center;">
-<p class="sub-h">CZON 的做法</p>
-<p class="lead s" style="margin-bottom:22px;">智能体只是露出水面的那一层。下面三层不做，上面做得越多，后面返工越多。</p>
+<p class="sub-h">建设顺序</p>
+<p class="lead s" style="margin-bottom:22px;">多数方案集中在最上层的应用。下面三层基础不扎实，上层做得越多，后期返工越多。</p>
 <ul class="mini-list">
-<li><b>先接系统</b>不迁移数据，直接连 ERP、MES、WMS。</li>
-<li><b>再定口径</b>指标怎么算、制度哪版有效，写进技能。</li>
-<li><b>最后对话</b>底子扎实了，问答和办事才可信。</li>
+<li><b>接入系统</b>直接连接现有业务系统，数据留在原处。</li>
+<li><b>统一口径</b>明确指标算法、制度版本和负责人。</li>
+<li><b>开放应用</b>在扎实的基础上提供问答和办事能力。</li>
 </ul>
 </div>
 <div class="r" style="justify-content:center;">
 <div class="layers">
-<div class="layer top"><div class="nm"><b>AI 应用 · 智能体</b><span>APPLICATION</span></div><div class="chips"><span class="chip">对话</span><span class="chip">问答</span><span class="chip">数字员工</span><span class="chip">演示效果</span></div><div class="note">很多方案只画了这一层</div></div>
-<div class="layer"><div class="nm"><b>业务语义</b><span>OBJECTS · RELATIONS</span></div><div class="chips"><span class="chip">客户</span><span class="chip">订单</span><span class="chip">合同</span><span class="chip">谁审批谁</span></div></div>
+<div class="layer top"><div class="nm"><b>AI 应用</b><span>APPLICATION</span></div><div class="chips"><span class="chip">对话</span><span class="chip">问答</span><span class="chip">数字员工</span></div><div class="note">多数方案集中在这一层</div></div>
+<div class="layer"><div class="nm"><b>业务语义</b><span>OBJECTS · RELATIONS</span></div><div class="chips"><span class="chip">客户</span><span class="chip">订单</span><span class="chip">合同</span><span class="chip">审批关系</span></div></div>
 <div class="layer"><div class="nm"><b>知识与口径</b><span>KNOWLEDGE · METRICS</span></div><div class="chips"><span class="chip">制度与 SOP</span><span class="chip">指标口径</span><span class="chip">有效版本</span><span class="chip">历史异常</span></div></div>
-<div class="layer"><div class="nm"><b>数据治理</b><span>DATA GOVERNANCE</span></div><div class="chips"><span class="chip">主数据</span><span class="chip">统一口径</span><span class="chip">数据质量</span><span class="chip">谁负责</span></div></div>
-<div class="layer core"><div class="nm"><b>业务系统</b><span>SYSTEMS OF RECORD</span></div><div class="chips"><span class="chip">ERP</span><span class="chip">MES</span><span class="chip">WMS</span><span class="chip">CRM</span><span class="chip">OA</span><span class="chip">共享盘 / Excel</span></div><div class="note" style="color:#fff;">数据从这里来</div></div>
+<div class="layer"><div class="nm"><b>数据治理</b><span>DATA GOVERNANCE</span></div><div class="chips"><span class="chip">主数据</span><span class="chip">数据质量</span><span class="chip">责任人</span></div></div>
+<div class="layer core"><div class="nm"><b>业务系统</b><span>SYSTEMS OF RECORD</span></div><div class="chips"><span class="chip">ERP</span><span class="chip">MES</span><span class="chip">WMS</span><span class="chip">CRM</span><span class="chip">OA</span><span class="chip">共享文件</span></div><div class="note" style="color:#fff;">数据的来源</div></div>
 </div>
 </div>
 </div>
 
 </section>
-<section id="action" data-transition="fade" data-notes="从回答到行动：问、查、判、办、回。三个前提：可信数据、清晰权限、有人负责。" data-title="回答，只是行动的起点。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">06 / 26</div>
-<p class="eyebrow"><i></i>01 · 判断 · 行动</p>
-<h2 class="epi">回答，只是行动的起点。</h2>
-<p class="lead s">聊天框给出答案就结束了。企业要的是把答案变成动作：单据写进系统，待办派给对的人，结果留下记录。</p>
+<section id="action" data-transition="fade" data-notes="从回答到执行的五个环节，以及三个前提条件。" data-title="企业需要的智能体，要能在规则内把事情办完"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">07 / 26</div>
+<p class="eyebrow"><i></i>01 · 挑战</p>
+<h2 class="epi">企业需要的智能体，要能在规则内把事情办完</h2>
+<p class="lead s">问答工具给出答案后，任务就结束了。企业的工作还包括后续动作：单据写入系统、待办派给责任人、结果留存备查。</p>
 <div class="spacer"></div>
 <div class="act-flow">
-<div class="n"><div class="o">问</div><b>一句话交代</b><span>“下周的工单哪些缺料？”</span></div>
-<div class="n"><div class="o">查</div><b>从系统取数</b><span>ERP 工单 · WMS 库存<br>采购在途</span></div>
-<div class="n hl"><div class="o">判</div><b>按口径判断</b><span>三本账对齐<br>标出缺口和影响</span></div>
-<div class="n hl"><div class="o">办</div><b>写单据 · 派待办</b><span>请购草稿、钉钉待办<br>对外的先等人确认</span></div>
-<div class="n hl"><div class="o">回</div><b>回执与留痕</b><span>办了什么、依据是什么<br>谁确认的，都查得到</span></div>
+<div class="n"><div class="o">1</div><b>提出任务</b><span>员工用自然语言<br>说明要做的事</span></div>
+<div class="n"><div class="o">2</div><b>读取数据</b><span>从业务系统<br>获取实时数据</span></div>
+<div class="n hl"><div class="o">3</div><b>按规则判断</b><span>依据指标口径<br>和业务规则</span></div>
+<div class="n hl"><div class="o">4</div><b>执行操作</b><span>生成单据、派发待办<br>重要操作先经人工确认</span></div>
+<div class="n hl"><div class="o">5</div><b>反馈与留痕</b><span>返回结果和依据<br>完整记录过程</span></div>
 </div>
-<div class="bracket"><div>聊天框做到这里</div><div>智能体要做到这里</div></div>
+<div class="bracket"><div>问答工具通常止步于此</div><div>企业智能体需要覆盖的部分</div></div>
 <div class="pre3">
-<div><b>可信的数据</b><span>没有一致、可追溯的数据，行动就是空中楼阁。</span></div>
-<div><b>清晰的权限</b><span>谁能看、谁能改、谁能执行，事先说清楚。</span></div>
-<div><b>有人负责的决定</b><span>关键判断仍由人来做，并为结果负责。</span></div>
+<div><b>可信的数据</b><span>数据一致、来源可追溯。</span></div>
+<div><b>明确的权限</b><span>谁能查看、修改和执行，事先约定。</span></div>
+<div><b>人工的决策责任</b><span>关键判断由人做出，并对结果负责。</span></div>
 </div>
 
 </section>
-<section id="product" data-transition="fade" data-notes="产品定义 + 工作台示意：一句话交代，技能查三本账，结论标来源，内部待办直接派发。界面与数据为示意。" data-title="克制，是企业级智能的最高形式。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">07 / 26</div>
-<p class="eyebrow"><i></i>02 · 产品 · CZON AGENT</p>
-<h2 class="epi">克制，是企业级智能的最高形式。</h2>
-<div class="row2">
-<div class="l" style="flex:0 0 500px;">
-<p class="lead s">czon agent 是开源的企业级智能体。内核极简，能力由技能即插即用：接入哪个系统、处理哪类业务，就装上对应的技能。</p>
-<div class="spacer"></div>
-<div class="kw"><span class="n">01</span><div><h3>极简内核</h3><p class="d">只保留对话、执行、权限、审计</p></div></div>
-<div class="kw"><span class="n">02</span><div><h3>即插即用</h3><p class="d">业务能力以技能为单位加载、停用、迭代</p></div></div>
-<div class="kw" style="padding-bottom:0;"><span class="n">03</span><div><h3>企业级治理</h3><p class="d">账号、角色、额度、日志，一应俱全</p></div></div>
-</div>
-<div class="r">
-<div class="mock">
-<div class="top"><i></i><i></i><i></i><span class="ttl">czon agent · 工作台</span><span class="sp"></span><span class="pill">模型：企业私有部署</span><span class="pill">大屏模式</span></div>
-<div class="body">
-<div class="side"><span class="new">＋ 新对话</span><div class="lab">今天</div><p class="on">下周工单缺料排查</p><p>G7 壳体交期答复</p><div class="lab">本周</div><p>10 月低毛利订单复盘</p><p>华东区回款周报</p><p>供应商到货准时率</p></div>
-<div class="chat">
-<div class="msg u"><span class="who">计划部 · 李主管</span>下周要开的工单，哪些缺料？</div>
-<div class="msg a"><img src="assets/mark-light.svg" alt=""><div>
-<div class="calls"><span class="sk">技能 · 齐套检查</span><span>ERP 工单 BOM</span><span>WMS 库存</span><span>采购在途</span></div>
-<p>下周 48 张工单里 <b>12 张缺料</b>，卡在 3 个料上：</p>
-<table class="tbl"><tr><th>物料</th><th>缺口</th><th>在途</th><th>影响工单</th></tr>
-<tr><td>铝材 6061</td><td class="n">1.2 t</td><td>11/30 到 0.8 t</td><td class="n">7</td></tr>
-<tr class="hot"><td>M6 螺丝</td><td class="n">2 万颗</td><td>无</td><td class="n">3</td></tr>
-<tr class="hot"><td>包装箱 B3</td><td class="n">600 个</td><td>无</td><td class="n">2</td></tr></table>
-<p class="srcl">来源：ERP 工单 BOM · WMS 实物库存 · 采购订单在途　|　12-02 07:30 自动对账</p>
-<div class="card-act"><div class="t"><b>钉钉待办 · 采购专员</b><span>M6 螺丝 2 万颗、包装箱 B3 600 个，12/5 前到货</span></div><span class="st done">已派发</span></div>
-</div></div>
-<div class="input"><span class="k">/</span>选择技能，或直接说出你的目标<span class="sp"></span><span class="send"></span></div>
-</div></div></div>
-</div>
-</div>
-
-</section>
-<section id="arch" data-transition="fade" data-notes="架构：入口—内核—技能—口径与知识—企业系统；身份权限和审计贯穿每一层。模型兼容 OpenAI 接口，可私有部署。" data-title="一层管一件事，核心始终很小。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">08 / 26</div>
-<p class="eyebrow"><i></i>02 · 产品 · 架构</p>
-<h2 class="epi">一层管一件事，核心始终很小。</h2>
+<section id="arch" data-transition="fade" data-notes="架构：入口—内核—技能—口径与知识—企业系统；身份权限和审计贯穿每一层。模型兼容 OpenAI 接口，可私有部署。" data-title="czon agent 采用分层架构，内核保持精简，业务能力以技能扩展"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">08 / 26</div>
+<p class="eyebrow"><i></i>02 · 方案 · 架构</p>
+<h2 class="epi">czon agent 采用分层架构，内核保持精简，业务能力以技能扩展</h2>
+<p class="lead s">czon agent 是开源的企业级智能体。内核负责对话、任务执行、权限和审计；连接哪些系统、处理哪类业务，由安装的技能决定。</p>
 <div class="arch">
 <div class="rail">身份与权限</div>
 <div class="layers" style="justify-content:center;">
@@ -644,29 +639,29 @@ body.shownotes #notes{display:block;}
 </div>
 <div class="rail r">全程留痕</div>
 </div>
-<p class="close" style="margin-top:26px;">模型可以换，系统不用动；变化的只是技能，<span class="hl">核心始终很小</span>。</p>
+<p class="close" style="margin-top:22px;">更换模型只需调整模型网关，新增业务只需增加技能，<span class="hl">内核与业务系统保持不变</span>。</p>
 
 </section>
-<section id="connect" data-transition="fade" data-notes="连接企业现有系统，不迁移、不推翻。" data-title="数据在哪里，智能体就在哪里。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">09 / 26</div>
-<p class="eyebrow"><i></i>02 · 产品 · 连接</p>
-<h2 class="epi">数据在哪里，智能体就在哪里。</h2>
-<p class="lead">不迁移数据，不推翻系统。czon 通过技能连接企业现有系统，在原有的数据和流程上工作。</p>
+<section id="connect" data-transition="fade" data-notes="连接企业现有系统，不迁移、不推翻。" data-title="czon 通过技能连接现有业务系统，数据无需迁移"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">09 / 26</div>
+<p class="eyebrow"><i></i>02 · 方案 · 连接</p>
+<h2 class="epi">czon 通过技能连接现有业务系统，数据无需迁移</h2>
+<p class="lead">智能体直接读取 ERP、MES、WMS 等系统中的数据，在企业现有的流程中工作。</p>
 <div class="spacer"></div>
 <div class="hub" style="height:440px;"><svg class="lines" viewBox="0 0 1620 440"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="110.0" y1="0" x2="1510.0" y2="0"><stop offset="0" stop-color="#58C1CB" stop-opacity=".6"/><stop offset=".5" stop-color="#5B2BC9" stop-opacity=".9"/><stop offset="1" stop-color="#7232DF" stop-opacity=".6"/></linearGradient></defs><line x1="810" y1="220" x2="250" y2="52" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.50s"/><circle cx="250" cy="52" r="4" fill="#5B2BC9"/><line x1="810" y1="220" x2="160" y2="164" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.58s"/><circle cx="160" cy="164" r="4" fill="#5B2BC9"/><line x1="810" y1="220" x2="160" y2="276" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.66s"/><circle cx="160" cy="276" r="4" fill="#5B2BC9"/><line x1="810" y1="220" x2="250" y2="388" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.74s"/><circle cx="250" cy="388" r="4" fill="#5B2BC9"/><line x1="810" y1="220" x2="1370" y2="52" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.82s"/><circle cx="1370" cy="52" r="4" fill="#5B2BC9"/><line x1="810" y1="220" x2="1460" y2="164" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.90s"/><circle cx="1460" cy="164" r="4" fill="#5B2BC9"/><line x1="810" y1="220" x2="1460" y2="276" stroke="url(#lg)" stroke-width="2" style="animation-delay:0.98s"/><circle cx="1460" cy="276" r="4" fill="#5B2BC9"/><line x1="810" y1="220" x2="1370" y2="388" stroke="url(#lg)" stroke-width="2" style="animation-delay:1.06s"/><circle cx="1370" cy="388" r="4" fill="#5B2BC9"/></svg><div class="core">czon</div><div class="node" style="left:250px;top:52px;animation-delay:0.80s"><div class="t"><b>ERP</b><em>经营</em></div><div class="s">金蝶等</div></div><div class="node" style="left:160px;top:164px;animation-delay:0.88s"><div class="t"><b>HR</b><em>人事</em></div><div class="s">组织与人员</div></div><div class="node" style="left:160px;top:276px;animation-delay:0.96s"><div class="t"><b>CRM</b><em>客户</em></div><div class="s">客户与商机</div></div><div class="node" style="left:250px;top:388px;animation-delay:1.04s"><div class="t"><b>SRM</b><em>供应</em></div><div class="s">采购与供应商</div></div><div class="node" style="left:1370px;top:52px;animation-delay:1.12s"><div class="t"><b>WMS</b><em>仓储</em></div><div class="s">库存与出入库</div></div><div class="node" style="left:1460px;top:164px;animation-delay:1.20s"><div class="t"><b>MES</b><em>生产</em></div><div class="s">工单与产线</div></div><div class="node" style="left:1460px;top:276px;animation-delay:1.28s"><div class="t"><b>钉钉 · 企业微信</b><em>协同</em></div><div class="s">审批与消息</div></div><div class="node" style="left:1370px;top:388px;animation-delay:1.36s"><div class="t"><b>电商 · 众筹</b><em>外部平台</em></div><div class="s">海外订单与履约</div></div></div>
 <div class="spacer"></div>
-<p class="close" style="margin-top:10px;">查询、汇总、生成单据、跨系统同步，在<span class="hl">一次对话</span>里完成。</p>
+<p class="close" style="margin-top:10px;">查询、汇总、生成单据和跨系统同步，可在<span class="hl">一次对话</span>中完成。</p>
 
 </section>
-<section id="skills" data-transition="fade" data-notes="技能 = 写清楚的业务经验。右侧为技能卡示意：触发条件、数据来源、规则、交付、边界、缺数据怎么办。" data-title="经验一旦被写下，就不再只属于一个人。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">10 / 26</div>
-<p class="eyebrow"><i></i>02 · 产品 · 技能</p>
-<h2 class="epi">经验一旦被写下，就不再只属于一个人。</h2>
+<section id="skills" data-transition="fade" data-notes="技能 = 写清楚的业务经验。右侧为技能卡示意：触发条件、数据来源、规则、交付、边界、缺数据怎么办。" data-title="技能把个人经验转化为组织资产，可审核、可授权、可迭代"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">10 / 26</div>
+<p class="eyebrow"><i></i>02 · 方案 · 技能</p>
+<h2 class="epi">技能把个人经验转化为组织资产，可审核、可授权、可迭代</h2>
 <div class="row2">
 <div class="l" style="flex:0 0 520px;">
-<p class="lead s">每个技能都是一段写清楚的业务经验：什么时候用，读哪些数据，按什么规则，交付什么，边界在哪。</p>
+<p class="lead s">每个技能规定五项内容：适用情形、数据来源、业务规则、交付内容和操作边界。</p>
 <div class="spacer"></div>
-<div class="kw"><span class="n">01</span><div><h3>对话创建</h3><p class="d">业务人员讲流程，技能助手写成草稿</p></div></div>
-<div class="kw"><span class="n">02</span><div><h3>审核上线</h3><p class="d">管理员验证后上线，可按部门授权</p></div></div>
-<div class="kw" style="padding-bottom:0;"><span class="n">03</span><div><h3>持续沉淀</h3><p class="d">技能越多，越不依赖某一个人</p></div></div>
+<div class="kw"><span class="n">01</span><div><h3>对话创建</h3><p class="d">业务人员描述流程，系统生成技能草稿</p></div></div>
+<div class="kw"><span class="n">02</span><div><h3>审核上线</h3><p class="d">管理员验证后发布，按部门授权使用</p></div></div>
+<div class="kw" style="padding-bottom:0;"><span class="n">03</span><div><h3>持续迭代</h3><p class="d">依据调用和修改记录持续完善</p></div></div>
 </div>
 <div class="r">
 <div class="mock">
@@ -679,7 +674,7 @@ body.shownotes #notes{display:block;}
 <tr><th>按什么规则</th><td>对齐产能、物料、工艺三本账；取三者中最晚的日期；外协按近 3 次平均周期</td></tr>
 <tr><th>交付什么</th><td>最早交期 + 卡点清单 + 给客户的回复草稿</td></tr>
 <tr><th>边界</th><td>回复客户前<b style="color:#C2410C;">必须由销售确认</b>；插单优先级不自动改</td></tr>
-<tr><th>缺数据时</th><td>标“待补充”并说明缺什么，不凭经验填空</td></tr>
+<tr><th>缺数据时</th><td>标注“待补充”，说明缺少的数据</td></tr>
 </table>
 <div class="calls" style="margin:4px 0 0;"><span>近 30 天调用 214 次</span><span>人工改写率 6%</span><span class="sk">关联技能 · 齐套检查</span></div>
 </div>
@@ -688,24 +683,24 @@ body.shownotes #notes{display:block;}
 </div>
 
 </section>
-<section id="metric" data-transition="fade" data-notes="口径页：直接写 SQL 会给出“看着像对的数”；把口径写进技能，结果稳定、可追溯。数据为示意。" data-title="同一个问题，永远算出同一个数。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">11 / 26</div>
-<p class="eyebrow"><i></i>02 · 产品 · 口径</p>
-<h2 class="epi">同一个问题，永远算出同一个数。</h2>
-<p class="lead s">让模型每次自己写查询，同一个问题问两遍，可能算出两个数。czon 把口径写进技能：怎么算，先说清楚，再让它去查。</p>
+<section id="metric" data-transition="fade" data-notes="口径页：直接写 SQL 会给出“看着像对的数”；把口径写进技能，结果稳定、可追溯。数据为示意。" data-title="将指标口径写入技能，同一问题始终得到同一结果"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">11 / 26</div>
+<p class="eyebrow"><i></i>02 · 方案 · 口径</p>
+<h2 class="epi">将指标口径写入技能，同一问题始终得到同一结果</h2>
+<p class="lead s">由模型临时编写查询时，同一问题两次提问可能得出不同数值。czon 先在技能中定义口径，再按口径查询。</p>
 <div class="spacer"></div>
 <div class="row2" style="gap:40px;align-items:stretch;">
 <div class="l" style="flex:1;">
-<p class="sub-h" style="color:#C2410C;">模型临场发挥</p>
+<p class="sub-h" style="color:#C2410C;">未定义口径</p>
 <div class="mock" style="flex:none;"><div class="chat" style="padding:20px 24px 18px;">
 <div class="msg u">上个月毛利率多少？</div>
 <div class="msg a"><img src="assets/mark-light.svg" alt=""><div><p>上月毛利率 <b style="color:#C2410C;">21.6%</b>。</p><p class="srcl">按下单日期 · 含税收入</p></div></div>
 <div class="msg u">再算一遍上个月毛利率。</div>
 <div class="msg a"><img src="assets/mark-light.svg" alt=""><div><p>上月毛利率 <b style="color:#C2410C;">18.2%</b>。</p><p class="srcl">按开票日期 · 未扣退货</p></div></div>
 </div></div>
-<p class="close" style="font-size:24px;margin-top:18px;color:#C2410C;">最危险的，是一个看着像对的数。</p>
+<p class="close" style="font-size:24px;margin-top:18px;color:#C2410C;">两次结果相差 3.4 个百分点，且难以判断哪个正确。</p>
 </div>
 <div class="r" style="flex:1;">
-<p class="sub-h">写进技能的口径</p>
+<p class="sub-h">已定义口径</p>
 <div class="mock" style="flex:none;">
 <div class="top"><span class="ttl" style="margin:0;">指标 · 毛利率</span><span class="sp"></span><span class="pill">第 3 版</span><span class="st done">财务部已确认</span></div>
 <div style="padding:18px 24px 20px;">
@@ -715,16 +710,16 @@ body.shownotes #notes{display:block;}
 <tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr>
 <tr><th>期间</th><td>按开票日期；未结账月份标“预估”</td></tr>
 </table>
-<div style="display:flex;align-items:baseline;gap:16px;margin-top:10px;"><span style="font-family:var(--en);font-size:56px;font-weight:700;color:var(--violet);">19.4%</span><span style="font-size:17px;color:var(--sub);">问多少遍，都是这个数；错了，也知道错在哪一条。</span></div>
+<div style="display:flex;align-items:baseline;gap:16px;margin-top:10px;"><span style="font-family:var(--en);font-size:56px;font-weight:700;color:var(--violet);">19.4%</span><span style="font-size:17px;color:var(--sub);">重复查询结果一致，可追溯到每一条计算规则。</span></div>
 </div></div>
 </div>
 </div>
 
 </section>
-<section id="permission" data-transition="fade" data-notes="权限页：同一个问题，按身份返回不同范围。右侧四项治理能力。数据为示意。" data-title="能力可以共享，权限必须归人。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">12 / 26</div>
-<p class="eyebrow"><i></i>02 · 产品 · 权限</p>
-<h2 class="epi">能力可以共享，权限必须归人。</h2>
-<p class="lead s">同一个问题，不同的人问，拿到的范围不一样。每一次查询和执行，都先核对是谁、能看什么、能做什么。</p>
+<section id="permission" data-transition="fade" data-notes="权限页：同一个问题，按身份返回不同范围。右侧四项治理能力。数据为示意。" data-title="每次查询和操作，都按提问人的角色控制数据范围"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">12 / 26</div>
+<p class="eyebrow"><i></i>02 · 方案 · 权限</p>
+<h2 class="epi">每次查询和操作，都按提问人的角色控制数据范围</h2>
+<p class="lead s">同一问题由不同角色提出，返回的数据范围不同。权限在执行前由系统校验。</p>
 <div class="spacer"></div>
 <div class="row2" style="gap:44px;">
 <div class="r" style="flex:1.35;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;">
@@ -741,31 +736,31 @@ body.shownotes #notes{display:block;}
 <div class="l" style="flex:0 0 560px;">
 <ul class="mini-list">
 <li><b>角色</b>按角色限定可用的技能、工具和模型</li>
-<li><b>额度</b>部门和个人分别设月度用量，花多少一清二楚</li>
-<li><b>隔离</b>会话与成果文件按人隔离，别人看不到</li>
+<li><b>额度</b>按部门和个人设置月度用量上限</li>
+<li><b>隔离</b>会话和生成的文件按人隔离</li>
 <li><b>审计</b>账号、角色、模型的每次变更都有记录</li>
 </ul>
 </div>
 </div>
 
 </section>
-<section id="boundary" data-transition="fade" data-notes="做事的四级边界：查数直接办，内部动作办完通知，对外和写回系统等人确认，涉及钱和账只出建议。" data-title="该它办的办完，该人定的停下。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">13 / 26</div>
-<p class="eyebrow"><i></i>02 · 产品 · 边界</p>
-<h2 class="epi">该它办的办完，该人定的停下。</h2>
-<p class="lead s">智能体能做多少，不靠它自觉，而是事先按风险分级：越靠近客户和钱，越要停下来等人。</p>
+<section id="boundary" data-transition="fade" data-notes="做事的四级边界：查数直接办，内部动作办完通知，对外和写回系统等人确认，涉及钱和账只出建议。" data-title="按风险把操作分为四级，越接近客户和资金，人工介入越多"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">13 / 26</div>
+<p class="eyebrow"><i></i>02 · 方案 · 边界</p>
+<h2 class="epi">按风险把操作分为四级，越接近客户和资金，人工介入越多</h2>
+<p class="lead s">智能体可以执行哪些操作，事先按风险等级确定，并写入技能和权限配置。</p>
 <div class="spacer"></div>
 <div class="ladder">
-<div class="rung"><span class="bar"></span><p class="lv">LEVEL 1</p><h3>查数 · 出报表</h3><p class="eg">查库存、出日报、做分析，结论标明来源。</p><span class="how2">直接办完，给回执</span></div>
-<div class="rung"><span class="bar"></span><p class="lv">LEVEL 2</p><h3>内部动作</h3><p class="eg">派待办、写草稿、发内部通知。</p><span class="how2">办完，通知相关人</span></div>
-<div class="rung"><span class="bar"></span><p class="lv">LEVEL 3</p><h3>对外 · 写回系统</h3><p class="eg">给客户的回复、催货函、写进 ERP 的单据。</p><span class="how2">停下，等人确认</span></div>
-<div class="rung"><span class="bar"></span><p class="lv">LEVEL 4</p><h3>涉及钱和账</h3><p class="eg">改账、报废、付款、调价。</p><span class="how2">只出建议，不动账</span></div>
+<div class="rung"><span class="bar"></span><p class="lv">LEVEL 1</p><h3>查数 · 出报表</h3><p class="eg">查库存、出日报、做分析，结论标明来源。</p><span class="how2">直接执行，返回结果</span></div>
+<div class="rung"><span class="bar"></span><p class="lv">LEVEL 2</p><h3>内部动作</h3><p class="eg">派待办、写草稿、发内部通知。</p><span class="how2">执行后通知相关人员</span></div>
+<div class="rung"><span class="bar"></span><p class="lv">LEVEL 3</p><h3>对外 · 写回系统</h3><p class="eg">给客户的回复、催货函、写进 ERP 的单据。</p><span class="how2">生成草稿，人工确认后执行</span></div>
+<div class="rung"><span class="bar"></span><p class="lv">LEVEL 4</p><h3>涉及钱和账</h3><p class="eg">改账、报废、付款、调价。</p><span class="how2">只提供建议，由人决策</span></div>
 </div>
-<p class="close">边界写在技能里，也写在权限里，<span class="hl">不靠模型自觉</span>。</p>
+<p class="close">各级边界在技能和权限中配置，<span class="hl">可审计、可调整</span>。</p>
 
 </section>
-<section id="entry" data-transition="fade" data-notes="多入口：网页、手机、钉钉企微、语音设备、大屏播报，一套账号和权限。界面为示意。" data-title="智能不该只住在一个对话框里。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">14 / 26</div>
-<p class="eyebrow"><i></i>02 · 产品 · 入口</p>
-<h2 class="epi">智能不该只住在一个对话框里。</h2>
+<section id="entry" data-transition="fade" data-notes="多入口：网页、手机、钉钉企微、语音设备、大屏播报，一套账号和权限。界面为示意。" data-title="员工可在网页、手机、即时通讯、语音和大屏等渠道使用同一智能体"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">14 / 26</div>
+<p class="eyebrow"><i></i>02 · 方案 · 入口</p>
+<h2 class="epi">员工可在网页、手机、即时通讯、语音和大屏等渠道使用同一智能体</h2>
 <div class="ends">
 <div class="end tall"><div class="lab"><b>网页工作台</b><span>WEB</span></div>
 <div class="scr" style="display:flex;flex-direction:column;gap:10px;">
@@ -776,24 +771,24 @@ body.shownotes #notes{display:block;}
 </div></div>
 <div class="end"><div class="lab"><b>手机</b><span>MOBILE</span></div><div class="scr"><b>交期答复 · 进行中</b><div style="height:6px;border-radius:3px;background:rgba(91,43,201,.12);margin:8px 0 10px;"><div style="width:68%;height:100%;border-radius:3px;background:var(--violet);"></div></div><span style="color:var(--sub);">已核对产能与物料，正在查工艺路线……</span></div></div>
 <div class="end"><div class="lab"><b>钉钉 · 企业微信</b><span>IM</span></div><div class="scr"><div class="ding"><span class="av"></span><div class="bub"><b>czon 智能体</b>采购待办：M6 螺丝 2 万颗，12/5 前到货。<br><span style="color:var(--violet);">查看依据 ›</span></div></div></div></div>
-<div class="end"><div class="lab"><b>语音设备</b><span>VOICE</span></div><div class="scr"><div class="wave"><i style="height:14px"></i><i style="height:26px"></i><i style="height:36px"></i><i style="height:22px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:28px"></i><i style="height:12px"></i><i style="height:24px"></i></div>“金蝶里现在有多少个商品？”<br><span style="color:var(--sub);">开口就能查，结果按摘要播报。</span></div></div>
-<div class="end"><div class="lab"><b>大屏</b><span>DISPLAY</span></div><div class="scr dark"><b style="font-size:17px;">经营晨会 · 实时播报</b><br>“昨日交付 126 单，准时率 96%，2 单卡在外协……”<br><span style="opacity:.75;">只播关键进度和摘要，正文完整保留</span></div></div>
+<div class="end"><div class="lab"><b>语音设备</b><span>VOICE</span></div><div class="scr"><div class="wave"><i style="height:14px"></i><i style="height:26px"></i><i style="height:36px"></i><i style="height:22px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:28px"></i><i style="height:12px"></i><i style="height:24px"></i></div>“金蝶里现在有多少个商品？”<br><span style="color:var(--sub);">语音提问，结果以摘要播报。</span></div></div>
+<div class="end"><div class="lab"><b>大屏</b><span>DISPLAY</span></div><div class="scr dark"><b style="font-size:17px;">经营晨会 · 实时播报</b><br>“昨日交付 126 单，准时率 96%，2 单卡在外协……”<br><span style="opacity:.75;">播报关键进度，完整内容保留在系统中</span></div></div>
 </div>
-<p class="close" style="margin-top:22px;">同一个账号、同一套权限，在哪里提问，面对的都是<span class="hl">同一个智能体</span>。</p>
+<p class="close" style="margin-top:22px;">各渠道共用<span class="hl">一套账号和权限</span>，会话和结果同步。</p>
 
 </section>
-<section id="trust" data-transition="fade" data-notes="可信：开源、私有部署、模型自主、全程留痕。右侧运行记录为示意。" data-title="看得见，才信得过。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">15 / 26</div>
-<p class="eyebrow"><i></i>02 · 产品 · 可信</p>
-<h2 class="epi">看得见，才信得过。</h2>
+<section id="trust" data-transition="fade" data-notes="可信：开源、私有部署、模型自主、全程留痕。右侧运行记录为示意。" data-title="开源、私有部署和完整的运行记录，使智能体的每一步都可审查"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">15 / 26</div>
+<p class="eyebrow"><i></i>02 · 方案 · 可信</p>
+<h2 class="epi">开源、私有部署和完整的运行记录，使智能体的每一步都可审查</h2>
 <div class="row2">
 <div class="l" style="flex:0 0 560px;">
 <ul class="mini-list" style="margin-top:6px;">
-<li><b>开源</b>代码公开，可以审计。</li>
+<li><b>开源</b>代码公开，可自行审计。</li>
 <li><b>私有部署</b>Ubuntu、Windows、macOS；数据留在企业自己的环境里。</li>
 <li><b>模型自主</b>兼容 OpenAI 接口的模型都能接，可用企业自己部署的模型；密钥加密存在本地。</li>
 <li><b>全程留痕</b>谁问了什么、用了哪些数据、调了哪些技能，都查得到。</li>
 </ul>
-<p class="close" style="font-size:28px;">智能体可以替你做事，但<span class="hl">规则始终由你来定</span>。</p>
+<p class="close" style="font-size:28px;">业务规则和最终决定权<span class="hl">始终由企业掌握</span>。</p>
 </div>
 <div class="r">
 <div class="mock">
@@ -814,10 +809,10 @@ body.shownotes #notes{display:block;}
 </div>
 
 </section>
-<section id="scenes" data-transition="fade" data-notes="场景全景：九个岗位的一句话交代和数据来源。加框的三个在后面展开。" data-title="答案，本来就在你的数据里。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">16 / 26</div>
+<section id="scenes" data-transition="fade" data-notes="场景全景：九个岗位的一句话交代和数据来源。加框的三个在后面展开。" data-title="以制造企业为例，九类岗位的日常问题都可以交由智能体处理"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">16 / 26</div>
 <p class="eyebrow"><i></i>03 · 场景 · 全景</p>
-<h2 class="epi">答案，本来就在你的数据里。</h2>
-<p class="lead s">以制造企业为例：九个岗位，每个都能一句话交代给智能体，它从自己的系统里查数、判断、动手。</p>
+<h2 class="epi">以制造企业为例，九类岗位的日常问题都可以交由智能体处理</h2>
+<p class="lead s">每类问题都有明确的数据来源。标框的三个场景在后续页面展开。</p>
 <div class="spacer"></div>
 <div class="smap">
 <div class="sm on"><div class="h"><b>经营分析</b><em>BUSINESS REVIEW</em></div><q>上个月哪些订单毛利低于 15%？</q><div class="sys"><span>ERP</span><span>MES</span><span>采购价格</span></div></div>
@@ -832,9 +827,9 @@ body.shownotes #notes{display:block;}
 </div>
 
 </section>
-<section id="delivery" data-transition="fade" data-notes="订单交期场景：三本账（产能、物料、工艺）对齐，对客户的回复等销售确认。数据为示意。" data-title="交期能不能答，看三本账。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">17 / 26</div>
+<section id="delivery" data-transition="fade" data-notes="订单交期场景：三本账（产能、物料、工艺）对齐，对客户的回复等销售确认。数据为示意。" data-title="订单交期：同时核对产能、物料和工艺，几分钟内给出可承诺的交期"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">17 / 26</div>
 <p class="eyebrow"><i></i>03 · 场景 · 订单交期</p>
-<h2 class="epi">交期能不能答，看三本账。</h2>
+<h2 class="epi">订单交期：同时核对产能、物料和工艺，几分钟内给出可承诺的交期</h2>
 <div class="row2" style="gap:48px;">
 <div class="l" style="flex:0 0 800px;"><div class="mock"><div class="top"><i></i><i></i><i></i><span class="ttl">G7 壳体交期答复</span><span class="sp"></span><span class="pill">销售部</span></div><div class="chat">
 <div class="msg u"><span class="who">销售部 · 王经理</span>客户追加 G7 壳体 3,000 件，12 月 20 日前能交吗？</div>
@@ -850,20 +845,20 @@ body.shownotes #notes{display:block;}
 </div></div>
 </div></div></div>
 <div class="r">
-<p class="sub-h">它怎么干活</p>
+<p class="sub-h">处理步骤</p>
 <div class="how"><div class="s"><b>拉订单</b><span>ERP</span></div><div class="s"><b>展开 BOM</b><span>算用料</span></div><div class="s"><b>对三本账</b><span>产能·物料·工艺</span></div><div class="s"><b>找卡点</b><span>最晚的那个</span></div><div class="s end"><b>给交期</b><span>附卡点</span></div></div>
-<p class="rule-line">答不了就说卡在哪：缺料、缺产能、缺工艺确认，各派给谁。</p>
+<p class="rule-line">无法按期交付时，说明原因（缺料、缺产能或待工艺确认）及对应责任人。</p>
 <div class="spacer"></div>
-<p class="sub-h">边界划分</p>
-<div class="bound"><div><h4>交给它</h4><p>算交期、找卡点<br>写回复草稿、派补料待办</p></div><div><h4>留给人</h4><p>对客户的最终承诺<br>插单的优先级</p></div></div>
-<p class="lead s" style="margin-top:22px;font-size:22px;">过去要找计划、仓库、工艺各问一圈，现在一句话，三本账一起对。</p>
+<p class="sub-h">分工</p>
+<div class="bound"><div><h4>智能体负责</h4><p>算交期、找卡点<br>写回复草稿、派补料待办</p></div><div><h4>人工负责</h4><p>对客户的最终承诺<br>插单的优先级</p></div></div>
+<p class="lead s" style="margin-top:22px;font-size:22px;">以往需要分别询问计划、仓库和工艺部门，现在由智能体一次完成核对。</p>
 </div>
 </div>
 
 </section>
-<section id="kitting" data-transition="fade" data-notes="物料齐套：库存、在途、需求三本账。内部待办直接派，请购单等采购确认。数据为示意。" data-title="缺不缺料，不用等到开工那天。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">18 / 26</div>
+<section id="kitting" data-transition="fade" data-notes="物料齐套：库存、在途、需求三本账。内部待办直接派，请购单等采购确认。数据为示意。" data-title="物料齐套：每天自动核对下周工单，提前发现缺料并通知采购"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">18 / 26</div>
 <p class="eyebrow"><i></i>03 · 场景 · 物料齐套</p>
-<h2 class="epi">缺不缺料，不用等到开工那天。</h2>
+<h2 class="epi">物料齐套：每天自动核对下周工单，提前发现缺料并通知采购</h2>
 <div class="row2" style="gap:48px;">
 <div class="l" style="flex:0 0 800px;"><div class="mock"><div class="top"><i></i><i></i><i></i><span class="ttl">下周工单缺料排查</span><span class="sp"></span><span class="pill">每天 07:30 自动运行</span></div><div class="chat">
 <div class="msg u"><span class="who">计划部 · 李主管</span>下周要开的工单，哪些缺料？</div>
@@ -881,20 +876,20 @@ body.shownotes #notes{display:block;}
 </div></div>
 </div></div></div>
 <div class="r">
-<p class="sub-h">它怎么干活</p>
+<p class="sub-h">处理步骤</p>
 <div class="how"><div class="s"><b>工单清单</b><span>下周开工</span></div><div class="s"><b>展开 BOM</b><span>算需求</span></div><div class="s"><b>三账对齐</b><span>库存·在途·需求</span></div><div class="s"><b>标缺料</b><span>按影响排序</span></div><div class="s end"><b>派请购</b><span>钉钉待办</span></div></div>
-<p class="rule-line">只比对、不改账：请购单由采购确认后才进 ERP。</p>
+<p class="rule-line">智能体只做比对，请购单经采购确认后写入 ERP。</p>
 <div class="spacer"></div>
-<p class="sub-h">边界划分</p>
-<div class="bound"><div><h4>交给它</h4><p>每天定时跑齐套<br>缺料按工单影响排序</p></div><div><h4>留给人</h4><p>替代料能不能用<br>请购审批</p></div></div>
-<p class="lead s" style="margin-top:22px;font-size:22px;">每天早上自动对一遍账，缺料按影响的工单排好序，待办直接派到采购。</p>
+<p class="sub-h">分工</p>
+<div class="bound"><div><h4>智能体负责</h4><p>每天定时跑齐套<br>缺料按工单影响排序</p></div><div><h4>人工负责</h4><p>替代料能不能用<br>请购审批</p></div></div>
+<p class="lead s" style="margin-top:22px;font-size:22px;">缺料按受影响工单数量排序，采购可优先处理影响最大的物料。</p>
 </div>
 </div>
 
 </section>
-<section id="margin" data-transition="fade" data-notes="经营分析：毛利复盘，按口径拆料工费，结论追到单据。数据为示意。" data-title="毛利低在哪，拆开料、工、费就知道。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">19 / 26</div>
+<section id="margin" data-transition="fade" data-notes="经营分析：毛利复盘，按口径拆料工费，结论追到单据。数据为示意。" data-title="经营分析：按料、工、费拆解成本，定位低毛利订单的原因"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">19 / 26</div>
 <p class="eyebrow"><i></i>03 · 场景 · 经营分析</p>
-<h2 class="epi">毛利低在哪，拆开料、工、费就知道。</h2>
+<h2 class="epi">经营分析：按料、工、费拆解成本，定位低毛利订单的原因</h2>
 <div class="row2" style="gap:48px;">
 <div class="l" style="flex:0 0 800px;"><div class="mock"><div class="top"><i></i><i></i><i></i><span class="ttl">10 月低毛利订单复盘</span><span class="sp"></span><span class="pill">总经办</span></div><div class="chat">
 <div class="msg u"><span class="who">总经理</span>上个月哪些订单毛利低于 15%？原因是什么？</div>
@@ -913,75 +908,90 @@ body.shownotes #notes{display:block;}
 </div></div>
 </div></div></div>
 <div class="r">
-<p class="sub-h">它怎么干活</p>
+<p class="sub-h">处理步骤</p>
 <div class="how"><div class="s"><b>拉收入</b><span>ERP</span></div><div class="s"><b>归集成本</b><span>料·工·费</span></div><div class="s"><b>对标准</b><span>标准成本</span></div><div class="s"><b>定原因</b><span>到单据</span></div><div class="s end"><b>出复盘</b><span>经营会材料</span></div></div>
 <p class="rule-line">以 ERP 已结账数据为准，未结账月份标“预估”。</p>
 <div class="spacer"></div>
-<p class="sub-h">边界划分</p>
-<div class="bound"><div><h4>交给它</h4><p>月度毛利与成本拆解<br>经营会材料初稿</p></div><div><h4>留给人</h4><p>定价与接单策略<br>成本责任认定</p></div></div>
-<p class="lead s" style="margin-top:22px;font-size:22px;">以 ERP 已结账数据为准，每个结论都能追到具体的单据。</p>
+<p class="sub-h">分工</p>
+<div class="bound"><div><h4>智能体负责</h4><p>月度毛利与成本拆解<br>经营会材料初稿</p></div><div><h4>人工负责</h4><p>定价与接单策略<br>成本责任认定</p></div></div>
+<p class="lead s" style="margin-top:22px;font-size:22px;">每项结论都可追溯到具体单据，经营会材料初稿自动生成。</p>
 </div>
 </div>
 
 </section>
-<section id="flow" data-transition="fade" data-notes="跨系统流转泳道图：PledgeBox → czon → 店小秘 → 钉钉 → 金蝶。异常单转人工，凭证等会计确认。数量为示意。" data-title="一张订单走完五个系统，没人再搬一次数据。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">20 / 26</div>
+<section id="flow" data-transition="fade" data-notes="跨系统流转泳道图：PledgeBox → czon → 店小秘 → 钉钉 → 金蝶。异常单转人工，凭证等会计确认。数量为示意。" data-title="跨系统流转：订单在五个系统间自动流转，异常单转人工处理"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">20 / 26</div>
 <p class="eyebrow"><i></i>03 · 场景 · 流转</p>
-<h2 class="epi">一张订单走完五个系统，没人再搬一次数据。</h2>
-<p class="lead s">跨境电商的真实链路：海外平台接单，国内 ERP 发货，异常走钉钉审批，最后在金蝶出库、记账。czon 在中间编排，每一步都有回执。</p>
+<h2 class="epi">跨系统流转：订单在五个系统间自动流转，异常单转人工处理</h2>
+<p class="lead s">以跨境电商为例：海外平台接单，国内系统发货，异常单经钉钉审批，最后在金蝶出库记账，全程留有记录。</p>
 <div class="spacer"></div>
 <div class="swim" style="grid-template-rows:36px repeat(5,74px);"><div class="ln hd" style="background:none;"></div><div class="cell hd">① 接单</div><div class="cell hd">② 校验</div><div class="cell hd">③ 发货</div><div class="cell hd">④ 异常</div><div class="cell hd">⑤ 出库</div><div class="cell hd">⑥ 记账</div><div class="ln"><div>电商平台<span>PledgeBox</span></div></div><div class="cell"><div class="box ">新订单 1,286 单<small>每天 08:00 拉取</small></div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="ln"><div>czon 智能体<span>编排与校验</span></div></div><div class="cell"></div><div class="cell"><div class="box c">校验地址 · SKU<small>拆单 · 合并</small></div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"><div class="box c">凭证 · 日报回执<small>记账凭证待会计确认</small></div></div><div class="ln"><div>店小秘<span>订单 · 发货</span></div></div><div class="cell"></div><div class="cell"></div><div class="cell"><div class="box ">推送发货单<small>1,263 单自动</small></div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="ln"><div>钉钉<span>审批</span></div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"><div class="box h">异常单审批<small>23 单 · 地址存疑</small></div></div><div class="cell"></div><div class="cell"></div><div class="ln"><div>金蝶云星空<span>出库 · 凭证</span></div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"><div class="box ">销售出库单<small>按发货自动生成</small></div></div><div class="cell"></div><svg viewBox="0 0 1620 406" preserveAspectRatio="none"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B2BC9" fill-opacity=".7"/></marker></defs><path d="M393 73 H427 V147 H461" fill="none" stroke="#5B2BC9" stroke-opacity=".55" stroke-width="2" marker-end="url(#ah)"/><path d="M632 147 H666 V221 H700" fill="none" stroke="#5B2BC9" stroke-opacity=".55" stroke-width="2" marker-end="url(#ah)"/><path d="M870 221 H904 V295 H938" fill="none" stroke="#5B2BC9" stroke-opacity=".55" stroke-width="2" marker-end="url(#ah)"/><path d="M1108 295 H1142 V369 H1176" fill="none" stroke="#5B2BC9" stroke-opacity=".55" stroke-width="2" marker-end="url(#ah)"/><path d="M1347 369 H1381 V147 H1415" fill="none" stroke="#5B2BC9" stroke-opacity=".55" stroke-width="2" marker-end="url(#ah)"/></svg></div>
-<div class="kpis"><div><b>1,286<small>单 / 天</small></b><span>自动流转，不用人搬数据</span></div><div><b>23<small>单</small></b><span>地址存疑，转人工审批</span></div><div><b>0<small>次</small></b><span>未经确认写入财务凭证</span></div></div>
+<div class="kpis"><div><b>1,286<small>单 / 天</small></b><span>自动流转，无需人工录入</span></div><div><b>23<small>单</small></b><span>地址存疑，转人工审批</span></div><div><b>0<small>次</small></b><span>未经人工确认写入的财务凭证</span></div></div>
 
 </section>
-<section id="ready" data-transition="fade" data-notes="落地前的四个问题和三步顺序。底子不行就直说，先补底子；信息化欠的账不塞进一个 AI 项目。" data-title="先看清底子，再上智能。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">21 / 26</div>
-<p class="eyebrow"><i></i>04 · 落地 · 底子</p>
-<h2 class="epi">先看清底子，再上智能。</h2>
-<p class="lead s">开始之前，我们先和你一起回答四个问题。答不上来不要紧，但要先知道。</p>
+<section id="clients" data-transition="fade" data-notes="客户 logo 墙，统一单色处理。中航庆安使用中航工业标志；境外电商客户不具名。" data-title="czon 已在装备制造、轨道交通、高校科研和跨境电商等领域投入使用"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">21 / 26</div>
+<p class="eyebrow"><i></i>03 · 场景 · 客户</p>
+<h2 class="epi">czon 已在装备制造、轨道交通、高校科研和跨境电商等领域投入使用</h2>
+<div class="spacer"></div>
+<div class="lwall">
+<div class="lw"><div class="lk"><img src="assets/clients/avic.svg" alt="中航工业" style="height:64px;"><b>中航庆安</b></div><span class="ind">航空装备制造</span></div>
+<div class="lw"><img src="assets/clients/xjtu.png" alt="西安交通大学" style="max-width:62%;"><span class="ind">高校科研</span></div>
+<div class="lw"><div class="lk"><img src="assets/clients/hollysys.svg" alt="和利时" style="height:46px;"><b>和利时</b></div><span class="ind">工业自动化</span></div>
+<div class="lw"><div class="lk"><img src="assets/clients/china-railway.svg" alt="中国铁路"><b>中国铁路西安局集团</b></div><span class="ind">轨道交通</span></div>
+<div class="lw"><div class="lk"><img src="assets/clients/china-railway.svg" alt="中国铁路"><b>中国铁路乌鲁木齐局集团</b></div><span class="ind">轨道交通</span></div>
+<div class="lw"><span class="wm" style="font-size:30px;">跨境电商客户</span><span class="ind">海外电商 · 国内 ERP</span></div>
+</div>
+<p class="tags">装备制造 · 高校科研 · 轨道交通 · 工业自动化 · 跨境电商</p>
+
+</section>
+<section id="ready" data-transition="fade" data-notes="落地前的四个问题和三步顺序。底子不行就直说，先补底子；信息化欠的账不塞进一个 AI 项目。" data-title="项目启动前，先评估数据、口径、权限和业务价值四项基础"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">22 / 26</div>
+<p class="eyebrow"><i></i>04 · 实施 · 评估</p>
+<h2 class="epi">项目启动前，先评估数据、口径、权限和业务价值四项基础</h2>
+<p class="lead s">评估由双方共同完成。基础不足的部分会在报告中列明，并给出补齐建议。</p>
 <div class="spacer"></div>
 <div class="q4">
-<div><span class="no">01</span><b>数据在哪</b><span>关键数据在系统里，还是在个人的 Excel 里？主数据是不是一个口径？</span></div>
-<div><span class="no">02</span><b>口径定没定</b><span>指标怎么算、哪个版本的制度有效、谁来维护？</span></div>
-<div><span class="no">03</span><b>权限清不清</b><span>谁能看、谁能改、哪些动作必须有人确认？</span></div>
-<div><span class="no">04</span><b>值不值得做</b><span>哪件事最高频、最费人？做成了，省下多少时间？</span></div>
+<div><span class="no">01</span><b>数据</b><span>关键数据是否已进入业务系统？主数据是否统一？</span></div>
+<div><span class="no">02</span><b>口径</b><span>指标算法、有效制度版本和维护责任人是否明确？</span></div>
+<div><span class="no">03</span><b>权限</b><span>查看、修改和执行的权限，以及需人工确认的操作，是否已界定？</span></div>
+<div><span class="no">04</span><b>价值</b><span>哪项业务频次最高、耗时最多？预期可节省多少工时？</span></div>
 </div>
 <div class="path3">
-<div><em>STEP 1</em><b>先搞懂业务</b><span>谁在做、用什么数据、卡在哪</span></div>
-<div><em>STEP 2</em><b>再让人用起来</b><span>挑一个底子好的小场景</span></div>
-<div><em>STEP 3</em><b>最后进流程</b><span>写回系统、派待办、自动运行</span></div>
+<div><em>STEP 1</em><b>理解业务</b><span>明确参与人员、数据和瓶颈</span></div>
+<div><em>STEP 2</em><b>局部应用</b><span>选择基础较好的场景先行使用</span></div>
+<div><em>STEP 3</em><b>嵌入流程</b><span>写回系统、派发待办、定时运行</span></div>
 </div>
 
 </section>
-<section id="start" data-transition="fade" data-notes="落地四步与典型周期（以实际评估为准）。" data-title="先跑通一件事，再改变一群人。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">22 / 26</div>
-<p class="eyebrow"><i></i>04 · 落地 · 节奏</p>
-<h2 class="epi">先跑通一件事，再改变一群人。</h2>
+<section id="start" data-transition="fade" data-notes="落地四步与典型周期（以实际评估为准）。" data-title="从一个高频业务起步，约两到三个月完成首个试点"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">23 / 26</div>
+<p class="eyebrow"><i></i>04 · 实施 · 路径</p>
+<h2 class="epi">从一个高频业务起步，约两到三个月完成首个试点</h2>
 <div class="spacer"></div>
 <div class="steps">
 <div class="track"><b></b></div>
-<div class="step"><span class="dot"></span><p class="num">01</p><h3>诊断</h3><p class="d">梳理系统、数据与权限，选定一个高频业务。</p><p class="d" style="margin-top:14px;color:var(--violet);font-size:21px;">约 1–2 周 · 底子报告</p></div>
+<div class="step"><span class="dot"></span><p class="num">01</p><h3>诊断</h3><p class="d">梳理系统、数据与权限，选定一个高频业务。</p><p class="d" style="margin-top:14px;color:var(--violet);font-size:21px;">约 1–2 周 · 评估报告</p></div>
 <div class="step"><span class="dot"></span><p class="num">02</p><h3>技能</h3><p class="d">把业务规则和口径写成技能，接入现有系统。</p><p class="d" style="margin-top:14px;color:var(--violet);font-size:21px;">约 2–4 周 · 首批技能</p></div>
 <div class="step"><span class="dot"></span><p class="num">03</p><h3>试点</h3><p class="d">用真实业务跑通全程，记录效果与成本。</p><p class="d" style="margin-top:14px;color:var(--violet);font-size:21px;">约 4–6 周 · 效果记录</p></div>
-<div class="step"><span class="dot"></span><p class="num">04</p><h3>推广</h3><p class="d">按实际效果扩大岗位和场景，技能持续沉淀。</p><p class="d" style="margin-top:14px;color:var(--violet);font-size:21px;">按效果 · 逐步扩大</p></div>
+<div class="step"><span class="dot"></span><p class="num">04</p><h3>推广</h3><p class="d">依据试点效果，扩展到更多岗位和场景。</p><p class="d" style="margin-top:14px;color:var(--violet);font-size:21px;">按效果 · 逐步扩大</p></div>
 </div>
 <div class="spacer"></div>
-<p class="close">驻场一起调：每家企业的数据和口径都不一样，<span class="hl">只能在现场、用真实数据跑通</span>。</p>
+<p class="close">实施团队驻场工作，<span class="hl">使用企业真实数据完成调试和验证</span>。</p>
 
 </section>
-<section id="open" class="grad" data-transition="fade" data-notes="为什么开源：代码可以被生成，但责任、信任和系统记录不能。观点参考《当写代码变得便宜，软件行业会发生什么》。" data-title="代码会越来越便宜，数据和责任不会。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">23 / 26</div>
-<p class="eyebrow"><i></i>04 · 落地 · 为什么开源</p>
-<h2 class="epi" style="font-size:62px;">代码会越来越便宜，数据和责任不会。</h2>
-<p class="lead s" style="max-width:1300px;">AI 让写代码变得便宜，靠“界面 + 席位 + 锁定”收费的软件正在松动。我们把核心开源，把力气花在真正值钱的地方。</p>
+<section id="open" class="grad" data-transition="fade" data-notes="为什么开源：代码可以被生成，但责任、信任和系统记录不能。观点参考《当写代码变得便宜，软件行业会发生什么》。" data-title="核心代码开源，企业的数据和业务规则始终由企业掌握"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">24 / 26</div>
+<p class="eyebrow"><i></i>04 · 实施 · 开源</p>
+<h2 class="epi" style="font-size:62px;">核心代码开源，企业的数据和业务规则始终由企业掌握</h2>
+<p class="lead s" style="max-width:1640px;">随着 AI 降低软件开发成本，按席位收费、锁定数据的模式正在变化。知远驭盛将内核开源，把服务重点放在业务落地上。</p>
 <div class="spacer"></div>
 <div class="stack3">
-<div><p class="k">SYSTEM OF RECORD</p><h3>数据在你手里</h3><p>私有部署，不迁移、不锁定。系统记录是企业的护城河，不该交给任何一家供应商。</p></div>
-<div><p class="k">RULES</p><h3>规则由你来定</h3><p>口径、权限、边界写成技能，可以读、可以改、可以审计，换人也不丢。</p></div>
-<div><p class="k">ACCOUNTABILITY</p><h3>落地有人负责</h3><p>我们驻场把它跑通：懂业务、做验证、出了问题有人兜底。</p></div>
+<div><p class="k">SYSTEM OF RECORD</p><h3>数据自主</h3><p>私有部署，数据保留在企业环境中，不依赖单一供应商。</p></div>
+<div><p class="k">RULES</p><h3>规则透明</h3><p>口径、权限和边界以技能形式保存，可查阅、修改和审计，人员变动后依然有效。</p></div>
+<div><p class="k">ACCOUNTABILITY</p><h3>实施负责</h3><p>团队驻场完成业务梳理、技能开发和效果验证，并提供后续支持。</p></div>
 </div>
-<div class="vs"><span class="x">按席位收费</span><span class="x">数据锁定</span><span>开源内核 + 驻场落地</span></div>
+
 
 </section>
-<section id="github" data-transition="fade" data-notes="开源仓库信息：地址、简介、技术栈、部署方式、三步启动。" data-title="代码就在这里，欢迎来读。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">24 / 26</div>
-<p class="eyebrow"><i></i>04 · 落地 · 开源</p>
-<h2 class="epi">代码就在这里，欢迎来读。</h2>
+<section id="github" data-transition="fade" data-notes="开源仓库信息：地址、简介、技术栈、部署方式、三步启动。" data-title="czon agent 代码托管于 GitHub，可自行下载、部署和审计"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">25 / 26</div>
+<p class="eyebrow"><i></i>04 · 实施 · 开源</p>
+<h2 class="epi">czon agent 代码托管于 GitHub，可自行下载、部署和审计</h2>
 <div class="gh">
 <div class="repo">
 <div class="path">xi-pengfei / <b>czon_agent</b><span class="tag">Public</span></div>
@@ -1014,21 +1024,6 @@ workspace/ <span class="c">企业共享工作区</span>
 </div>
 
 </section>
-<section id="clients" data-transition="fade" data-notes="客户 logo 墙，统一单色处理。庆安智航未找到可靠的官方 logo，先用文字；境外电商客户不具名。" data-title="他们已经开始。"><div class="dots"></div><div class="brand"><img src="assets/slogan-stack-light.svg" alt="czon · AI Native  Data to Done"></div><div class="pageno">25 / 26</div>
-<p class="eyebrow"><i></i>04 · 落地 · 客户</p>
-<h2 class="epi">他们已经开始。</h2>
-<div class="spacer"></div>
-<div class="lwall">
-<div class="lw"><span class="wm">庆安智航</span><span class="ind">装备制造</span></div>
-<div class="lw"><img src="assets/clients/xjtu.png" alt="西安交通大学" style="max-width:62%;"><span class="ind">高校科研</span></div>
-<div class="lw"><div class="lk"><img src="assets/clients/hollysys.svg" alt="和利时" style="height:46px;"><b>和利时</b></div><span class="ind">工业自动化</span></div>
-<div class="lw"><div class="lk"><img src="assets/clients/china-railway.svg" alt="中国铁路"><b>中国铁路西安局集团</b></div><span class="ind">轨道交通</span></div>
-<div class="lw"><div class="lk"><img src="assets/clients/china-railway.svg" alt="中国铁路"><b>中国铁路乌鲁木齐局集团</b></div><span class="ind">轨道交通</span></div>
-<div class="lw"><span class="wm" style="font-size:30px;">跨境电商客户</span><span class="ind">海外电商 · 国内 ERP</span></div>
-</div>
-<p class="tags">装备制造 · 高校科研 · 轨道交通 · 工业自动化 · 跨境电商</p>
-
-</section>
 <section id="end" class="grad nochrome" data-notes="收尾，回到开篇。" data-title="数据从不说谎。"><div class="dots"></div>
 <div class="spacer"></div>
 <div style="text-align:center;">
@@ -1038,7 +1033,7 @@ workspace/ <span class="c">企业共享工作区</span>
 <div class="spacer"></div>
 <div class="end-row">
 <img class="end-lock" src="assets/lockup-full.svg" alt="czon agent · AI Native  Data to Done">
-<p class="contact">知远驭盛　·　[官网]　·　[联系方式]　·　github.com/xi-pengfei/czon_agent</p>
+<p class="contact">知远驭盛　·　github.com/xi-pengfei/czon_agent　·　[联系方式]</p>
 </div>
 
 </section>

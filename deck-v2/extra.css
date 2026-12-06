@@ -247,3 +247,16 @@
 .ding .bub b{ display:block; font-size:15px; margin-bottom:2px; }
 .wave{ display:flex; align-items:center; gap:4px; height:40px; margin:6px 0 10px; }
 .wave i{ width:5px; border-radius:3px; background:var(--violet); opacity:.7; }
+
+/* ---------- v2.1 咨询式写法：结论式标题字号收小，执行摘要 ---------- */
+section:not(.grad):not(.sky):not(.gold) .epi{ font-size:52px; line-height:1.35; margin-bottom:18px; }
+.exec{ display:flex; flex-direction:column; border-top:2px solid var(--ink); }
+.exec .r{ display:grid; grid-template-columns:210px 1fr; gap:36px; padding:26px 0; border-bottom:1px solid var(--line); align-items:baseline; }
+.exec .tg{ font-family:var(--en); font-size:18px; font-weight:700; letter-spacing:.16em; color:var(--violet); }
+.exec .tg b{ display:block; margin-top:6px; font-family:var(--zh); font-size:26px; letter-spacing:.04em; color:var(--ink); }
+.exec h3{ margin:0 0 8px; font-size:28px; line-height:1.45; }
+.exec p{ margin:0; font-size:21px; line-height:1.7; color:var(--sub); }
+.causes{ display:flex; flex-direction:column; gap:14px; }
+.causes > div{ display:grid; grid-template-columns:64px 1fr; gap:18px; padding:20px 26px; border-radius:18px; background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.8); box-shadow:0 10px 30px rgba(60,40,140,.06); }
+.causes .no{ font-family:var(--en); font-size:40px; font-weight:700; color:rgba(91,43,201,.3); line-height:1; }
+.causes b{ display:block; font-size:25px; margin-bottom:4px; } .causes span{ font-size:19px; line-height:1.65; color:var(--sub); }
