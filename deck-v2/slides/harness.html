@@ -1,17 +1,16 @@
 <section id="harness" data-transition="fade">
-<h2 class="epi">同一个模型，换一层“外壳”，效果就不一样</h2>
-<p class="ans">Google 开源的 Harness2 不改模型，只优化模型外面的提示、记忆、工具和任务分配，专业任务就有两位数的提升。czon 的技能、口径和工具策略，正属于这一层。</p>
-<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
-<div class="fig"><h4>只优化外壳一步，相对基础版本的提升</h4><p class="u">模型：GLM-5、Gemini 3.5 Flash；注意单位不同</p>
-<div class="dls"><div class="dl"><div class="dv">+11.5<small>分</small></div><div class="dk">办公任务基准</div><div class="dn">得分提升</div>
-<svg viewBox="0 0 220 60"><path d="M0 52 C 60 50, 110 40, 150 24 S 200 6, 220 4" fill="none" stroke="url(#g-teal-8)" stroke-width="4" stroke-linecap="round"/>
-<defs><linearGradient id="g-teal-8" x1="0" x2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs></svg></div><div class="dl"><div class="dv">+11.8<small>个百分点</small></div><div class="dk">法律任务</div><div class="dn">通过率提升</div>
-<svg viewBox="0 0 220 60"><path d="M0 52 C 60 50, 110 40, 150 24 S 200 6, 220 4" fill="none" stroke="url(#g-teal-9)" stroke-width="4" stroke-linecap="round"/>
-<defs><linearGradient id="g-teal-9" x1="0" x2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs></svg></div><div class="dl"><div class="dv">+4.5<small>分</small></div><div class="dk">专业任务基准</div><div class="dn">得分提升</div>
-<svg viewBox="0 0 220 60"><path d="M0 52 C 60 50, 110 40, 150 24 S 200 6, 220 4" fill="none" stroke="url(#g-teal-10)" stroke-width="4" stroke-linecap="round"/>
-<defs><linearGradient id="g-teal-10" x1="0" x2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs></svg></div></div>
-<p class="src"><b>来源</b>Google Research 开源项目 Harness2（Apache 2.0）单步优化实测，据公众号文章《谷歌开源 Harness2：不训模型，自动进化智能体外壳》，2026-11-24。</p></div>
-<div class="fig"><h4>“外壳”的五个部分，在 czon 里是什么</h4><p class="u">模型之外的运行层</p>
+<h2 class="epi">同一个模型，换一层外壳，效果和成本都不一样</h2>
+<p class="ans">斯坦福等机构的 Meta-Harness 研究固定底层模型，只优化模型之外的检索、记忆和上下文组织：准确率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。</p>
+<div class="stage"><div class="figs" style="grid-template-columns:1.15fr 1fr;">
+<div class="fig"><h4>只改外壳，不改模型</h4><p class="u">在线文本分类任务，相对 ACE 方法</p>
+<div class="hx">
+<div class="hx-k"><div class="dv">+7.7<small>分</small></div><p>准确率提升</p></div>
+<div class="hx-k"><div class="dv">1/4</div><p>所用上下文 token</p>
+<div class="tk"><span>ACE</span><i></i><i></i><i></i><i></i></div><div class="tk on"><span>新外壳</span><i></i></div></div>
+</div>
+<p class="note-lt">效果和成本都取决于外壳这一层：同样的模型，上下文组织得好，答得更准，花得更少。</p>
+<p class="src"><b>来源</b>Lee 等，《Meta-Harness: End-to-End Optimization of Model Harnesses》，Stanford、MIT、KRAFTON，arXiv:2603.28052。</p></div>
+<div class="fig"><h4>外壳在 czon agent 中的五个部分</h4><p class="u">模型之外的运行层，属于企业自己的资产</p>
 <div class="pairs">
 <div class="pr" style="padding:12px 0;"><div class="p"><b>提示与规则</b></div><div class="ar">→</div><div class="s"><b>技能卡</b>触发条件、规则、边界</div></div>
 <div class="pr" style="padding:12px 0;"><div class="p"><b>上下文</b></div><div class="ar">→</div><div class="s"><b>知识卡 · 指标卡</b>有效版本、计算口径</div></div>
@@ -20,5 +19,5 @@
 <div class="pr" style="padding:12px 0;"><div class="p"><b>任务分配</b></div><div class="ar">→</div><div class="s"><b>内核调度</b>多会话并行、可中断</div></div>
 </div></div>
 </div></div>
-<aside>证据：外壳对效果的影响。czon 的价值正在这一层：模型可以换，外壳是企业自己的资产。</aside>
+<aside>证据：外壳决定效果与成本。模型可以换，外壳是企业自己的资产。</aside>
 </section>

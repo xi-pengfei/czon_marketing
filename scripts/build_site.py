@@ -90,7 +90,7 @@ a.card:hover{{color:#B23F29;}}
 <a class="card" href="vi/bg/">渐变页背景 · 效果（过程稿；最终回到上一版甲 + 毛玻璃）<span>横条同款渐变的三个优化方向：斜向光带 / 压暗降饱和 / 底边宽色带</span></a>
 <a class="card" href="logo/tagline/">AI Native / Data to Done · 效果（已定甲，已更新到演示）<span>右上角标志在上、一行小字在下 + 封面顶部小字</span></a>
 <a class="card" href="logo/slogan/">右上角标语组合 · 排版方案（过程稿）<span>现状 / A 眉题式 / B 双语标准字式 / C 一行竖线 / D 只放标志</span></a>
-<a class="card" href="deck-v2/">公司及产品介绍 · v2 重构版（待定稿，38 页）<span>时代 → 症结 → 回答 → 场景 → 合作；左上标题 · 点阵/环形/瀑布/气泡/雷达/甘特图；示意界面、场景数据、流程图、GitHub 页、客户 logo</span></a>
+<a class="card" href="deck-v2/">公司及产品介绍 · v2 重构版（待定稿，39 页）<span>时代 → 症结 → 回答 → 场景 → 合作；左上标题 · 麦肯锡式图表 · 产品 × 驻场（FDE）；示意界面、场景数据、流程图、GitHub 页、客户 logo</span></a>
 <a class="card" href="deck/">公司及产品介绍 · 网页版演示（现行版）<span>方向键 / 点击左右翻页，按 F 全屏</span></a>
 <a class="card" href="vi/">czon 视觉规范 v3（已定 C 方案 · 深紫）<span>标志、色彩、字体、背景、版式、图表与图标的使用规则</span></a>
 <a class="card" href="vi/v3/">视觉规范 v3 · 方案对比<span>A 全谱 / B 蓝紫 / C 深紫，已选 C</span></a>

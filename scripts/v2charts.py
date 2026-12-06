@@ -158,3 +158,285 @@ def gantt(rows, weeks=12, w=1640, h=430):
         s += f'<text x="{x1 + 20:.1f}" y="{y + rh / 2 + 7:.1f}" font-size="17" fill="#fff" font-weight="bold">{out}</text>'
         s += f'<path d="M{x2:.1f} {y + rh / 2 - 12:.1f} l12 12 l-12 12 l-12 -12z" fill="{V2 if i < len(rows) - 1 else ORANGE}" stroke="#fff" stroke-width="2"/>'
     return uniq(s + "</svg>")
+
+
+# ---------------- v5：配图与麦肯锡式图表 ----------------
+DEEP, GOLD = "#211058", "#F4C46B"
+W = "#FFFFFF"
+
+
+def hero_flow(w=900, h=620):
+    """封面：企业系统汇入智能体，再变成动作。白色线稿，用于深色背景。"""
+    src = ["主流 ERP", "MES", "WMS", "CRM", "OA · 审批", "SRM", "财务", "共享文件"]
+    out = [("回答", "每个数字带来源"), ("单据", "等待人工确认"), ("待办", "已派发给负责人")]
+    cx, cy = 470, h / 2
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    s += f'<defs><radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'
+    for i, t in enumerate(src):
+        y = 50 + i * (h - 100) / (len(src) - 1)
+        s += f'<path d="M150 {y:.0f} C 300 {y:.0f}, 330 {cy}, {cx - 70} {cy}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.6"/>'
+        s += f'<circle cx="150" cy="{y:.0f}" r="4" fill="#fff"/>'
+        s += f'<rect x="0" y="{y - 19:.0f}" width="138" height="38" rx="19" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".35"/>'
+        s += f'<text x="69" y="{y + 6:.0f}" text-anchor="middle" font-size="16" fill="#fff">{t}</text>'
+    s += f'<circle cx="{cx}" cy="{cy}" r="150" fill="url(#hg)"/>'
+    for r, o in ((112, .18), (86, .3)):
+        s += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#fff" stroke-opacity="{o}" stroke-dasharray="3 6"/>'
+    s += f'<circle cx="{cx}" cy="{cy}" r="62" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>'
+    s += f'<text x="{cx}" y="{cy + 9}" text-anchor="middle" font-size="27" font-weight="bold" fill="#fff">czon</text>'
+    s += f'<circle cx="{cx + 44}" cy="{cy - 44}" r="9" fill="{GOLD}"/>'
+    for i, (a, b) in enumerate(out):
+        y = cy + (i - 1) * 150
+        s += f'<path d="M{cx + 70} {cy} C {cx + 150} {cy}, {cx + 150} {y}, {cx + 230} {y}" fill="none" stroke="{GOLD if i == 0 else "#fff"}" stroke-opacity="{1 if i == 0 else .6}" stroke-width="2.4"/>'
+        s += f'<rect x="{cx + 236}" y="{y - 36}" width="190" height="72" rx="16" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-opacity=".55"/>'
+        s += f'<text x="{cx + 256}" y="{y - 5}" font-size="22" font-weight="bold" fill="#fff">{a}</text>'
+        s += f'<text x="{cx + 256}" y="{y + 21}" font-size="15" fill="#fff" fill-opacity=".8">{b}</text>'
+    return s + "</svg>"
+
+
+def data_field(w=820, h=600):
+    """开篇：一片沉默的数据，少数被点亮、汇聚、开口。"""
+    import random
+    rnd = random.Random(7)
+    cols, rows, cell = 22, 15, 26
+    lit = {(3, 2), (6, 5), (2, 9), (9, 12), (12, 3), (14, 8), (8, 7), (17, 11), (5, 13), (11, 10)}
+    nx, ny = 640, 230
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    for r in range(rows):
+        for c in range(cols):
+            x, y = 20 + c * cell, 20 + r * cell * 1.1
+            on = (c, r) in lit
+            if on:
+                s += f'<path d="M{x + 7} {y + 7} Q {(x + nx) / 2} {y - 40}, {nx} {ny}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/>'
+            op = .95 if on else rnd.choice((.10, .14, .18, .22))
+            fill = GOLD if on and (c, r) in {(12, 3), (8, 7)} else "#fff"
+            s += f'<rect x="{x}" y="{y:.0f}" width="14" height="14" rx="3" fill="{fill}" fill-opacity="{op}"/>'
+    s += f'<circle cx="{nx}" cy="{ny}" r="34" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="2"/><circle cx="{nx}" cy="{ny}" r="10" fill="{GOLD}"/>'
+    s += f'<path d="M{nx} {ny + 34} V {ny + 80}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>'
+    s += f'<rect x="{nx - 330}" y="{ny + 84}" width="500" height="120" rx="20" fill="#fff" fill-opacity=".95"/>'
+    s += f'<text x="{nx - 300}" y="{ny + 130}" font-size="26" fill="#211058">下周 12 张工单缺料，卡在 3 个物料。</text>'
+    s += f'<text x="{nx - 300}" y="{ny + 174}" font-size="22" fill="#5B2BC9">✓ 已向采购派发催货待办</text>'
+    return s + "</svg>"
+
+
+def chap_art(kind, w=720, h=560):
+    """章节页右侧线稿。"""
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    L = 'stroke="#fff" fill="none"'
+    if kind == 1:  # 使用曲线上扬，回报平缓：中间的落差
+        s += f'<path d="M40 500 H 690 M40 500 V 40" {L} stroke-opacity=".35"/>'
+        s += f'<path d="M60 470 C 220 440, 360 300, 680 90" {L} stroke-width="5" stroke-linecap="round"/>'
+        s += f'<path d="M60 480 C 260 470, 460 440, 680 400" {L} stroke-width="5" stroke-opacity=".5" stroke-dasharray="2 12" stroke-linecap="round"/>'
+        s += f'<path d="M640 120 V 395" stroke="{GOLD}" stroke-width="3"/><circle cx="640" cy="120" r="9" fill="{GOLD}"/><circle cx="640" cy="397" r="9" fill="{GOLD}"/>'
+        s += f'<text x="560" y="70" font-size="22" fill="#fff">使用 AI</text><text x="480" y="452" font-size="22" fill="#fff" fill-opacity=".75">利润中的回报</text>'
+        s += f'<text x="566" y="268" font-size="22" fill="{GOLD}" text-anchor="end">落差</text>'
+    elif kind == 2:  # 冰山：模型之上，企业上下文之下
+        s += f'<path d="M0 210 H {w}" {L} stroke-opacity=".5" stroke-dasharray="6 8"/>'
+        s += f'<path d="M300 210 L 360 90 L 410 150 L 450 120 L 500 210 Z" fill="#fff" fill-opacity=".85"/>'
+        s += f'<path d="M300 210 L 170 330 L 220 470 L 380 540 L 560 480 L 620 330 L 500 210 Z" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".5"/>'
+        s += f'<text x="520" y="110" font-size="22" fill="#fff">通用模型</text>'
+        for i, t in enumerate(["单据与主数据", "指标口径", "权限与责任", "老师傅的经验"]):
+            s += f'<text x="{400 if i % 2 else 260}" y="{290 + i * 52}" text-anchor="middle" font-size="21" fill="#fff" fill-opacity=".85">{t}</text>'
+    elif kind == 3:  # 小内核，层层扩展
+        cx, cy = 360, 280
+        for r, o, t in ((250, .2, "企业系统与数据"), (185, .32, "技能"), (120, .5, "模型网关 · 连接")):
+            s += f'<circle cx="{cx}" cy="{cy}" r="{r}" {L} stroke-opacity="{o + .2}" stroke-width="2"/>'
+            s += f'<text x="{cx}" y="{cy - r + 30}" text-anchor="middle" font-size="18" fill="#fff" fill-opacity=".85">{t}</text>'
+        s += f'<circle cx="{cx}" cy="{cy}" r="58" fill="#fff" fill-opacity=".9"/><text x="{cx}" y="{cy + 8}" text-anchor="middle" font-size="22" font-weight="bold" fill="{DEEP}">内核</text>'
+        s += f'<circle cx="{cx + 41}" cy="{cy - 41}" r="8" fill="{GOLD}"/>'
+    elif kind == 4:  # 场景气泡，一个被点亮
+        pts = [(140, 160, 40), (260, 110, 28), (380, 200, 70), (520, 140, 34), (200, 330, 52), (360, 400, 36), (520, 330, 46), (620, 450, 26), (110, 460, 30)]
+        for i, (x, y, r) in enumerate(pts):
+            if i == 2:
+                s += f'<circle cx="{x}" cy="{y}" r="{r + 22}" fill="none" stroke="{GOLD}" stroke-width="2" stroke-dasharray="4 6"/>'
+                s += f'<circle cx="{x}" cy="{y}" r="{r}" fill="{GOLD}"/><text x="{x}" y="{y + 7}" text-anchor="middle" font-size="20" font-weight="bold" fill="{DEEP}">第一个</text>'
+            else:
+                s += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" fill-opacity="{.12 + (i % 3) * .08}" stroke="#fff" stroke-opacity=".5"/>'
+    else:  # 两环相扣：产品 × 驻场
+        s += f'<circle cx="270" cy="280" r="190" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-width="2"/>'
+        s += f'<circle cx="450" cy="280" r="190" fill="#fff" fill-opacity=".1" stroke="{GOLD}" stroke-width="2"/>'
+        s += f'<text x="190" y="288" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">开源产品</text>'
+        s += f'<text x="530" y="288" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">驻场团队</text>'
+        s += f'<text x="360" y="276" text-anchor="middle" font-size="18" fill="{GOLD}">企业自己的</text><text x="360" y="302" text-anchor="middle" font-size="18" fill="{GOLD}">智能体</text>'
+    return s + "</svg>"
+
+
+def slope(pairs, w=520, h=360, dark=True):
+    """斜率图。pairs: [(名称, 前, 后, 是否强调)]"""
+    fg = "#fff" if dark else INK
+    x1, x2, T, B = 120, 400, 60, h - 50
+    sc = lambda v: B - v / 50 * (B - T)
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    s += f'<text x="{x1}" y="30" text-anchor="middle" font-size="17" fill="{fg}" fill-opacity=".7">2025</text><text x="{x2}" y="30" text-anchor="middle" font-size="17" fill="{fg}" fill-opacity=".7">2026</text>'
+    s += f'<line x1="{x1}" y1="{T - 14}" x2="{x1}" y2="{B + 10}" stroke="{fg}" stroke-opacity=".2"/><line x1="{x2}" y1="{T - 14}" x2="{x2}" y2="{B + 10}" stroke="{fg}" stroke-opacity=".2"/>'
+    for name, a, b, hot in pairs:
+        col = GOLD if (hot and dark) else (V2 if hot else fg)
+        op = 1 if hot else .5
+        s += f'<line x1="{x1}" y1="{sc(a):.0f}" x2="{x2}" y2="{sc(b):.0f}" stroke="{col}" stroke-opacity="{op}" stroke-width="{5 if hot else 3}"/>'
+        for x, v, anc, dx in ((x1, a, "end", -16), (x2, b, "start", 16)):
+            s += f'<circle cx="{x}" cy="{sc(v):.0f}" r="8" fill="{col}" fill-opacity="{op}"/>'
+            s += f'<text x="{x + dx}" y="{sc(v) + 9:.0f}" text-anchor="{anc}" font-size="{30 if hot else 24}" font-weight="bold" fill="{col}" fill-opacity="{op}">{v}%</text>'
+        s += f'<text x="{(x1 + x2) / 2}" y="{(sc(a) + sc(b)) / 2 + (-30 if hot else 30):.0f}" text-anchor="middle" font-size="16" fill="{col}" fill-opacity="{op}">{name}</text>'
+    return s + "</svg>"
+
+
+def delta_cols(a, b, la, lb, w=760, h=420):
+    """两柱 + 差值引线（参照麦肯锡 “+10” 的画法）。"""
+    T, B = 40, h - 60
+    sc = lambda v: B - v / 60 * (B - T)
+    xa, xb, bw = 90, 330, 150
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>{DEFS}'
+    s += f'<line x1="40" y1="{B}" x2="{w - 20}" y2="{B}" stroke="rgba(60,40,140,.35)"/>'
+    s += f'<rect x="{xa}" y="{sc(a):.0f}" width="{bw}" height="{B - sc(a):.0f}" fill="rgba(91,83,217,.28)"/>'
+    s += f'<rect x="{xb}" y="{sc(b):.0f}" width="{bw}" height="{B - sc(b):.0f}" fill="url(#g-main)"/>'
+    s += f'<rect x="{xb}" y="{sc(b):.0f}" width="{bw}" height="{sc(a) - sc(b):.0f}" fill="{TEAL}" fill-opacity=".85"/>'
+    s += f'<text x="{xa + bw / 2}" y="{sc(a) - 14:.0f}" text-anchor="middle" font-size="40" font-weight="bold" fill="{INK}">{a}%</text>'
+    s += f'<text x="{xb + bw / 2}" y="{sc(b) - 14:.0f}" text-anchor="middle" font-size="40" font-weight="bold" fill="{V2}">{b}%</text>'
+    s += f'<line x1="{xa + bw}" y1="{sc(a):.0f}" x2="{xb + bw + 50}" y2="{sc(a):.0f}" stroke="{SUB}" stroke-dasharray="5 5"/>'
+    s += f'<line x1="{xb + bw}" y1="{sc(b):.0f}" x2="{xb + bw + 50}" y2="{sc(b):.0f}" stroke="{SUB}"/>'
+    s += f'<line x1="{xb + bw + 40}" y1="{sc(a):.0f}" x2="{xb + bw + 40}" y2="{sc(b) + 6:.0f}" stroke="{V2}" stroke-width="2"/><path d="M{xb + bw + 33} {sc(b) + 14:.0f} l7 -12 l7 12z" fill="{V2}"/>'
+    s += f'<text x="{xb + bw + 60}" y="{(sc(a) + sc(b)) / 2 + 4:.0f}" font-size="46" font-weight="bold" fill="{V2}">+38</text>'
+    s += f'<text x="{xb + bw + 62}" y="{(sc(a) + sc(b)) / 2 + 32:.0f}" font-size="16" fill="{SUB}">个百分点，约 3.4 倍</text>'
+    s += f'<text x="{xa + bw / 2}" y="{B + 32}" text-anchor="middle" font-size="18" fill="{INK}">{la}</text><text x="{xb + bw / 2}" y="{B + 32}" text-anchor="middle" font-size="18" fill="{INK}">{lb}</text>'
+    return uniq(s + "</svg>")
+
+
+def heatmap(rows, cols, vals, w=980, cw=None):
+    """热力矩阵：vals 0–3。"""
+    L, T = 150, 64
+    cw = cw or (w - L) / len(cols)
+    rh = 66
+    h = T + rh * len(rows) + 10
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    for j, c in enumerate(cols):
+        s += f'<text x="{L + j * cw + cw / 2:.0f}" y="{T - 22}" text-anchor="middle" font-size="17" fill="{SUB}">{c}</text>'
+    for i, r in enumerate(rows):
+        y = T + i * rh
+        s += f'<text x="0" y="{y + rh / 2 + 7:.0f}" font-size="19" font-weight="bold" fill="{INK}">{r}</text>'
+        for j in range(len(cols)):
+            v = vals[i][j]
+            fill = ["rgba(91,83,217,.05)", "rgba(91,83,217,.22)", "rgba(91,83,217,.55)", DEEP][v]
+            s += f'<rect x="{L + j * cw + 3:.0f}" y="{y + 3}" width="{cw - 6:.0f}" height="{rh - 6}" rx="6" fill="{fill}"/>'
+            if v:
+                s += f'<text x="{L + j * cw + cw / 2:.0f}" y="{y + rh / 2 + 6:.0f}" text-anchor="middle" font-size="16" fill="{"#fff" if v >= 2 else SUB}">{"低中高"[v - 1]}</text>'
+    return s + "</svg>"
+
+
+def harvey(v, size=30, dark=False):
+    """哈维球 0–4。"""
+    r = size / 2 - 2
+    c = size / 2
+    col = "#fff" if dark else V2
+    s = f'<svg class="hv" viewBox="0 0 {size} {size}" style="width:{size}px;height:{size}px"><circle cx="{c}" cy="{c}" r="{r}" fill="none" stroke="{col}" stroke-width="2"/>'
+    if v >= 4:
+        s += f'<circle cx="{c}" cy="{c}" r="{r}" fill="{col}"/>'
+    elif v > 0:
+        a = 2 * math.pi * v / 4
+        x, y = c + r * math.sin(a), c - r * math.cos(a)
+        s += f'<path d="M{c} {c} L{c} {c - r} A{r} {r} 0 {1 if v > 2 else 0} 1 {x:.2f} {y:.2f} Z" fill="{col}"/>'
+    return s + "</svg>"
+
+
+def time_compare(w=1600, h=250):
+    """同一件事的耗时对比（分钟），分段条。"""
+    L = 250
+    sc = (w - L - 40) / 270
+    man = [("导出工单", 40), ("逐张展开 BOM", 60), ("查库存与在途", 80), ("汇总缺口", 50), ("通知采购", 30)]
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>{DEFS}'
+    for m in range(0, 271, 30):
+        x = L + m * sc
+        s += f'<line x1="{x:.0f}" y1="30" x2="{x:.0f}" y2="{h - 34}" stroke="rgba(60,40,140,.08)"/><text x="{x:.0f}" y="{h - 10}" text-anchor="middle" font-size="14" fill="{MUTE}">{m}</text>'
+    s += f'<text x="0" y="80" font-size="20" font-weight="bold" fill="{INK}">人工处理</text><text x="0" y="104" font-size="15" fill="{MUTE}">跨 4 个系统 · 约 4.3 小时</text>'
+    x = L
+    for i, (t, m) in enumerate(man):
+        s += f'<rect x="{x + 1:.0f}" y="56" width="{m * sc - 2:.0f}" height="52" rx="4" fill="rgba(91,83,217,{.16 + i * .07:.2f})"/>'
+        s += f'<text x="{x + 12:.0f}" y="88" font-size="15" fill="{INK}">{t} {m}′</text>'
+        x += m * sc
+    s += f'<text x="0" y="170" font-size="20" font-weight="bold" fill="{V2}">czon agent</text><text x="0" y="194" font-size="15" fill="{MUTE}">读取、核对、派发 · 约 13 分钟</text>'
+    s += f'<rect x="{L}" y="146" width="{3 * sc:.0f}" height="52" rx="4" fill="url(#g-main)"/>'
+    s += f'<rect x="{L + 3 * sc + 2:.0f}" y="146" width="{10 * sc:.0f}" height="52" rx="4" fill="{TEAL}"/>'
+    s += f'<text x="{L + 13 * sc + 14:.0f}" y="168" font-size="15" fill="{INK}">自动读取核对 3′ ＋ 人工确认请购 10′</text>'
+    s += f'<text x="{L + 13 * sc + 14:.0f}" y="192" font-size="15" fill="{V2}" font-weight="bold">核对时间减少约 95%，人只做需要判断的那一步</text>'
+    return uniq(s + "</svg>")
+
+
+def strip(w=900, h=300):
+    """同一问题问 20 次：未定义口径 vs 已定义口径。"""
+    import random
+    rnd = random.Random(3)
+    L, R = 170, w - 40
+    sc = lambda v: L + (v - 16) / 8 * (R - L)
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    for v in range(16, 25):
+        s += f'<line x1="{sc(v):.0f}" y1="20" x2="{sc(v):.0f}" y2="{h - 40}" stroke="rgba(60,40,140,.08)"/><text x="{sc(v):.0f}" y="{h - 14}" text-anchor="middle" font-size="15" fill="{MUTE}">{v}%</text>'
+    s += f'<text x="0" y="86" font-size="19" font-weight="bold" fill="{INK}">未定义口径</text><text x="0" y="110" font-size="14" fill="{MUTE}">模型临时写查询</text>'
+    for _ in range(20):
+        v = rnd.uniform(17.4, 23.2)
+        s += f'<circle cx="{sc(v):.0f}" cy="{92 + rnd.uniform(-22, 22):.0f}" r="9" fill="{V1}" fill-opacity=".35"/>'
+    s += f'<text x="0" y="200" font-size="19" font-weight="bold" fill="{V2}">已定义口径</text><text x="0" y="224" font-size="14" fill="{MUTE}">技能中的指标卡</text>'
+    for k in range(20):
+        s += f'<circle cx="{sc(19.4):.0f}" cy="{206 + (k % 5 - 2) * 3}" r="9" fill="{V2}" fill-opacity=".14"/>'
+    s += f'<circle cx="{sc(19.4):.0f}" cy="206" r="11" fill="{V2}"/><text x="{sc(19.4) + 22:.0f}" y="213" font-size="24" font-weight="bold" fill="{V2}">19.4%　20 次结果一致</text>'
+    return s + "</svg>"
+
+
+def risk_matrix(w=900, h=560):
+    L, T, R, B = 90, 20, w - 20, h - 70
+    mx, my = (L + R) / 2, (T + B) / 2
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    zones = [(L, my, "直接执行", .05), (mx, my, "执行后通知", .12), (L, T, "生成草稿 · 人工确认", .22), (mx, T, "只提建议 · 由人决策", .42)]
+    for x, y, t, o in zones:
+        s += f'<rect x="{x + 3}" y="{y + 3}" width="{mx - L - 6}" height="{my - T - 6}" rx="12" fill="rgba(91,43,201,{o})"/>'
+        s += f'<text x="{x + 20}" y="{y + 34}" font-size="18" font-weight="bold" fill="{"#fff" if o > .3 else V2}">{t}</text>'
+    pts = [("查库存", .18, .12), ("出日报", .32, .2), ("做分析", .24, .3), ("派待办", .62, .18), ("内部通知", .78, .28), ("写回 ERP 单据", .3, .72), ("回复客户", .4, .62), ("催货函", .18, .58), ("付款", .8, .88), ("改账", .66, .8), ("调价", .88, .7)]
+    for t, x, y in pts:
+        cx, cy = L + x * (R - L), B - y * (B - T)
+        dark = x > .5 and y > .5
+        s += f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="8" fill="{"#fff" if dark else V2}"/><text x="{cx + 14:.0f}" y="{cy + 6:.0f}" font-size="17" fill="{"#fff" if dark else INK}">{t}</text>'
+    s += f'<text x="{(L + R) / 2}" y="{B + 40}" text-anchor="middle" font-size="17" fill="{SUB}">影响范围 →　企业内部　……　客户与资金</text>'
+    s += f'<text x="{L - 34}" y="{(T + B) / 2}" text-anchor="middle" font-size="17" fill="{SUB}" transform="rotate(-90 {L - 34} {(T + B) / 2})">不可撤回程度 →</text>'
+    return s + "</svg>"
+
+
+def lines_cost(w=760, h=380):
+    """升级成本随定制数量（示意）。"""
+    L, T, R, B = 70, 30, w - 30, h - 60
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    s += f'<line x1="{L}" y1="{B}" x2="{R}" y2="{B}" stroke="rgba(60,40,140,.3)"/><line x1="{L}" y1="{T}" x2="{L}" y2="{B}" stroke="rgba(60,40,140,.3)"/>'
+    s += f'<path d="M{L} {B - 20} C {L + 200} {B - 50}, {R - 220} {T + 120}, {R} {T + 10}" fill="none" stroke="{MUTE}" stroke-width="4" stroke-dasharray="8 7"/>'
+    s += f'<path d="M{L} {B - 20} C {L + 200} {B - 34}, {R - 200} {B - 44}, {R} {B - 52}" fill="none" stroke="{V2}" stroke-width="5"/>'
+    s += f'<text x="{R - 10}" y="{T + 46}" text-anchor="end" font-size="18" fill="{SUB}">每家拉一个分支</text>'
+    s += f'<text x="{R - 10}" y="{B - 66}" text-anchor="end" font-size="18" font-weight="bold" fill="{V2}">定制挂在扩展点上</text>'
+    s += f'<text x="{(L + R) / 2}" y="{B + 38}" text-anchor="middle" font-size="16" fill="{SUB}">客户与定制数量 →</text>'
+    s += f'<text x="{L - 22}" y="{(T + B) / 2}" text-anchor="middle" font-size="16" fill="{SUB}" transform="rotate(-90 {L - 22} {(T + B) / 2})">每次升级的成本 →</text>'
+    return s + "</svg>"
+
+
+def os_rings(w=620, h=600):
+    cx, cy = w / 2, h / 2
+    rings = [(285, "企业数据与工作区", "文件系统"), (222, "业务技能", "应用"), (160, "会话 · 任务", "进程"), (100, "模型网关 · 系统连接", "驱动")]
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>{DEFS}'
+    for i, (r, a, b) in enumerate(rings):
+        s += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="rgba(91,83,217,{.05 + i * .05:.2f})" stroke="rgba(91,43,201,.3)"/>'
+        s += f'<text x="{cx}" y="{cy - r + 28}" text-anchor="middle" font-size="18" font-weight="bold" fill="{INK}">{a}</text>'
+        s += f'<text x="{cx}" y="{cy - r + 48}" text-anchor="middle" font-size="13" fill="{MUTE}">≈ {b}</text>'
+    s += f'<circle cx="{cx}" cy="{cy}" r="46" fill="url(#g-main)"/><text x="{cx}" y="{cy + 2}" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">内核</text><text x="{cx}" y="{cy + 22}" text-anchor="middle" font-size="12" fill="#fff" fill-opacity=".8">权限 · 审计</text>'
+    return uniq(s + "</svg>")
+
+
+def loop(w=560, h=520):
+    """技能生命周期飞轮。"""
+    cx, cy, r = w / 2, h / 2, 180
+    steps = [("驻场访谈", "把老师傅的判断问清楚"), ("对话生成", "业务人员描述，系统起草"), ("审核上线", "管理员验证、按部门授权"), ("调用留痕", "每次调用都有记录"), ("迭代改进", "按改写率持续完善")]
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>{DEFS}'
+    s += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="rgba(91,43,201,.25)" stroke-width="10"/>'
+    s += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#g-main)" stroke-width="10" stroke-dasharray="{2 * math.pi * r * .8:.0f} 2000" transform="rotate(-90 {cx} {cy})"/>'
+    for i, (a, b) in enumerate(steps):
+        ang = -math.pi / 2 + 2 * math.pi * i / len(steps)
+        x, y = cx + r * math.cos(ang), cy + r * math.sin(ang)
+        s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="20" fill="#fff" stroke="{V2}" stroke-width="3"/><text x="{x:.0f}" y="{y + 6:.0f}" text-anchor="middle" font-size="16" font-weight="bold" fill="{V2}">{i + 1}</text>'
+        tx = x + (34 if math.cos(ang) > .2 else -34 if math.cos(ang) < -.2 else 0)
+        anc = "start" if math.cos(ang) > .2 else "end" if math.cos(ang) < -.2 else "middle"
+        ty = y + (-34 if i == 0 else 6)
+        s += f'<text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anc}" font-size="18" font-weight="bold" fill="{INK}">{a}</text><text x="{tx:.0f}" y="{ty + 22:.0f}" text-anchor="{anc}" font-size="13" fill="{SUB}">{b}</text>'
+    s += f'<text x="{cx}" y="{cy - 6}" text-anchor="middle" font-size="40" font-weight="bold" fill="{V2}">6%</text><text x="{cx}" y="{cy + 20}" text-anchor="middle" font-size="14" fill="{SUB}">人工改写率，上线首月 18%</text>'
+    return uniq(s + "</svg>")

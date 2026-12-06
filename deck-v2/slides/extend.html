@@ -1,25 +1,12 @@
 <section id="extend" data-transition="fade">
 <h2 class="epi">每家企业都不一样，定制再多，内核照样升级</h2>
-<p class="ans">czon 把定制挂在扩展点上：企业的技能、系统连接、口径和模型都在内核之外。内核跟着开源社区升级，企业的定制原样保留。</p>
-<div class="split">
-<div class="fig"><h4 style="color:#C2410C;">传统做法：每家拉一个分支</h4><p class="u">改动写进产品本身，每家一份</p>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 18px;">
-<div style="padding:16px;border-radius:14px;background:rgba(27,22,48,.05);"><b style="font-size:17px;">客户 A 的版本</b><div style="display:flex;gap:6px;margin-top:12px;"><i style="flex:1;height:10px;border-radius:3px;background:rgba(60,40,140,.15)"></i><i style="flex:1;height:10px;border-radius:3px;background:#E39A5A"></i><i style="flex:1;height:10px;border-radius:3px;background:rgba(60,40,140,.15)"></i></div></div>
-<div style="padding:16px;border-radius:14px;background:rgba(27,22,48,.05);"><b style="font-size:17px;">客户 B 的版本</b><div style="display:flex;gap:6px;margin-top:12px;"><i style="flex:1;height:10px;border-radius:3px;background:#E39A5A"></i><i style="flex:1;height:10px;border-radius:3px;background:rgba(60,40,140,.15)"></i><i style="flex:1;height:10px;border-radius:3px;background:#E39A5A"></i></div></div>
-<div style="padding:16px;border-radius:14px;background:rgba(27,22,48,.05);"><b style="font-size:17px;">客户 C 的版本</b><div style="display:flex;gap:6px;margin-top:12px;"><i style="flex:1;height:10px;border-radius:3px;background:rgba(60,40,140,.15)"></i><i style="flex:1;height:10px;border-radius:3px;background:rgba(60,40,140,.15)"></i><i style="flex:1;height:10px;border-radius:3px;background:#E39A5A"></i></div></div>
-</div>
-<ul class="rs"><li data-n="×"><span>各家改动位置不同，升级时每份都要重新合并</span></li><li data-n="×"><span>维护成本随客户数量线性上升</span></li><li data-n="×"><span>越改越难升级，最后停在旧版本</span></li></ul></div>
-<div class="mid">VS</div>
-<div class="fig"><h4 style="color:var(--violet);">czon：定制挂在扩展点上</h4><p class="u">核心不动，定制都在外面</p>
-<div style="margin:10px 0 18px;padding:16px;border-radius:16px;border:2px solid rgba(91,43,201,.35);">
-<div style="padding:14px;border-radius:12px;text-align:center;font-weight:700;font-size:19px;color:#fff;background:linear-gradient(90deg,#5B53D9,#7232DF);">czon 内核 · 跟随社区升级</div>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;font-size:16px;text-align:center;line-height:1.4;">
-<div style="padding:12px 6px;border-radius:10px;border:1.5px dashed rgba(91,43,201,.45);"><b>业务技能</b><br><span style="color:var(--mute)">按部门授权</span></div>
-<div style="padding:12px 6px;border-radius:10px;border:1.5px dashed rgba(91,43,201,.45);"><b>系统连接</b><br><span style="color:var(--mute)">ERP · MES</span></div>
-<div style="padding:12px 6px;border-radius:10px;border:1.5px dashed rgba(91,43,201,.45);"><b>口径知识</b><br><span style="color:var(--mute)">企业自管</span></div>
-<div style="padding:12px 6px;border-radius:10px;border:1.5px dashed rgba(91,43,201,.45);"><b>模型</b><br><span style="color:var(--mute)">私有部署</span></div>
+<p class="ans">企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。客户越多，共享的内核越成熟，每家的定制都原样保留。</p>
+<div class="stage"><div class="figs" style="grid-template-columns:1fr 1fr;">
+<div class="fig"><h4>两种定制方式，升级成本的走向</h4><p class="u">示意</p><svg viewBox="0 0 760 380" font-family="Arial,PingFang SC,Microsoft YaHei"><line x1="70" y1="320" x2="730" y2="320" stroke="rgba(60,40,140,.3)"/><line x1="70" y1="30" x2="70" y2="320" stroke="rgba(60,40,140,.3)"/><path d="M70 300 C 270 270, 510 150, 730 40" fill="none" stroke="#9C97AE" stroke-width="4" stroke-dasharray="8 7"/><path d="M70 300 C 270 286, 530 276, 730 268" fill="none" stroke="#7232DF" stroke-width="5"/><text x="720" y="76" text-anchor="end" font-size="18" fill="#5D5873">每家拉一个分支</text><text x="720" y="254" text-anchor="end" font-size="18" font-weight="bold" fill="#7232DF">定制挂在扩展点上</text><text x="400.0" y="358" text-anchor="middle" font-size="16" fill="#5D5873">客户与定制数量 →</text><text x="48" y="175.0" text-anchor="middle" font-size="16" fill="#5D5873" transform="rotate(-90 48 175.0)">每次升级的成本 →</text></svg></div>
+<div class="fig"><h4>czon agent 的五个扩展点</h4><p class="u">核心不动，定制都在核心之外</p>
+<div class="xp"><div class="xp-core">czon 内核 · 跟随社区升级</div>
+<div class="xp-slots"><div><b>业务技能</b><span>按部门授权</span></div><div><b>系统连接</b><span>ERP · MES …</span></div><div><b>口径与知识</b><span>企业自管</span></div><div><b>模型</b><span>可私有部署</span></div><div><b>入口</b><span>网页 · IM · 语音</span></div></div></div>
+<ul class="chk"><li>内核升级不影响企业已有技能</li><li>技能是文件：可读、可审、可迁移</li><li>一家企业的改进，可以回馈到共享内核</li></ul></div>
 </div></div>
-<ul class="rs"><li data-n="✓"><span>内核升级不影响企业已有技能</span></li><li data-n="✓"><span>技能是文件，可读、可审、可迁移</span></li><li data-n="✓"><span>客户越多，共享的内核越成熟</span></li></ul></div>
-</div>
-<aside>定制方式对比：分支式定制 vs 扩展点定制。这是 czon 内核小的商业意义。</aside>
+<aside>左：分支式定制的升级成本随客户数增长；扩展点方式基本持平。右：五个扩展点。</aside>
 </section>

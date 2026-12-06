@@ -1,14 +1,8 @@
 <section id="skills" data-transition="fade">
 <h2 class="epi">经验一旦写下来，就成了组织的资产</h2>
-<p class="ans">老师傅脑子里的判断，写成一张技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。技能属于企业，人员变动，能力不流失。</p>
-<div class="stage">
-<div class="row2">
-<div class="l" style="flex:0 0 520px;">
-<div class="kw"><span class="n">01</span><div><h3>对话创建</h3><p class="d">业务人员描述流程，系统生成技能草稿</p></div></div>
-<div class="kw"><span class="n">02</span><div><h3>审核上线</h3><p class="d">管理员验证后发布，按部门授权使用</p></div></div>
-<div class="kw" style="padding-bottom:0;"><span class="n">03</span><div><h3>持续迭代</h3><p class="d">依据调用和修改记录持续完善</p></div></div>
-</div>
-<div class="r">
+<p class="ans">驻场工程师和业务骨干一起，把老师傅脑子里的判断写成技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。人员变动，能力留下。</p>
+<div class="stage"><div class="figs" style="grid-template-columns:.8fr 1.2fr;align-items:stretch;">
+<div class="fig" style="align-items:center;"><h4 style="align-self:flex-start;">一张技能卡的生命周期</h4><p class="u" style="align-self:flex-start;">以“交期答复”为例（示意）</p><svg viewBox="0 0 560 520" font-family="Arial,PingFang SC,Microsoft YaHei"><defs><linearGradient id="g-main-8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B53D9"/><stop offset="1" stop-color="#7232DF"/></linearGradient><linearGradient id="g-teal-8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#5B53D9"/></linearGradient></defs><circle cx="280.0" cy="260.0" r="180" fill="none" stroke="rgba(91,43,201,.25)" stroke-width="10"/><circle cx="280.0" cy="260.0" r="180" fill="none" stroke="url(#g-main-8)" stroke-width="10" stroke-dasharray="905 2000" transform="rotate(-90 280.0 260.0)"/><circle cx="280" cy="80" r="20" fill="#fff" stroke="#7232DF" stroke-width="3"/><text x="280" y="86" text-anchor="middle" font-size="16" font-weight="bold" fill="#7232DF">1</text><text x="280" y="46" text-anchor="middle" font-size="18" font-weight="bold" fill="#1B1630">驻场访谈</text><text x="280" y="68" text-anchor="middle" font-size="13" fill="#5D5873">把老师傅的判断问清楚</text><circle cx="451" cy="204" r="20" fill="#fff" stroke="#7232DF" stroke-width="3"/><text x="451" y="210" text-anchor="middle" font-size="16" font-weight="bold" fill="#7232DF">2</text><text x="485" y="210" text-anchor="start" font-size="18" font-weight="bold" fill="#1B1630">对话生成</text><text x="485" y="232" text-anchor="start" font-size="13" fill="#5D5873">业务人员描述，系统起草</text><circle cx="386" cy="406" r="20" fill="#fff" stroke="#7232DF" stroke-width="3"/><text x="386" y="412" text-anchor="middle" font-size="16" font-weight="bold" fill="#7232DF">3</text><text x="420" y="412" text-anchor="start" font-size="18" font-weight="bold" fill="#1B1630">审核上线</text><text x="420" y="434" text-anchor="start" font-size="13" fill="#5D5873">管理员验证、按部门授权</text><circle cx="174" cy="406" r="20" fill="#fff" stroke="#7232DF" stroke-width="3"/><text x="174" y="412" text-anchor="middle" font-size="16" font-weight="bold" fill="#7232DF">4</text><text x="140" y="412" text-anchor="end" font-size="18" font-weight="bold" fill="#1B1630">调用留痕</text><text x="140" y="434" text-anchor="end" font-size="13" fill="#5D5873">每次调用都有记录</text><circle cx="109" cy="204" r="20" fill="#fff" stroke="#7232DF" stroke-width="3"/><text x="109" y="210" text-anchor="middle" font-size="16" font-weight="bold" fill="#7232DF">5</text><text x="75" y="210" text-anchor="end" font-size="18" font-weight="bold" fill="#1B1630">迭代改进</text><text x="75" y="232" text-anchor="end" font-size="13" fill="#5D5873">按改写率持续完善</text><text x="280.0" y="254.0" text-anchor="middle" font-size="40" font-weight="bold" fill="#7232DF">6%</text><text x="280.0" y="280.0" text-anchor="middle" font-size="14" fill="#5D5873">人工改写率，上线首月 18%</text></svg></div>
 <div class="mock">
 <div class="top"><i></i><i></i><i></i><span class="ttl">技能 · 交期答复</span><span class="pill">v1.3</span><span class="sp"></span><span class="st done">已上线</span></div>
 <div style="padding:22px 28px;display:flex;flex-direction:column;gap:12px;font-size:17px;">
@@ -18,14 +12,13 @@
 <tr><th>读哪些数据</th><td>ERP 销售订单 · BOM · 工艺路线　MES 排产　WMS 库存与在途</td></tr>
 <tr><th>按什么规则</th><td>对齐产能、物料、工艺三本账；取三者中最晚的日期；外协按近 3 次平均周期</td></tr>
 <tr><th>交付什么</th><td>最早交期 + 卡点清单 + 给客户的回复草稿</td></tr>
-<tr><th>边界</th><td>回复客户前<b style="color:#C2410C;">必须由销售确认</b>；插单优先级不自动改</td></tr>
+<tr><th>边界</th><td>回复客户前<b style="color:var(--violet);">必须由销售确认</b>；插单优先级不自动改</td></tr>
 <tr><th>缺数据时</th><td>标注“待补充”，说明缺少的数据</td></tr>
 </table>
 <div class="calls" style="margin:4px 0 0;"><span>近 30 天调用 214 次</span><span>人工改写率 6%</span><span class="sk">关联技能 · 齐套检查</span></div>
 </div>
 </div>
-</div>
-</div>
-</div>
-<aside>技能 = 写清楚的业务经验。右侧为技能卡示意：触发条件、数据来源、规则、交付、边界、缺数据怎么办。</aside>
+
+</div></div>
+<aside>左：技能从访谈到迭代的闭环，中间是人工改写率的变化。右：技能卡本身。</aside>
 </section>

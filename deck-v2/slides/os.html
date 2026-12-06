@@ -1,15 +1,13 @@
 <section id="os" data-transition="fade">
 <h2 class="epi">把智能体当作一台操作系统来设计</h2>
-<p class="ans">操作系统的内核很小，驱动、进程、应用都能替换和扩展。czon 用同样的结构组织智能体，所以能长期演进，而不必推倒重来。</p>
-<div class="stage">
-<div class="osmap">
-<div class="h">电脑操作系统</div><div></div><div class="h">czon agent</div><div class="h">对企业意味着什么</div>
-<div class="pc"><b>内核</b>调度一切，越小越稳</div><div class="ar">→</div><div class="cz"><b>czon 内核</b>对话、执行、权限、审计</div><div class="why">内核稳定，升级不影响业务</div>
-<div class="pc"><b>驱动</b>适配不同硬件</div><div class="ar">→</div><div class="cz"><b>模型网关 · 工具</b>兼容 OpenAI 接口的任意模型</div><div class="why">模型可换，不绑定任何一家</div>
-<div class="pc"><b>进程</b>互相隔离，可中断</div><div class="ar">→</div><div class="cz"><b>一段会话</b>按人隔离，三项并行，可停止</div><div class="why">谁的任务谁看得到，互不干扰</div>
-<div class="pc"><b>应用</b>按需安装</div><div class="ar">→</div><div class="cz"><b>业务技能</b>即插即用，按部门授权</div><div class="why">新业务 = 新技能，内核不动</div>
-<div class="pc"><b>文件系统</b>数据的家</div><div class="ar">→</div><div class="cz"><b>企业系统 · 工作区</b>ERP、MES、WMS 与共享文件</div><div class="why">数据留在原处，不迁移</div>
+<p class="ans">操作系统的内核很小，驱动、进程和应用都能替换和扩展。czon agent 用同样的结构组织智能体，能长期演进，也便于审计。</p>
+<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.05fr;align-items:center;">
+<div class="fig" style="align-items:center;padding:16px;"><svg viewBox="0 0 620 600" font-family="Arial,PingFang SC,Microsoft YaHei"><defs><linearGradient id="g-main-7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B53D9"/><stop offset="1" stop-color="#7232DF"/></linearGradient><linearGradient id="g-teal-7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#5B53D9"/></linearGradient></defs><circle cx="310.0" cy="300.0" r="285" fill="rgba(91,83,217,0.05)" stroke="rgba(91,43,201,.3)"/><text x="310.0" y="43.0" text-anchor="middle" font-size="18" font-weight="bold" fill="#1B1630">企业数据与工作区</text><text x="310.0" y="63.0" text-anchor="middle" font-size="13" fill="#9C97AE">≈ 文件系统</text><circle cx="310.0" cy="300.0" r="222" fill="rgba(91,83,217,0.10)" stroke="rgba(91,43,201,.3)"/><text x="310.0" y="106.0" text-anchor="middle" font-size="18" font-weight="bold" fill="#1B1630">业务技能</text><text x="310.0" y="126.0" text-anchor="middle" font-size="13" fill="#9C97AE">≈ 应用</text><circle cx="310.0" cy="300.0" r="160" fill="rgba(91,83,217,0.15)" stroke="rgba(91,43,201,.3)"/><text x="310.0" y="168.0" text-anchor="middle" font-size="18" font-weight="bold" fill="#1B1630">会话 · 任务</text><text x="310.0" y="188.0" text-anchor="middle" font-size="13" fill="#9C97AE">≈ 进程</text><circle cx="310.0" cy="300.0" r="100" fill="rgba(91,83,217,0.20)" stroke="rgba(91,43,201,.3)"/><text x="310.0" y="228.0" text-anchor="middle" font-size="18" font-weight="bold" fill="#1B1630">模型网关 · 系统连接</text><text x="310.0" y="248.0" text-anchor="middle" font-size="13" fill="#9C97AE">≈ 驱动</text><circle cx="310.0" cy="300.0" r="46" fill="url(#g-main-7)"/><text x="310.0" y="302.0" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">内核</text><text x="310.0" y="322.0" text-anchor="middle" font-size="12" fill="#fff" fill-opacity=".8">权限 · 审计</text></svg></div>
+<div class="tri">
+<div class="tr"><b>经济</b><p>模型从网关接入，可以按任务选用大小模型或企业自有模型，算力花在需要的地方。</p></div>
+<div class="tr"><b>安全</b><p>内核小而稳定，代码公开可审计；权限、额度和留痕都在内核统一校验，任何技能都绕不过去。</p></div>
+<div class="tr"><b>演进</b><p>新业务只增加技能，内核跟随开源社区升级，企业的定制原样保留。</p></div>
 </div>
-</div>
-<aside>设计思想：操作系统类比。这一页解释为什么 czon 内核小、能力靠技能扩展。</aside>
+</div></div>
+<aside>同心环：内核在中心，向外依次是驱动、进程、应用与数据。右侧为这一结构带来的三点。</aside>
 </section>

@@ -1,37 +1,13 @@
 <section id="github" data-transition="fade">
-<h2 class="epi">代码就在这里，欢迎来读</h2>
-<p class="ans">czon agent 内核完全开源，企业可以自行审计、部署和二次开发。</p>
-<div class="stage">
-<div class="gh">
-<div class="repo">
-<div class="path">xi-pengfei / <b>czon_agent</b><span class="tag">Public</span></div>
-<p class="desc">极简、优雅，只保留核心基本功能，通过即插即用的技能适配不同业务场景，专注于企业级生产力的 AI 智能体。</p>
-<span class="url">github.com/xi-pengfei/czon_agent</span>
-<div class="facts">
-<div><b>技术栈</b><span>Python · FastAPI<br>React · TypeScript</span></div>
-<div><b>部署</b><span>Ubuntu 服务<br>Windows / macOS 安装包</span></div>
-<div><b>接入</b><span>OpenAI 兼容模型<br>小智 MCP 语音设备</span></div>
-</div>
-<div class="facts" style="border-top:none;">
-<div><b>治理</b><span>用户 · 组织 · 角色<br>额度 · 审计日志</span></div>
-<div><b>执行</b><span>多会话并行<br>实时输出 · 主动停止</span></div>
-<div><b>成果</b><span>按人隔离<br>回答下方直接下载</span></div>
-</div>
-</div>
-<div class="code"><div class="hd"><i></i><i></i><i></i></div>
-<span class="c"># 三步启动</span><br>
-<span class="p">$</span> git clone https://github.com/xi-pengfei/czon_agent<br>
-<span class="p">$</span> pip install -r requirements.txt<br>
-<span class="p">$</span> python main.py webui<br><br>
-<span class="c"># 浏览器打开</span><br>
-<span class="y">http://127.0.0.1:8000</span><br><br>
-<span class="c"># 目录</span><br>
-core/　　　<span class="c">智能体、权限、会话、技能</span><br>
-skills/　　<span class="c">业务技能，即插即用</span><br>
-adapters/　<span class="c">网页与命令行入口</span><br>
-workspace/ <span class="c">企业共享工作区</span>
-</div>
-</div>
-</div>
-<aside>开源仓库信息：地址、简介、技术栈、部署方式、三步启动。</aside>
+<h2 class="epi">对智能体的理解，写在开源代码里</h2>
+<p class="ans">团队持续跟踪模型与智能体工程的前沿：上下文工程、技能、工具协议、外壳优化与评测。每项研究先在驻场项目中验证，再沉淀进开源内核。</p>
+<div class="stage"><div class="figs" style="grid-template-columns:1.6fr .9fr;">
+<div class="fig"><h4>智能体工程的探索地图</h4><p class="u">按成熟度排列，2026 年 12 月</p><div class="fm"><div></div><div class="fh">研究跟踪</div><div class="fh">驻场验证中</div><div class="fh on">已在开源内核中</div><div class="fg">上下文与知识</div><div class="fc"><i>长期记忆</i></div><div class="fc"></div><div class="fc on"><i>指标卡 · 语义口径</i><i>长文档整节读取</i><i>术语与同义词</i></div><div class="fg">技能与工具</div><div class="fc"><i>多智能体协作</i></div><div class="fc"></div><div class="fc on"><i>技能卡 · 对话生成技能</i><i>MCP 工具协议 · 语音设备</i><i>工具策略与人工确认</i></div><div class="fg">运行与治理</div><div class="fc"></div><div class="fc"><i>技能调用的可观测性</i></div><div class="fc on"><i>多会话并行 · 可中断</i><i>角色权限 · 额度 · 审计</i></div><div class="fg">模型与成本</div><div class="fc"><i>端侧小模型</i></div><div class="fc"><i>按任务路由大小模型</i><i>外壳自动优化</i></div><div class="fc on"><i>模型网关 · 兼容 OpenAI 接口</i></div><div class="fg">评测</div><div class="fc"><i>自动评测与红队</i></div><div class="fc"><i>业务回归测试集</i></div><div class="fc on"><i>人工改写率指标</i></div></div></div>
+<div class="fig dark"><h4>开源仓库</h4><p class="u">代码公开，欢迎审阅与共建</p>
+<p class="repo-dk">xi-pengfei / <b>czon_agent</b></p>
+<p class="url-dk">github.com/xi-pengfei/czon_agent</p>
+<ul class="kv-dk"><li><b>技术栈</b>Python · FastAPI · React · TypeScript</li><li><b>部署</b>Ubuntu 服务；Windows / macOS 安装包</li><li><b>模型</b>兼容 OpenAI 接口；可接企业自有模型</li><li><b>接入</b>网页、钉钉、小智 MCP 语音设备</li></ul>
+<p class="note-dk">从研究到现场，再回到代码：驻场项目里验证过的做法，会进入下一个版本。</p></div>
+</div></div>
+<aside>探索地图：哪些已在产品中，哪些在驻场项目中验证，哪些在跟踪研究。右侧为仓库信息。</aside>
 </section>

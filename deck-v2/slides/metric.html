@@ -1,33 +1,14 @@
 <section id="metric" data-transition="fade">
 <h2 class="epi">同一个问题，永远算出同一个数</h2>
-<p class="ans">由模型临时编写查询时，同一问题两次提问可能得出不同数值。czon 先在技能中定义口径，再按口径查询。</p>
-<div class="stage">
-<div class="row2" style="gap:40px;align-items:stretch;">
-<div class="l" style="flex:1;">
-<p class="sub-h" style="color:#C2410C;">未定义口径</p>
-<div class="mock" style="flex:none;"><div class="chat" style="padding:20px 24px 18px;">
-<div class="msg u">上个月毛利率多少？</div>
-<div class="msg a"><img src="assets/mark-light.svg" alt=""><div><p>上月毛利率 <b style="color:#C2410C;">21.6%</b>。</p><p class="srcl">按下单日期 · 含税收入</p></div></div>
-<div class="msg u">再算一遍上个月毛利率。</div>
-<div class="msg a"><img src="assets/mark-light.svg" alt=""><div><p>上月毛利率 <b style="color:#C2410C;">18.2%</b>。</p><p class="srcl">按开票日期 · 未扣退货</p></div></div>
+<p class="ans">模型临时编写查询时，同一个问题问两遍可能得出两个数。先在技能里定义口径，再按口径查询，结果才稳定、可追溯。</p>
+<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
+<div class="fig"><h4>“上个月毛利率是多少？”连续问 20 次</h4><p class="u">每个点代表一次回答（示意）</p><svg viewBox="0 0 900 300" font-family="Arial,PingFang SC,Microsoft YaHei"><line x1="170" y1="20" x2="170" y2="260" stroke="rgba(60,40,140,.08)"/><text x="170" y="286" text-anchor="middle" font-size="15" fill="#9C97AE">16%</text><line x1="256" y1="20" x2="256" y2="260" stroke="rgba(60,40,140,.08)"/><text x="256" y="286" text-anchor="middle" font-size="15" fill="#9C97AE">17%</text><line x1="342" y1="20" x2="342" y2="260" stroke="rgba(60,40,140,.08)"/><text x="342" y="286" text-anchor="middle" font-size="15" fill="#9C97AE">18%</text><line x1="429" y1="20" x2="429" y2="260" stroke="rgba(60,40,140,.08)"/><text x="429" y="286" text-anchor="middle" font-size="15" fill="#9C97AE">19%</text><line x1="515" y1="20" x2="515" y2="260" stroke="rgba(60,40,140,.08)"/><text x="515" y="286" text-anchor="middle" font-size="15" fill="#9C97AE">20%</text><line x1="601" y1="20" x2="601" y2="260" stroke="rgba(60,40,140,.08)"/><text x="601" y="286" text-anchor="middle" font-size="15" fill="#9C97AE">21%</text><line x1="688" y1="20" x2="688" y2="260" stroke="rgba(60,40,140,.08)"/><text x="688" y="286" text-anchor="middle" font-size="15" fill="#9C97AE">22%</text><line x1="774" y1="20" x2="774" y2="260" stroke="rgba(60,40,140,.08)"/><text x="774" y="286" text-anchor="middle" font-size="15" fill="#9C97AE">23%</text><line x1="860" y1="20" x2="860" y2="260" stroke="rgba(60,40,140,.08)"/><text x="860" y="286" text-anchor="middle" font-size="15" fill="#9C97AE">24%</text><text x="0" y="86" font-size="19" font-weight="bold" fill="#1B1630">未定义口径</text><text x="0" y="110" font-size="14" fill="#9C97AE">模型临时写查询</text><circle cx="410" cy="94" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="476" cy="97" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="604" cy="73" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="297" cy="107" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="420" cy="80" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="789" cy="91" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="709" cy="91" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="610" cy="77" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="608" cy="108" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="552" cy="103" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="627" cy="73" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="670" cy="96" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="441" cy="71" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="724" cy="91" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="650" cy="109" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="648" cy="111" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="488" cy="105" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="513" cy="111" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="730" cy="74" r="9" fill="#5B53D9" fill-opacity=".35"/><circle cx="359" cy="80" r="9" fill="#5B53D9" fill-opacity=".35"/><text x="0" y="200" font-size="19" font-weight="bold" fill="#7232DF">已定义口径</text><text x="0" y="224" font-size="14" fill="#9C97AE">技能中的指标卡</text><circle cx="463" cy="200" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="203" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="206" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="209" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="212" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="200" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="203" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="206" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="209" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="212" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="200" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="203" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="206" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="209" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="212" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="200" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="203" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="206" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="209" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="212" r="9" fill="#7232DF" fill-opacity=".14"/><circle cx="463" cy="206" r="11" fill="#7232DF"/><text x="485" y="213" font-size="24" font-weight="bold" fill="#7232DF">19.4%　20 次结果一致</text></svg>
+<p class="note-lt">未定义口径时，差异来自“按下单还是开票日期”“含税与否”“是否扣退货”这些没人写下来的约定。</p></div>
+<div class="fig"><h4>写进技能的指标卡</h4><p class="u">财务部确认，第 3 版</p>
+<div class="mock" style="flex:none;"><div style="padding:14px 20px 16px;"><table class="tbl" style="font-size:16px;">
+<tr><th style="width:90px;">公式</th><td>（收入 − 成本）÷ 收入</td></tr><tr><th>收入</th><td>不含税，扣除退货与折让</td></tr>
+<tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr><tr><th>期间</th><td>按开票日期；未结账月份标“预估”</td></tr></table></div></div>
+<div class="big-n"><b>19.4%</b><span>重复查询结果一致，<br>可追溯到每一条计算规则</span></div></div>
 </div></div>
-<p class="close" style="font-size:24px;margin-top:18px;color:#C2410C;">两次结果相差 3.4 个百分点，且难以判断哪个正确。</p>
-</div>
-<div class="r" style="flex:1;">
-<p class="sub-h">已定义口径</p>
-<div class="mock" style="flex:none;">
-<div class="top"><span class="ttl" style="margin:0;">指标 · 毛利率</span><span class="sp"></span><span class="pill">第 3 版</span><span class="st done">财务部已确认</span></div>
-<div style="padding:18px 24px 20px;">
-<table class="tbl" style="font-size:16.5px;">
-<tr><th style="width:110px;">公式</th><td>（收入 − 成本）÷ 收入</td></tr>
-<tr><th>收入</th><td>不含税，扣除退货与折让</td></tr>
-<tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr>
-<tr><th>期间</th><td>按开票日期；未结账月份标“预估”</td></tr>
-</table>
-<div style="display:flex;align-items:baseline;gap:16px;margin-top:10px;"><span style="font-family:var(--en);font-size:56px;font-weight:700;color:var(--violet);">19.4%</span><span style="font-size:17px;color:var(--sub);">重复查询结果一致，可追溯到每一条计算规则。</span></div>
-</div></div>
-</div>
-</div>
-</div>
-<aside>口径页：直接写 SQL 会给出“看着像对的数”；把口径写进技能，结果稳定、可追溯。数据为示意。</aside>
+<aside>点图：未定义口径时回答分散在 17%–23%；定义后 20 次都是 19.4%。</aside>
 </section>
