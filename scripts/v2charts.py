@@ -460,3 +460,35 @@ def radial_bars(items, w=520, h=440):
     s += f'<text x="{cx}" y="{cy + 14}" text-anchor="middle" font-size="54" font-weight="bold" fill="{GOLD}">+13</text>'
     s += f'<text x="{cx}" y="{cy + 42}" text-anchor="middle" font-size="15" fill="#fff" fill-opacity=".75">个百分点 · 一年</text>'
     return s + "</svg>"
+
+
+def data_speak(w=1010, h=620):
+    """开篇：左侧是沉默的业务数据，被点亮的记录汇入智能体，右侧分成“开口”与“做事”两路。白色线稿，用于深色背景。"""
+    import random
+    rnd = random.Random(11)
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    rows = ["订单", "工单", "库存", "采购", "凭证", "质检", "合同"]
+    cols, cell, gx, gy = 11, 26, 70, 70
+    lit = {(1, 2), (4, 0), (7, 3), (2, 5), (9, 1), (5, 6), (8, 4)}
+    nx, ny = 520, 300
+    for r, name in enumerate(rows):
+        y = gy + r * 66
+        s += f'<text x="{gx - 14}" y="{y + 16}" text-anchor="end" font-size="16" fill="#fff" fill-opacity=".6">{name}</text>'
+        for c in range(cols):
+            x = gx + c * cell
+            on = (c, r) in lit
+            if on:
+                s += f'<path d="M{x + 9} {y + 10} C {x + 120} {y + 10}, {nx - 120} {ny}, {nx - 44} {ny}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.6"/>'
+            s += f'<rect x="{x}" y="{y}" width="18" height="20" rx="4" fill="#fff" fill-opacity="{.95 if on else rnd.choice((.1, .13, .17))}"/>'
+    s += f'<text x="{gx}" y="{gy - 26}" font-size="17" fill="#fff" fill-opacity=".7">沉默的业务数据</text>'
+    s += f'<circle cx="{nx}" cy="{ny}" r="64" fill="#fff" fill-opacity=".12"/><circle cx="{nx}" cy="{ny}" r="44" fill="#fff" fill-opacity=".9"/>'
+    s += f'<text x="{nx}" y="{ny + 7}" text-anchor="middle" font-size="19" font-weight="bold" fill="{DEEP}">czon</text>'
+    outs = [(ny - 120, "开口", "12 张工单缺料，卡在 3 个物料", "结论附来源：ERP · WMS"),
+            (ny + 120, "做事", "已向采购派发催货待办", "请购单草稿等待确认")]
+    for y, k, a, b in outs:
+        s += f'<path d="M{nx + 44} {ny} C {nx + 90} {ny}, {nx + 90} {y}, {nx + 130} {y}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>'
+        s += f'<rect x="{nx + 134}" y="{y - 50}" width="{w - nx - 140}" height="100" rx="18" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".45"/>'
+        s += f'<text x="{nx + 158}" y="{y - 12}" font-size="22" font-weight="bold" fill="{GOLD}">{k}</text>'
+        s += f'<text x="{nx + 218}" y="{y - 12}" font-size="17" fill="#fff">{a}</text>'
+        s += f'<text x="{nx + 158}" y="{y + 24}" font-size="15" fill="#fff" fill-opacity=".65">{b}</text>'
+    return s + "</svg>"

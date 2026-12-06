@@ -25,23 +25,32 @@ page("cover", f'''<img class="cover-mark" src="assets/mark-anim.svg" alt="czon �
 <p class="cover-sub">企业智能体</p>
 <p class="cover-line">让数据开口，也让它去做事。</p>
 </div>
-<div class="cover-hero">{hero_flow()}</div>
+<div class="cover-hero hero2">
+<div class="hsys"><span>主流 ERP</span><span>MES</span><span>WMS</span><span>CRM</span><span>OA · 审批</span></div>
+<div class="hwin">
+<div class="htb"><i></i><i></i><i></i><b>czon agent</b><em>华东工厂 · 计划部</em></div>
+<div class="hq">下周要开的 48 张工单，哪些缺料？没在途的直接催采购。</div>
+<div class="ha"><div class="hcalls"><span>技能 · 齐套检查</span><span>ERP 工单 BOM</span><span>WMS 库存</span><span>采购在途</span></div>
+<p><b>12 张工单缺料</b>，卡在 3 个物料上；其中 2 个没有在途。</p>
+<div class="hbars"><div><span>铝材 6061</span><i style="--v:68%"></i><em>缺 1.2 t</em></div><div><span>M6 螺丝</span><i style="--v:52%"></i><em>缺 2 万颗</em></div><div><span>包装箱 B3</span><i style="--v:34%"></i><em>缺 600 个</em></div></div></div>
+<div class="hacts"><div><b>✓ 催货待办</b><span>已派发给采购专员</span></div><div class="w"><b>请购单 × 2</b><span>等待确认后写入 ERP</span></div></div>
+</div></div>
 <div class="spacer"></div>
-<p class="cover-meta"><b>知远驭盛</b>　czon.cn</p>
+<p class="cover-meta"><b>知远驭盛</b><span>czon.cn</span></p>
 <aside>封面。右侧：企业各系统的数据汇入智能体，再变成回答、单据和待办。</aside>''', "grad nochrome")
 
 page("opening", f'''<div class="open2">
 <p class="pre">企业的一切，最终都会沉淀为数据。<br>数据从不说谎，它只是一直沉默。</p>
 <p class="main">让数据<em>开口</em>，<br>也让它去<em>做事</em>。</p>
 </div>
-<div class="open-art">{data_field()}</div>
+<div class="open-art">{data_speak()}</div>
 <aside>两句铺垫，一句主张。右图：成千上万条记录里，被点亮的几条汇聚起来，给出结论并安排动作。</aside>''', "grad")
 
 CH = {"chap1": ("01", "时代之变", "每一次生产力革命，<br>最后都要兑现为经营的结果。", "AI 已经无处不在，企业的经营真的变好了吗？"),
       "chap2": ("02", "症结所在", "模型读过整个互联网，<br>却没读过你的一张单据。", "换一个更强的模型，问题就解决了吗？"),
       "chap3": ("03", "解决之道", "克制，<br>是企业级智能的最高形式。", "一个智能体，凭什么进入企业的生产系统？"),
       "chap4": ("04", "落地场景", "答案，<br>本来就在你的数据里。", "第一个场景，应该从哪里开始？"),
-      "chap5": ("05", "携手合作", "代码会越来越便宜，<br>数据和责任不会。", "当软件变得便宜，企业该为什么付费？")}
+      "chap5": ("05", "携手合作", "代码越来越容易写，<br>业务越来越难落地。", "当代码唾手可得，企业的投入该放在哪里？")}
 for i, (k, (n, name, line, q)) in enumerate(CH.items(), 1):
     page(k, f'<div class="ch"><b>{n}</b><span>{name}</span></div>\n<p class="big">{line}</p>\n<p class="qline">{q}</p>\n<div class="chap-art">{chap_art(i)}</div>\n<aside>{name}。</aside>', "grad chap")
 
