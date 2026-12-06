@@ -139,6 +139,40 @@ def opt_d(dark):
     return svg(mark(dark), PAD * 2 + H)
 
 
+def opt_v(dark, align):
+    """上下结构：标志在上，一行 AI Native 先人一步 在下。align: center / right。"""
+    main, _ = col(dark)
+    M, es, zs, sp = 270, 90, 82, 32
+    eb = ink(EN[600], "AI Native", es, -0.01)
+    zb = ink(ZH[500], "先人一步", zs, 0.04)
+    ew, zw = eb[2] - eb[0], zb[2] - zb[0]
+    tw = ew + sp + zw
+    th = max(zb[3], eb[3]) - min(zb[1], eb[1])
+    W = tw + PAD * 2
+    top, gap = 20, 34
+    Ht = top + M + gap + th + top
+    mx = (W - M) / 2 if align == "center" else W - PAD - M * 0.9
+    mid = top + M + gap + th / 2
+    e = text(EN[600], "AI Native", es, PAD, mid - (eb[1] + eb[3]) / 2, -0.01, main)
+    z = text(ZH[500], "先人一步", zs, PAD + ew + sp, mid - (zb[1] + zb[3]) / 2, 0.04, main)
+    return svg(mark(dark, mx, top, M) + e + z, W, Ht)
+
+
+def opt_e1(dark):
+    return opt_v(dark, "center")
+
+
+def opt_e2(dark):
+    return opt_v(dark, "right")
+
+
+NEW = [
+    ("e1", "E1 · 上下结构，居中（右上角用）", opt_e1,
+     "标志在上，一行“AI Native 先人一步”在下，两者居中对齐。按右上角的实际大小放进页面：整块高 112 px（这里缩到一半）。"),
+    ("e2", "E2 · 上下结构，右对齐（右上角用）", opt_e2,
+     "同 E1，但标志靠右，与文字右边缘对齐，贴着页面右边更整齐。"),
+]
+
 OPTIONS = [
     ("now", "现状 · 两行等宽", opt_now,
      "“AI Native”大小写混排，顶边高低不齐；“先人一步”为了和它等宽被放大，字面比英文高出三成，而且是四个实心方块。结果是上轻下重、上碎下整，两行像两种东西叠在一起。"),
@@ -156,23 +190,43 @@ DARKBG = "radial-gradient(60% 70% at 0% 100%,rgba(88,193,203,.35),transparent 60
 STRIP = "linear-gradient(90deg,#58C1CB,#5B53D9 30%,#7232DF 60%,#3A1D96)"
 
 
-def slide(s, dark):
+def slide(s, dark, bh=38, top=19):
     """960×540 的缩小页面，右上角按演示实际比例放置（76px/1920 → 38px）。"""
     bg = DARKBG if dark else "#F7F6FB"
     strip = "" if dark else f'<i class="strip" style="background:{STRIP}"></i>'
     t = "#FFFFFF" if dark else "#1B1630"
     bar = "rgba(255,255,255,.18)" if dark else "#E4E0F0"
-    return (f'<div class="slide" style="background:{bg}">{strip}<div class="brand">{s}</div>'
+    return (f'<div class="slide" style="background:{bg}">{strip}<div class="brand" style="top:{top}px"><div style="height:{bh}px">{s}</div></div>'
             f'<div class="ttl" style="color:{t}">为什么现在需要企业级 AI 智能体</div>'
             f'<div class="cards">' + "".join(f'<i style="background:{bar}"></i>' for _ in range(3)) + "</div></div>")
 
 
+def hero(s, dark):
+    """C 放大用在内容中：页面中部的大尺寸品牌行。"""
+    bg = DARKBG if dark else "#F7F6FB"
+    strip = "" if dark else f'<i class="strip" style="background:{STRIP}"></i>'
+    sub = "#C9C2E8" if dark else "#5D5873"
+    return (f'<div class="slide" style="background:{bg}">{strip}<div class="hero">{s}'
+            f'<div class="hsub" style="color:{sub}">开源的企业级 AI 智能体</div></div></div>')
+
+
 secs = []
+for key, title, fn, desc in NEW:
+    lt, dk = fn(False), fn(True)
+    (OUT / f"{key}-浅底.svg").write_text(lt, encoding="utf-8")
+    (OUT / f"{key}-深底.svg").write_text(dk, encoding="utf-8")
+    secs.append(f"""<section id="{key}"><h2>{title} <span class="rec">新</span></h2><p>{desc}</p>
+<div class="big"><div class="tile">{lt}</div><div class="tile dk" style="background:{DARKBG}">{dk}</div></div>
+<div class="pair">{slide(lt, False, 56, 15)}{slide(dk, True, 56, 15)}</div></section>""")
+cl, cd = opt_c(False), opt_c(True)
+secs.append(f"""<section id="c-big"><h2>C · 放大用在页面内容里 <span class="rec">新</span></h2><p>一行版不放角上，作为页面里的大元素使用，例如封面、章节页、尾页或海报中部。这里放在页面中间，宽度约占页面一半；页面右上角用上面的上下结构版。</p>
+<div class="pair">{hero(cl, False).replace('<div class="hero">', '<div class="brand" style="top:15px"><div style="height:56px">' + opt_e2(False) + '</div></div><div class="hero">')}{hero(cd, True).replace('<div class="hero">', '<div class="brand" style="top:15px"><div style="height:56px">' + opt_e2(True) + '</div></div><div class="hero">')}</div></section>
+<h1 style="margin-top:40px;font-size:26px">之前的方案（存档）</h1>""")
 for key, title, fn, desc in OPTIONS:
     lt, dk = fn(False), fn(True)
     (OUT / f"{key}-浅底.svg").write_text(lt, encoding="utf-8")
     (OUT / f"{key}-深底.svg").write_text(dk, encoding="utf-8")
-    tag = ' <span class="rec">推荐</span>' if key == "a" else ""
+    tag = ' <span class="rec">已选 · 用在内容中</span>' if key == "c" else ""
     secs.append(f"""<section id="{key}"><h2>{title}{tag}</h2><p>{desc}</p>
 <div class="big"><div class="tile">{lt}</div><div class="tile dk" style="background:{DARKBG}">{dk}</div></div>
 <div class="pair">{slide(lt, False)}{slide(dk, True)}</div></section>""")
@@ -191,10 +245,10 @@ section p{{color:#5D5873;font-size:16px;line-height:1.7;max-width:1100px;margin:
 .pair{{display:flex;gap:16px;flex-wrap:wrap;}}
 .slide{{position:relative;width:960px;height:540px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #E4E0F0;flex:none;}}
 .strip{{position:absolute;left:0;right:0;top:0;height:5px;}}
-.slide .brand{{position:absolute;top:19px;right:68px;}} .slide .brand svg{{height:38px;width:auto;display:block;}}
+.slide .brand{{position:absolute;top:19px;right:68px;}} .slide .brand svg{{height:100%;width:auto;display:block;}}
 .ttl{{position:absolute;left:75px;top:150px;font-size:30px;font-weight:700;}}
 .cards{{position:absolute;left:75px;right:75px;top:240px;display:flex;gap:22px;}} .cards i{{flex:1;height:170px;border-radius:8px;}}
-ol{{color:#5D5873;font-size:16px;line-height:1.8;max-width:1100px;padding-left:22px;margin:0 0 30px;}}
+\n.hero{{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;}} .hero svg{{width:520px;height:auto;display:block;}} .hsub{{font-size:20px;letter-spacing:.1em;}}\nol{{color:#5D5873;font-size:16px;line-height:1.8;max-width:1100px;padding-left:22px;margin:0 0 30px;}}
 </style></head><body><main>
 <a class="back" href="../">← 返回 logo 评审</a>
 <h1>右上角标语组合 · 排版方案</h1>
