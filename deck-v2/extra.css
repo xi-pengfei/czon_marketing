@@ -260,3 +260,53 @@ section:not(.grad):not(.sky):not(.gold) .epi{ font-size:52px; line-height:1.35; 
 .causes > div{ display:grid; grid-template-columns:64px 1fr; gap:18px; padding:20px 26px; border-radius:18px; background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.8); box-shadow:0 10px 30px rgba(60,40,140,.06); }
 .causes .no{ font-family:var(--en); font-size:40px; font-weight:700; color:rgba(91,43,201,.3); line-height:1; }
 .causes b{ display:block; font-size:25px; margin-bottom:4px; } .causes span{ font-size:19px; line-height:1.65; color:var(--sub); }
+
+/* ---------- v3 金句 · 发问 · 证实 ---------- */
+/* 章节页：大号章号 + 金句 + 本章要回答的问题 */
+section.chap{ justify-content:center; }
+.chap .cn{ font-family:var(--en); font-size:24px; font-weight:700; letter-spacing:.3em; color:var(--gold-on-dark); margin:0 0 34px; }
+.chap .cn b{ font-size:120px; letter-spacing:0; display:block; line-height:1; color:transparent; -webkit-text-stroke:2px rgba(255,255,255,.55); margin-bottom:18px; }
+.chap .big{ font-size:68px; line-height:1.45; max-width:1500px; }
+.chap .cq{ margin:46px 0 0; display:inline-flex; align-items:center; gap:18px; padding:16px 26px; border-radius:16px; font-size:28px; color:#fff;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.28); backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); align-self:flex-start; }
+.chap .cq i{ font-style:normal; font-family:var(--en); font-weight:700; font-size:20px; letter-spacing:.12em; color:var(--gold-on-dark); }
+/* 发问页 */
+.epi.q{ display:flex; gap:18px; align-items:flex-start; }
+.epi.q::before{ content:"Q"; flex:none; margin-top:10px; width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font-family:var(--en); font-size:24px; color:#fff; background:linear-gradient(135deg,#5B53D9,#7232DF); }
+.ans{ margin:0 0 6px 62px; padding:4px 0 4px 20px; border-left:4px solid var(--violet); font-size:25px; line-height:1.6; color:var(--ink); max-width:1500px; }
+.ans b{ color:var(--violet); }
+/* 图表卡 */
+.figs{ display:grid; gap:28px; margin-top:30px; flex:1 1 auto; min-height:0; }
+.figs.c2{ grid-template-columns:1.25fr 1fr; } .figs.c2e{ grid-template-columns:1fr 1fr; } .figs.c3{ grid-template-columns:repeat(3,1fr); }
+.fig{ position:relative; padding:26px 32px 22px; border-radius:22px; background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 18px 44px rgba(60,40,140,.08); backdrop-filter:var(--glass-blur); -webkit-backdrop-filter:var(--glass-blur); display:flex; flex-direction:column; }
+.fig h4{ margin:0; font-size:22px; line-height:1.45; } .fig .u{ margin:4px 0 14px; font-size:15px; color:var(--mute); }
+.fig svg{ display:block; width:100%; height:auto; }
+.fig .src{ margin-top:auto; padding-top:12px; font-size:13.5px; color:var(--mute); line-height:1.5; }
+.fig .src b{ color:var(--sub); margin-right:6px; }
+.fig.dark{ background:#1B1630; color:#fff; border-color:#1B1630; } .fig.dark .u, .fig.dark .src{ color:rgba(255,255,255,.55); } .fig.dark .src b{ color:rgba(255,255,255,.8); }
+.stat{ font-family:var(--en); font-weight:700; color:var(--violet); line-height:1; letter-spacing:-.02em; }
+.fig.dark .stat{ color:var(--gold-on-dark); }
+.qt{ position:relative; margin:0; padding:18px 22px 18px 58px; border-radius:16px; background:rgba(91,43,201,.06); font-size:21px; line-height:1.7; color:var(--ink); }
+.qt::before{ content:"“"; position:absolute; left:16px; top:2px; font-family:Georgia,serif; font-size:72px; color:var(--violet); opacity:.5; }
+.qt cite{ display:block; margin-top:6px; font-style:normal; font-size:15px; color:var(--mute); }
+.rs{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+.rs li{ display:grid; grid-template-columns:34px 1fr; gap:10px; font-size:19px; line-height:1.55; color:var(--sub); }
+.rs li b{ color:var(--ink); } .rs li::before{ content:attr(data-n); font-family:var(--en); font-weight:700; color:var(--violet); font-size:18px; }
+.fig.dark .rs li{ color:rgba(255,255,255,.72); } .fig.dark .rs li b{ color:#fff; } .fig.dark .rs li::before{ color:var(--gold-on-dark); }
+.fail4{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:34px; }
+.fail4 .fig{ padding:24px 26px; }
+.fail4 .ill{ height:150px; margin:6px 0 14px; border-radius:14px; background:rgba(255,255,255,.7); border:1px solid rgba(60,40,140,.08); padding:14px 16px; font-size:15px; color:var(--sub); display:flex; flex-direction:column; gap:8px; justify-content:center; }
+.fail4 h3{ margin:0 0 6px; font-size:24px; } .fail4 p{ margin:0; font-size:17px; line-height:1.65; color:var(--sub); }
+.chunk{ height:12px; border-radius:4px; background:rgba(91,43,201,.18); } .chunk.hit{ background:linear-gradient(90deg,#5B53D9,#7232DF); } .chunk.miss{ background:rgba(194,65,12,.18); }
+.vtag{ display:inline-block; padding:2px 10px; border-radius:999px; font-family:var(--en); font-size:13px; font-weight:700; }
+.vtag.old{ background:rgba(194,65,12,.12); color:#C2410C; } .vtag.new{ background:rgba(91,43,201,.12); color:var(--violet); }
+.osmap{ display:grid; grid-template-columns:230px 70px 1fr 1fr; row-gap:14px; align-items:stretch; margin-top:30px; }
+.osmap .h{ font-size:15px; font-weight:700; letter-spacing:.12em; color:var(--mute); padding:0 0 4px; }
+.osmap .pc, .osmap .cz, .osmap .why{ padding:18px 22px; border-radius:16px; font-size:19px; line-height:1.55; }
+.osmap .pc{ background:rgba(27,22,48,.05); color:var(--sub); } .osmap .pc b{ display:block; color:var(--ink); font-size:22px; }
+.osmap .ar{ display:grid; place-items:center; color:var(--violet); font-size:28px; }
+.osmap .cz{ background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.9); box-shadow:0 10px 30px rgba(60,40,140,.07); } .osmap .cz b{ display:block; font-size:22px; color:var(--violet); }
+.osmap .why{ color:var(--sub); font-size:18px; padding-left:28px; border-left:1px dashed rgba(60,40,140,.2); border-radius:0; }
+.split{ display:grid; grid-template-columns:1fr 90px 1fr; gap:0; align-items:stretch; margin-top:30px; }
+.split .mid{ display:grid; place-items:center; font-family:var(--en); font-size:22px; font-weight:700; color:var(--mute); }

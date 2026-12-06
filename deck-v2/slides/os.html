@@ -1,0 +1,14 @@
+<section id="os" data-transition="fade">
+<p class="eyebrow"><i></i>03 · 回答 · 设计思想</p>
+<h2 class="epi">把智能体当作一台操作系统来设计。</h2>
+<p class="lead s">电脑的操作系统内核很小，驱动、进程、应用都可以替换和扩展。czon 用同样的结构组织企业智能体，所以它可以长期演进，而不必每次推倒重来。</p>
+<div class="osmap">
+<div class="h">电脑操作系统</div><div></div><div class="h">czon agent</div><div class="h">对企业意味着什么</div>
+<div class="pc"><b>内核</b>调度一切，越小越稳</div><div class="ar">→</div><div class="cz"><b>czon 内核</b>对话、执行、权限、审计</div><div class="why">内核稳定，升级不影响业务</div>
+<div class="pc"><b>驱动</b>适配不同硬件</div><div class="ar">→</div><div class="cz"><b>模型网关 · 工具</b>兼容 OpenAI 接口的任意模型</div><div class="why">模型可换，不绑定任何一家</div>
+<div class="pc"><b>进程</b>互相隔离，可中断</div><div class="ar">→</div><div class="cz"><b>一段会话</b>按人隔离，三项并行，可停止</div><div class="why">谁的任务谁看得到，互不干扰</div>
+<div class="pc"><b>应用</b>按需安装</div><div class="ar">→</div><div class="cz"><b>业务技能</b>即插即用，按部门授权</div><div class="why">新业务 = 新技能，内核不动</div>
+<div class="pc"><b>文件系统</b>数据的家</div><div class="ar">→</div><div class="cz"><b>企业系统 · 工作区</b>ERP、MES、WMS 与共享文件</div><div class="why">数据留在原处，不迁移</div>
+</div>
+<aside>设计思想：操作系统类比。这一页解释为什么 czon 内核小、能力靠技能扩展。</aside>
+</section>
