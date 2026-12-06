@@ -211,10 +211,6 @@ def data_field(w=820, h=600):
             fill = GOLD if on and (c, r) in {(12, 3), (8, 7)} else "#fff"
             s += f'<rect x="{x}" y="{y:.0f}" width="14" height="14" rx="3" fill="{fill}" fill-opacity="{op}"/>'
     s += f'<circle cx="{nx}" cy="{ny}" r="34" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="2"/><circle cx="{nx}" cy="{ny}" r="10" fill="{GOLD}"/>'
-    s += f'<path d="M{nx} {ny + 34} V {ny + 80}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>'
-    s += f'<rect x="{nx - 330}" y="{ny + 84}" width="500" height="120" rx="20" fill="#fff" fill-opacity=".95"/>'
-    s += f'<text x="{nx - 300}" y="{ny + 130}" font-size="26" fill="#211058">下周 12 张工单缺料，卡在 3 个物料。</text>'
-    s += f'<text x="{nx - 300}" y="{ny + 174}" font-size="22" fill="#5B2BC9">✓ 已向采购派发催货待办</text>'
     return s + "</svg>"
 
 
@@ -226,9 +222,9 @@ def chap_art(kind, w=720, h=560):
         s += f'<path d="M40 500 H 690 M40 500 V 40" {L} stroke-opacity=".35"/>'
         s += f'<path d="M60 470 C 220 440, 360 300, 680 90" {L} stroke-width="5" stroke-linecap="round"/>'
         s += f'<path d="M60 480 C 260 470, 460 440, 680 400" {L} stroke-width="5" stroke-opacity=".5" stroke-dasharray="2 12" stroke-linecap="round"/>'
-        s += f'<path d="M640 120 V 395" stroke="{GOLD}" stroke-width="3"/><circle cx="640" cy="120" r="9" fill="{GOLD}"/><circle cx="640" cy="397" r="9" fill="{GOLD}"/>'
+        s += f'<path d="M640 120 V 395" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="4 6"/><circle cx="640" cy="120" r="7" fill="#fff"/><circle cx="640" cy="397" r="7" fill="#fff"/>'
         s += f'<text x="560" y="70" font-size="22" fill="#fff">使用 AI</text><text x="480" y="452" font-size="22" fill="#fff" fill-opacity=".75">利润中的回报</text>'
-        s += f'<text x="566" y="268" font-size="22" fill="{GOLD}" text-anchor="end">落差</text>'
+        s += f'<text x="620" y="268" font-size="22" fill="#fff" text-anchor="end">落差</text>'
     elif kind == 2:  # 冰山：模型之上，企业上下文之下
         s += f'<path d="M0 210 H {w}" {L} stroke-opacity=".5" stroke-dasharray="6 8"/>'
         s += f'<path d="M300 210 L 360 90 L 410 150 L 450 120 L 500 210 Z" fill="#fff" fill-opacity=".85"/>'
@@ -247,16 +243,16 @@ def chap_art(kind, w=720, h=560):
         pts = [(140, 160, 40), (260, 110, 28), (380, 200, 70), (520, 140, 34), (200, 330, 52), (360, 400, 36), (520, 330, 46), (620, 450, 26), (110, 460, 30)]
         for i, (x, y, r) in enumerate(pts):
             if i == 2:
-                s += f'<circle cx="{x}" cy="{y}" r="{r + 22}" fill="none" stroke="{GOLD}" stroke-width="2" stroke-dasharray="4 6"/>'
-                s += f'<circle cx="{x}" cy="{y}" r="{r}" fill="{GOLD}"/><text x="{x}" y="{y + 7}" text-anchor="middle" font-size="20" font-weight="bold" fill="{DEEP}">第一个</text>'
+                s += f'<circle cx="{x}" cy="{y}" r="{r + 22}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="4 6"/>'
+                s += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" fill-opacity=".92"/><text x="{x}" y="{y + 7}" text-anchor="middle" font-size="20" font-weight="bold" fill="{DEEP}">第一个</text>'
             else:
                 s += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" fill-opacity="{.12 + (i % 3) * .08}" stroke="#fff" stroke-opacity=".5"/>'
     else:  # 两环相扣：产品 × 驻场
         s += f'<circle cx="270" cy="280" r="190" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-width="2"/>'
-        s += f'<circle cx="450" cy="280" r="190" fill="#fff" fill-opacity=".1" stroke="{GOLD}" stroke-width="2"/>'
+        s += f'<circle cx="450" cy="280" r="190" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-width="2"/>'
         s += f'<text x="190" y="288" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">开源产品</text>'
         s += f'<text x="530" y="288" text-anchor="middle" font-size="26" font-weight="bold" fill="#fff">驻场团队</text>'
-        s += f'<text x="360" y="276" text-anchor="middle" font-size="18" fill="{GOLD}">企业自己的</text><text x="360" y="302" text-anchor="middle" font-size="18" fill="{GOLD}">智能体</text>'
+        s += f'<text x="360" y="276" text-anchor="middle" font-size="18" fill="#fff">企业自己的</text><text x="360" y="302" text-anchor="middle" font-size="18" fill="#fff">智能体</text>'
     return s + "</svg>"
 
 

@@ -577,3 +577,6 @@ section:not(.grad) .brand{ top:26px !important; }
 .smap q::before, .smap q::after{ content:none; }
 .smap .h em{ display:none; }
 .ans, section:not(.grad) .lead{ max-width:1400px !important; }
+/* 章节页问句前的短线：去掉金色 */
+.chap .qline::before{ background:rgba(255,255,255,.55) !important; }
+#opening .open2 .main{ margin-top:56px; }

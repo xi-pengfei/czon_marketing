@@ -27,14 +27,12 @@ page("cover", f'''<img class="cover-mark" src="assets/mark-anim.svg" alt="czon �
 </div>
 <div class="cover-hero">{hero_flow()}</div>
 <div class="spacer"></div>
-<p class="cover-meta"><b>知远驭盛</b>　公司及产品介绍 · 2026</p>
+<p class="cover-meta"><b>知远驭盛</b>　czon.cn</p>
 <aside>封面。右侧：企业各系统的数据汇入智能体，再变成回答、单据和待办。</aside>''', "grad nochrome")
 
 page("opening", f'''<div class="open2">
 <p class="pre">企业的一切，最终都会沉淀为数据。<br>数据从不说谎，它只是一直沉默。</p>
-<div class="rule"></div>
 <p class="main">让数据<em>开口</em>，<br>也让它去<em>做事</em>。</p>
-<p class="by">CZON AGENT · 知远驭盛</p>
 </div>
 <div class="open-art">{data_field()}</div>
 <aside>两句铺垫，一句主张。右图：成千上万条记录里，被点亮的几条汇聚起来，给出结论并安排动作。</aside>''', "grad")
