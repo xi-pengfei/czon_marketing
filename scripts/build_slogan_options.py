@@ -158,6 +158,33 @@ def opt_v(dark, align):
     return svg(mark(dark, mx, top, M) + e + z, W, Ht)
 
 
+def opt_f(dark, equal):
+    """居中上下结构，文字分两行：AI Native / 先人一步。equal=True 时“先人一步”用字距撑到与英文等宽（字号不变）。"""
+    main, _ = col(dark)
+    M, es, zs = 270, 90, 82
+    eb = ink(EN[600], "AI Native", es, -0.01)
+    ew = eb[2] - eb[0]
+    ztr = fit_tracking(ZH[500], "先人一步", zs, ew) if equal else 0.06
+    zb = ink(ZH[500], "先人一步", zs, ztr)
+    zw = zb[2] - zb[0]
+    eh, zh = eb[3] - eb[1], zb[3] - zb[1]
+    W = max(ew, zw, M) + PAD * 2
+    top, gap, lg = 20, 34, 26
+    Ht = top + M + gap + eh + lg + zh + top
+    y1 = top + M + gap
+    e = text(EN[600], "AI Native", es, (W - ew) / 2, y1 - eb[1], -0.01, main)
+    z = text(ZH[500], "先人一步", zs, (W - zw) / 2, y1 + eh + lg - zb[1], ztr, main)
+    return svg(mark(dark, (W - M) / 2, top, M) + e + z, W, Ht)
+
+
+def opt_f1(dark):
+    return opt_f(dark, False)
+
+
+def opt_f2(dark):
+    return opt_f(dark, True)
+
+
 def opt_e1(dark):
     return opt_v(dark, "center")
 
@@ -167,7 +194,11 @@ def opt_e2(dark):
 
 
 NEW = [
-    ("e1", "E1 · 上下结构，居中（右上角用）", opt_e1,
+    ("f1", "F1 · 居中，文字两行，同样大小", opt_f1,
+     "图标在上，下面分两行“AI Native / 先人一步”，都居中。两行字号按视觉大小一致（中文略小一号），各自自然宽度，不硬拉等宽。"),
+    ("f2", "F2 · 居中，文字两行，等宽", opt_f2,
+     "同 F1，但“先人一步”字号不变，只把字距拉开到和“AI Native”一样宽，两行成一个整齐的方块。"),
+    ("e1", "E1 · 上下结构，居中，一行（上一轮，已定居中）", opt_e1,
      "标志在上，一行“AI Native 先人一步”在下，两者居中对齐。按右上角的实际大小放进页面：整块高 112 px（这里缩到一半）。"),
     ("e2", "E2 · 上下结构，右对齐（右上角用）", opt_e2,
      "同 E1，但标志靠右，与文字右边缘对齐，贴着页面右边更整齐。"),
@@ -213,11 +244,12 @@ def hero(s, dark):
 secs = []
 for key, title, fn, desc in NEW:
     lt, dk = fn(False), fn(True)
+    bh = 66 if key.startswith("f") else 56
     (OUT / f"{key}-浅底.svg").write_text(lt, encoding="utf-8")
     (OUT / f"{key}-深底.svg").write_text(dk, encoding="utf-8")
-    secs.append(f"""<section id="{key}"><h2>{title} <span class="rec">新</span></h2><p>{desc}</p>
-<div class="big"><div class="tile">{lt}</div><div class="tile dk" style="background:{DARKBG}">{dk}</div></div>
-<div class="pair">{slide(lt, False, 56, 15)}{slide(dk, True, 56, 15)}</div></section>""")
+    secs.append(f"""<section id="{key}"><h2>{title} <span class="rec">{'新' if key.startswith('f') else '上一轮'}</span></h2><p>{desc}</p>
+<div class="big{' tall' if key.startswith('f') else ''}"><div class="tile">{lt}</div><div class="tile dk" style="background:{DARKBG}">{dk}</div></div>
+<div class="pair">{slide(lt, False, bh, 15)}{slide(dk, True, bh, 15)}</div></section>""")
 cl, cd = opt_c(False), opt_c(True)
 secs.append(f"""<section id="c-big"><h2>C · 放大用在页面内容里 <span class="rec">新</span></h2><p>一行版不放角上，作为页面里的大元素使用，例如封面、章节页、尾页或海报中部。这里放在页面中间，宽度约占页面一半；页面右上角用上面的上下结构版。</p>
 <div class="pair">{hero(cl, False).replace('<div class="hero">', '<div class="brand" style="top:15px"><div style="height:56px">' + opt_e2(False) + '</div></div><div class="hero">')}{hero(cd, True).replace('<div class="hero">', '<div class="brand" style="top:15px"><div style="height:56px">' + opt_e2(True) + '</div></div><div class="hero">')}</div></section>
@@ -241,7 +273,7 @@ section{{border-top:2px solid #1B1630;padding:22px 0 40px;}} h2{{font-size:24px;
 section p{{color:#5D5873;font-size:16px;line-height:1.7;max-width:1100px;margin:0 0 18px;}}
 .rec{{display:inline-block;background:#5B2BC9;color:#fff;font-size:14px;padding:3px 10px;border-radius:4px;vertical-align:4px;margin-left:8px;}}
 .big{{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;}}
-.tile{{background:#fff;border-radius:8px;padding:28px 36px;box-shadow:0 0 0 1px #E4E0F0;}} .tile svg{{height:120px;width:auto;display:block;}}
+.tile{{background:#fff;border-radius:8px;padding:28px 36px;box-shadow:0 0 0 1px #E4E0F0;}} .tile svg{{height:120px;width:auto;display:block;}} .tall .tile svg{{height:240px;}}
 .pair{{display:flex;gap:16px;flex-wrap:wrap;}}
 .slide{{position:relative;width:960px;height:540px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #E4E0F0;flex:none;}}
 .strip{{position:absolute;left:0;right:0;top:0;height:5px;}}
