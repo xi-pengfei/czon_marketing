@@ -84,6 +84,7 @@ a.card:hover{{color:#B23F29;}}
 <h1>czon</h1>
 <p>市场物料展示页</p>
 <a class="card" href="logo/">logo 评审<span>各轮方案与对比图，最新一轮在最上面</span></a>
+<a class="card" href="vi/klein/">上一版甲 + 毛玻璃 / 克莱因蓝 + 金（待选）<span>两色版：过渡 / 晕染 / 毛玻璃 / 拟玻璃态四种效果</span></a>
 <a class="card" href="vi/style/">风格对比：玻璃拟态 / 麦肯锡（待选）<span>同一套文案和颜色，只换风格；玻璃另有配汇聚光一版，麦肯锡另有衬线标题字一版</span></a>
 <a class="card" href="vi/light/">渐变页的光 · 第二轮（待选）<span>先定原则再出方案：甲 汇聚到标志节点 / 乙 体积光 / 丙 色场</span></a>
 <a class="card" href="vi/bg/">渐变页背景 · 效果（已定甲 1，已更新到演示）<span>横条同款渐变的三个优化方向：斜向光带 / 压暗降饱和 / 底边宽色带</span></a>
