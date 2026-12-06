@@ -569,10 +569,11 @@ section:not(.grad) .brand{ top:40px !important; }
 #open .base{ margin:0 4%; display:flex; align-items:center; gap:26px; padding:22px 34px; border-radius:16px; background:#fff; color:#211058; }
 #open .base b{ font-size:28px; } #open .base span{ font-size:18px; color:#5D5873; } #open .base em{ margin-left:auto; font-style:normal; font-family:var(--en); font-size:19px; color:#5B2BC9; font-weight:700; }
 /* 右上角横版标志 */
-.brand img{ height:58px !important; }
-section:not(.grad) .brand{ top:44px !important; }
+.brand img{ height:132px !important; }   /* 原标志放大约 1.4 倍 */
+section:not(.grad) .brand{ top:26px !important; }
 #value .fig:first-child > svg{ margin:auto 0; }
 /* 场景卡：去掉自动引号与英文小标签，提问改为对话样式 */
 .smap q{ quotes:none; display:block; padding:6px 0 6px 14px; border-left:3px solid rgba(91,43,201,.35); }
 .smap q::before, .smap q::after{ content:none; }
 .smap .h em{ display:none; }
+.ans, section:not(.grad) .lead{ max-width:1400px !important; }

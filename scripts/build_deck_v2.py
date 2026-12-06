@@ -20,9 +20,5 @@ deck = json.loads((SRC / "deck.json").read_text(encoding="utf-8"))
 css = (ROOT / "deck" / "deck.css").read_text(encoding="utf-8") + "\n" + (SRC / "extra.css").read_text(encoding="utf-8")
 sections = [(SRC / "slides" / f"{sid}.html").read_text(encoding="utf-8") for sid in deck["order"]]
 n = render(deck["title"], sections, css, {}, OUT, [ROOT / "deck" / "assets"])
-# 右上角改用横版标志（标志 + czon agent），比“标志 + 小字标语”更醒目
-h = OUT.read_text(encoding="utf-8")
-h = h.replace('src="assets/slogan-stack-light.svg"', 'src="assets/lockup-light.svg"').replace('src="assets/slogan-stack.svg"', 'src="assets/lockup.svg"')
-OUT.write_text(h, encoding="utf-8")
 shutil.copytree(SRC / "assets", OUT.parent / "assets", dirs_exist_ok=True)
 print(f"已生成 {OUT.relative_to(ROOT)}，共 {n} 页")
