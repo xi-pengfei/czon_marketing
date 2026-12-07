@@ -48,6 +48,14 @@ python3 scripts/build_logo_anim.py
 
 它会重新生成 `docs/deck/index.html`，提交推送后在线页面随之更新。
 
+## 导出 PPT
+
+```bash
+python3 scripts/export_pptx/build_pptx.py
+```
+
+从 `docs/deck/` 逐页截取高清底图，标题与副标题为可编辑文字，讲稿备注取自 `deck-v2/notes.json`。输出到 `交付/`（不入库）。需要 Google Chrome 和 python-pptx。
+
 ## 演示操作
 
 方向键、空格或点击屏幕左右两侧翻页；`G` 总览全部页面；`N` 显示讲稿；`F` 全屏；直接输入数字跳页；网址末尾加 `#5` 可以直接打开第 5 页。鼠标移动时底部会出现控制条。
