@@ -9,6 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="订单交期答复 · czon agent · 知远驭盛"><meta property="og:description" content="订单交期答复：客户追加订单时，czon agent 同时核对产能、物料与工艺三组数据，给出最早交期和卡点，回复草稿经销售确认后发出。"><meta property="og:url" content="https://czon.cn/scenarios/order-delivery/"><meta property="og:site_name" content="czon agent">
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/vis.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://czon.cn/#org","name":"知远驭盛","alternateName":["Zhiyuan Yusheng","czon"],"slogan":"AI Native 先行一步","url":"https://czon.cn/","logo":"https://czon.cn/assets/mark.svg","telephone":"+86-400-029-3718","contactPoint":{"@type":"ContactPoint","telephone":"+86-400-029-3718","contactType":"sales","areaServed":"CN","availableLanguage":["zh-CN","zh-Hant","en"]},"sameAs":["https://github.com/xi-pengfei/czon_agent"]},{"@type":"WebSite","@id":"https://czon.cn/#site","url":"https://czon.cn/","name":"czon agent","publisher":{"@id":"https://czon.cn/#org"},"inLanguage":["zh-CN","zh-Hant","en"]},{"@type":"WebPage","@id":"https://czon.cn/scenarios/order-delivery/#page","url":"https://czon.cn/scenarios/order-delivery/","name":"订单交期答复","description":"订单交期答复：客户追加订单时，czon agent 同时核对产能、物料与工艺三组数据，给出最早交期和卡点，回复草稿经销售确认后发出。","inLanguage":"zh-CN","isPartOf":{"@id":"https://czon.cn/#site"},"dateModified":"2026-12-07","about":{"@id":"https://czon.cn/#czon-agent"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://czon.cn/"},{"@type":"ListItem","position":2,"name":"场景","item":"https://czon.cn/scenarios/"},{"@type":"ListItem","position":3,"name":"订单交期答复","item":"https://czon.cn/scenarios/order-delivery/"}]}}]}</script>
 </head>
 <body>
@@ -24,38 +25,7 @@
 <header class="phead"><div class="wrap">
   <nav class="crumb" aria-label="面包屑"><a href="../../">首页</a> / <a href="../../scenarios/">场景</a> / <span aria-current="page">订单交期答复</span></nav>
   <h1>订单交期答复：产能、物料、工艺一次核对</h1><p class="lead">交期答复是 czon agent 的销售类技能：客户追加订单时，智能体同时核对产能、物料和工艺三组数据，给出最早交期和卡点；给客户的回复草稿经销售确认后才发出。</p>
-</div></header><section class="sec" style="padding-top:16px"><div class="wrap"><figure class="fig" data-fx="focus" style="--fx:22%;--fy:28%;--fz:2.1"><div class="fig-in"><div class="dk" role="img" aria-label="示意图：订单交期答复" data-t=".stage" style="aspect-ratio:2400/1036"><template shadowrootmode="open"><link rel="stylesheet" href="../../assets/deck.css"><section id="delivery"><div class="dots"></div><div class="pageno">28 / 41</div>
-<div class="epi" aria-hidden="true">交期能不能答，取决于产能、物料与工艺三组数据</div>
-<p class="ans" aria-hidden="true">客户追加订单，销售只需问一句能否按期交付。智能体同时核对产能、物料和工艺三组数据，给出最早交期和卡点，回复草稿经销售确认后再发出。</p>
-<div class="stage">
-<div class="row2" style="gap:48px;">
-<div class="l" style="flex:0 0 800px;"><div class="mock"><div class="top"><i></i><i></i><i></i><span class="ttl">G7 壳体交期答复</span><span class="sp"></span><span class="pill">销售部</span></div><div class="chat">
-<div class="msg u"><span class="who">销售部 · 王经理</span>客户追加 G7 壳体 3,000 件，12 月 20 日前能交吗？</div>
-<div class="msg a"><img src="../../assets/dk/mark-light.svg" alt=""><div>
-<div class="calls"><span class="sk">技能 · 交期答复</span><span>ERP 订单 · BOM</span><span>MES 排产</span><span>WMS 库存</span></div>
-<p><b>能交，最早 12 月 18 日。</b>卡点是铝材 6061 还差 1.2 吨。</p>
-<table class="tbl"><tr><th>数据</th><th>结论</th><th>依据</th></tr>
-<tr><td>产能</td><td>2 号线 12/9–12/14 有空档</td><td>MES 排产</td></tr>
-<tr class="hot"><td>物料</td><td>铝材 6061 缺 1.2 t，到货需 5 天</td><td>WMS · 近 3 次到货</td></tr>
-<tr><td>工艺</td><td>阳极氧化外协 2 天</td><td>ERP 工艺路线</td></tr></table>
-<div class="card-act"><div class="t"><b>给客户的回复草稿</b><span>12 月 18 日交货，附卡点说明</span></div><span class="btn o">修改</span><span class="btn">确认发送</span></div>
-<div class="card-act"><div class="t"><b>钉钉待办 · 采购</b><span>补铝材 6061 1.2 t，12/12 前到</span></div><span class="st done">已派发</span></div>
-</div></div>
-</div></div></div>
-<div class="r">
-<p class="sub-h">处理步骤</p>
-<div class="how"><div class="s"><b>拉订单</b><span>ERP</span></div><div class="s"><b>展开 BOM</b><span>算用料</span></div><div class="s"><b>数据对齐</b><span>产能·物料·工艺</span></div><div class="s"><b>找卡点</b><span>最晚的那个</span></div><div class="s end"><b>给交期</b><span>附卡点</span></div></div>
-<p class="rule-line">无法按期交付时，说明原因（缺料、缺产能或待工艺确认）及对应责任人。</p>
-<div class="spacer"></div>
-<p class="sub-h">分工</p>
-<div class="bound"><div><h4>智能体负责</h4><p>算交期、找卡点<br>写回复草稿、派补料待办</p></div><div><h4>人工负责</h4><p>对客户的最终承诺<br>插单的优先级</p></div></div>
-<p class="lead s" style="margin-top:22px;font-size:22px;">以往需要分别询问计划、仓库和工艺部门，现在由智能体一次完成核对。</p>
-<div class="res3"><div><b>15 分钟</b><span>客户追问后给出有依据的答复</span></div><div><b>3 组</b><span>产能、物料、工艺同时核对</span></div><div><b>0 次</b><span>未经销售确认发给客户</span></div></div><p class="res3-n">示例数据</p>
-</div>
-</div>
-</div>
-
-</section></template></div></div><span class="fx-chip">点击放大</span><figcaption>示例数据。</figcaption></figure></div></section>
+</div></header><section class="sec" style="padding-top:16px"><div class="wrap"><figure class="vfig" aria-label="示意图：订单交期答复"><div class="v chatcard"><div class="vh"><b>G7 壳体交期答复</b><span>销售部 · 示例数据</span></div><div class="vchat"><div class="msg u"><span class="who">销售部 · 王经理</span>客户追加 G7 壳体 3,000 件，12 月 20 日前能交吗？</div><div class="msg a"><img class="av" src="../../assets/avatar.png" alt="" width="30" height="30"><div><div class="calls"><span class="sk">技能 · 交期答复</span><span class="">ERP 订单 · BOM</span><span class="">MES 排产</span><span class="">WMS 库存</span></div><p><b>能交，最早 12 月 18 日。</b>卡点是铝材 6061 还差 1.2 吨。</p><div class="vtbl sm"><table><thead><tr><th>数据</th><th>结论</th><th>依据</th></tr></thead><tbody><tr><td>产能</td><td>2 号线 12/9–12/14 有空档</td><td>MES 排产</td></tr><tr><td>物料</td><td>铝材 6061 缺 1.2 t，到货需 5 天</td><td>WMS · 近 3 次到货</td></tr><tr><td>工艺</td><td>阳极氧化外协 2 天</td><td>ERP 工艺路线</td></tr></tbody></table></div><div class="card-act"><div class="t"><b>给客户的回复草稿</b><span>12 月 18 日交货，附卡点说明</span></div><span class="st wait">等销售确认</span></div><div class="card-act"><div class="t"><b>钉钉待办 · 采购</b><span>补铝材 6061 1.2 t，12/12 前到</span></div><span class="st ok">已派发</span></div></div></div></div></div><figcaption>示例数据。</figcaption></figure></div></section>
 <section class="sec"><div class="wrap split">
   <div><p class="eyebrow">一句话交代</p><h2>“客户追加 G7 壳体 3,000 件，12 月 20 日前能交吗？”</h2></div>
   <div><table class="data" style="margin-top:0"><tr><th>数据</th><th>结论</th><th>依据</th></tr><tr><td>产能</td><td>2 号线 12/9–12/14 有空档</td><td>MES 排产</td></tr><tr><td>物料</td><td>铝材 6061 缺 1.2 t，到货需 5 天</td><td>WMS · 近 3 次到货</td></tr><tr><td>工艺</td><td>阳极氧化外协 2 天</td><td>ERP 工艺路线</td></tr></table><p class="note">示例数据</p></div>
@@ -71,7 +41,7 @@
 <section class="sec"><div class="wrap">
   <h2>效果示例</h2><div class="facts"><div class="fact"><b>15 分钟</b><span>客户追问后给出有依据的答复</span></div><div class="fact"><b>3 组</b><span>产能、物料、工艺同时核对</span></div><div class="fact"><b>0 次</b><span>未经销售确认发给客户</span></div></div><p class="note">示例数据，来自一家典型离散制造企业的场景模拟。</p>
 </div></section>
-<section class="sec"><div class="wrap"><h2>更多场景</h2><div class="cards" style="grid-template-columns:repeat(3,1fr)"><a class="card" href="../../scenarios/material-kitting/"><div class="thumb mini"><span class="glass">计划部</span><div class="mq">下周要开的工单，哪些缺料？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 齐套检查</span><p><b>12</b>张工单缺料，共 48 张</p><div class="bars"><i style="--w:72%"></i><i style="--w:46%"></i><i style="--w:30%"></i></div></div></div></div><div class="tx"><b>物料齐套检查</b><span class="more">查看场景 →</span></div></a><a class="card" href="../../scenarios/margin-review/"><div class="thumb mini"><span class="glass">经营管理</span><div class="mq">上个月哪些订单毛利低于 15%？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 毛利复盘</span><p><b>27</b>张订单毛利低于 15%</p><div class="bars"><i style="--w:60%"></i><i style="--w:82%"></i><i style="--w:36%"></i></div></div></div></div><div class="tx"><b>毛利复盘</b><span class="more">查看场景 →</span></div></a><a class="card" href="../../scenarios/drawing-ai/"><div class="thumb mini"><span class="glass">技术部</span><div class="mq">这批历史图纸，能变成可编辑的模型吗？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 图纸建模</span><p><b>6,000</b>张历史图纸批量结构化</p><div class="bars"><i style="--w:94%"></i><i style="--w:70%"></i><i style="--w:52%"></i></div></div></div></div><div class="tx"><b>图纸 AI 化</b><span class="more">查看场景 →</span></div></a></div></div></section>
+<section class="sec"><div class="wrap"><h2>更多场景</h2><div class="cards n3"><a class="card" href="../../scenarios/material-kitting/"><div class="thumb mini"><span class="glass">计划部</span><div class="mq">下周要开的工单，哪些缺料？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 齐套检查</span><p><b>12</b>张工单缺料，共 48 张</p><div class="bars"><i style="--w:72%"></i><i style="--w:46%"></i><i style="--w:30%"></i></div></div></div></div><div class="tx"><b>物料齐套检查</b><span class="more">查看场景 →</span></div></a><a class="card" href="../../scenarios/margin-review/"><div class="thumb mini"><span class="glass">经营管理</span><div class="mq">上个月哪些订单毛利低于 15%？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 毛利复盘</span><p><b>27</b>张订单毛利低于 15%</p><div class="bars"><i style="--w:60%"></i><i style="--w:82%"></i><i style="--w:36%"></i></div></div></div></div><div class="tx"><b>毛利复盘</b><span class="more">查看场景 →</span></div></a><a class="card" href="../../scenarios/drawing-ai/"><div class="thumb mini"><span class="glass">技术部</span><div class="mq">这批历史图纸，能变成可编辑的模型吗？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 图纸建模</span><p><b>6,000</b>张历史图纸批量结构化</p><div class="bars"><i style="--w:94%"></i><i style="--w:70%"></i><i style="--w:52%"></i></div></div></div></div><div class="tx"><b>图纸 AI 化</b><span class="more">查看场景 →</span></div></a></div></div></section>
 <section class="close"><div class="wrap">
   <h2>数据从不说谎。<br>现在，它可以<em>开口</em>了。</h2>
   <p>从一个岗位、一件事开始，用企业自己的数据验证。</p>

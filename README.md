@@ -68,8 +68,7 @@ python3 scripts/export_pptx/build_pptx.py
 
 - 版式：方向 A（珍珠白底、品牌色柔光，深紫只用于收尾区和页脚）。字体只用微软雅黑与 Arial。
 - 源：`web/assets/`（样式、表单与语言下拉脚本、场景页实景孪生 `twin.js`、助手头像 `avatar.png`、车间照片 `twin/`）+ `scripts/build_web.py`（简体、英文内容与 GEO 元数据）
-- 演示里的图：直接取 `docs/deck/index.html` 里对应页面的网页代码，以影子 DOM 嵌入网页（样式表生成为 `docs/web/assets/deck.css`），文字可选中、缩放清晰，不用截图。演示改版后重新生成网站即可同步。各页画面的宽高比记在 `scripts/deck_stage_sizes.json`。
-- 看图效果：`build_web.py` 的 `FX` 表为每页画面指定效果（悬停跟随放大 pan、先看局部再拉远 focus），所有画面都可点开放大；`LIVE` 里的页面（任务墙、图纸 AI 化）停留时循环播放动画。
+- 图示：`scripts/web_vis.py` 参照演示各页的内容与设计，重新写成自适应网页组件（样式 `web/assets/vis.css`），宽屏多列、窄屏单列，进入视野时有柱条生长、数字滚动、对话逐条出现等动效。网站不用截图，也不嵌入演示原页；演示改了数据，需要同步改这里。
 - 标志：导航用 `素材/logo/定稿/标志/徽章-圆角方-浅底用.svg`；页脚用墙面横排标志 `素材/logo/墙面横排/横排logo-矢量.svg`，生成时把文字改为白色。
 - 场景页照片：Pexels 38804512（YIHAI LASER，Pexels 许可，页面已署名）。热点位置在 `build_web.py` 的 `twin_scenes()` 里，按照片百分比坐标填写，数据均为示例。
 - 语言：简体（根目录）、繁體（`zh-hant/`，由简体整页经 OpenCC s2t 转换）、English（`en/`）；右上角小地球图标下拉切换，国旗只在下拉菜单里显示

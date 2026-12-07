@@ -11,6 +11,9 @@ import json
 import pathlib
 import re
 import shutil
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))   # 同目录的 web_vis.py
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "web"
@@ -166,43 +169,17 @@ def related(cur, keys):
 
 
 # ---------------------------------------------------------------- 各页正文
-FIGSIZE = json.loads((ROOT / "scripts" / "deck_stage_sizes.json").read_text())   # 各页画面区域的宽高比，用于加载前预留高度
-DECK = (ROOT / "docs" / "deck" / "index.html").read_text(encoding="utf-8")
+DECK = (ROOT / "docs" / "deck" / "index.html").read_text(encoding="utf-8")   # 部分组件（任务墙、图纸墙）的示例数据取自演示
 
-
-# 每张图的展示方式：loupe 放大镜、pan 悬停跟随放大、focus 先看局部再拉远（x%, y%, 倍数）；其余为点击看大图
-FX = {"product-ui": ("loupe",), "value": ("pan",), "trend": ("pan",), "economics": ("pan",), "context": ("pan",), "metric": ("pan",),
-      "harness": ("pan",), "github": ("pan",), "permission": ("pan",), "trust": ("pan",),
-      "action": ("focus", 42, 22, 2.1), "fde": ("focus", 24, 22, 2.0), "iceberg": ("focus", 16, 50, 1.9), "open": ("focus", 50, 48, 1.7),
-      "kitting": ("focus", 22, 30, 2.1), "delivery": ("focus", 22, 28, 2.1), "margin": ("focus", 22, 40, 2.1), "flow": ("focus", 55, 45, 1.8),
-      "os": ("focus", 50, 40, 1.7), "boundary": ("focus", 30, 45, 1.8)}
-LIVE = {"wall", "cad"}
-
-
-# 每张图的看图效果：pan 悬停跟随放大、focus 先看局部再拉远（x%, y%, 倍数）；所有图都可点开放大
-FX = {"product-ui": ("pan",), "value": ("pan",), "trend": ("pan",), "economics": ("pan",), "context": ("pan",), "metric": ("pan",),
-      "harness": ("pan",), "github": ("pan",), "permission": ("pan",), "trust": ("pan",),
-      "action": ("focus", 42, 22, 2.1), "fde": ("focus", 24, 22, 2.0), "iceberg": ("focus", 16, 50, 1.9), "open": ("focus", 50, 48, 1.7),
-      "kitting": ("focus", 22, 30, 2.1), "delivery": ("focus", 22, 28, 2.1), "margin": ("focus", 22, 40, 2.1), "flow": ("focus", 55, 45, 1.8),
-      "os": ("focus", 50, 40, 1.7), "boundary": ("focus", 30, 45, 1.8)}
-LIVE = {"wall", "cad"}                                   # 动画循环播放
-SRCSLIDE = {"product-ui": ("product", ".stage"), "open": ("open", ".house")}
 
 
 def fig(cur, name, alt, cap=None, eager=False):
-    """演示里的一页画面，以原生网页嵌入（影子 DOM 隔离样式），文字可选中、随屏幕清晰缩放。"""
-    w, h = FIGSIZE.get(name, [2400, 1100])
-    sid, target = SRCSLIDE.get(name, (name, ".stage"))
-    note = " · Figure labels are in Chinese." if LANG == "en" else ""
-    c = f"<figcaption>{cap}{note}</figcaption>" if cap or note else ""
-    fx = FX.get(name, ("zoom",))
-    data = f' data-fx="{fx[0]}"' + (f' style="--fx:{fx[1]}%;--fy:{fx[2]}%;--fz:{fx[3]}"' if fx[0] == "focus" else "")
-    chip = {"pan": x("鼠标移入，跟随放大", "Hover to zoom"), "focus": x("点击放大", "Click to enlarge"), "zoom": x("点击放大", "Click to enlarge")}[fx[0]]
-    if name in LIVE:
-        chip = '<i></i>' + x("动态演示 · 点击放大", "Live · click to enlarge")
-    return (f'<figure class="fig"{data}><div class="fig-in"><div class="dk" role="img" aria-label="{html.escape(alt)}" data-t="{target}"{" data-loop" if name in LIVE else ""} style="aspect-ratio:{w}/{h}">'
-            f'<template shadowrootmode="open"><link rel="stylesheet" href="{asset(cur, "deck.css")}">{slide(cur, sid)}</template></div></div>'
-            f'<span class="fx-chip">{chip}</span>{c}</figure>')
+    """图示：参照演示的内容与设计重写的自适应网页组件（scripts/web_vis.py），不是截图，也不嵌入演示原页。"""
+    import web_vis
+    web_vis.bind(x, asset, DECK)
+    body = web_vis.vis(cur, name)
+    c = f"<figcaption>{cap}</figcaption>" if cap and 'class="vsrc"' not in body else ""   # 组件里已有来源时不重复
+    return f'<figure class="vfig" aria-label="{html.escape(alt)}">{body}{c}</figure>'
 
 
 def story(cur, name, h2, lead, cap=None, eyebrow="", sid=""):
@@ -229,38 +206,7 @@ def scene_cards(cur, keys):
                 f'<div class="mq">{q}</div><div class="ma"><img src="{av}" alt="" width="26" height="26"><div><span class="sk">{x("技能", "Skill")} · {skill}</span>'
                 f'<p><b>{big}</b>{lab}</p><div class="bars">{bs}</div></div></div></div>'
                 f'<div class="tx"><b>{TITLES[k]}</b><span class="more">{x("查看场景", "Read more")} →</span></div></a>')
-    return f'<div class="cards" style="grid-template-columns:repeat({len(keys)},1fr)">{out}</div>'
-
-
-def build_deck_css():
-    """演示的样式表，改写成在影子 DOM 里使用：:root / html,body 换成 :host，资源路径指向 assets/dk/。"""
-    css = re.search(r"<style[^>]*>(.*?)</style>", DECK, re.S).group(1)
-    css = css.replace("html,body{", ":host{").replace(":root{", ":host{").replace("url(assets/", "url(dk/")
-    css += """
-:host{ display:block; position:relative; overflow:hidden; background:transparent; }
-section{ position:absolute!important; left:0; top:0; width:1920px; height:1080px; display:flex; transform-origin:0 0; background:transparent!important; }
-section > .dots, section > .brand, section > .pageno, section > .deco{ display:none!important; }
-section > .epi, section > .ans{ visibility:hidden; }
-section::before, section::after{ display:none!important; }
-"""
-    (OUT / "assets" / "deck.css").write_text(css, encoding="utf-8")
-    (OUT / "assets" / "dk").mkdir(exist_ok=True)
-    used = set(re.findall(r'src="assets/([^"]+)"', DECK)) | {"deco-line.svg", "deco-violet.svg"}
-    for f in used:
-        d = OUT / "assets" / "dk" / f
-        d.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(ROOT / "docs" / "deck" / "assets" / f, d)
-
-
-def slide(cur, sid):
-    """从演示里取出一页的原始网页代码（标题与说明保留占位但隐藏，避免重复）。"""
-    a = DECK.index(f'<section id="{sid}"'); b = DECK.index("</section>", a) + len("</section>")
-    s = DECK[a:b]
-    s = re.sub(r'<section id="([^"]+)"[^>]*>', r'<section id="\1">', s, count=1)
-    s = re.sub(r'<div class="brand[^"]*">.*?</div>', "", s, count=1, flags=re.S)
-    s = re.sub(r'<h2 class="epi">(.*?)</h2>', r'<div class="epi" aria-hidden="true">\1</div>', s, count=1, flags=re.S)
-    s = s.replace('<p class="ans">', '<p class="ans" aria-hidden="true">', 1)
-    return re.sub(r'src="assets/([^"]+)"', lambda m: f'src="{asset(cur, "dk/" + m.group(1))}"', s)
+    return f'<div class="cards n{len(keys)}">{out}</div>'
 
 
 def p_home(cur):
@@ -555,20 +501,10 @@ def p_drawings(cur):
 
 
 def p_fde(cur):
-    inv = mini_table([x("角色", "Role"), x("投入", "Commitment")],
-                     [[x("智能体工程师", "Agent engineer"), x("1 人 · 全程驻场", "1 person · on site throughout")], [x("业务顾问", "Business consultant"), x("0.5 人", "0.5 person")], [x("数据工程师", "Data engineer"), x("0.5 人", "0.5 person")], [x("企业业务骨干", "Customer key users"), x("每周约 4 小时", "About 4 hours a week")]])
     return phead(cur, x("驻场交付（FDE）：开源产品，加一支懂业务的驻场团队", "Forward-deployed engineering (FDE): open-source product plus an on-site team"),
                  x("FDE（Forward Deployed Engineering，驻场工程）是知远驭盛交付 czon agent 的方式：工程师进驻企业现场，打通业务、数据和规则，把企业的经验写成技能；驻场期间写下的技能、口径和知识卡全部归企业所有。",
                    "FDE (forward-deployed engineering) is how Zhiyuan Yusheng delivers czon agent: engineers work on the customer’s site, connect business, data and rules, and turn the company’s know-how into skills. Every skill, definition and knowledge card written on site belongs to the customer.")) + f"""
 <section class="sec" style="padding-top:16px"><div class="wrap">{fig(cur, 'fde', x('驻场小组的三种能力，以及产品加驻场带来的经济、安全与数据收敛三点不同', 'The on-site team’s three capabilities and what product-plus-FDE changes'), eager=True)}</div></section>
-<section class="sec"><div class="wrap split">
-  <div><p class="eyebrow">{x('团队', 'The team')}</p><h2>{x('一个驻场小组，三种能力', 'One on-site team, three capabilities')}</h2><p class="sub">{x('每个项目由同一组人从诊断跟到上线。', 'The same team follows each project from diagnosis to go-live.')}</p></div>
-  <div class="roles">
-    <div class="role"><b>{x('业务顾问', 'Business consultant')}</b><span>{x('访谈岗位、梳理流程、定口径', 'Interviews roles, maps processes, fixes metric definitions')}</span><em>{x('懂行业', 'Industry')}</em></div>
-    <div class="role"><b>{x('智能体工程师', 'Agent engineer')}</b><span>{x('编写技能、对接系统、设定边界', 'Writes skills, connects systems, sets boundaries')}</span><em>{x('懂产品', 'Product')}</em></div>
-    <div class="role"><b>{x('数据工程师', 'Data engineer')}</b><span>{x('评估就绪度、清理主数据、建知识卡', 'Assesses readiness, cleans master data, builds knowledge cards')}</span><em>{x('懂数据', 'Data')}</em></div>
-  </div>
-</div></section>
 {story(cur, 'fails', x('智能体在企业里答错，<br>多半错在上下文', 'When an enterprise agent is wrong,<br>it is usually the context'),
        x('驻场中反复遇到四类错误：资料没取全、叫法对不上、版本用错、口径没定。它们集中在哪类资料里，就决定了知识先从哪里整理。', 'On site we keep meeting four kinds of error: incomplete sources, mismatched names, wrong versions and undefined metrics. Where they cluster decides which knowledge gets organised first.'),
        x('驻场项目经验汇总，示意。', 'Summary of on-site experience; illustrative.'), x('为什么要驻场', 'Why on site'))}
@@ -580,11 +516,6 @@ def p_fde(cur):
 {story(cur, 'start', x('先跑通一件事，再改变一群人', 'Prove one thing, then change how many people work'),
        x('从评估到首个试点上线，大约三个月。驻场团队全程在现场，每个阶段都有明确的交付物；用真实数据验证后，再决定往哪些岗位扩展。', 'From assessment to the first pilot takes about three months. The team stays on site throughout with clear deliverables at each stage; after proving it on real data, you decide which roles to extend to.'),
        x('典型节奏，按项目调整。', 'Typical timeline; adjusted per project.'), x('节奏', 'Timeline'))}
-<section class="sec"><div class="wrap split">
-  <div><h2>{x('一个试点的典型投入', 'Typical pilot commitment')}</h2>
-  <div class="prose" style="margin-top:18px"><p>{x('团队离场后，企业自己就能维护和扩展技能。业务系统重建、全公司主数据治理等基础工程，另行约定范围。', 'After the team leaves, the customer can maintain and extend the skills. Foundational work such as rebuilding business systems or company-wide master-data governance is scoped separately.')}</p></div></div>
-  <div>{inv}</div>
-</div></section>
 {close_band(cur)}"""
 
 
@@ -855,6 +786,7 @@ def render(cur):
 <meta property="og:type" content="website"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(DESC[cur])}"><meta property="og:url" content="{url(cur)}"><meta property="og:site_name" content="czon agent">
 <link rel="icon" href="{asset(cur, 'mark.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="{asset(cur, 'site.css')}">
+<link rel="stylesheet" href="{asset(cur, 'vis.css')}">
 <script type="application/ld+json">{jsonld(cur)}</script>
 </head>
 <body>
@@ -883,9 +815,8 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "assets" / "clients").mkdir(parents=True)
-    for f in ("site.css", "site.js", "twin.js"):
+    for f in ("site.css", "vis.css", "site.js", "twin.js"):
         shutil.copy(SRC / "assets" / f, OUT / "assets" / f)
-    build_deck_css()
     shutil.copytree(SRC / "assets" / "twin", OUT / "assets" / "twin")                                                # 场景页实景照片（Pexels 许可）
     shutil.copy(SRC / "assets" / "avatar.png", OUT / "assets" / "avatar.png")
     shutil.copy(ROOT / "素材" / "logo" / "定稿" / "标志" / "徽章-圆角方-浅底用.svg", OUT / "assets" / "badge.svg")       # 导航：渐变紫徽章

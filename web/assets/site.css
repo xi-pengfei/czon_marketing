@@ -348,7 +348,7 @@ fieldset.field{ border:0; }
 .fig[data-fx=focus] .dk{ transform-origin:var(--fx) var(--fy); transform:scale(var(--fz)); transition:transform 1.8s cubic-bezier(.5,0,.2,1); }
 .fig[data-fx=focus].shown .dk{ transform:none; }
 /* 场景卡片：原生小对话框 */
-.card .thumb.mini{ position:relative; aspect-ratio:auto; height:178px; padding:16px 16px 0; display:flex; flex-direction:column; gap:10px; overflow:hidden;
+.card .thumb.mini{ position:relative; aspect-ratio:auto; height:auto; padding:16px 16px 18px; display:flex; flex-direction:column; gap:10px; overflow:hidden;
   background:linear-gradient(160deg,rgba(91,83,217,.10),rgba(88,193,203,.10)); }
 .mini .glass{ align-self:flex-start; padding:3px 10px; border-radius:99px; font-size:12px; font-weight:700; color:#fff; background:rgba(91,43,201,.78); }
 .mini .mq{ align-self:flex-end; max-width:92%; padding:8px 12px; border-radius:14px 14px 4px 14px; font-size:13px; line-height:1.45; color:#fff; background:linear-gradient(135deg,#6A3BDB,#5B2BC9); box-shadow:0 8px 18px -10px rgba(91,43,201,.8); transition:transform .4s; }
@@ -361,3 +361,14 @@ fieldset.field{ border:0; }
 a.card:hover .mini .mq{ transform:translateY(-3px); } a.card:hover .mini .ma{ transform:translateY(-3px); }
 @media (max-width:960px){ .foot .top{ flex-direction:column; align-items:flex-start; gap:18px; } .foot .flinks{ justify-content:flex-start; } }
 .fig{ overflow:visible; }
+
+.cards.n3{ grid-template-columns:repeat(3,1fr); }
+@media (max-width:960px){ .cards.n3{ grid-template-columns:1fr 1fr; } }
+@media (max-width:600px){
+  .cards, .cards.n3, .cols4, .cols3, .facts, .icards{ grid-template-columns:1fr; }
+  .wrap{ width:calc(100% - 32px); } .hero h1{ font-size:36px; } .sec{ padding:64px 0; }
+  .nav .wrap{ gap:12px; } .nav .right{ gap:10px; } .nav .btn.book span{ display:none; } .nav .btn.book{ padding:0 12px; }
+  .go-band{ padding:20px; } .xc-stack, .xc-side{ padding:20px; }
+  .logos{ gap:16px 28px; }
+}
+html, body{ overflow-x:clip; }
