@@ -66,8 +66,8 @@
   <div class="skf"><span>近 30 天調用 214 次</span><span>人工改寫率 6%</span><span>業務測試集 12 / 12 通過</span></div></div></div><div class="v "><div class="vh"><b>版本記錄</b><span>每次修改都有確認人</span></div><ol class="vtl2"><li><b>v1.3</b><span>外協週期改爲近 3 次平均</span><em>2026-11-28 · 計劃部確認</em></li><li><b>v1.2</b><span>增加缺數據時的處理方式</span><em>2026-11-10 · 銷售部確認</em></li><li><b>v1.1</b><span>首次上線，授權銷售部</span><em>2026-10-22 · 管理員審覈</em></li></ol><div class="vh sm"><b>人工改寫率</b><span>示例</span></div><div class="cols"><div style="--h:100%;--i:0"><b>18%</b><i></i><span>首月</span></div><div style="--h:78%;--i:1"><b>14%</b><i></i><span>2 月</span></div><div style="--h:61%;--i:2"><b>11%</b><i></i><span>3 月</span></div><div style="--h:44%;--i:3"><b>8%</b><i></i><span>4 月</span></div><div style="--h:33%;--i:4"><b>6%</b><i></i><span>5 月</span></div></div></div></div></figure>
 </div></section>
 <section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>同一個模型，換一層外殼，效果和成本都不一樣</h2></div><p class="sub">斯坦福等機構的 Meta-Harness 研究固定底層模型，只優化模型之外的運行框架（檢索、記憶和上下文組織）：準確率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。</p></div>
-  <figure class="vfig" aria-label="示意圖：同一個模型，換一層外殼，效果和成本都不一樣"><div class="vg two"><div class="v "><div class="vh"><b>只改外殼，不改模型</b><span>在線文本分類任務，相對 ACE 方法；第三方研究數據</span></div><div class="vkpi big"><div><b>+7.7<small>分</small></b><span>準確率提升</span></div><div><b>1/4<small></small></b><span>所用上下文 token</span></div></div><div class="hbars"><div class="hb"><span>ACE</span><i><em style="--w:100%" class="g"></em></i><b>100%</b></div><div class="hb"><span>新外殼</span><i><em style="--w:25%"></em></i><b>25%</b></div></div><p class="vnote">在模型不變的前提下，上下文的組織方式同時影響準確率與調用成本。</p><p class="vsrc"><b>來源</b>Lee 等，《Meta-Harness: End-to-End Optimization of Model Harnesses》，arXiv:2603.28052。</p></div><div class="v "><div class="vh"><b>外殼在 czon agent 中的五個部分</b><span>模型之外的運行層，屬於企業自己的資產</span></div><ol class="map"><li><span>提示與規則</span><i>→</i><b>技能卡</b><em>觸發條件、規則、邊界</em></li><li><span>上下文</span><i>→</i><b>知識卡 · 指標卡</b><em>有效版本、計算口徑</em></li><li><span>工具</span><i>→</i><b>工具策略</b><em>能調什麼、何時等人確認</em></li><li><span>記憶與經驗</span><i>→</i><b>技能迭代</b><em>調用記錄、人工改寫率</em></li><li><span>任務分配</span><i>→</i><b>內核調度</b><em>多會話並行、可中斷</em></li></ol></div></div></figure>
+  <div class="st-head"><div><h2>同一個模型，換一層外殼，效果和成本都不一樣</h2></div><p class="sub">模型相同，檢索、記憶和上下文怎麼組織，決定了答得準不準、花多少錢。czon agent 把這層外殼拆成五個部分，每一部分都由企業自己掌握。</p></div>
+  <figure class="vfig" aria-label="示意圖：同一個模型，換一層外殼，效果和成本都不一樣"><div class="vg two"><div class="v "><div class="vh"><b>只改外殼，不改模型</b><span>同一模型，對比此前最好的上下文方法</span></div><div class="vkpi big"><div><b>+7.7<small>分</small></b><span>準確率提升</span></div><div><b>1/4<small></small></b><span>所用上下文 token</span></div></div><div class="hbars"><div class="hb"><span>此前最好方法</span><i><em style="--w:100%" class="g"></em></i><b>100%</b></div><div class="hb"><span>新外殼</span><i><em style="--w:25%"></em></i><b>25%</b></div></div><p class="vnote">在模型不變的前提下，上下文的組織方式同時影響準確率與調用成本。</p><p class="vsrc">數據：Meta-Harness 公開研究，2026</p></div><div class="v "><div class="vh"><b>外殼在 czon agent 中的五個部分</b><span>模型之外的運行層，屬於企業自己的資產</span></div><ol class="map"><li><span>提示與規則</span><i>→</i><b>技能卡</b><em>觸發條件、規則、邊界</em></li><li><span>上下文</span><i>→</i><b>知識卡 · 指標卡</b><em>有效版本、計算口徑</em></li><li><span>工具</span><i>→</i><b>工具策略</b><em>能調什麼、何時等人確認</em></li><li><span>記憶與經驗</span><i>→</i><b>技能迭代</b><em>調用記錄、人工改寫率</em></li><li><span>任務分配</span><i>→</i><b>內核調度</b><em>多會話並行、可中斷</em></li></ol></div></div></figure>
 </div></section>
 <section class="sec story"><div class="wrap">
   <div class="st-head"><div><h2>每家企業都不一樣，定製再多，內核也能持續升級</h2></div><p class="sub">企業的技能、系統連接、口徑和模型都掛在內核之外的擴展點上。客戶越多，共享的內核越成熟，每家的定製都原樣保留。</p></div>
@@ -91,7 +91,6 @@
   <p>從一個崗位、一件事開始，用企業自己的數據驗證。</p>
   <div class="cta"><a class="btn book" href="../../zh-hant/book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>預約 FDE</span><i class="go">→</i></a><a class="btn ghost" href="tel:4000293718">致電 400 029 3718</a></div>
 </div></section>
-<div class="wrap"><p class="updated">最後更新：<time datetime="2026-12-07">2026-12-07</time></p></div>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="top">
@@ -99,7 +98,7 @@
     <nav class="flinks" aria-label="頁腳導航"><a href="../../zh-hant/product/">產品</a><a href="../../zh-hant/scenarios/">場景</a><a href="../../zh-hant/fde/">駐場交付 FDE</a><a href="../../zh-hant/open-source/">開源與信創</a><a href="../../zh-hant/glossary/">術語</a><a href="../../zh-hant/book-fde/">預約 FDE</a></nav>
     <a class="ftel" href="tel:4000293718">400 029 3718</a>
   </div>
-  <div class="legal"><span>© 2026 知遠馭盛 版權所有</span>
+  <div class="legal"><span>© 2026 知遠馭盛 版權所有 · 最後更新 <time datetime="2026-12-07">2026-12-07</time></span>
     <span><a href="https://beian.miit.gov.cn/" rel="noopener">陝ICP備14003332號-1</a> · czon.cn</span></div>
 </div></footer>
 <script src="../../assets/site.js" defer></script>

@@ -26,20 +26,17 @@
   <nav class="crumb" aria-label="Breadcrumb"><a href="../../../en/">Home</a> / <a href="../../../en/scenarios/">Scenarios</a> / <span aria-current="page">Material kitting</span></nav>
   <h1>Material kitting: know about shortages long before start day</h1><p class="lead">Material kitting is a czon agent planning skill. Every morning it checks materials for next week’s work orders, ranks shortages by the number of orders affected, assigns expedite tasks for anything not in transit, and drafts purchase requests that are written to ERP only after purchasing approves.</p>
 </div></header><section class="sec" style="padding-top:16px"><div class="wrap"><figure class="vfig" aria-label="Figure: Material kitting"><div class="v chatcard"><div class="vh"><b>Next week’s shortage check</b><span>Runs daily at 07:30 · sample data</span></div><div class="vchat"><div class="msg u"><span class="who">Planning · Supervisor Li</span>Which of next week’s work orders are short?</div><div class="msg a"><img class="av" src="../../../assets/avatar.png" alt="" width="30" height="30"><div><div class="calls"><span class="sk">Skill · kitting</span><span class="">ERP BOM</span><span class="">WMS</span><span class="">In transit</span></div><p><b>12 of 48</b> orders are short, blocked by 3 materials:</p><div class="vtbl sm"><table><thead><tr><th>Material</th><th>Gap</th><th>In transit</th><th>Orders hit</th></tr></thead><tbody><tr><td>Aluminium 6061</td><td>1.2 t</td><td>0.8 t on 11/30</td><td>7</td></tr><tr><td>M6 screws</td><td>20k</td><td>None</td><td>3</td></tr><tr><td>Box B3</td><td>600</td><td>None</td><td>2</td></tr></tbody></table></div></div></div></div><div class="vchat"><div class="msg u"><span class="who">Li</span>Chase purchasing on the two with nothing in transit.</div><div class="msg a"><img class="av" src="../../../assets/avatar.png" alt="" width="30" height="30"><div><div class="card-act"><div class="t"><b>DingTalk task · buyer Liu Yang</b><span>20k M6 screws, 600 B3 boxes, due Dec 5</span></div><span class="st ok">Sent</span></div><div class="card-act"><div class="t"><b>Two draft requisitions</b><span>Written to ERP after approval</span></div><span class="st wait">Awaiting</span></div></div></div></div></div><figcaption>Illustrative data.</figcaption></figure></div></section>
-<section class="sec"><div class="wrap split">
-  <div><p class="eyebrow">The brief</p><h2>“Which of next week’s work orders are short? Chase purchasing for anything not in transit.”</h2></div>
-  <div><table class="data" style="margin-top:0"><tr><th>Material</th><th>Shortage</th><th>In transit</th><th>Orders hit</th></tr><tr><td>Aluminium 6061</td><td>1.2 t</td><td>0.8 t</td><td>7</td></tr><tr><td>M6 screws</td><td>20,000</td><td>None</td><td>3</td></tr><tr><td>Carton B3</td><td>600</td><td>None</td><td>2</td></tr></table><p class="note">Illustrative data</p></div>
+<section class="sec"><div class="wrap brief">
+  <div><p class="eyebrow">The brief</p><h2 class="quote">“Which of next week’s work orders are short? Chase purchasing for anything not in transit.”</h2></div>
+  <div class="facts"><div class="fact"><b>07:30</b><span>Daily automatic kitting check</span></div><div class="fact"><b>5 days earlier</b><span>Shortages found before start day</span></div><div class="fact"><b>10 h → 1 h</b><span>Weekly planner effort</span></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
-  <h2>How the agent works it</h2><ol class="steps"><li><b>Work orders</b>Next week</li><li><b>Explode BOM</b>Requirements</li><li><b>Align data</b>Stock · transit · demand</li><li><b>Flag shortages</b>Ranked by impact</li><li><b>Dispatch</b>DingTalk tasks</li></ol>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>Who does what</h2><div class="cols3" style="grid-template-columns:1fr 1fr">
-  <div><i>The agent handles</i><span>Runs kitting on schedule; ranks shortages by impact; assigns expedite tasks; drafts purchase requests.</span></div>
-  <div><i>People decide</i><span>Whether substitutes are acceptable; purchase approval.</span></div></div>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>Illustrative results</h2><div class="facts"><div class="fact"><b>07:30</b><span>Daily automatic kitting check</span></div><div class="fact"><b>5 days earlier</b><span>Shortages found before start day</span></div><div class="fact"><b>10 h → 1 h</b><span>Weekly planner effort</span></div></div><p class="note">Illustrative figures from a simulated discrete-manufacturing scenario.</p>
+  <p class="eyebrow">How it works</p><h2>Steps and responsibilities</h2><ol class="steps"><li><b>Work orders</b>Next week</li><li><b>Explode BOM</b>Requirements</li><li><b>Align data</b>Stock · transit · demand</li><li><b>Flag shortages</b>Ranked by impact</li><li><b>Dispatch</b>DingTalk tasks</li></ol>
+  <div class="duty">
+    <div><b>The agent handles</b><p>Runs kitting on schedule; ranks shortages by impact; assigns expedite tasks; drafts purchase requests.</p></div>
+    <div><b>People decide</b><p>Whether substitutes are acceptable; purchase approval.</p></div>
+  </div>
+  <p class="note">Illustrative figures from a simulated discrete-manufacturing scenario.</p>
 </div></section>
 <section class="sec"><div class="wrap"><h2>More scenarios</h2><div class="cards n3"><a class="card" href="../../../en/scenarios/order-delivery/"><div class="thumb mini"><span class="glass">Sales</span><div class="mq">Can we ship 3,000 more units by Dec 20?</div><div class="ma"><img src="../../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">Skill · Delivery check</span><p><b>12/18</b>earliest date, if 2 materials arrive</p><div class="bars"><i style="--w:88%"></i><i style="--w:64%"></i><i style="--w:40%"></i></div></div></div></div><div class="tx"><b>Delivery promising</b><span class="more">Read more →</span></div></a><a class="card" href="../../../en/scenarios/margin-review/"><div class="thumb mini"><span class="glass">Management</span><div class="mq">Which orders fell below 15% margin last month?</div><div class="ma"><img src="../../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">Skill · Margin review</span><p><b>27</b>orders below 15% margin</p><div class="bars"><i style="--w:60%"></i><i style="--w:82%"></i><i style="--w:36%"></i></div></div></div></div><div class="tx"><b>Margin review</b><span class="more">Read more →</span></div></a><a class="card" href="../../../en/scenarios/drawing-ai/"><div class="thumb mini"><span class="glass">Engineering</span><div class="mq">Can these legacy drawings become editable models?</div><div class="ma"><img src="../../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">Skill · Drawing modelling</span><p><b>6,000</b>legacy drawings structured</p><div class="bars"><i style="--w:94%"></i><i style="--w:70%"></i><i style="--w:52%"></i></div></div></div></div><div class="tx"><b>Drawing AI</b><span class="more">Read more →</span></div></a></div></div></section>
 <section class="close"><div class="wrap">
@@ -47,7 +44,6 @@
   <p>Start with one role and one task, proven on your own data.</p>
   <div class="cta"><a class="btn book" href="../../../en/book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Book an FDE visit</span><i class="go">→</i></a><a class="btn ghost" href="tel:4000293718">Call 400 029 3718</a></div>
 </div></section>
-<div class="wrap"><p class="updated">Last updated：<time datetime="2026-12-07">2026-12-07</time></p></div>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="top">
@@ -55,7 +51,7 @@
     <nav class="flinks" aria-label="Footer"><a href="../../../en/product/">Product</a><a href="../../../en/scenarios/">Scenarios</a><a href="../../../en/fde/">FDE delivery</a><a href="../../../en/open-source/">Open source & domestic stacks</a><a href="../../../en/glossary/">Glossary</a><a href="../../../en/book-fde/">Book FDE</a></nav>
     <a class="ftel" href="tel:4000293718">400 029 3718</a>
   </div>
-  <div class="legal"><span>© 2026 知远驭盛 All rights reserved</span>
+  <div class="legal"><span>© 2026 知远驭盛 All rights reserved · Last updated <time datetime="2026-12-07">2026-12-07</time></span>
     <span><a href="https://beian.miit.gov.cn/" rel="noopener">陕ICP备14003332号-1</a> · czon.cn</span></div>
 </div></footer>
 <script src="../../../assets/site.js" defer></script>

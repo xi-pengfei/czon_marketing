@@ -26,20 +26,17 @@
   <nav class="crumb" aria-label="面包屑"><a href="../../">首页</a> / <a href="../../scenarios/">场景</a> / <span aria-current="page">订单交期答复</span></nav>
   <h1>订单交期答复：产能、物料、工艺一次核对</h1><p class="lead">交期答复是 czon agent 的销售类技能：客户追加订单时，智能体同时核对产能、物料和工艺三组数据，给出最早交期和卡点；给客户的回复草稿经销售确认后才发出。</p>
 </div></header><section class="sec" style="padding-top:16px"><div class="wrap"><figure class="vfig" aria-label="示意图：订单交期答复"><div class="v chatcard"><div class="vh"><b>G7 壳体交期答复</b><span>销售部 · 示例数据</span></div><div class="vchat"><div class="msg u"><span class="who">销售部 · 王经理</span>客户追加 G7 壳体 3,000 件，12 月 20 日前能交吗？</div><div class="msg a"><img class="av" src="../../assets/avatar.png" alt="" width="30" height="30"><div><div class="calls"><span class="sk">技能 · 交期答复</span><span class="">ERP 订单 · BOM</span><span class="">MES 排产</span><span class="">WMS 库存</span></div><p><b>能交，最早 12 月 18 日。</b>卡点是铝材 6061 还差 1.2 吨。</p><div class="vtbl sm"><table><thead><tr><th>数据</th><th>结论</th><th>依据</th></tr></thead><tbody><tr><td>产能</td><td>2 号线 12/9–12/14 有空档</td><td>MES 排产</td></tr><tr><td>物料</td><td>铝材 6061 缺 1.2 t，到货需 5 天</td><td>WMS · 近 3 次到货</td></tr><tr><td>工艺</td><td>阳极氧化外协 2 天</td><td>ERP 工艺路线</td></tr></tbody></table></div><div class="card-act"><div class="t"><b>给客户的回复草稿</b><span>12 月 18 日交货，附卡点说明</span></div><span class="st wait">等销售确认</span></div><div class="card-act"><div class="t"><b>钉钉待办 · 采购</b><span>补铝材 6061 1.2 t，12/12 前到</span></div><span class="st ok">已派发</span></div></div></div></div></div><figcaption>示例数据。</figcaption></figure></div></section>
-<section class="sec"><div class="wrap split">
-  <div><p class="eyebrow">一句话交代</p><h2>“客户追加 G7 壳体 3,000 件，12 月 20 日前能交吗？”</h2></div>
-  <div><table class="data" style="margin-top:0"><tr><th>数据</th><th>结论</th><th>依据</th></tr><tr><td>产能</td><td>2 号线 12/9–12/14 有空档</td><td>MES 排产</td></tr><tr><td>物料</td><td>铝材 6061 缺 1.2 t，到货需 5 天</td><td>WMS · 近 3 次到货</td></tr><tr><td>工艺</td><td>阳极氧化外协 2 天</td><td>ERP 工艺路线</td></tr></table><p class="note">示例数据</p></div>
+<section class="sec"><div class="wrap brief">
+  <div><p class="eyebrow">一句话交代</p><h2 class="quote">“客户追加 G7 壳体 3,000 件，12 月 20 日前能交吗？”</h2></div>
+  <div class="facts"><div class="fact"><b>15 分钟</b><span>客户追问后给出有依据的答复</span></div><div class="fact"><b>3 组</b><span>产能、物料、工艺同时核对</span></div><div class="fact"><b>0 次</b><span>未经销售确认发给客户</span></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
-  <h2>处理步骤</h2><ol class="steps"><li><b>拉订单</b>ERP</li><li><b>展开 BOM</b>算用料</li><li><b>数据对齐</b>产能 · 物料 · 工艺</li><li><b>找卡点</b>取最晚的那个</li><li><b>给交期</b>附卡点说明</li></ol>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>分工</h2><div class="cols3" style="grid-template-columns:1fr 1fr">
-  <div><i>智能体负责</i><span>算交期、找卡点；写回复草稿；派补料待办。</span></div>
-  <div><i>人负责</i><span>对客户的最终承诺；插单的优先级。</span></div></div>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>效果示例</h2><div class="facts"><div class="fact"><b>15 分钟</b><span>客户追问后给出有依据的答复</span></div><div class="fact"><b>3 组</b><span>产能、物料、工艺同时核对</span></div><div class="fact"><b>0 次</b><span>未经销售确认发给客户</span></div></div><p class="note">示例数据，来自一家典型离散制造企业的场景模拟。</p>
+  <p class="eyebrow">怎么做</p><h2>处理步骤与分工</h2><ol class="steps"><li><b>拉订单</b>ERP</li><li><b>展开 BOM</b>算用料</li><li><b>数据对齐</b>产能 · 物料 · 工艺</li><li><b>找卡点</b>取最晚的那个</li><li><b>给交期</b>附卡点说明</li></ol>
+  <div class="duty">
+    <div><b>智能体负责</b><p>算交期、找卡点；写回复草稿；派补料待办。</p></div>
+    <div><b>人负责</b><p>对客户的最终承诺；插单的优先级。</p></div>
+  </div>
+  <p class="note">示例数据，来自一家典型离散制造企业的场景模拟。</p>
 </div></section>
 <section class="sec"><div class="wrap"><h2>更多场景</h2><div class="cards n3"><a class="card" href="../../scenarios/material-kitting/"><div class="thumb mini"><span class="glass">计划部</span><div class="mq">下周要开的工单，哪些缺料？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 齐套检查</span><p><b>12</b>张工单缺料，共 48 张</p><div class="bars"><i style="--w:72%"></i><i style="--w:46%"></i><i style="--w:30%"></i></div></div></div></div><div class="tx"><b>物料齐套检查</b><span class="more">查看场景 →</span></div></a><a class="card" href="../../scenarios/margin-review/"><div class="thumb mini"><span class="glass">经营管理</span><div class="mq">上个月哪些订单毛利低于 15%？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 毛利复盘</span><p><b>27</b>张订单毛利低于 15%</p><div class="bars"><i style="--w:60%"></i><i style="--w:82%"></i><i style="--w:36%"></i></div></div></div></div><div class="tx"><b>毛利复盘</b><span class="more">查看场景 →</span></div></a><a class="card" href="../../scenarios/drawing-ai/"><div class="thumb mini"><span class="glass">技术部</span><div class="mq">这批历史图纸，能变成可编辑的模型吗？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 图纸建模</span><p><b>6,000</b>张历史图纸批量结构化</p><div class="bars"><i style="--w:94%"></i><i style="--w:70%"></i><i style="--w:52%"></i></div></div></div></div><div class="tx"><b>图纸 AI 化</b><span class="more">查看场景 →</span></div></a></div></div></section>
 <section class="close"><div class="wrap">
@@ -47,7 +44,6 @@
   <p>从一个岗位、一件事开始，用企业自己的数据验证。</p>
   <div class="cta"><a class="btn book" href="../../book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>预约 FDE</span><i class="go">→</i></a><a class="btn ghost" href="tel:4000293718">致电 400 029 3718</a></div>
 </div></section>
-<div class="wrap"><p class="updated">最后更新：<time datetime="2026-12-07">2026-12-07</time></p></div>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="top">
@@ -55,7 +51,7 @@
     <nav class="flinks" aria-label="页脚导航"><a href="../../product/">产品</a><a href="../../scenarios/">场景</a><a href="../../fde/">驻场交付 FDE</a><a href="../../open-source/">开源与信创</a><a href="../../glossary/">术语</a><a href="../../book-fde/">预约 FDE</a></nav>
     <a class="ftel" href="tel:4000293718">400 029 3718</a>
   </div>
-  <div class="legal"><span>© 2026 知远驭盛 版权所有</span>
+  <div class="legal"><span>© 2026 知远驭盛 版权所有 · 最后更新 <time datetime="2026-12-07">2026-12-07</time></span>
     <span><a href="https://beian.miit.gov.cn/" rel="noopener">陕ICP备14003332号-1</a> · czon.cn</span></div>
 </div></footer>
 <script src="../../assets/site.js" defer></script>

@@ -228,15 +228,14 @@ def p_home(cur):
   <p>{x('服务过的部分客户', 'Selected clients')}</p>{logos(cur)}
 </div></section>
 
-{story(cur, 'value', x('个人效率普遍提升，<br>利润里的回报仍属少数', 'Personal productivity is up;<br>profit impact is still rare'),
-       x('八成受访者说 AI 提高了自己的效率，看到任何利润贡献的企业只有 37%，从 AI 获得 5% 以上息税前利润的仅 6%。差距主要出现在把 AI 嵌入业务流程、推广到整个组织的阶段。',
-         'Eight in ten respondents say AI makes them more productive, yet only 37% of companies see any profit contribution and just 6% get more than 5% of EBIT from AI. The gap opens when AI has to be embedded in business processes and scaled across the organisation.'),
-       x('来源：McKinsey《The state of AI in 2026》，全球 1,719 位受访者。', 'Source: McKinsey, The state of AI in 2026 (1,719 respondents).'), x('时代之变', 'What is changing'))}
+{story(cur, 'value', x('人人都在用 AI，<br>利润却只落在少数企业', 'Everyone uses AI;<br>few companies see it in profit'),
+       x('写材料、查资料，个人效率早已提升。利润要动起来，AI 得进入业务流程、在整个组织里跑起来，这一步多数企业还没有迈过去。',
+         'Writing and searching got faster long ago. For profit to move, AI has to enter business processes and run across the organisation, a step most companies have yet to take.'),
+       None, x('时代之变', 'What is changing'))}
 
-{story(cur, 'trend', x('智能体正在改写企业软件，<br>也会淘汰一批仓促上马的项目', 'Agents are rewriting enterprise software,<br>and will sink many rushed projects'),
-       x('Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体冲击；同时，四成以上的智能体项目将在 2027 年底前被取消。能够持续推进的项目，通常在立项时就对成本、价值和风险做了安排。',
-         'Gartner expects about a fifth of enterprise SaaS spend to be disrupted by agents by 2030, while more than 40% of agent projects will be cancelled by the end of 2027. Projects that last plan for cost, value and risk from day one.'),
-       x('来源：Gartner 新闻稿与预测。', 'Source: Gartner press releases and forecasts.'))}
+{story(cur, 'trend', x('智能体会成为企业软件的标配，<br>仓促上马的项目也会被淘汰', 'Agents will be standard in enterprise software,<br>and rushed projects will be dropped'),
+       x('企业软件正在把智能体做进去，越来越多的工作由智能体完成。能走下去的项目，立项时就把成本、价值和风险算清楚。',
+         'Enterprise software is building agents in, and more and more work is done by them. Projects that last settle cost, value and risk before they start.'))}
 
 {story(cur, 'action', x('回答只是起点，<br>执行闭环才是价值', 'An answer is the start;<br>closing the loop is the value'),
        x('以物料齐套排查为例：同一件事，人工跨四个系统要半天；智能体几分钟完成核对和派发，人员只需处理需要判断的环节。',
@@ -280,8 +279,7 @@ def p_product(cur):
 {story(cur, 'skills', x('经验一旦写下来，就成了组织的资产', 'Written-down experience becomes an organisational asset'),
        x('驻场工程师和业务骨干一起，把老师傅脑子里的判断写成技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。人员变动，能力留下。', 'On-site engineers and key users turn veterans’ judgement into skill cards: when to use them, what data to read, which rules apply, what to deliver and where the limits are. People move on; the capability stays.'), eyebrow=x('技能', 'Skills'))}
 {story(cur, 'harness', x('同一个模型，换一层外壳，效果和成本都不一样', 'Same model, different harness, different results and cost'),
-       x('斯坦福等机构的 Meta-Harness 研究固定底层模型，只优化模型之外的运行框架（检索、记忆和上下文组织）：准确率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。', 'The Meta-Harness study (Stanford and others) kept the model fixed and optimised only the harness around it (retrieval, memory, context): accuracy rose 7.7 points over the best prior context engineering, using a quarter of the context.'),
-       x('来源：Lee 等，《Meta-Harness: End-to-End Optimization of Model Harnesses》。', 'Source: Lee et al., Meta-Harness: End-to-End Optimization of Model Harnesses.'))}
+       x('模型相同，检索、记忆和上下文怎么组织，决定了答得准不准、花多少钱。czon agent 把这层外壳拆成五个部分，每一部分都由企业自己掌握。', 'With the same model, how retrieval, memory and context are organised decides accuracy and cost. czon agent splits this harness into five parts, each owned by the company.'))}
 {story(cur, 'extend', x('每家企业都不一样，定制再多，内核也能持续升级', 'Every company is different; the core keeps upgrading anyway'),
        x('企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。客户越多，共享的内核越成熟，每家的定制都原样保留。', 'Skills, connections, definitions and models attach to extension points outside the core. The more customers, the more mature the shared core, while each customer’s customisation stays intact.'))}
 {story(cur, 'entry', x('智能体应该出现在员工工作的地方', 'The agent shows up where people work'),
@@ -303,8 +301,8 @@ def p_governance(cur):
                  x("企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。czon agent 把口径写进技能、权限由内核校验、动作按风险分级、运行全程留痕。",
                    "Companies hand production systems to an agent only when data stays in their hands and every step can be traced. czon agent writes definitions into skills, checks permissions in the core, grades actions by risk and logs every run.")) + f"""
 {story(cur, 'context', x('回答准不准，取决于口径和语义', 'Accuracy depends on definitions and semantics'),
-       x('同一组企业数据库问题，让模型直接写查询，正确率 16%；补上业务语义后升到 54%。czon agent 将口径和业务对象写进技能，沿用同一思路。', 'On the same set of enterprise database questions, models writing queries directly scored 16%; adding business semantics raised it to 54%. czon agent writes definitions and business objects into skills along the same lines.'),
-       x('来源：Sequeda 等，《A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model’s Accuracy for Question Answering on Enterprise SQL Databases》。', 'Source: Sequeda et al., knowledge-graph benchmark for enterprise SQL question answering.'), x('口径', 'Definitions'))}
+       x('让模型直接查数据库，答错是常态；先把口径和业务含义讲清楚，正确率能高出几倍。czon agent 把这些写进技能，每次查询都照此执行。', 'Let a model query the database directly and wrong answers are routine; define metrics and business meaning first and accuracy rises several-fold. czon agent writes these into skills that every query follows.'),
+       None, x('口径', 'Definitions'))}
 {story(cur, 'metric', x('同一个问题，始终算出同一个数', 'The same question, always the same number'),
        x('模型临时编写查询时，同一个问题问两遍可能得出两个数。先在技能里定义口径，再按口径查询，结果才稳定、可追溯。', 'When a model writes ad-hoc queries, asking twice can give two answers. Define the metric in the skill first, then query by that definition, and results become stable and traceable.'), x('示例数据。', 'Illustrative data.'))}
 {story(cur, 'permission', x('能力可以共享，权限必须归人', 'Capabilities are shared; permissions belong to people'),
@@ -421,18 +419,17 @@ def p_scenarios(cur):
 def scenario_page(cur, h1, lead, quote, steps_, agent, human, table, facts_, rel, figname=None):
     pic = f'<section class="sec" style="padding-top:16px"><div class="wrap">{fig(cur, figname, x("示意图：", "Figure: ") + TITLES[cur], x("示例数据。", "Illustrative data."), eager=True)}</div></section>' if figname else ""
     return phead(cur, h1, lead) + pic + f"""
-<section class="sec"><div class="wrap split">
-  <div><p class="eyebrow">{x('一句话交代', 'The brief')}</p><h2>“{quote}”</h2></div>
-  <div>{table}</div>
+<section class="sec"><div class="wrap brief">
+  <div><p class="eyebrow">{x('一句话交代', 'The brief')}</p><h2 class="quote">“{quote}”</h2></div>
+  {facts(facts_, note=False)}
 </div></section>
 <section class="sec"><div class="wrap">
-  <h2>{x('处理步骤', 'How the agent works it')}</h2>{steps(steps_)}
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>{x('分工', 'Who does what')}</h2>{split_duty(agent, human)}
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>{x('效果示例', 'Illustrative results')}</h2>{facts(facts_)}
+  <p class="eyebrow">{x('怎么做', 'How it works')}</p><h2>{x('处理步骤与分工', 'Steps and responsibilities')}</h2>{steps(steps_)}
+  <div class="duty">
+    <div><b>{x('智能体负责', 'The agent handles')}</b><p>{agent}</p></div>
+    <div><b>{x('人负责', 'People decide')}</b><p>{human}</p></div>
+  </div>
+  <p class="note">{x("示例数据，来自一家典型离散制造企业的场景模拟。", "Illustrative figures from a simulated discrete-manufacturing scenario.")}</p>
 </div></section>
 {related(cur, rel)}
 {close_band(cur)}"""
@@ -528,9 +525,9 @@ def xinchuang(cur):
               (x("操作系统", "Operating systems"), x("openEuler 系 · 银河麒麟 · 统信 UOS", "openEuler family · Kylin · UOS"), x("Linux 服务部署", "Linux service deployment")),
               (x("芯片与算力", "Chips and compute"), x("鲲鹏 · 海光 · 飞腾（CPU）　昇腾（AI 加速）", "Kunpeng · Hygon · Phytium (CPU)　Ascend (AI)"), x("本地推理，数据不出内网", "Local inference, data stays inside"))]
     rows = "".join(f'<li class="{"me" if i == 1 else ""}" style="--i:{i}"><b>{n}</b><span>{o}</span><em>{m}</em></li>' for i, (n, o, m) in enumerate(layers))
-    stats = [("35", "%", x("本土芯片品牌份额", "Domestic chip brands’ share"), x("2025 年上半年中国加速服务器市场（IDC）", "China accelerated-server market, H1 2025 (IDC)")),
-             (x("2200", "22"), x("万", "M"), x("openEuler 系累计装机（套，2026 预计）", "openEuler-family installs (2026 est.)"), x("2024 年约 1000 万套（openEuler 社区披露）", "About 10 million in 2024 (openEuler community)")),
-             ("800", "+", x("央企 AI+ 应用场景", "AI+ scenarios at central SOEs"), x("覆盖 16 个重点行业（国务院国资委）", "Across 16 key industries (SASAC)"))]
+    stats = [("35", "%", x("本土芯片品牌份额", "Domestic chip brands’ share"), x("2025 年上半年，中国加速服务器市场", "China accelerated-server market, H1 2025")),
+             (x("2200", "22"), x("万", "M"), x("openEuler 系累计装机（套，2026 预计）", "openEuler-family installs (2026 est.)"), x("2024 年约 1000 万套", "About 10 million in 2024")),
+             ("800", "+", x("央企 AI+ 应用场景", "AI+ scenarios at central SOEs"), x("覆盖 16 个重点行业", "Across 16 key industries"))]
     st = "".join(f'<div class="xc-stat"><b><span class="cnt" data-to="{v}">{v}</span><small>{u}</small></b><strong>{l}</strong><span>{s}</span></div>' for v, u, l, s in stats)
     sc = [(x("党政与央国企内网", "Government and SOE intranets"), x("全栈私有部署，模型网关只接本地模型，数据不出内网。", "Fully private stack; the gateway connects only local models; data stays inside.")),
           (x("国产模型 + 国产算力", "Domestic models on domestic compute"), x("DeepSeek、通义千问等在昇腾上推理，通过网关统一调度。", "DeepSeek, Qwen and others run on Ascend, scheduled through the gateway.")),
@@ -545,7 +542,7 @@ def xinchuang(cur):
       <ol>{rows}</ol>
       <p class="note">{x('具体版本的适配在就绪度评估中逐项验证；产品互认证按项目需要办理。', 'Specific versions are verified during the readiness assessment; certifications are arranged per project.')}</p></div>
     <div class="xc-side"><div class="xc-h"><b>{x('国产底座，正在成为常态', 'Domestic foundations are becoming normal')}</b><span>{x('算力、系统与应用三个层面', 'Compute, systems and applications')}</span></div>{st}
-      <p class="note">{x('来源：IDC；openEuler Summit 公开披露；中国政府网《“十四五”时期中央企业“AI+”专项行动效果初显》；国务院国资委。', 'Sources: IDC; openEuler Summit; gov.cn; SASAC.')}</p></div>
+      <p class="note">{x('数据：IDC、openEuler 社区、国务院国资委公开信息', 'Data: IDC, openEuler community, SASAC')}</p></div>
   </div>
   <div class="cols4">{scs}</div>
 </div></section>"""
@@ -586,8 +583,8 @@ def p_opensource(cur):
   <div class="icards">{ic}</div>
 </div></section>
 {story(cur, 'economics', x('智能体时代，<br>企业为软件付费的方式在变', 'In the agent era,<br>how companies pay for software is changing'),
-       x('Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体套利的冲击：智能体跨系统完成任务，人不必逐个打开软件界面。价值随之转向结果、知识和责任。', 'Gartner expects about a fifth of enterprise SaaS spend to face agentic arbitrage by 2030: agents complete work across systems without people opening each interface. Value shifts to outcomes, knowledge and accountability.'),
-       x('来源：Gartner《Gartner Says $234 Billion in Enterprise Application Software Spend Is at Risk from Agentic AI》。', 'Source: Gartner press release on $234B of enterprise application spend at risk from agentic AI.'), x('为什么开源', 'Why open source'))}
+       x('智能体跨系统把事做完，人不必逐个打开软件界面。企业花钱买的，随之从软件账号转向结果、知识和责任。', 'Agents finish work across systems, so people no longer open each interface. What companies pay for shifts from software seats to outcomes, knowledge and accountability.'),
+       None, x('为什么开源', 'Why open source'))}
 {xinchuang(cur)}
 {story(cur, 'github', x('对智能体的理解，写在开源代码里', 'What we know about agents is in the open code'),
        x('团队持续跟踪模型与智能体工程的前沿：上下文工程、技能、工具协议、外壳优化与评测。每项研究先在驻场项目中验证，再沉淀进开源内核。', 'The team tracks the frontier of model and agent engineering: context engineering, skills, tool protocols, harness optimisation and evaluation. Each idea is proven on site before it lands in the open core.'),
@@ -723,7 +720,7 @@ def nav(cur):
 </div></header>"""
 
 
-def footer(cur):
+def footer(cur, upd=""):
     links = "".join(f'<a href="{href(cur, k)}">{TITLES[k]}</a>' for k in ["product", "scenarios", "fde", "opensource", "glossary", "book"])
     return f"""<footer class="foot"><div class="wrap">
   <div class="top">
@@ -731,7 +728,7 @@ def footer(cur):
     <nav class="flinks" aria-label="{x('页脚导航', 'Footer')}">{links}</nav>
     <a class="ftel" href="{TEL_HREF}">{TEL}</a>
   </div>
-  <div class="legal"><span>© 2026 {LEGAL} {x('版权所有', 'All rights reserved')}</span>
+  <div class="legal"><span>© 2026 {LEGAL} {x('版权所有', 'All rights reserved')}{upd}</span>
     <span><a href="https://beian.miit.gov.cn/" rel="noopener">{ICP}</a> · czon.cn</span></div>
 </div></footer>"""
 
@@ -774,7 +771,7 @@ def render(cur):
     lang = HREFLANG[LANG]
     alt = "".join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{url(cur, l)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{url(cur, "zh")}">'
     body = BODY[cur](cur)
-    upd = f'<div class="wrap"><p class="updated">{x("最后更新", "Last updated")}：<time datetime="{UPDATED}">{UPDATED}</time></p></div>' if cur not in ("home", "book") else ""
+    upd = f' · {x("最后更新", "Last updated")} <time datetime="{UPDATED}">{UPDATED}</time>' if cur not in ("home", "book") else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -793,9 +790,8 @@ def render(cur):
 {nav(cur)}
 <main id="main">
 {body}
-{upd}
 </main>
-{footer(cur)}
+{footer(cur, upd)}
 <script src="{asset(cur, 'site.js')}" defer></script>{extra_js(cur)}
 </body>
 </html>

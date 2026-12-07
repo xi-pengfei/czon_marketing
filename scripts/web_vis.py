@@ -18,7 +18,7 @@ def card(body, title="", sub="", cls=""):
 
 
 def src(t):
-    return f'<p class="vsrc"><b>{x("来源", "Source")}</b>{t}</p>'
+    return f'<p class="vsrc">{x("数据：", "Data: ")}{t}</p>'
 
 
 def kpis(items, cls=""):
@@ -104,7 +104,7 @@ def v_value(cur):
     w = [(80, x("个人效率提升", "Personal productivity up"), x("受访者自评", "self-reported")), (44, x("AI 在全企业", "AI across the company"), x("规模化应用", "scaled")),
          (37, x("AI 带来任何", "Any EBIT"), x("息税前利润贡献", "contribution from AI")), (6, x("AI 贡献 5% 以上", "AI adds 5%+"), x("息税前利润", "of EBIT"))]
     ws = "".join(f'<div class="wcell"><b><span class="cnt" data-to="{v}">{v}</span><small>%</small></b>{waffle(v, v == 6)}<strong>{a}</strong><span>{b}</span></div>' for v, a, b in w)
-    left = card(f'<div class="wgrid">{ws}</div>' + src(x("McKinsey《The state of AI in 2026: On the road to ROI》，全球 1,719 位受访者。", "McKinsey, The state of AI in 2026: On the road to ROI (1,719 respondents).")),
+    left = card(f'<div class="wgrid">{ws}</div>' + src(x("McKinsey 全球 AI 调研，2026", "McKinsey global AI survey, 2026")),
                 x("每 100 位受访者中", "Out of every 100 respondents"), x("每个方阵代表 100 位受访者，着色部分为给出该回答的人数", "Each square is 100 respondents; coloured cells gave that answer"))
     lines = [(33, 48, x("科技与通信", "Tech & telecom"), 0), (27, 40, x("大型企业 +13", "Large companies +13"), 2), (26, 36, x("金融", "Finance"), 0), (20, 31, x("制造", "Manufacturing"), 0),
              (17, 27, x("零售与消费", "Retail"), 0), (22, 22, x("其他企业", "Other companies"), 1), (13, 19, x("能源与公用", "Energy & utilities"), 0)]
@@ -117,7 +117,7 @@ def v_value(cur):
         if k:
             svg += f'<text class="{cls} l" x="50" y="{y(a) + 4:.0f}" text-anchor="end">{a}%</text>'
     chart = f'<svg class="vline" viewBox="0 0 470 270" role="img" aria-label="{x("规模化部署智能体的受访企业占比", "Share of companies scaling agents")}"><text class="ax" x="60" y="18" text-anchor="middle">2025</text><text class="ax" x="300" y="18" text-anchor="middle">2026</text><line class="ax" x1="60" y1="26" x2="60" y2="256"/><line class="ax" x1="300" y1="26" x2="300" y2="256"/>{svg}</svg>'
-    right = card(chart + f'<p class="vnote">{x("大型企业指年营收 10 亿美元以上；行业分组为示意。规模化的门槛在流程、数据与治理，驻场工程师从一条业务流程做起，再向相邻岗位延伸。", "Large = revenue above $1B; industry groups are illustrative. The barrier to scale is process, data and governance; on-site engineers start with one workflow and extend to neighbouring roles.")}</p>',
+    right = card(chart + f'<p class="vnote">{x("大型企业指年营收 10 亿美元以上；行业分组为示意。", "Large = revenue above $1B; industry groups are illustrative.")}</p>',
                  x("大企业的智能体，正在走出试点", "Large companies’ agents are leaving the pilot stage"), x("规模化部署智能体的受访企业占比，%", "Share of respondents scaling agents, %"), "dark")
     return f'<div class="vg two">{left}{right}</div>'
 
@@ -134,13 +134,13 @@ def v_trend(cur):
     tl = [("2024", x("内置智能体能力的企业软件不足 1%", "Under 1% of enterprise software embeds agents")), ("2027", x("四成以上的智能体项目被取消", "40%+ of agent projects cancelled")),
           ("2028", x("33% 的企业软件内置智能体能力", "33% of enterprise software embeds agents")), ("2030", x("约 2,340 亿美元 SaaS 支出受冲击", "About $234B of SaaS spend disrupted"))]
     tt = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in tl)
-    left = card(f'<div class="rings">{rr}</div><ol class="vtl">{tt}</ol>' + src(x("Gartner 新闻稿（2025）。", "Gartner press releases (2025).")), x("标配化与淘汰同时发生", "Agents become standard as many projects fail"), x("Gartner 预测", "Gartner forecasts"))
+    left = card(f'<div class="rings">{rr}</div><ol class="vtl">{tt}</ol>' + src(x("Gartner 公开预测", "Gartner forecasts")), x("标配化与淘汰同时发生", "Agents become standard as many projects fail"), x("行业预测", "Industry forecasts"))
     pts = [(x("第一天就算清成本", "Know the cost from day one"), x("调用量按部门、按人核算，试点阶段就能算出一件事的单位成本。", "Usage is tracked by department and person, so the pilot shows the unit cost of a task.")),
            (x("从一个能度量的环节起步", "Start with something measurable"), x("先约定节省多少工时、减少哪类差错，再动手。", "Agree which hours or errors to save before building.")),
            (x("风险交给机制", "Let mechanisms carry risk"), x("权限随人走，对外和涉及资金的动作停下来等人确认，每一步留痕。", "Permissions follow people; external and money actions wait for approval; every step is logged."))]
     pp = "".join(f'<li><i>{i}</i><div><b>{a}</b><span>{b}</span></div></li>' for i, (a, b) in enumerate(pts, 1))
     right = card(f'<ol class="vpts">{pp}</ol><p class="vnote">{x("知远驭盛在每个项目启动前，会先与企业就这三点达成一致。", "Zhiyuan Yusheng agrees these three points with every customer before a project starts.")}</p>',
-                 x("留下来的项目，有三个共同点", "Projects that last share three traits"), x("Gartner 归纳的取消原因：成本攀升、价值不清、风险控制不足", "Gartner’s reasons for cancellation: rising cost, unclear value, weak risk control"))
+                 x("留下来的项目，有三个共同点", "Projects that last share three traits"), x("项目被取消，多半因为成本攀升、价值不清、风险失控", "Projects are usually cancelled over rising cost, unclear value or weak risk control"))
     return f'<div class="vg two">{left}{right}</div>'
 
 
@@ -157,7 +157,7 @@ def v_action(cur):
     k = kpis([("1", "", x("句话说清任务", "sentence to brief")), ("196", "", x("条记录，来自 3 个系统", "records from 3 systems")), ("12", "", x("张缺料工单，按影响排序", "short orders, ranked by impact")),
               ("3", "", x("个动作：1 条催货待办，2 张请购草稿", "actions: 1 chase task, 2 draft requisitions")), ("7", "", x("条执行记录，可逐条追溯", "log entries, each traceable"))])
     return card(tbar + f'<p class="vsub">{x("问答工具通常止步于第二步；企业级智能体继续完成后面三步。", "Q&A tools usually stop after step two; an enterprise agent carries on through the last three.")}</p>' + steps + k,
-                x("同一件事的耗时：下周 48 张工单的齐套排查", "Time for one task: kitting check for next week’s 48 orders"), x("分钟；示例测算，非客户实测；实际效果在试点中按基线对比", "Minutes; illustrative estimate, verified against a baseline during the pilot"))
+                x("同一件事的耗时：下周 48 张工单的齐套排查", "Time for one task: kitting check for next week’s 48 orders"), x("分钟，示例测算", "Minutes, illustrative; verified against a baseline during the pilot"))
 
 
 WALL_EN = {"交期答复": "Delivery reply", "供应商评分": "Supplier rating", "催货跟进": "Expedite follow-up", "凭证生成": "Voucher drafting", "合同审查": "Contract review",
@@ -298,10 +298,10 @@ def v_skills(cur):
 
 def v_harness(cur):
     left = card(kpis([("+7.7", x("分", " pts"), x("准确率提升", "accuracy gain")), ("1/4", "", x("所用上下文 token", "of the context tokens"))], "big") +
-                f'<div class="hbars"><div class="hb"><span>ACE</span><i><em style="--w:100%" class="g"></em></i><b>100%</b></div><div class="hb"><span>{x("新外壳", "New harness")}</span><i><em style="--w:25%"></em></i><b>25%</b></div></div>'
+                f'<div class="hbars"><div class="hb"><span>{x("此前最好方法", "Best prior method")}</span><i><em style="--w:100%" class="g"></em></i><b>100%</b></div><div class="hb"><span>{x("新外壳", "New harness")}</span><i><em style="--w:25%"></em></i><b>25%</b></div></div>'
                 f'<p class="vnote">{x("在模型不变的前提下，上下文的组织方式同时影响准确率与调用成本。", "With the model unchanged, how context is organised moves both accuracy and cost.")}</p>' +
-                src(x("Lee 等，《Meta-Harness: End-to-End Optimization of Model Harnesses》，arXiv:2603.28052。", "Lee et al., Meta-Harness, arXiv:2603.28052.")),
-                x("只改外壳，不改模型", "Change the harness, not the model"), x("在线文本分类任务，相对 ACE 方法；第三方研究数据", "Online text classification vs ACE; third-party research"))
+                src(x("Meta-Harness 公开研究，2026", "Meta-Harness study, 2026")),
+                x("只改外壳，不改模型", "Change the harness, not the model"), x("同一模型，对比此前最好的上下文方法", "Same model, vs the best prior context method"))
     m = [(x("提示与规则", "Prompts & rules"), x("技能卡", "Skill cards"), x("触发条件、规则、边界", "Triggers, rules, limits")), (x("上下文", "Context"), x("知识卡 · 指标卡", "Knowledge & metric cards"), x("有效版本、计算口径", "Valid versions, definitions")),
          (x("工具", "Tools"), x("工具策略", "Tool policy"), x("能调什么、何时等人确认", "What may be called, when to wait")), (x("记忆与经验", "Memory"), x("技能迭代", "Skill iteration"), x("调用记录、人工改写率", "Call logs, rewrite rate")),
          (x("任务分配", "Task allocation"), x("内核调度", "Core scheduling"), x("多会话并行、可中断", "Parallel, interruptible sessions"))]
@@ -343,8 +343,8 @@ def mcard(cur):
 
 def v_context(cur):
     left = card(f'<div class="vbars"><div style="--h:16%"><b>16%</b><i></i><span>{x("直接写 SQL", "Raw SQL")}</span></div><div class="hi" style="--h:54%"><b>54%</b><i></i><span>{x("补上业务语义", "With business semantics")}</span></div></div>'
-                f'<p class="vbig">{x("+38 个百分点，约 3.4 倍", "+38 points, about 3.4×")}</p>' + src(x("Sequeda 等，企业 SQL 数据库问答的知识图谱基准，data.world。", "Sequeda et al., knowledge-graph benchmark for enterprise SQL QA, data.world.")),
-                x("用大模型回答企业数据库中的业务问题", "LLMs answering business questions on enterprise databases"), x("正确率，%；同一组问题、同一个模型；第三方研究数据", "Accuracy %; same questions, same model; third-party research"))
+                f'<p class="vbig">{x("+38 个百分点，约 3.4 倍", "+38 points, about 3.4×")}</p>' + src(x("data.world 公开基准测试", "data.world public benchmark")),
+                x("用大模型回答企业数据库中的业务问题", "LLMs answering business questions on enterprise databases"), x("正确率，%；同一组问题、同一个模型", "Accuracy %; same questions, same model"))
     two = f'<div class="ans2"><div class="bad"><b>21.3%</b><span>{x("未定义口径时：收入含税、未扣退货", "Without a definition: tax included, returns not deducted")}</span></div><div class="good"><b>19.4%</b><span>{x("按指标卡第 3 版：不含税、扣除退货与折让", "By metric card v3: excl. tax, net of returns")}</span></div></div>'
     right = card(mcard(cur) + f'<p class="vnote">{x("同一问题「上月毛利率」的两个答案（示意）：", "Two answers to “last month’s gross margin” (illustrative):")}</p>' + two,
                  x("口径先定义，再去查数", "Define the metric, then query"), x("指标卡由业务部门确认后发布", "Metric cards are published after the business signs off"))
@@ -417,12 +417,12 @@ def v_trust(cur):
     log = [("07:30", x("定时任务", "Scheduler"), x("齐套检查", "Kitting check"), x("48 张工单 · WMS 库存", "48 orders · WMS"), x("完成", "Done"), "ok"),
            ("09:12", x("李主管", "Li"), x("提问", "Ask"), x("下周工单缺料", "Next week’s shortages"), x("完成", "Done"), "ok"),
            ("09:14", "czon", x("派待办", "Task"), x("钉钉 · 采购专员 刘洋", "DingTalk · buyer Liu"), x("已派发", "Sent"), "ok"),
-           ("09:14", "czon", x("请购单草稿 ×2", "2 draft requisitions"), x("写入 ERP 前", "Before ERP write"), x("等采购确认", "Awaiting"), "wait"),
+           ("09:14", "czon", x("请购单草稿 ×2", "2 draft requisitions"), x("写入 ERP 前", "Before ERP write"), x("待确认", "Awaiting"), "wait"),
            ("10:02", x("刘洋", "Liu"), x("确认", "Approve"), x("请购单 PR-1202-07、08", "PR-1202-07, 08"), x("已写入", "Written"), "ok"),
            ("10:24", x("赵会计", "Zhao (acct.)"), x("越权查询", "Out-of-scope query"), x("事业部二 · 成本明细", "Division 2 · cost detail"), x("已拦截", "Blocked"), "blk"),
            ("10:30", x("管理员", "Admin"), x("改角色", "Role change"), x("计划部 · 增加毛利复盘技能", "Planning · add margin skill"), x("已记录", "Logged"), "ok")]
-    lt = table([x("时间", "Time"), x("账号", "Account"), x("动作", "Action"), x("依据 / 对象", "Evidence / object"), x("状态", "Status")],
-               [[a, b, c, d, f'<span class="st {s}">{e}</span>'] for a, b, c, d, e, s in log], "log")
+    lt = table([x("时间", "Time"), x("账号 · 动作", "Who · action"), x("对象", "Object"), x("状态", "Status")],
+               [[a, f"<b>{b}</b> {c}", d, f'<span class="st {s}">{e}</span>'] for a, b, c, d, e, s in log], "log")
     right = card(lt, x("运行记录", "Run log"), x("今天 · 计划部 · 已脱敏 · 示例数据", "Today · Planning · masked · sample data"))
     return f'<div class="vg two">{left}{right}</div>'
 
@@ -576,8 +576,8 @@ def v_economics(cur):
     d30 = "".join(f'<i style="--i:{k}"></i>' for k in range(30))
     d6 = "".join(f'<i class="on" style="--i:{k}"></i>' for k in range(6))
     left = card(f'<div class="acc"><div><div class="dd">{d30}</div><b>{x("30 个账号", "30 seats")}</b><span>{x("30 名客服逐个登录系统", "30 agents each log in")}</span></div><i class="arr">→</i><div><div class="dd on">{d6}</div><b class="v">{x("6 个账号", "6 seats")}</b><span>{x("智能体通过接口完成大部分工作 · +1 名监督人员", "The agent works through APIs · plus 1 supervisor")}</span></div></div>'
-                + kpis([("2,340", x(" 亿美元", "00M USD"), x("到 2030 年受智能体冲击的企业应用软件支出，约占企业应用 SaaS 支出的 20%", "enterprise app spend at risk from agents by 2030, about 20% of SaaS spend"))]) +
-                src(x("Gartner 新闻稿《Gartner Says $234 Billion in Enterprise Application Software Spend Is at Risk from Agentic AI》。", "Gartner, $234B in enterprise application spend at risk from agentic AI.")),
+                + kpis([(x("2,340", "234"), x(" 亿美元", "B USD"), x("到 2030 年受智能体冲击的企业应用软件支出，约占企业应用 SaaS 支出的 20%", "enterprise app spend at risk from agents by 2030, about 20% of SaaS spend"))]) +
+                src(x("Gartner 公开预测", "Gartner forecast")),
                 x("当操作者变成智能体，所需账号数量随之改变", "When the operator is an agent, seat counts change"), x("示意：一个客服团队部署智能体前后需要的系统账号", "Illustration: one service team’s seats before and after"))
     dims = [(x("上线速度", "Speed to launch"), [4, 1, 3]), (x("通用办公能力", "General office work"), [4, 2, 3]), (x("深入生产系统", "Depth in production systems"), [1, 3, 4]),
             (x("数据留在企业", "Data stays in-house"), [1, 4, 4]), (x("长期成本可控", "Long-term cost control"), [2, 2, 4]), (x("所需内部团队", "Internal team needed"), [4, 1, 3])]

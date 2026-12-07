@@ -43,9 +43,9 @@ WMS 库存 只读
 中国铁路西安局集团
 中国铁路乌鲁木齐局集团
 时代之变
-个人效率普遍提升，
-利润里的回报仍属少数
-八成受访者说 AI 提高了自己的效率，看到任何利润贡献的企业只有 37%，从 AI 获得 5% 以上息税前利润的仅 6%。差距主要出现在把 AI 嵌入业务流程、推广到整个组织的阶段。
+人人都在用 AI，
+利润却只落在少数企业
+写材料、查资料，个人效率早已提升。利润要动起来，AI 得进入业务流程、在整个组织里跑起来，这一步多数企业还没有迈过去。
 每 100 位受访者中 每个方阵代表 100 位受访者，着色部分为给出该回答的人数
 80 %
 个人效率提升 受访者自评
@@ -55,13 +55,13 @@ AI 在全企业 规模化应用
 AI 带来任何 息税前利润贡献
 6 %
 AI 贡献 5% 以上 息税前利润
-来源 McKinsey《The state of AI in 2026: On the road to ROI》，全球 1,719 位受访者。
+数据：McKinsey 全球 AI 调研，2026
 大企业的智能体，正在走出试点 规模化部署智能体的受访企业占比，%
-大型企业指年营收 10 亿美元以上；行业分组为示意。规模化的门槛在流程、数据与治理，驻场工程师从一条业务流程做起，再向相邻岗位延伸。
-智能体正在改写企业软件，
-也会淘汰一批仓促上马的项目
-Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体冲击；同时，四成以上的智能体项目将在 2027 年底前被取消。能够持续推进的项目，通常在立项时就对成本、价值和风险做了安排。
-标配化与淘汰同时发生 Gartner 预测
+大型企业指年营收 10 亿美元以上；行业分组为示意。
+智能体会成为企业软件的标配，
+仓促上马的项目也会被淘汰
+企业软件正在把智能体做进去，越来越多的工作由智能体完成。能走下去的项目，立项时就把成本、价值和风险算清楚。
+标配化与淘汰同时发生 行业预测
 33 %
 2028 年 企业软件内置智能体能力
 ≈20 %
@@ -72,8 +72,8 @@ Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体
 2027 四成以上的智能体项目被取消
 2028 33% 的企业软件内置智能体能力
 2030 约 2,340 亿美元 SaaS 支出受冲击
-来源 Gartner 新闻稿（2025）。
-留下来的项目，有三个共同点 Gartner 归纳的取消原因：成本攀升、价值不清、风险控制不足
+数据：Gartner 公开预测
+留下来的项目，有三个共同点 项目被取消，多半因为成本攀升、价值不清、风险失控
 1 第一天就算清成本 调用量按部门、按人核算，试点阶段就能算出一件事的单位成本。
 2 从一个能度量的环节起步 先约定节省多少工时、减少哪类差错，再动手。
 3 风险交给机制 权限随人走，对外和涉及资金的动作停下来等人确认，每一步留痕。
@@ -82,7 +82,7 @@ Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体
 回答只是起点，
 执行闭环才是价值
 以物料齐套排查为例：同一件事，人工跨四个系统要半天；智能体几分钟完成核对和派发，人员只需处理需要判断的环节。
-同一件事的耗时：下周 48 张工单的齐套排查 分钟；示例测算，非客户实测；实际效果在试点中按基线对比
+同一件事的耗时：下周 48 张工单的齐套排查 分钟，示例测算
 人工处理 跨 4 个系统 · 约 4.3 小时
 导出工单 40′ 逐张展开 BOM 60′ 查库存与在途 80′ 汇总缺口 50′ 通知采购 30′
 czon agent 读取、核对、派发 · 约 13 分钟
@@ -360,14 +360,14 @@ v1.1 首次上线，授权销售部 2026-10-22 · 管理员审核
 8% 4 月
 6% 5 月
 同一个模型，换一层外壳，效果和成本都不一样
-斯坦福等机构的 Meta-Harness 研究固定底层模型，只优化模型之外的运行框架（检索、记忆和上下文组织）：准确率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。
-只改外壳，不改模型 在线文本分类任务，相对 ACE 方法；第三方研究数据
+模型相同，检索、记忆和上下文怎么组织，决定了答得准不准、花多少钱。czon agent 把这层外壳拆成五个部分，每一部分都由企业自己掌握。
+只改外壳，不改模型 同一模型，对比此前最好的上下文方法
 +7.7 分 准确率提升
 1/4 所用上下文 token
-ACE 100%
+此前最好方法 100%
 新外壳 25%
 在模型不变的前提下，上下文的组织方式同时影响准确率与调用成本。
-来源 Lee 等，《Meta-Harness: End-to-End Optimization of Model Harnesses》，arXiv:2603.28052。
+数据：Meta-Harness 公开研究，2026
 外壳在 czon agent 中的五个部分 模型之外的运行层，属于企业自己的资产
 提示与规则 → 技能卡 触发条件、规则、边界
 上下文 → 知识卡 · 指标卡 有效版本、计算口径
@@ -419,7 +419,6 @@ czon 内核 跟随社区升级
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 可信与治理 · czon agent · 知远驭盛
@@ -430,12 +429,12 @@ https://czon.cn/product/governance/
 企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。czon agent 把口径写进技能、权限由内核校验、动作按风险分级、运行全程留痕。
 口径
 回答准不准，取决于口径和语义
-同一组企业数据库问题，让模型直接写查询，正确率 16%；补上业务语义后升到 54%。czon agent 将口径和业务对象写进技能，沿用同一思路。
-用大模型回答企业数据库中的业务问题 正确率，%；同一组问题、同一个模型；第三方研究数据
+让模型直接查数据库，答错是常态；先把口径和业务含义讲清楚，正确率能高出几倍。czon agent 把这些写进技能，每次查询都照此执行。
+用大模型回答企业数据库中的业务问题 正确率，%；同一组问题、同一个模型
 16% 直接写 SQL
 54% 补上业务语义
 +38 个百分点，约 3.4 倍
-来源 Sequeda 等，企业 SQL 数据库问答的知识图谱基准，data.world。
+数据：data.world 公开基准测试
 口径先定义，再去查数 指标卡由业务部门确认后发布
 指标 · 毛利率 第 3 版 财务部已确认
 公式
@@ -516,11 +515,11 @@ https://czon.cn/product/governance/
 3 种部署系统
 100 % 调用留痕
 运行记录 今天 · 计划部 · 已脱敏 · 示例数据
-时间 账号 动作 依据 / 对象 状态
+时间 账号 · 动作 对象 状态
 07:30 定时任务 齐套检查 48 张工单 · WMS 库存 完成
 09:12 李主管 提问 下周工单缺料 完成
 09:14 czon 派待办 钉钉 · 采购专员 刘洋 已派发
-09:14 czon 请购单草稿 ×2 写入 ERP 前 等采购确认
+09:14 czon 请购单草稿 ×2 写入 ERP 前 待确认
 10:02 刘洋 确认 请购单 PR-1202-07、08 已写入
 10:24 赵会计 越权查询 事业部二 · 成本明细 已拦截
 10:30 管理员 改角色 计划部 · 增加毛利复盘技能 已记录
@@ -529,7 +528,6 @@ https://czon.cn/product/governance/
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 场景 · czon agent · 知远驭盛
@@ -696,7 +694,6 @@ czon agent 在线 · 企业私有部署 示例数据
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 物料齐套检查 · czon agent · 知远驭盛
@@ -721,24 +718,18 @@ M6 螺丝 2 万颗 无 3
 示例数据。
 一句话交代
 “下周要开的工单，哪些缺料？没在途的直接催采购。”
-物料 缺口 在途 影响工单
-铝材 6061 1.2 t 0.8 t 7
-M6 螺丝 2 万颗 无 3
-包装箱 B3 600 个 无 2
-示例数据
-处理步骤
+07:30 每天自动完成齐套核对
+提前 5 天 缺料比开工日提前发现
+10 h → 1 h 计划员每周排查耗时
+怎么做
+处理步骤与分工
 工单清单 下周开工
 展开 BOM 算需求
 数据对齐 库存 · 在途 · 需求
 标缺料 按影响排序
 派请购 钉钉待办
-分工
 智能体负责 每天定时跑齐套；缺料按工单影响排序；派发催货待办；生成请购单草稿。
 人负责 替代料能不能用；请购审批。
-效果示例
-07:30 每天自动完成齐套核对
-提前 5 天 缺料比开工日提前发现
-10 h → 1 h 计划员每周排查耗时
 示例数据，来自一家典型离散制造企业的场景模拟。
 更多场景
 销售部 追加 3,000 件，12 月 20 日前能交吗？
@@ -754,7 +745,6 @@ M6 螺丝 2 万颗 无 3
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 订单交期答复 · czon agent · 知远驭盛
@@ -778,24 +768,18 @@ G7 壳体交期答复 销售部 · 示例数据
 示例数据。
 一句话交代
 “客户追加 G7 壳体 3,000 件，12 月 20 日前能交吗？”
-数据 结论 依据
-产能 2 号线 12/9–12/14 有空档 MES 排产
-物料 铝材 6061 缺 1.2 t，到货需 5 天 WMS · 近 3 次到货
-工艺 阳极氧化外协 2 天 ERP 工艺路线
-示例数据
-处理步骤
+15 分钟 客户追问后给出有依据的答复
+3 组 产能、物料、工艺同时核对
+0 次 未经销售确认发给客户
+怎么做
+处理步骤与分工
 拉订单 ERP
 展开 BOM 算用料
 数据对齐 产能 · 物料 · 工艺
 找卡点 取最晚的那个
 给交期 附卡点说明
-分工
 智能体负责 算交期、找卡点；写回复草稿；派补料待办。
 人负责 对客户的最终承诺；插单的优先级。
-效果示例
-15 分钟 客户追问后给出有依据的答复
-3 组 产能、物料、工艺同时核对
-0 次 未经销售确认发给客户
 示例数据，来自一家典型离散制造企业的场景模拟。
 更多场景
 计划部 下周要开的工单，哪些缺料？
@@ -811,7 +795,6 @@ G7 壳体交期答复 销售部 · 示例数据
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 毛利复盘 · czon agent · 知远驭盛
@@ -839,25 +822,18 @@ https://czon.cn/scenarios/margin-review/
 示例数据。
 一句话交代
 “上个月哪些订单毛利低于 15%？原因是什么？”
-项目 结果
-低毛利订单 9 单
-主要原因 铝材单价涨 7%，返工工时偏高
-最低一单 G7 壳体 6.8%
-口径 毛利率 =（不含税收入 − 实际成本）÷ 不含税收入
-示例数据
-处理步骤
+9 单 低于目标毛利，逐单拆解
+3 类 料价、返工、外协
+2 天 → 2 h 经营会材料准备
+怎么做
+处理步骤与分工
 拉收入 ERP
 归集成本 料 · 工 · 费
 对标准 标准成本
 定原因 追到单据
 出复盘 经营会材料
-分工
 智能体负责 月度毛利与成本拆解；经营会材料初稿。
 人负责 定价与接单策略；成本责任认定。
-效果示例
-9 单 低于目标毛利，逐单拆解
-3 类 料价、返工、外协
-2 天 → 2 h 经营会材料准备
 示例数据，来自一家典型离散制造企业的场景模拟。
 更多场景
 计划部 下周要开的工单，哪些缺料？
@@ -873,7 +849,6 @@ https://czon.cn/scenarios/margin-review/
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 图纸 AI 化 · czon agent · 知远驭盛
@@ -966,24 +941,18 @@ https://czon.cn/scenarios/drawing-ai/
 示例数据。
 一句话交代
 “这批历史图纸，能变成可编辑的模型吗？”
-零件 特征 状态
-支架板 ZJ-0412 拉伸 · 孔 4×Φ6.6 · 槽 20×6 · R3 待工艺员确认
-阶梯轴 HK-0750 旋转 · 键槽 8×40 · M20 缺 1 处公差
-法兰盘 ZJ-0258 Φ210 · 阵列 6×Φ20 已入 PLM
-示例数据
-处理步骤
+6,000 张历史图纸批量结构化
+3 分钟 单张图纸读图到建模
+100% 入库前经工艺员确认
+怎么做
+处理步骤与分工
 读图 视图、尺寸、公差、材料；PDF 与扫描件
 建模 生成可继续修改的特征树
 校核 对照标准库与工艺能力
 确认 工艺员逐项确认
 入系统 物料、BOM 与工艺路线写入 PLM 与 ERP
-分工
 智能体负责 批量读图、建模、标出缺尺寸和加工不了的地方。
 人负责 工艺判断与最终确认；入库前的审核。
-效果示例
-6,000 张历史图纸批量结构化
-3 分钟 单张图纸读图到建模
-100% 入库前经工艺员确认
 示例数据，来自一家典型离散制造企业的场景模拟。
 更多场景
 计划部 下周要开的工单，哪些缺料？
@@ -999,7 +968,6 @@ https://czon.cn/scenarios/drawing-ai/
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 驻场交付 FDE · czon agent · 知远驭盛
@@ -1097,7 +1065,6 @@ W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 开源与信创 · czon agent · 知远驭盛
@@ -1137,13 +1104,13 @@ czon agent 的内核与技能机制在 GitHub 公开，可以逐行审计；模�
 为什么开源
 智能体时代，
 企业为软件付费的方式在变
-Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体套利的冲击：智能体跨系统完成任务，人不必逐个打开软件界面。价值随之转向结果、知识和责任。
+智能体跨系统把事做完，人不必逐个打开软件界面。企业花钱买的，随之从软件账号转向结果、知识和责任。
 当操作者变成智能体，所需账号数量随之改变 示意：一个客服团队部署智能体前后需要的系统账号
 30 个账号 30 名客服逐个登录系统
 →
 6 个账号 智能体通过接口完成大部分工作 · +1 名监督人员
 2,340 亿美元 到 2030 年受智能体冲击的企业应用软件支出，约占企业应用 SaaS 支出的 20%
-来源 Gartner 新闻稿《Gartner Says $234 Billion in Enterprise Application Software Spend Is at Risk from Agentic AI》。
+数据：Gartner 公开预测
 三种路径，各有所长 按企业关心的六个维度比较（越满越有优势）
 通用 SaaS 智能体 企业完全自研 开源内核 + 驻场
 上线速度
@@ -1167,10 +1134,10 @@ czon agent 开源内核 · 技能 · 权限与留痕 · 私有部署 代码公�
 芯片与算力 鲲鹏 · 海光 · 飞腾（CPU）　昇腾（AI 加速） 本地推理，数据不出内网
 具体版本的适配在就绪度评估中逐项验证；产品互认证按项目需要办理。
 国产底座，正在成为常态 算力、系统与应用三个层面
-35 % 本土芯片品牌份额 2025 年上半年中国加速服务器市场（IDC）
-2200 万 openEuler 系累计装机（套，2026 预计） 2024 年约 1000 万套（openEuler 社区披露）
-800 + 央企 AI+ 应用场景 覆盖 16 个重点行业（国务院国资委）
-来源：IDC；openEuler Summit 公开披露；中国政府网《“十四五”时期中央企业“AI+”专项行动效果初显》；国务院国资委。
+35 % 本土芯片品牌份额 2025 年上半年，中国加速服务器市场
+2200 万 openEuler 系累计装机（套，2026 预计） 2024 年约 1000 万套
+800 + 央企 AI+ 应用场景 覆盖 16 个重点行业
+数据：IDC、openEuler 社区、国务院国资委公开信息
 01 党政与央国企内网 全栈私有部署，模型网关只接本地模型，数据不出内网。
 02 国产模型 + 国产算力 DeepSeek、通义千问等在昇腾上推理，通过网关统一调度。
 03 国产 ERP 替换期 新旧系统并行时，智能体跨两套系统取数、对账。
@@ -1214,7 +1181,6 @@ Ubuntu 服务；Windows / macOS 安装包
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 术语 · czon agent · 知远驭盛
@@ -1245,7 +1211,6 @@ czon agent 访问大模型的唯一出口，兼容 OpenAI 接口；可只接企�
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
 预约 FDE → 致电 400 029 3718
-最后更新： 2026-12-07
 
 
 # 预约 FDE · czon agent · 知远驭盛
@@ -1316,9 +1281,9 @@ WMS 庫存 只讀
 中國鐵路西安局集團
 中國鐵路烏魯木齊局集團
 時代之變
-個人效率普遍提升，
-利潤裏的回報仍屬少數
-八成受訪者說 AI 提高了自己的效率，看到任何利潤貢獻的企業只有 37%，從 AI 獲得 5% 以上息稅前利潤的僅 6%。差距主要出現在把 AI 嵌入業務流程、推廣到整個組織的階段。
+人人都在用 AI，
+利潤卻只落在少數企業
+寫材料、查資料，個人效率早已提升。利潤要動起來，AI 得進入業務流程、在整個組織裏跑起來，這一步多數企業還沒有邁過去。
 每 100 位受訪者中 每個方陣代表 100 位受訪者，着色部分爲給出該回答的人數
 80 %
 個人效率提升 受訪者自評
@@ -1328,13 +1293,13 @@ AI 在全企業 規模化應用
 AI 帶來任何 息稅前利潤貢獻
 6 %
 AI 貢獻 5% 以上 息稅前利潤
-來源 McKinsey《The state of AI in 2026: On the road to ROI》，全球 1,719 位受訪者。
+數據：McKinsey 全球 AI 調研，2026
 大企業的智能體，正在走出試點 規模化部署智能體的受訪企業佔比，%
-大型企業指年營收 10 億美元以上；行業分組爲示意。規模化的門檻在流程、數據與治理，駐場工程師從一條業務流程做起，再向相鄰崗位延伸。
-智能體正在改寫企業軟件，
-也會淘汰一批倉促上馬的項目
-Gartner 預計到 2030 年，約兩成企業應用 SaaS 支出會受到智能體衝擊；同時，四成以上的智能體項目將在 2027 年底前被取消。能夠持續推進的項目，通常在立項時就對成本、價值和風險做了安排。
-標配化與淘汰同時發生 Gartner 預測
+大型企業指年營收 10 億美元以上；行業分組爲示意。
+智能體會成爲企業軟件的標配，
+倉促上馬的項目也會被淘汰
+企業軟件正在把智能體做進去，越來越多的工作由智能體完成。能走下去的項目，立項時就把成本、價值和風險算清楚。
+標配化與淘汰同時發生 行業預測
 33 %
 2028 年 企業軟件內置智能體能力
 ≈20 %
@@ -1345,8 +1310,8 @@ Gartner 預計到 2030 年，約兩成企業應用 SaaS 支出會受到智能體
 2027 四成以上的智能體項目被取消
 2028 33% 的企業軟件內置智能體能力
 2030 約 2,340 億美元 SaaS 支出受衝擊
-來源 Gartner 新聞稿（2025）。
-留下來的項目，有三個共同點 Gartner 歸納的取消原因：成本攀升、價值不清、風險控制不足
+數據：Gartner 公開預測
+留下來的項目，有三個共同點 項目被取消，多半因爲成本攀升、價值不清、風險失控
 1 第一天就算清成本 調用量按部門、按人覈算，試點階段就能算出一件事的單位成本。
 2 從一個能度量的環節起步 先約定節省多少工時、減少哪類差錯，再動手。
 3 風險交給機制 權限隨人走，對外和涉及資金的動作停下來等人確認，每一步留痕。
@@ -1355,7 +1320,7 @@ Gartner 預計到 2030 年，約兩成企業應用 SaaS 支出會受到智能體
 回答只是起點，
 執行閉環纔是價值
 以物料齊套排查爲例：同一件事，人工跨四個系統要半天；智能體幾分鐘完成核對和派發，人員只需處理需要判斷的環節。
-同一件事的耗時：下週 48 張工單的齊套排查 分鐘；示例測算，非客戶實測；實際效果在試點中按基線對比
+同一件事的耗時：下週 48 張工單的齊套排查 分鐘，示例測算
 人工處理 跨 4 個系統 · 約 4.3 小時
 導出工單 40′ 逐張展開 BOM 60′ 查庫存與在途 80′ 彙總缺口 50′ 通知採購 30′
 czon agent 讀取、覈對、派發 · 約 13 分鐘
@@ -1633,14 +1598,14 @@ v1.1 首次上線，授權銷售部 2026-10-22 · 管理員審覈
 8% 4 月
 6% 5 月
 同一個模型，換一層外殼，效果和成本都不一樣
-斯坦福等機構的 Meta-Harness 研究固定底層模型，只優化模型之外的運行框架（檢索、記憶和上下文組織）：準確率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。
-只改外殼，不改模型 在線文本分類任務，相對 ACE 方法；第三方研究數據
+模型相同，檢索、記憶和上下文怎麼組織，決定了答得準不準、花多少錢。czon agent 把這層外殼拆成五個部分，每一部分都由企業自己掌握。
+只改外殼，不改模型 同一模型，對比此前最好的上下文方法
 +7.7 分 準確率提升
 1/4 所用上下文 token
-ACE 100%
+此前最好方法 100%
 新外殼 25%
 在模型不變的前提下，上下文的組織方式同時影響準確率與調用成本。
-來源 Lee 等，《Meta-Harness: End-to-End Optimization of Model Harnesses》，arXiv:2603.28052。
+數據：Meta-Harness 公開研究，2026
 外殼在 czon agent 中的五個部分 模型之外的運行層，屬於企業自己的資產
 提示與規則 → 技能卡 觸發條件、規則、邊界
 上下文 → 知識卡 · 指標卡 有效版本、計算口徑
@@ -1692,7 +1657,6 @@ czon 內核 跟隨社區升級
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 可信與治理 · czon agent · 知遠馭盛
@@ -1703,12 +1667,12 @@ https://czon.cn/zh-hant/product/governance/
 企業敢把生產系統交給智能體，前提是數據留在自己手裏、每一步都查得到。czon agent 把口徑寫進技能、權限由內核校驗、動作按風險分級、運行全程留痕。
 口徑
 回答準不準，取決於口徑和語義
-同一組企業數據庫問題，讓模型直接寫查詢，正確率 16%；補上業務語義後升到 54%。czon agent 將口徑和業務對象寫進技能，沿用同一思路。
-用大模型回答企業數據庫中的業務問題 正確率，%；同一組問題、同一個模型；第三方研究數據
+讓模型直接查數據庫，答錯是常態；先把口徑和業務含義講清楚，正確率能高出幾倍。czon agent 把這些寫進技能，每次查詢都照此執行。
+用大模型回答企業數據庫中的業務問題 正確率，%；同一組問題、同一個模型
 16% 直接寫 SQL
 54% 補上業務語義
 +38 個百分點，約 3.4 倍
-來源 Sequeda 等，企業 SQL 數據庫問答的知識圖譜基準，data.world。
+數據：data.world 公開基準測試
 口徑先定義，再去查數 指標卡由業務部門確認後發佈
 指標 · 毛利率 第 3 版 財務部已確認
 公式
@@ -1789,11 +1753,11 @@ https://czon.cn/zh-hant/product/governance/
 3 種部署系統
 100 % 調用留痕
 運行記錄 今天 · 計劃部 · 已脫敏 · 示例數據
-時間 賬號 動作 依據 / 對象 狀態
+時間 賬號 · 動作 對象 狀態
 07:30 定時任務 齊套檢查 48 張工單 · WMS 庫存 完成
 09:12 李主管 提問 下週工單缺料 完成
 09:14 czon 派待辦 釘釘 · 採購專員 劉洋 已派發
-09:14 czon 請購單草稿 ×2 寫入 ERP 前 等採購確認
+09:14 czon 請購單草稿 ×2 寫入 ERP 前 待確認
 10:02 劉洋 確認 請購單 PR-1202-07、08 已寫入
 10:24 趙會計 越權查詢 事業部二 · 成本明細 已攔截
 10:30 管理員 改角色 計劃部 · 增加毛利覆盤技能 已記錄
@@ -1802,7 +1766,6 @@ https://czon.cn/zh-hant/product/governance/
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 場景 · czon agent · 知遠馭盛
@@ -1969,7 +1932,6 @@ czon agent 在線 · 企業私有部署 示例數據
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 物料齊套檢查 · czon agent · 知遠馭盛
@@ -1994,24 +1956,18 @@ M6 螺絲 2 萬顆 無 3
 示例數據。
 一句話交代
 “下週要開的工單，哪些缺料？沒在途的直接催採購。”
-物料 缺口 在途 影響工單
-鋁材 6061 1.2 t 0.8 t 7
-M6 螺絲 2 萬顆 無 3
-包裝箱 B3 600 個 無 2
-示例數據
-處理步驟
+07:30 每天自動完成齊套覈對
+提前 5 天 缺料比開工日提前發現
+10 h → 1 h 計劃員每週排查耗時
+怎麼做
+處理步驟與分工
 工單清單 下週開工
 展開 BOM 算需求
 數據對齊 庫存 · 在途 · 需求
 標缺料 按影響排序
 派請購 釘釘待辦
-分工
 智能體負責 每天定時跑齊套；缺料按工單影響排序；派發催貨待辦；生成請購單草稿。
 人負責 替代料能不能用；請購審批。
-效果示例
-07:30 每天自動完成齊套覈對
-提前 5 天 缺料比開工日提前發現
-10 h → 1 h 計劃員每週排查耗時
 示例數據，來自一家典型離散製造企業的場景模擬。
 更多場景
 銷售部 追加 3,000 件，12 月 20 日前能交嗎？
@@ -2027,7 +1983,6 @@ M6 螺絲 2 萬顆 無 3
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 訂單交期答覆 · czon agent · 知遠馭盛
@@ -2051,24 +2006,18 @@ G7 殼體交期答覆 銷售部 · 示例數據
 示例數據。
 一句話交代
 “客戶追加 G7 殼體 3,000 件，12 月 20 日前能交嗎？”
-數據 結論 依據
-產能 2 號線 12/9–12/14 有空檔 MES 排產
-物料 鋁材 6061 缺 1.2 t，到貨需 5 天 WMS · 近 3 次到貨
-工藝 陽極氧化外協 2 天 ERP 工藝路線
-示例數據
-處理步驟
+15 分鐘 客戶追問後給出有依據的答覆
+3 組 產能、物料、工藝同時覈對
+0 次 未經銷售確認發給客戶
+怎麼做
+處理步驟與分工
 拉訂單 ERP
 展開 BOM 算用料
 數據對齊 產能 · 物料 · 工藝
 找卡點 取最晚的那個
 給交期 附卡點說明
-分工
 智能體負責 算交期、找卡點；寫回復草稿；派補料待辦。
 人負責 對客戶的最終承諾；插單的優先級。
-效果示例
-15 分鐘 客戶追問後給出有依據的答覆
-3 組 產能、物料、工藝同時覈對
-0 次 未經銷售確認發給客戶
 示例數據，來自一家典型離散製造企業的場景模擬。
 更多場景
 計劃部 下週要開的工單，哪些缺料？
@@ -2084,7 +2033,6 @@ G7 殼體交期答覆 銷售部 · 示例數據
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 毛利覆盤 · czon agent · 知遠馭盛
@@ -2112,25 +2060,18 @@ https://czon.cn/zh-hant/scenarios/margin-review/
 示例數據。
 一句話交代
 “上個月哪些訂單毛利低於 15%？原因是什麼？”
-項目 結果
-低毛利訂單 9 單
-主要原因 鋁材單價漲 7%，返工工時偏高
-最低一單 G7 殼體 6.8%
-口徑 毛利率 =（不含稅收入 − 實際成本）÷ 不含稅收入
-示例數據
-處理步驟
+9 單 低於目標毛利，逐單拆解
+3 類 料價、返工、外協
+2 天 → 2 h 經營會材料準備
+怎麼做
+處理步驟與分工
 拉收入 ERP
 歸集成本 料 · 工 · 費
 對標準 標準成本
 定原因 追到單據
 出覆盤 經營會材料
-分工
 智能體負責 月度毛利與成本拆解；經營會材料初稿。
 人負責 定價與接單策略；成本責任認定。
-效果示例
-9 單 低於目標毛利，逐單拆解
-3 類 料價、返工、外協
-2 天 → 2 h 經營會材料準備
 示例數據，來自一家典型離散製造企業的場景模擬。
 更多場景
 計劃部 下週要開的工單，哪些缺料？
@@ -2146,7 +2087,6 @@ https://czon.cn/zh-hant/scenarios/margin-review/
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 圖紙 AI 化 · czon agent · 知遠馭盛
@@ -2239,24 +2179,18 @@ https://czon.cn/zh-hant/scenarios/drawing-ai/
 示例數據。
 一句話交代
 “這批歷史圖紙，能變成可編輯的模型嗎？”
-零件 特徵 狀態
-支架板 ZJ-0412 拉伸 · 孔 4×Φ6.6 · 槽 20×6 · R3 待工藝員確認
-階梯軸 HK-0750 旋轉 · 鍵槽 8×40 · M20 缺 1 處公差
-法蘭盤 ZJ-0258 Φ210 · 陣列 6×Φ20 已入 PLM
-示例數據
-處理步驟
+6,000 張歷史圖紙批量結構化
+3 分鐘 單張圖紙讀圖到建模
+100% 入庫前經工藝員確認
+怎麼做
+處理步驟與分工
 讀圖 視圖、尺寸、公差、材料；PDF 與掃描件
 建模 生成可繼續修改的特徵樹
 校覈 對照標準庫與工藝能力
 確認 工藝員逐項確認
 入系統 物料、BOM 與工藝路線寫入 PLM 與 ERP
-分工
 智能體負責 批量讀圖、建模、標出缺尺寸和加工不了的地方。
 人負責 工藝判斷與最終確認；入庫前的審覈。
-效果示例
-6,000 張歷史圖紙批量結構化
-3 分鐘 單張圖紙讀圖到建模
-100% 入庫前經工藝員確認
 示例數據，來自一家典型離散製造企業的場景模擬。
 更多場景
 計劃部 下週要開的工單，哪些缺料？
@@ -2272,7 +2206,6 @@ https://czon.cn/zh-hant/scenarios/drawing-ai/
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 駐場交付 FDE · czon agent · 知遠馭盛
@@ -2370,7 +2303,6 @@ W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 開源與信創 · czon agent · 知遠馭盛
@@ -2410,13 +2342,13 @@ czon agent 的內核與技能機制在 GitHub 公開，可以逐行審計；模�
 爲什麼開源
 智能體時代，
 企業爲軟件付費的方式在變
-Gartner 預計到 2030 年，約兩成企業應用 SaaS 支出會受到智能體套利的衝擊：智能體跨系統完成任務，人不必逐個打開軟件界面。價值隨之轉向結果、知識和責任。
+智能體跨系統把事做完，人不必逐個打開軟件界面。企業花錢買的，隨之從軟件賬號轉向結果、知識和責任。
 當操作者變成智能體，所需賬號數量隨之改變 示意：一個客服團隊部署智能體前後需要的系統賬號
 30 個賬號 30 名客服逐個登錄系統
 →
 6 個賬號 智能體通過接口完成大部分工作 · +1 名監督人員
 2,340 億美元 到 2030 年受智能體衝擊的企業應用軟件支出，約佔企業應用 SaaS 支出的 20%
-來源 Gartner 新聞稿《Gartner Says $234 Billion in Enterprise Application Software Spend Is at Risk from Agentic AI》。
+數據：Gartner 公開預測
 三種路徑，各有所長 按企業關心的六個維度比較（越滿越有優勢）
 通用 SaaS 智能體 企業完全自研 開源內核 + 駐場
 上線速度
@@ -2440,10 +2372,10 @@ czon agent 開源內核 · 技能 · 權限與留痕 · 私有部署 代碼公�
 芯片與算力 鯤鵬 · 海光 · 飛騰（CPU）　昇騰（AI 加速） 本地推理，數據不出內網
 具體版本的適配在就緒度評估中逐項驗證；產品互認證按項目需要辦理。
 國產底座，正在成爲常態 算力、系統與應用三個層面
-35 % 本土芯片品牌份額 2025 年上半年中國加速服務器市場（IDC）
-2200 萬 openEuler 繫累計裝機（套，2026 預計） 2024 年約 1000 萬套（openEuler 社區披露）
-800 + 央企 AI+ 應用場景 覆蓋 16 個重點行業（國務院國資委）
-來源：IDC；openEuler Summit 公開披露；中國政府網《“十四五”時期中央企業“AI+”專項行動效果初顯》；國務院國資委。
+35 % 本土芯片品牌份額 2025 年上半年，中國加速服務器市場
+2200 萬 openEuler 繫累計裝機（套，2026 預計） 2024 年約 1000 萬套
+800 + 央企 AI+ 應用場景 覆蓋 16 個重點行業
+數據：IDC、openEuler 社區、國務院國資委公開信息
 01 黨政與央國企內網 全棧私有部署，模型網關只接本地模型，數據不出內網。
 02 國產模型 + 國產算力 DeepSeek、通義千問等在昇騰上推理，通過網關統一調度。
 03 國產 ERP 替換期 新舊系統並行時，智能體跨兩套系統取數、對賬。
@@ -2487,7 +2419,6 @@ Ubuntu 服務；Windows / macOS 安裝包
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 術語 · czon agent · 知遠馭盛
@@ -2518,7 +2449,6 @@ czon agent 訪問大模型的唯一出口，兼容 OpenAI 接口；可只接企�
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
 預約 FDE → 致電 400 029 3718
-最後更新： 2026-12-07
 
 
 # 預約 FDE · czon agent · 知遠馭盛
@@ -2588,9 +2518,9 @@ Xi'an Jiaotong University
 China Railway Xi'an Group
 China Railway Urumqi Group
 What is changing
-Personal productivity is up;
-profit impact is still rare
-Eight in ten respondents say AI makes them more productive, yet only 37% of companies see any profit contribution and just 6% get more than 5% of EBIT from AI. The gap opens when AI has to be embedded in business processes and scaled across the organisation.
+Everyone uses AI;
+few companies see it in profit
+Writing and searching got faster long ago. For profit to move, AI has to enter business processes and run across the organisation, a step most companies have yet to take.
 Out of every 100 respondents Each square is 100 respondents; coloured cells gave that answer
 80 %
 Personal productivity up self-reported
@@ -2600,13 +2530,13 @@ AI across the company scaled
 Any EBIT contribution from AI
 6 %
 AI adds 5%+ of EBIT
-Source McKinsey, The state of AI in 2026: On the road to ROI (1,719 respondents).
+Data: McKinsey global AI survey, 2026
 Large companies’ agents are leaving the pilot stage Share of respondents scaling agents, %
-Large = revenue above $1B; industry groups are illustrative. The barrier to scale is process, data and governance; on-site engineers start with one workflow and extend to neighbouring roles.
-Agents are rewriting enterprise software,
-and will sink many rushed projects
-Gartner expects about a fifth of enterprise SaaS spend to be disrupted by agents by 2030, while more than 40% of agent projects will be cancelled by the end of 2027. Projects that last plan for cost, value and risk from day one.
-Agents become standard as many projects fail Gartner forecasts
+Large = revenue above $1B; industry groups are illustrative.
+Agents will be standard in enterprise software,
+and rushed projects will be dropped
+Enterprise software is building agents in, and more and more work is done by them. Projects that last settle cost, value and risk before they start.
+Agents become standard as many projects fail Industry forecasts
 33 %
 by 2028 of enterprise software embeds agents
 ≈20 %
@@ -2617,8 +2547,8 @@ by end of 2027 of agent projects cancelled
 2027 40%+ of agent projects cancelled
 2028 33% of enterprise software embeds agents
 2030 About $234B of SaaS spend disrupted
-Source Gartner press releases (2025).
-Projects that last share three traits Gartner’s reasons for cancellation: rising cost, unclear value, weak risk control
+Data: Gartner forecasts
+Projects that last share three traits Projects are usually cancelled over rising cost, unclear value or weak risk control
 1 Know the cost from day one Usage is tracked by department and person, so the pilot shows the unit cost of a task.
 2 Start with something measurable Agree which hours or errors to save before building.
 3 Let mechanisms carry risk Permissions follow people; external and money actions wait for approval; every step is logged.
@@ -2627,7 +2557,7 @@ The approach
 An answer is the start;
 closing the loop is the value
 Take a material-kitting check: by hand it means half a day across four systems; the agent checks and dispatches in minutes, leaving people only the decisions that need judgement.
-Time for one task: kitting check for next week’s 48 orders Minutes; illustrative estimate, verified against a baseline during the pilot
+Time for one task: kitting check for next week’s 48 orders Minutes, illustrative; verified against a baseline during the pilot
 By hand 4 systems · about 4.3 hours
 Export orders 40′ Expand each BOM 60′ Check stock & transit 80′ Sum gaps 50′ Notify buyers 30′
 czon agent Read, check, dispatch · about 13 minutes
@@ -2905,14 +2835,14 @@ Human rewrite rate illustrative
 8% M4
 6% M5
 Same model, different harness, different results and cost
-The Meta-Harness study (Stanford and others) kept the model fixed and optimised only the harness around it (retrieval, memory, context): accuracy rose 7.7 points over the best prior context engineering, using a quarter of the context.
-Change the harness, not the model Online text classification vs ACE; third-party research
+With the same model, how retrieval, memory and context are organised decides accuracy and cost. czon agent splits this harness into five parts, each owned by the company.
+Change the harness, not the model Same model, vs the best prior context method
 +7.7 pts accuracy gain
 1/4 of the context tokens
-ACE 100%
+Best prior method 100%
 New harness 25%
 With the model unchanged, how context is organised moves both accuracy and cost.
-Source Lee et al., Meta-Harness, arXiv:2603.28052.
+Data: Meta-Harness study, 2026
 The five parts of the harness in czon agent The layer around the model belongs to you
 Prompts & rules → Skill cards Triggers, rules, limits
 Context → Knowledge & metric cards Valid versions, definitions
@@ -2964,7 +2894,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # Trust &amp; governance · czon agent · Zhiyuan Yusheng
@@ -2975,12 +2904,12 @@ Trust and governance: definitions, permissions, boundaries and audit
 Companies hand production systems to an agent only when data stays in their hands and every step can be traced. czon agent writes definitions into skills, checks permissions in the core, grades actions by risk and logs every run.
 Definitions
 Accuracy depends on definitions and semantics
-On the same set of enterprise database questions, models writing queries directly scored 16%; adding business semantics raised it to 54%. czon agent writes definitions and business objects into skills along the same lines.
-LLMs answering business questions on enterprise databases Accuracy %; same questions, same model; third-party research
+Let a model query the database directly and wrong answers are routine; define metrics and business meaning first and accuracy rises several-fold. czon agent writes these into skills that every query follows.
+LLMs answering business questions on enterprise databases Accuracy %; same questions, same model
 16% Raw SQL
 54% With business semantics
 +38 points, about 3.4×
-Source Sequeda et al., knowledge-graph benchmark for enterprise SQL QA, data.world.
+Data: data.world public benchmark
 Define the metric, then query Metric cards are published after the business signs off
 Metric · gross margin v3 Finance approved
 Formula
@@ -3061,7 +2990,7 @@ Model gateway Single exit · can be fully internal
 3 deployment OSes
 100 % calls logged
 Run log Today · Planning · masked · sample data
-Time Account Action Evidence / object Status
+Time Who · action Object Status
 07:30 Scheduler Kitting check 48 orders · WMS Done
 09:12 Li Ask Next week’s shortages Done
 09:14 czon Task DingTalk · buyer Liu Sent
@@ -3074,7 +3003,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # Scenarios · czon agent · Zhiyuan Yusheng
@@ -3241,7 +3169,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # Material kitting · czon agent · Zhiyuan Yusheng
@@ -3266,24 +3193,18 @@ Awaiting
 Illustrative data.
 The brief
 “Which of next week’s work orders are short? Chase purchasing for anything not in transit.”
-Material Shortage In transit Orders hit
-Aluminium 6061 1.2 t 0.8 t 7
-M6 screws 20,000 None 3
-Carton B3 600 None 2
-Illustrative data
-How the agent works it
+07:30 Daily automatic kitting check
+5 days earlier Shortages found before start day
+10 h → 1 h Weekly planner effort
+How it works
+Steps and responsibilities
 Work orders Next week
 Explode BOM Requirements
 Align data Stock · transit · demand
 Flag shortages Ranked by impact
 Dispatch DingTalk tasks
-Who does what
 The agent handles Runs kitting on schedule; ranks shortages by impact; assigns expedite tasks; drafts purchase requests.
 People decide Whether substitutes are acceptable; purchase approval.
-Illustrative results
-07:30 Daily automatic kitting check
-5 days earlier Shortages found before start day
-10 h → 1 h Weekly planner effort
 Illustrative figures from a simulated discrete-manufacturing scenario.
 More scenarios
 Sales Can we ship 3,000 more units by Dec 20?
@@ -3299,7 +3220,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # Delivery promising · czon agent · Zhiyuan Yusheng
@@ -3323,24 +3243,18 @@ Sent
 Illustrative data.
 The brief
 “The customer wants 3,000 more G7 housings. Can we deliver by Dec 20?”
-Data Finding Source
-Capacity Line 2 has slack Dec 9–14 MES schedule
-Material Aluminium 6061 short 1.2 t, 5 days lead time WMS · last 3 receipts
-Routing Outsourced anodising, 2 days ERP routing
-Illustrative data
-How the agent works it
+15 min To a sourced answer after the customer asks
+3 sets Capacity, material and routing checked together
+0 Replies sent without sales approval
+How it works
+Steps and responsibilities
 Pull order ERP
 Explode BOM Material needs
 Align data Capacity · material · routing
 Find bottleneck The latest constraint
 Promise date With explanation
-Who does what
 The agent handles Calculates the date and the bottleneck; drafts the reply; assigns material follow-ups.
 People decide The final commitment to the customer; rush-order priority.
-Illustrative results
-15 min To a sourced answer after the customer asks
-3 sets Capacity, material and routing checked together
-0 Replies sent without sales approval
 Illustrative figures from a simulated discrete-manufacturing scenario.
 More scenarios
 Planning Which of next week’s work orders are short?
@@ -3356,7 +3270,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # Margin review · czon agent · Zhiyuan Yusheng
@@ -3384,25 +3297,18 @@ Ready
 Illustrative data.
 The brief
 “Which orders fell below 15% margin last month, and why?”
-Item Result
-Low-margin orders 9
-Main causes Aluminium price +7%, high rework hours
-Lowest G7 housing, 6.8%
-Definition Margin = (net revenue − actual cost) ÷ net revenue
-Illustrative data
-How the agent works it
+9 orders Below target, broken down one by one
+3 causes Material price, rework, outsourcing
+2 days → 2 h Meeting-pack preparation
+How it works
+Steps and responsibilities
 Revenue ERP
 Collect cost Material · labour · overhead
 Compare Standard cost
 Explain Down to documents
 Report Meeting pack
-Who does what
 The agent handles Monthly margin and cost breakdown; first draft of the meeting pack.
 People decide Pricing and order-acceptance strategy; cost accountability.
-Illustrative results
-9 orders Below target, broken down one by one
-3 causes Material price, rework, outsourcing
-2 days → 2 h Meeting-pack preparation
 Illustrative figures from a simulated discrete-manufacturing scenario.
 More scenarios
 Planning Which of next week’s work orders are short?
@@ -3418,7 +3324,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # Drawing AI · czon agent · Zhiyuan Yusheng
@@ -3511,24 +3416,18 @@ Drawing AI pipeline sample data
 Illustrative data.
 The brief
 “Can this batch of legacy drawings become editable models?”
-Part Features Status
-Bracket ZJ-0412 Extrude · 4×Φ6.6 holes · 20×6 slot · R3 Awaiting approval
-Stepped shaft HK-0750 Revolve · 8×40 keyway · M20 1 tolerance missing
-Flange ZJ-0258 Φ210 · 6×Φ20 pattern In PLM
-Illustrative data
-How the agent works it
+6,000 legacy drawings structured in batch
+3 min from drawing to model, per sheet
+100% approved by an engineer before loading
+How it works
+Steps and responsibilities
 Read Views, dimensions, tolerances, material; PDFs and scans
 Model An editable feature tree
 Check Against standards and process capability
 Approve Process engineer review
 Load Items, BOMs and routings into PLM and ERP
-Who does what
 The agent handles Batch reading and modelling; flags missing dimensions and unmachinable features.
 People decide Process judgement and final approval before loading.
-Illustrative results
-6,000 legacy drawings structured in batch
-3 min from drawing to model, per sheet
-100% approved by an engineer before loading
 Illustrative figures from a simulated discrete-manufacturing scenario.
 More scenarios
 Planning Which of next week’s work orders are short?
@@ -3544,7 +3443,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # FDE delivery · czon agent · Zhiyuan Yusheng
@@ -3642,7 +3540,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # Open source &amp; domestic stacks · czon agent · Zhiyuan Yusheng
@@ -3682,13 +3579,13 @@ Open ≠ free delivery
 Why open source
 In the agent era,
 how companies pay for software is changing
-Gartner expects about a fifth of enterprise SaaS spend to face agentic arbitrage by 2030: agents complete work across systems without people opening each interface. Value shifts to outcomes, knowledge and accountability.
+Agents finish work across systems, so people no longer open each interface. What companies pay for shifts from software seats to outcomes, knowledge and accountability.
 When the operator is an agent, seat counts change Illustration: one service team’s seats before and after
 30 seats 30 agents each log in
 →
 6 seats The agent works through APIs · plus 1 supervisor
-2,340 00M USD enterprise app spend at risk from agents by 2030, about 20% of SaaS spend
-Source Gartner, $234B in enterprise application spend at risk from agentic AI.
+234 B USD enterprise app spend at risk from agents by 2030, about 20% of SaaS spend
+Data: Gartner forecast
 Three paths, each with strengths Six dimensions companies care about (fuller is better)
 Generic SaaS agent Build in-house Open core + FDE
 Speed to launch
@@ -3712,10 +3609,10 @@ Operating systems openEuler family · Kylin · UOS Linux service deployment
 Chips and compute Kunpeng · Hygon · Phytium (CPU)　Ascend (AI) Local inference, data stays inside
 Specific versions are verified during the readiness assessment; certifications are arranged per project.
 Domestic foundations are becoming normal Compute, systems and applications
-35 % Domestic chip brands’ share China accelerated-server market, H1 2025 (IDC)
-22 M openEuler-family installs (2026 est.) About 10 million in 2024 (openEuler community)
-800 + AI+ scenarios at central SOEs Across 16 key industries (SASAC)
-Sources: IDC; openEuler Summit; gov.cn; SASAC.
+35 % Domestic chip brands’ share China accelerated-server market, H1 2025
+22 M openEuler-family installs (2026 est.) About 10 million in 2024
+800 + AI+ scenarios at central SOEs Across 16 key industries
+Data: IDC, openEuler community, SASAC
 01 Government and SOE intranets Fully private stack; the gateway connects only local models; data stays inside.
 02 Domestic models on domestic compute DeepSeek, Qwen and others run on Ascend, scheduled through the gateway.
 03 During an ERP switch While old and new systems run in parallel, the agent reads and reconciles across both.
@@ -3759,7 +3656,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # Glossary · czon agent · Zhiyuan Yusheng
@@ -3790,7 +3686,6 @@ Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
 Book an FDE visit → Call 400 029 3718
-Last updated： 2026-12-07
 
 
 # Book FDE · czon agent · Zhiyuan Yusheng

@@ -26,20 +26,17 @@
   <nav class="crumb" aria-label="面包屑"><a href="../../">首页</a> / <a href="../../scenarios/">场景</a> / <span aria-current="page">毛利复盘</span></nav>
   <h1>毛利复盘：拆到料、工、费才看得清</h1><p class="lead">毛利复盘是 czon agent 的经营分析技能：按财务定义的口径拆解每张订单的料、工、费，与标准成本对照，找出偏差原因，经营会材料自动生成初稿；每项结论都可追溯到具体单据。</p>
 </div></header><section class="sec" style="padding-top:16px"><div class="wrap"><figure class="vfig" aria-label="示意图：毛利复盘"><div class="v chatcard"><div class="vh"><b>10 月低毛利订单复盘</b><span>总经办 · 示例数据</span></div><div class="vchat"><div class="msg u"><span class="who">总经理</span>上个月哪些订单毛利低于 15%？原因是什么？</div><div class="msg a"><img class="av" src="../../assets/avatar.png" alt="" width="30" height="30"><div><div class="calls"><span class="sk">技能 · 毛利复盘</span><span class="">ERP 结账数据</span><span class="">MES 工时</span><span class="">采购价格</span></div><p>共 <b>9 单</b>。主因：铝材单价涨 7%，返工工时偏高；<b>G7 壳体最低，6.8%</b>。</p><div class="mcol"><span class="tgt">目标线 15%</span><div class="" style="--h:89%;--i:0"><b>14.3</b><i></i><span>A2</span></div><div class="" style="--h:82%;--i:1"><b>13.1</b><i></i><span>K5</span></div><div class="" style="--h:73%;--i:2"><b>11.7</b><i></i><span>H3</span></div><div class="" style="--h:69%;--i:3"><b>11.0</b><i></i><span>M2</span></div><div class="" style="--h:60%;--i:4"><b>9.6</b><i></i><span>B7</span></div><div class="" style="--h:56%;--i:5"><b>9.0</b><i></i><span>T4</span></div><div class="" style="--h:48%;--i:6"><b>7.7</b><i></i><span>R1</span></div><div class="" style="--h:46%;--i:7"><b>7.4</b><i></i><span>P9</span></div><div class="lo" style="--h:42%;--i:8"><b>6.8</b><i></i><span>G7</span></div></div><p class="vnote">口径：毛利率 =（不含税收入 − 实际成本）÷ 不含税收入 · 财务部第 3 版</p><div class="card-act"><div class="t"><b>10 月低毛利订单复盘.xlsx</b><span>9 单明细 · 成本拆解 · 经营会摘要</span></div><span class="st ok">已生成</span></div></div></div></div></div><figcaption>示例数据。</figcaption></figure></div></section>
-<section class="sec"><div class="wrap split">
-  <div><p class="eyebrow">一句话交代</p><h2>“上个月哪些订单毛利低于 15%？原因是什么？”</h2></div>
-  <div><table class="data" style="margin-top:0"><tr><th>项目</th><th>结果</th></tr><tr><td>低毛利订单</td><td>9 单</td></tr><tr><td>主要原因</td><td>铝材单价涨 7%，返工工时偏高</td></tr><tr><td>最低一单</td><td>G7 壳体 6.8%</td></tr><tr><td>口径</td><td>毛利率 =（不含税收入 − 实际成本）÷ 不含税收入</td></tr></table><p class="note">示例数据</p></div>
+<section class="sec"><div class="wrap brief">
+  <div><p class="eyebrow">一句话交代</p><h2 class="quote">“上个月哪些订单毛利低于 15%？原因是什么？”</h2></div>
+  <div class="facts"><div class="fact"><b>9 单</b><span>低于目标毛利，逐单拆解</span></div><div class="fact"><b>3 类</b><span>料价、返工、外协</span></div><div class="fact"><b>2 天 → 2 h</b><span>经营会材料准备</span></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
-  <h2>处理步骤</h2><ol class="steps"><li><b>拉收入</b>ERP</li><li><b>归集成本</b>料 · 工 · 费</li><li><b>对标准</b>标准成本</li><li><b>定原因</b>追到单据</li><li><b>出复盘</b>经营会材料</li></ol>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>分工</h2><div class="cols3" style="grid-template-columns:1fr 1fr">
-  <div><i>智能体负责</i><span>月度毛利与成本拆解；经营会材料初稿。</span></div>
-  <div><i>人负责</i><span>定价与接单策略；成本责任认定。</span></div></div>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>效果示例</h2><div class="facts"><div class="fact"><b>9 单</b><span>低于目标毛利，逐单拆解</span></div><div class="fact"><b>3 类</b><span>料价、返工、外协</span></div><div class="fact"><b>2 天 → 2 h</b><span>经营会材料准备</span></div></div><p class="note">示例数据，来自一家典型离散制造企业的场景模拟。</p>
+  <p class="eyebrow">怎么做</p><h2>处理步骤与分工</h2><ol class="steps"><li><b>拉收入</b>ERP</li><li><b>归集成本</b>料 · 工 · 费</li><li><b>对标准</b>标准成本</li><li><b>定原因</b>追到单据</li><li><b>出复盘</b>经营会材料</li></ol>
+  <div class="duty">
+    <div><b>智能体负责</b><p>月度毛利与成本拆解；经营会材料初稿。</p></div>
+    <div><b>人负责</b><p>定价与接单策略；成本责任认定。</p></div>
+  </div>
+  <p class="note">示例数据，来自一家典型离散制造企业的场景模拟。</p>
 </div></section>
 <section class="sec"><div class="wrap"><h2>更多场景</h2><div class="cards n3"><a class="card" href="../../scenarios/material-kitting/"><div class="thumb mini"><span class="glass">计划部</span><div class="mq">下周要开的工单，哪些缺料？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 齐套检查</span><p><b>12</b>张工单缺料，共 48 张</p><div class="bars"><i style="--w:72%"></i><i style="--w:46%"></i><i style="--w:30%"></i></div></div></div></div><div class="tx"><b>物料齐套检查</b><span class="more">查看场景 →</span></div></a><a class="card" href="../../scenarios/order-delivery/"><div class="thumb mini"><span class="glass">销售部</span><div class="mq">追加 3,000 件，12 月 20 日前能交吗？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 交期评估</span><p><b>12/18</b>最早可交，需 2 种料按时到</p><div class="bars"><i style="--w:88%"></i><i style="--w:64%"></i><i style="--w:40%"></i></div></div></div></div><div class="tx"><b>订单交期答复</b><span class="more">查看场景 →</span></div></a><a class="card" href="../../scenarios/drawing-ai/"><div class="thumb mini"><span class="glass">技术部</span><div class="mq">这批历史图纸，能变成可编辑的模型吗？</div><div class="ma"><img src="../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 图纸建模</span><p><b>6,000</b>张历史图纸批量结构化</p><div class="bars"><i style="--w:94%"></i><i style="--w:70%"></i><i style="--w:52%"></i></div></div></div></div><div class="tx"><b>图纸 AI 化</b><span class="more">查看场景 →</span></div></a></div></div></section>
 <section class="close"><div class="wrap">
@@ -47,7 +44,6 @@
   <p>从一个岗位、一件事开始，用企业自己的数据验证。</p>
   <div class="cta"><a class="btn book" href="../../book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>预约 FDE</span><i class="go">→</i></a><a class="btn ghost" href="tel:4000293718">致电 400 029 3718</a></div>
 </div></section>
-<div class="wrap"><p class="updated">最后更新：<time datetime="2026-12-07">2026-12-07</time></p></div>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="top">
@@ -55,7 +51,7 @@
     <nav class="flinks" aria-label="页脚导航"><a href="../../product/">产品</a><a href="../../scenarios/">场景</a><a href="../../fde/">驻场交付 FDE</a><a href="../../open-source/">开源与信创</a><a href="../../glossary/">术语</a><a href="../../book-fde/">预约 FDE</a></nav>
     <a class="ftel" href="tel:4000293718">400 029 3718</a>
   </div>
-  <div class="legal"><span>© 2026 知远驭盛 版权所有</span>
+  <div class="legal"><span>© 2026 知远驭盛 版权所有 · 最后更新 <time datetime="2026-12-07">2026-12-07</time></span>
     <span><a href="https://beian.miit.gov.cn/" rel="noopener">陕ICP备14003332号-1</a> · czon.cn</span></div>
 </div></footer>
 <script src="../../assets/site.js" defer></script>

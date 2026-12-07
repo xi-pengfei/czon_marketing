@@ -26,20 +26,17 @@
   <nav class="crumb" aria-label="麪包屑"><a href="../../../zh-hant/">首頁</a> / <a href="../../../zh-hant/scenarios/">場景</a> / <span aria-current="page">物料齊套檢查</span></nav>
   <h1>物料齊套檢查：缺不缺料，不必等到開工那天</h1><p class="lead">齊套檢查是 czon agent 的計劃類技能：每天早上自動覈對下週工單的物料，缺口按影響工單數排序；沒有在途的直接派催貨待辦，請購單等採購確認後寫入 ERP。</p>
 </div></header><section class="sec" style="padding-top:16px"><div class="wrap"><figure class="vfig" aria-label="示意圖：物料齊套檢查"><div class="v chatcard"><div class="vh"><b>下週工單缺料排查</b><span>每天 07:30 自動運行 · 示例數據</span></div><div class="vchat"><div class="msg u"><span class="who">計劃部 · 李主管</span>下週要開的工單，哪些缺料？</div><div class="msg a"><img class="av" src="../../../assets/avatar.png" alt="" width="30" height="30"><div><div class="calls"><span class="sk">技能 · 齊套檢查</span><span class="">ERP BOM</span><span class="">WMS 庫存</span><span class="">採購在途</span></div><p>48 張工單裏 <b>12 張缺料</b>，卡在 3 個料上：</p><div class="vtbl sm"><table><thead><tr><th>物料</th><th>缺口</th><th>在途</th><th>影響工單</th></tr></thead><tbody><tr><td>鋁材 6061</td><td>1.2 t</td><td>11/30 到 0.8 t</td><td>7</td></tr><tr><td>M6 螺絲</td><td>2 萬顆</td><td>無</td><td>3</td></tr><tr><td>包裝箱 B3</td><td>600 個</td><td>無</td><td>2</td></tr></tbody></table></div></div></div></div><div class="vchat"><div class="msg u"><span class="who">李主管</span>沒在途的兩個，催一下采購。</div><div class="msg a"><img class="av" src="../../../assets/avatar.png" alt="" width="30" height="30"><div><div class="card-act"><div class="t"><b>釘釘待辦 · 採購專員 劉洋</b><span>M6 螺絲 2 萬顆、包裝箱 B3 600 個，12/5 前到</span></div><span class="st ok">已派發</span></div><div class="card-act"><div class="t"><b>請購單草稿 × 2</b><span>採購確認後才寫入 ERP</span></div><span class="st wait">等確認</span></div></div></div></div></div><figcaption>示例數據。</figcaption></figure></div></section>
-<section class="sec"><div class="wrap split">
-  <div><p class="eyebrow">一句話交代</p><h2>“下週要開的工單，哪些缺料？沒在途的直接催採購。”</h2></div>
-  <div><table class="data" style="margin-top:0"><tr><th>物料</th><th>缺口</th><th>在途</th><th>影響工單</th></tr><tr><td>鋁材 6061</td><td>1.2 t</td><td>0.8 t</td><td>7</td></tr><tr><td>M6 螺絲</td><td>2 萬顆</td><td>無</td><td>3</td></tr><tr><td>包裝箱 B3</td><td>600 個</td><td>無</td><td>2</td></tr></table><p class="note">示例數據</p></div>
+<section class="sec"><div class="wrap brief">
+  <div><p class="eyebrow">一句話交代</p><h2 class="quote">“下週要開的工單，哪些缺料？沒在途的直接催採購。”</h2></div>
+  <div class="facts"><div class="fact"><b>07:30</b><span>每天自動完成齊套覈對</span></div><div class="fact"><b>提前 5 天</b><span>缺料比開工日提前發現</span></div><div class="fact"><b>10 h → 1 h</b><span>計劃員每週排查耗時</span></div></div>
 </div></section>
 <section class="sec"><div class="wrap">
-  <h2>處理步驟</h2><ol class="steps"><li><b>工單清單</b>下週開工</li><li><b>展開 BOM</b>算需求</li><li><b>數據對齊</b>庫存 · 在途 · 需求</li><li><b>標缺料</b>按影響排序</li><li><b>派請購</b>釘釘待辦</li></ol>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>分工</h2><div class="cols3" style="grid-template-columns:1fr 1fr">
-  <div><i>智能體負責</i><span>每天定時跑齊套；缺料按工單影響排序；派發催貨待辦；生成請購單草稿。</span></div>
-  <div><i>人負責</i><span>替代料能不能用；請購審批。</span></div></div>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>效果示例</h2><div class="facts"><div class="fact"><b>07:30</b><span>每天自動完成齊套覈對</span></div><div class="fact"><b>提前 5 天</b><span>缺料比開工日提前發現</span></div><div class="fact"><b>10 h → 1 h</b><span>計劃員每週排查耗時</span></div></div><p class="note">示例數據，來自一家典型離散製造企業的場景模擬。</p>
+  <p class="eyebrow">怎麼做</p><h2>處理步驟與分工</h2><ol class="steps"><li><b>工單清單</b>下週開工</li><li><b>展開 BOM</b>算需求</li><li><b>數據對齊</b>庫存 · 在途 · 需求</li><li><b>標缺料</b>按影響排序</li><li><b>派請購</b>釘釘待辦</li></ol>
+  <div class="duty">
+    <div><b>智能體負責</b><p>每天定時跑齊套；缺料按工單影響排序；派發催貨待辦；生成請購單草稿。</p></div>
+    <div><b>人負責</b><p>替代料能不能用；請購審批。</p></div>
+  </div>
+  <p class="note">示例數據，來自一家典型離散製造企業的場景模擬。</p>
 </div></section>
 <section class="sec"><div class="wrap"><h2>更多場景</h2><div class="cards n3"><a class="card" href="../../../zh-hant/scenarios/order-delivery/"><div class="thumb mini"><span class="glass">銷售部</span><div class="mq">追加 3,000 件，12 月 20 日前能交嗎？</div><div class="ma"><img src="../../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 交期評估</span><p><b>12/18</b>最早可交，需 2 種料按時到</p><div class="bars"><i style="--w:88%"></i><i style="--w:64%"></i><i style="--w:40%"></i></div></div></div></div><div class="tx"><b>訂單交期答覆</b><span class="more">查看場景 →</span></div></a><a class="card" href="../../../zh-hant/scenarios/margin-review/"><div class="thumb mini"><span class="glass">經營管理</span><div class="mq">上個月哪些訂單毛利低於 15%？</div><div class="ma"><img src="../../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 毛利覆盤</span><p><b>27</b>張訂單毛利低於 15%</p><div class="bars"><i style="--w:60%"></i><i style="--w:82%"></i><i style="--w:36%"></i></div></div></div></div><div class="tx"><b>毛利覆盤</b><span class="more">查看場景 →</span></div></a><a class="card" href="../../../zh-hant/scenarios/drawing-ai/"><div class="thumb mini"><span class="glass">技術部</span><div class="mq">這批歷史圖紙，能變成可編輯的模型嗎？</div><div class="ma"><img src="../../../assets/avatar.png" alt="" width="26" height="26"><div><span class="sk">技能 · 圖紙建模</span><p><b>6,000</b>張歷史圖紙批量結構化</p><div class="bars"><i style="--w:94%"></i><i style="--w:70%"></i><i style="--w:52%"></i></div></div></div></div><div class="tx"><b>圖紙 AI 化</b><span class="more">查看場景 →</span></div></a></div></div></section>
 <section class="close"><div class="wrap">
@@ -47,7 +44,6 @@
   <p>從一個崗位、一件事開始，用企業自己的數據驗證。</p>
   <div class="cta"><a class="btn book" href="../../../zh-hant/book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>預約 FDE</span><i class="go">→</i></a><a class="btn ghost" href="tel:4000293718">致電 400 029 3718</a></div>
 </div></section>
-<div class="wrap"><p class="updated">最後更新：<time datetime="2026-12-07">2026-12-07</time></p></div>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="top">
@@ -55,7 +51,7 @@
     <nav class="flinks" aria-label="頁腳導航"><a href="../../../zh-hant/product/">產品</a><a href="../../../zh-hant/scenarios/">場景</a><a href="../../../zh-hant/fde/">駐場交付 FDE</a><a href="../../../zh-hant/open-source/">開源與信創</a><a href="../../../zh-hant/glossary/">術語</a><a href="../../../zh-hant/book-fde/">預約 FDE</a></nav>
     <a class="ftel" href="tel:4000293718">400 029 3718</a>
   </div>
-  <div class="legal"><span>© 2026 知遠馭盛 版權所有</span>
+  <div class="legal"><span>© 2026 知遠馭盛 版權所有 · 最後更新 <time datetime="2026-12-07">2026-12-07</time></span>
     <span><a href="https://beian.miit.gov.cn/" rel="noopener">陝ICP備14003332號-1</a> · czon.cn</span></div>
 </div></footer>
 <script src="../../../assets/site.js" defer></script>
