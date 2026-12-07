@@ -665,6 +665,111 @@ def p_book(cur):
 </div></section>"""
 
 
+# ---------------------------------------------------------------- 首页新版预览（参照金蝶官网的结构，主线是自带开源智能体的驻场团队）
+CHECK = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#EFEAFD"/><path d="M6 10.2l2.6 2.6L14 7.4" fill="none" stroke="#5B2BC9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def khead(h2, sub=""):
+    return f'<div class="khead"><h2>{h2}</h2>{f"<p>{sub}</p>" if sub else ""}</div>'
+
+
+def p_home2(cur):
+    av = asset(cur, "avatar.png")
+    photo = asset(cur, "twin/factory-1200.webp")
+    asks = [x("下周要开的工单，哪些缺料？", "Which of next week’s orders are short of material?"), x("客户追加 3,000 件，月底前能交吗？", "Can we ship 3,000 more units by month-end?"),
+            x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?"), x("这批历史图纸，能变成可编辑的模型吗？", "Can these legacy drawings become editable models?")]
+    chips = "".join(f'<button type="button" class="kchip">{a}</button>' for a in asks)
+    nums = [("约 3", x("个月", " months"), x("从评估到首个试点上线", "From assessment to the first live pilot")),
+            ("1", x("周", " week"), x("就绪度评估，五个维度逐项打分", "Readiness assessment across five dimensions")),
+            ("100", "%", x("技能、口径与知识卡归企业所有", "Skills, definitions and knowledge cards belong to you")),
+            (x("开源", "Open"), "", x("智能体内核在 GitHub 公开，可逐行审计", "The agent core is public on GitHub, auditable line by line"))]
+    nn = "".join(f'<div class="knum"><b>{a}<small>{u}</small></b><span>{d}</span></div>' for a, u, d in nums)
+    phases = [("01", x("诊断", "Diagnose"), x("第 1–2 周", "Weeks 1–2"), x("访谈岗位、看数据，评估系统与口径的就绪度，排出值得先做的事。", "Interview roles, check data, assess readiness and rank what to do first."), x("就绪度评估报告 · 场景清单", "Readiness report · scenario list")),
+              ("02", x("写技能", "Build skills"), x("第 2–5 周", "Weeks 2–5"), x("和业务骨干一起，把判断规则、口径和边界写成技能卡与指标卡。", "Write rules, definitions and limits into skill and metric cards with key users."), x("技能卡 · 指标卡 · 测试集", "Skill cards · metric cards · test set")),
+              ("03", x("试点", "Pilot"), x("第 5–10 周", "Weeks 5–10"), x("在一个岗位上用真实数据跑通，按事先约定的工时与差错指标验收。", "Run it on real data in one role and accept it against agreed hours and error targets."), x("运行记录 · 效果对比", "Run logs · before/after results")),
+              ("04", x("推广与交接", "Scale & hand over"), x("第 10–12 周", "Weeks 10–12"), x("复制到相邻岗位，培训企业自己的维护人员，成果全部交给企业。", "Extend to neighbouring roles, train your maintainers and hand everything over."), x("推广计划 · 维护手册 · 培训", "Rollout plan · runbook · training"))]
+    pp = "".join(f'<div class="kstep"><i>{n}</i><b>{a}</b><em>{w}</em><p>{d}</p><span>{x("交付物", "Deliverables")}　{o}</span></div>' for n, a, w, d, o in phases)
+    team = [(x("业务顾问", "Business consultant"), x("懂行业：访谈岗位、梳理流程、定口径", "Knows the industry: roles, processes, definitions")),
+            (x("智能体工程师", "Agent engineer"), x("懂产品：写技能、对接系统、设边界", "Knows the product: skills, integrations, limits")),
+            (x("数据工程师", "Data engineer"), x("懂数据：评估就绪度、清理主数据、建知识卡", "Knows the data: readiness, master data, knowledge cards"))]
+    tt = "".join(f'<li>{CHECK}<b>{a}</b><span>{b}</span></li>' for a, b in team)
+    agent_pts = [(x("一句话交代任务，结论带来源", "One sentence in, answers with sources"), x("每个数字都能追到 ERP、MES、WMS 的具体单据", "Every number traces back to ERP, MES or WMS documents")),
+                 (x("私有部署，数据不出企业", "Private deployment"), x("模型网关是唯一出口，可完全内网运行", "The model gateway is the only exit; can run fully offline")),
+                 (x("权限随人，动作分级，全程留痕", "Permissions, graded actions, full logs"), x("对外和涉及资金的动作停下来等人确认", "External and money-related actions wait for a person")),
+                 (x("开源内核，适配信创", "Open core, domestic stacks"), x("国产芯片、操作系统、数据库和大模型按层接入", "Domestic chips, OS, databases and models plug in by layer"))]
+    ap = "".join(f'<li>{CHECK}<div><b>{a}</b><span>{b}</span></div></li>' for a, b in agent_pts)
+    demo = f"""<div class="kdemo">
+      <div class="kd-top"><span class="dots"><i></i><i></i><i></i></span>{x('华东工厂 · 计划部', 'East plant · Planning')}<em>{x('企业私有部署', 'Private deployment')}</em></div>
+      <div class="kd-q"><small>{x('计划部 · 李主管', 'Planning · Li')}</small>{asks[0]}{x('没在途的直接催采购。', ' Chase purchasing for anything not in transit.')}</div>
+      <div class="kd-a"><img src="{av}" alt="" width="32" height="32"><div>
+        <p class="kd-calls"><span>{x('技能 · 齐套检查', 'Skill · kitting')}</span><span>ERP BOM</span><span>{x('WMS 库存', 'WMS stock')}</span></p>
+        <p>{x('48 张工单中 <b>12 张缺料</b>，卡在 3 个物料上；其中 2 个没有在途，已安排催货。', '<b>12 of 48</b> orders are short, blocked by 3 materials; 2 have nothing in transit, so expediting has started.')}</p>
+        <div class="kd-act"><b>{x('钉钉待办 · 采购专员 刘洋', 'DingTalk task · buyer Liu')}</b><span class="st ok">{x('已派发', 'Sent')}</span></div>
+        <div class="kd-act"><b>{x('请购单草稿 × 2', '2 draft requisitions')}</b><span class="st wait">{x('等确认', 'Awaiting')}</span></div>
+      </div></div>
+      <p class="kd-src">{x('示例数据', 'Illustrative data')}</p>
+    </div>"""
+    return f"""<header class="khero"><div class="wrap">
+  <div class="kh-text">
+    <p class="kicker">{x(SLOGAN_ZH, SLOGAN_EN)}</p>
+    <h1>{x('一支自带开源智能体的<br><em>驻场工程团队</em>', 'An on-site engineering team<br>with its own <em>open-source agent</em>')}</h1>
+    <p class="lead">{x('知远驭盛的驻场工程师（FDE）带着开源企业级智能体 czon agent 进驻现场，打通 ERP、MES、WMS 的数据与规则，把业务骨干的经验写成技能。从一个岗位做起，约三个月跑通第一个场景。',
+                       'Zhiyuan Yusheng’s forward-deployed engineers come on site with czon agent, an open-source enterprise AI agent. They connect ERP, MES and WMS data and rules and turn your experts’ know-how into skills, starting with one role and proving the first scenario in about three months.')}</p>
+    <div class="cta"><a class="btn book" href="{href(cur, 'book')}">{BOOK_ICON}<span>{x('预约现场诊断', 'Book an on-site diagnosis')}</span><i class="go">→</i></a><a class="btn line" href="{href(cur, 'fde')}">{x('了解驻场交付', 'How FDE works')}</a></div>
+  </div>
+  <div class="kh-pic"><img src="{photo}" alt="{x('机加工车间', 'Machining workshop')}" width="1200" height="800" fetchpriority="high">
+    <div class="kh-card"><img src="{av}" alt="" width="28" height="28"><div><small>{x('czon agent · 齐套检查', 'czon agent · kitting check')}</small><b>{x('12 张工单缺料，已派催货', '12 orders short, expediting sent')}</b></div></div>
+    <div class="kh-tag">{x('车间实景 · 示例数据', 'Real workshop · sample data')}</div>
+  </div>
+</div></header>
+
+<section class="ksec kask"><div class="wrap">
+  {khead(x('说说您想交给智能体的一件事', 'Tell us one task you’d hand to an agent'), x('写下一个具体的问题，FDE 团队会带着它来做现场诊断。', 'Write down a concrete question and the FDE team will bring it to the on-site diagnosis.'))}
+  <form class="kbox" action="{href(cur, 'book')}" method="get" role="search">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z" fill="#7232DF"/></svg>
+    <input type="text" name="q" aria-label="{x('想交给智能体的事', 'Task for the agent')}" placeholder="{x('例如：每天早上核对下周工单的物料，缺料直接通知采购', 'e.g. every morning, check materials for next week’s orders and notify purchasing of shortages')}">
+    <button class="btn book" type="submit">{x('交给 FDE', 'Send to FDE')}<i class="go">→</i></button>
+  </form>
+  <div class="kchips">{chips}</div>
+</div></section>
+
+<section class="ksec knums-sec"><div class="wrap">
+  <div class="knums">{nn}</div>
+  <div class="kclients"><p>{x('服务过的部分客户', 'Selected clients')}</p>{logos(cur)}</div>
+</div></section>
+
+<section class="ksec alt"><div class="wrap">
+  {khead(x('驻场交付，四步把一件事做成', 'On-site delivery: four steps to get one job done'), x('每一步都有明确的交付物；用真实数据验证后，再决定往哪些岗位扩展。', 'Every step has clear deliverables; expand to more roles only after real data proves it.'))}
+  <div class="ksteps">{pp}</div>
+  <div class="kteam"><p>{x('一个驻场小组，三种能力，从诊断跟到上线', 'One on-site squad, three skill sets, from diagnosis to go-live')}</p><ul>{tt}</ul></div>
+  <p class="kmore"><a href="{href(cur, 'fde')}">{x('了解驻场交付', 'More about FDE')} →</a></p>
+</div></section>
+
+<section class="kband" style="--bg:url('{photo}')"><div class="wrap">
+  <div><h2>{x('看智能体在工厂里怎么工作', 'See the agent at work in a plant')}</h2>
+  <p>{x('以一家机加工车间为例：经营、生产、设备、质量、物料、仓储、采购、订单，各岗位一句话交代任务，智能体查数、判断并执行。', 'One machining workshop: management, production, maintenance, quality, materials, warehouse, purchasing and orders each hand over tasks in one sentence; the agent checks data, decides and acts.')}</p></div>
+  <a class="btn white" href="{href(cur, 'scenarios')}">{x('进入工厂演示', 'Enter the plant demo')} →</a>
+</div></section>
+
+<section class="ksec"><div class="wrap">
+  {khead(x('从一句话开始的落地场景', 'Scenarios that start with one sentence'), x('每个场景沉淀为一项技能，可以复制到更多部门、更多工厂；能做什么，由企业自己的流程和数据决定。', 'Each scenario becomes a skill you can reuse across departments and plants; what is possible depends on your own processes and data.'))}
+  {scene_cards(cur, ['kitting', 'delivery', 'margin', 'drawings'])}
+  <p class="kmore"><a href="{href(cur, 'scenarios')}">{x('查看全部场景', 'All scenarios')} →</a></p>
+</div></section>
+
+<section class="ksec alt"><div class="wrap kagent">
+  <div>
+    <p class="eyebrow">{x('驻场团队自带的工具', 'The team’s own tool')}</p>
+    <h2>{x('czon agent：开源企业级智能体', 'czon agent: an open-source enterprise AI agent')}</h2>
+    <p class="sub">{x('驻场团队用它把企业的经验变成能执行的技能。代码公开，部署在企业自己的环境里，团队离场后企业照样能用、能改。', 'The team uses it to turn your know-how into skills that run. The code is public and runs in your own environment, so you can keep using and changing it after the team leaves.')}</p>
+    <ul class="kpts">{ap}</ul>
+    <div class="cta"><a class="btn line" href="{href(cur, 'product')}">{x('了解 czon agent', 'About czon agent')}</a><a class="btn line" href="{href(cur, 'opensource')}">{x('开源与信创', 'Open source & domestic stacks')}</a></div>
+  </div>
+  {demo}
+</div></section>
+
+{close_band(cur)}"""
+
 BODY = {"home": p_home, "product": p_product, "governance": p_governance, "scenarios": p_scenarios, "kitting": p_kitting, "delivery": p_delivery, "margin": p_margin,
         "drawings": p_drawings, "fde": p_fde, "opensource": p_opensource, "glossary": p_glossary, "book": p_book}
 PAGE_PARENT = {k: parent for k, _, _, parent in PAGES}
@@ -707,7 +812,9 @@ def meta():
 # ---------------------------------------------------------------- 外壳
 def nav(cur):
     items = [("home", x("首页", "Home")), ("product", x("产品", "Product")), ("scenarios", x("场景", "Scenarios")), ("fde", "FDE"), ("opensource", x("开源与信创", "Open source"))]
-    sec = {k: n for k, _, n, _ in PAGES}[cur]
+    if cur == "preview":   # 新版导航：驻场团队是主线
+        items = [("home", x("首页", "Home")), ("fde", x("驻场交付 FDE", "FDE delivery")), ("scenarios", x("落地场景", "Scenarios")), ("product", "czon agent"), ("opensource", x("开源与信创", "Open source"))]
+    sec = {k: n for k, _, n, _ in PAGES}.get(cur, "home")
     links = "".join(f'<a href="{href(cur, k)}"{" aria-current=page" if sec == k else ""}>{n}</a>' for k, n in items)
     opts = "".join(f'<li><a href="{href(cur, cur, l)}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}"{" aria-current=true" if l == LANG else ""}>{flag(l)}@@N_{l}@@</a></li>' for l in LANGS)
     return f"""<a class="skip" href="#main">{x('跳到正文', 'Skip to content')}</a>
@@ -892,6 +999,15 @@ Allow: /
 
 Sitemap: {SITE}/sitemap.xml
 """, encoding="utf-8")
+    # 首页新版预览：只出简体中文，不进站点地图，noindex
+    LANG = "zh"
+    TITLES, DESC = meta()
+    PATH["preview"], TITLES["preview"], DESC["preview"], PAGE_PARENT["preview"], BODY["preview"] = "preview/", TITLES["home"], DESC["home"], None, p_home2
+    page = render("preview").replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+    for l, n in LANG_NAME.items():
+        page = page.replace(f"@@N_{l}@@", n).replace(f"@@S_{l}@@", LANG_SHORT[l])
+    (OUT / "preview").mkdir(exist_ok=True)
+    (OUT / "preview" / "index.html").write_text(page, encoding="utf-8")
     print(f"已生成 {OUT}：{len(PAGES) * len(LANGS)} 个页面 + llms.txt + llms-full.txt + sitemap.xml + robots.txt")
 
 

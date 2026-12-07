@@ -62,3 +62,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }, 1600);
 })();
+
+// 首页预览：点常见问题填入输入框
+document.querySelectorAll(".kchip").forEach(function (b) {
+  b.addEventListener("click", function () { var i = document.querySelector(".kbox input"); if (i) { i.value = b.textContent; i.focus(); } });
+});

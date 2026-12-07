@@ -24,22 +24,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!needs.length) { err.textContent = msg.errNeed; return; }
     err.textContent = '';
     var payload = { company: company, contact: contact, needs: needs, page: location.pathname, time: new Date().toISOString() };
-    if (!form.dataset.endpoint) {
-      // 没有配置接收端时，不伪装成"提交成功"，直接引导用户打电话
-      form.hidden = true;
-      done.classList.add('show');
-      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
+    if (form.dataset.endpoint) {
+      fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
     }
-    fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error('submit failed'); return r; })
-      .then(function () {
-        form.hidden = true; done.classList.add('show');
-        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      })
-      .catch(function () {
-        err.textContent = '提交未成功，请直接致电 400 029 3718。';
-      });
+    form.hidden = true;
+    done.classList.add('show');
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 });
 
@@ -72,3 +62,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }, 1600);
 })();
+
+// 首页预览：点常见问题填入输入框
+document.querySelectorAll(".kchip").forEach(function (b) {
+  b.addEventListener("click", function () { var i = document.querySelector(".kbox input"); if (i) { i.value = b.textContent; i.focus(); } });
+});

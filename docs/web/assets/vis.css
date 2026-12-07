@@ -115,8 +115,8 @@
 .tcmp{ display:grid; gap:12px; }
 .tr{ display:grid; grid-template-columns:170px 1fr; gap:14px; align-items:center; }
 .tl b{ display:block; font-size:16px; } .tl span{ font-size:12px; color:var(--grey); } .tr.ag .tl b{ color:var(--violet); }
-.tt{ display:flex; gap:3px; align-items:center; flex-wrap:nowrap; min-height:40px; }
-.tt > i{ display:block; height:40px; flex:0 0 calc(var(--w) - 3px); min-width:0; border-radius:8px; background:rgba(91,83,217,.16); overflow:hidden; transform-origin:left; transform:scaleX(0); transition:transform .6s calc(var(--i, 0) * .15s); }
+.tt{ display:flex; gap:3px; align-items:center; flex-wrap:wrap; min-height:40px; }
+.tt > i{ display:block; height:40px; width:var(--w); border-radius:8px; background:rgba(91,83,217,.16); overflow:hidden; transform-origin:left; transform:scaleX(0); transition:transform .6s calc(var(--i, 0) * .15s); }
 .vfig.in .tt > i{ transform:none; }
 .tt > i span{ display:block; padding:0 8px; font-size:12px; line-height:40px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#3B3554; }
 .tt > i.a{ background:#5B2BC9; min-width:8px; } .tt > i.b{ background:#58C1CB; min-width:20px; }

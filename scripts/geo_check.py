@@ -26,7 +26,7 @@ SITE = "https://czon.cn"
 TODAY = dt.date.today()
 
 errors, warns = [], []
-pages = sorted(WEB.rglob("index.html"))
+pages = sorted(p for p in WEB.rglob("index.html") if "preview" not in p.relative_to(WEB).parts)   # 预览页 noindex，不参与检查
 titles = {}
 llms = (WEB / "llms.txt").read_text(encoding="utf-8")
 sitemap = (WEB / "sitemap.xml").read_text(encoding="utf-8")
