@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方向 A · 编辑式 — 知远驭盛官网构思</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{ background:var(--pearl); }
+body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(40% 35% at 85% 12%,rgba(114,50,223,.10),transparent 70%),
+             radial-gradient(35% 30% at 70% 60%,rgba(88,193,203,.10),transparent 70%),
+             radial-gradient(30% 30% at 10% 90%,rgba(91,83,217,.07),transparent 70%); }
+nav{ position:sticky; top:0; z-index:10; background:rgba(247,246,251,.78); backdrop-filter:blur(16px); border-bottom:1px solid rgba(27,22,48,.06); }
+nav .wrap{ display:flex; align-items:center; height:68px; gap:36px; font-size:14.5px; }
+nav .brand{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; }
+nav .brand img{ width:30px; height:30px; }
+nav .links{ display:flex; gap:30px; color:var(--grey); }
+nav .btn{ margin-left:auto; height:38px; font-size:14px; }
+
+.hero{ padding:96px 0 80px; }
+.hero .wrap{ display:grid; grid-template-columns:1.05fr 1fr; gap:64px; align-items:center; }
+.kick{ font-size:14px; letter-spacing:.06em; color:var(--violet); font-weight:600; }
+h1{ font-family:var(--serif); font-weight:700; font-size:64px; line-height:1.2; letter-spacing:.01em; margin:18px 0 26px; }
+h1 em{ font-style:normal; color:var(--violet); }
+.lead{ font-size:18px; color:var(--grey); max-width:30em; line-height:1.8; }
+.cta{ display:flex; gap:14px; margin-top:36px; }
+
+.trust{ padding:28px 0 72px; }
+.trust p{ font-size:13px; color:var(--grey); margin-bottom:18px; }
+
+section.band{ padding:110px 0; border-top:1px solid rgba(27,22,48,.07); }
+.h2{ font-family:var(--serif); font-size:44px; font-weight:700; line-height:1.3; }
+.sub{ font-size:17px; color:var(--grey); margin-top:16px; max-width:36em; }
+.cols{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:64px; border-top:1px solid rgba(27,22,48,.12); }
+.cols div{ padding:28px 28px 0 0; }
+.cols b{ display:block; font-size:19px; margin-bottom:10px; }
+.cols span{ font-size:15px; color:var(--grey); }
+.cols i{ display:block; font-style:normal; font-family:var(--serif); font-size:15px; color:var(--violet); margin-bottom:22px; }
+
+.split{ display:grid; grid-template-columns:1fr 1.1fr; gap:72px; align-items:start; }
+.roles{ display:grid; gap:14px; }
+.role{ display:grid; grid-template-columns:120px 1fr auto; align-items:center; gap:20px; padding:22px 26px; border-radius:18px;
+  background:rgba(255,255,255,.6); border:1px solid rgba(255,255,255,.8); box-shadow:0 10px 30px -20px rgba(33,16,88,.25); }
+.role b{ font-size:17px; } .role span{ color:var(--grey); font-size:15px; } .role em{ font-style:normal; font-size:13px; color:var(--violet); background:rgba(91,43,201,.08); padding:4px 12px; border-radius:99px; }
+.path{ display:flex; margin-top:28px; font-size:14px; color:var(--grey); }
+.path span{ flex:1; padding-top:14px; border-top:2px solid var(--mist); }
+.path span:first-child{ border-color:var(--violet); color:var(--ink); font-weight:600; }
+
+.close{ background:var(--deep); color:#fff; padding:120px 0; text-align:center; }
+.close .h2{ font-size:52px; }
+.close .h2 em{ font-style:normal; color:var(--gold-dk); }
+.close .sub{ color:var(--mist); margin:18px auto 40px; }
+.close .cta{ justify-content:center; }
+footer{ background:var(--deep); color:var(--mist); font-size:13px; padding:0 0 40px; }
+footer .wrap{ display:flex; justify-content:space-between; border-top:1px solid rgba(255,255,255,.1); padding-top:28px; }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="../deck/assets/mark-light.svg" alt="">czon agent</a>
+  <div class="links"><a>产品</a><a>场景</a><a>交付方式</a><a>开源</a><a>客户</a><a>关于知远驭盛</a></div>
+  <a class="btn solid">预约现场诊断</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kick">AI Native  Data to Done</div>
+    <h1>让数据<em>开口</em>，<br>也让它去<em>做事</em>。</h1>
+    <p class="lead">czon agent 是面向制造与流通企业的企业级智能体。员工一句话交代任务，它读取 ERP、MES、WMS 里的数据，给出带来源的结论，再把后续动作安排妥当。</p>
+    <div class="cta"><a class="btn solid">预约现场诊断</a><a class="btn line">在 GitHub 查看源码</a></div>
+  </div>
+  <div class="pc">
+    <div class="pc-top"><i></i><i></i><i></i><span>华东工厂 · 计划部</span><em>企业私有部署</em></div>
+    <div class="pc-body">
+      <div class="ask st"><b>李主管</b>下周要开的 48 张工单，哪些缺料？没在途的直接催采购。</div>
+      <div class="skill st"><span class="tag">技能 · 齐套检查</span><span class="src">ERP 工单</span><span class="src">BOM</span><span class="src">WMS 库存</span><span class="src">采购在途</span></div>
+      <div class="ans st"><p><b>12 张工单缺料</b>，卡在 3 个物料上；其中 2 个没有在途。</p>
+        <table><tr><td>铝材 6061</td><td>缺 1.2 t</td><td><span class="no">无在途</span></td></tr><tr><td>M6 螺丝</td><td>缺 2 万颗</td><td><span class="no">无在途</span></td></tr><tr><td>包装箱 B3</td><td>缺 600 个</td><td>在途 · 12/11 到</td></tr></table></div>
+      <div class="acts st"><div class="act">✓ 催货待办<small>已派发给采购专员</small></div><div class="act wait">请购单 × 2<small>等待确认后写入 ERP</small></div></div>
+      <div class="src-note st">示例数据</div>
+    </div>
+  </div>
+</div></header>
+
+<div class="trust"><div class="wrap">
+  <p>服务过的部分客户</p>
+  <div class="logos"><span class="lg"><img src="../deck/assets/clients/avic.svg" alt="">中航庆安</span><span class="lg"><img src="../deck/assets/clients/hollysys.svg" alt="">和利时</span><span class="lg"><img src="../deck/assets/clients/china-railway.svg" alt="">中国铁路西安局集团</span><span class="lg"><img src="../deck/assets/clients/china-railway.svg" alt="">中国铁路乌鲁木齐局集团</span></div>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <h2 class="h2">克制，<br>是企业级智能的最高形式。</h2>
+  <p class="sub">进入生产系统的智能体，先要守规矩，再谈聪明。</p>
+  <div class="cols">
+    <div><i>一</i><b>技能在工作</b><span>每次调用了哪个技能、读了哪些系统，清晰可查。</span></div>
+    <div><i>二</i><b>结论带来源</b><span>每个数字都能追到 ERP、WMS 的具体单据。</span></div>
+    <div><i>三</i><b>动作有分寸</b><span>内部待办直接派发；写入 ERP 的单据，等人确认。</span></div>
+    <div><i>四</i><b>运行可审计</b><span>执行步骤、数据源、角色权限与用量，全部留痕。</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2 class="h2">开源产品，<br>加一支懂业务的驻场团队。</h2>
+    <p class="sub">产品提供机制，团队把企业的经验写成技能。驻场期间写下的技能、口径和知识卡，全部归企业所有。</p>
+    <div class="path"><span>诊断</span><span>写技能</span><span>真实数据试点</span><span>效果验证</span><span>交接与培训</span></div>
+  </div>
+  <div class="roles">
+    <div class="role"><b>业务顾问</b><span>访谈岗位、梳理流程、定口径</span><em>懂行业</em></div>
+    <div class="role"><b>智能体工程师</b><span>编写技能、对接系统、设定边界</span><em>懂产品</em></div>
+    <div class="role"><b>数据工程师</b><span>评估就绪度、清理主数据、建知识卡</span><em>懂数据</em></div>
+  </div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2 class="h2">数据从不说谎。<br>现在，它可以<em>开口</em>了。</h2>
+  <p class="sub">从一个岗位、一个场景开始，用企业自己的数据验证。</p>
+  <div class="cta"><a class="btn white">预约现场诊断</a><a class="btn ghost">在 GitHub 查看源码</a></div>
+</div></section>
+<footer><div class="wrap"><span>知远驭盛 · czon.cn</span><span>AI Native  Data to Done</span></div></footer>
+
+<div class="concept-tag">官网构思 · 方向 A 编辑式<a href="./">返回对比</a></div>
+</body>
+</html>

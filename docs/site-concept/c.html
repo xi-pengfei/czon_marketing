@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方向 C · 色带满版 — 知远驭盛官网构思</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{ background:var(--pearl); }
+.grad{ position:relative; background:var(--grad); color:#fff; overflow:hidden; }
+.grad::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.22; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grad > *{ position:relative; z-index:1; }
+.glass{ background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); backdrop-filter:blur(28px) saturate(170%); -webkit-backdrop-filter:blur(28px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35); border-radius:26px; }
+
+nav .wrap{ display:flex; align-items:center; height:76px; gap:36px; font-size:14.5px; }
+nav .brand img{ height:34px; width:auto; }
+nav .links{ display:flex; gap:30px; color:rgba(255,255,255,.82); }
+nav .btn{ margin-left:auto; height:38px; font-size:14px; }
+
+.hero{ min-height:760px; }
+.hero > .wrap{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding:90px 0 120px; }
+.mark{ width:132px; height:132px; margin-bottom:26px; }
+.kick{ font-size:15px; letter-spacing:.04em; opacity:.9; }
+h1{ font-size:66px; line-height:1.18; font-weight:700; margin:14px 0 22px; letter-spacing:.01em; }
+h1 em{ font-style:normal; color:var(--gold-dk); }
+.lead{ font-size:18px; color:rgba(255,255,255,.85); max-width:28em; line-height:1.8; }
+.cta{ display:flex; gap:14px; margin-top:34px; }
+.hero .pc{ --bg:rgba(255,255,255,.82); }
+
+/* 四句话的叙事 */
+.story{ padding:120px 0 40px; }
+.story h2{ font-size:16px; color:var(--violet); font-weight:600; }
+.chapters{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:26px; }
+.chapter{ position:relative; padding:30px 26px 30px; border-radius:24px; min-height:250px; overflow:hidden;
+  background:rgba(255,255,255,.55); border:1px solid rgba(255,255,255,.85); box-shadow:0 20px 50px -30px rgba(33,16,88,.35), inset 0 1px 0 #fff; }
+.chapter::before{ content:""; position:absolute; right:-40px; top:-40px; width:160px; height:160px; border-radius:50%; background:var(--c); filter:blur(40px); opacity:.35; }
+.chapter span{ font-size:13px; color:var(--grey); }
+.chapter b{ display:block; font-size:22px; line-height:1.45; margin:14px 0 16px; }
+.chapter p{ font-size:14.5px; color:var(--grey); }
+.glows{ position:relative; }
+.glows::before{ content:""; position:absolute; inset:-80px 0 0; z-index:-1;
+  background:radial-gradient(30% 40% at 15% 30%,rgba(88,193,203,.16),transparent 70%),radial-gradient(30% 40% at 85% 60%,rgba(114,50,223,.14),transparent 70%); }
+
+.promise{ padding:80px 0 120px; }
+.promise .row{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.promise .it{ padding:34px 30px; border-radius:24px; background:#fff; box-shadow:0 20px 50px -34px rgba(33,16,88,.4); }
+.promise .it i{ display:block; width:44px; height:44px; border-radius:14px; background:var(--grad); margin-bottom:22px; }
+.promise .it b{ font-size:21px; } .promise .it p{ color:var(--grey); margin-top:10px; font-size:15px; }
+.trust{ padding:0 0 110px; } .trust p{ font-size:13px; color:var(--grey); margin-bottom:18px; }
+
+.close{ text-align:center; padding:130px 0 60px; }
+.close h2{ font-size:54px; line-height:1.3; }
+.close h2 em{ font-style:normal; color:var(--gold-dk); }
+.close .cta{ justify-content:center; margin-top:40px; }
+.close footer{ margin-top:110px; display:flex; justify-content:space-between; padding:22px 28px; font-size:13px; color:rgba(255,255,255,.8); }
+</style>
+</head>
+<body>
+<div class="grad hero">
+  <nav><div class="wrap">
+    <a class="brand" href="#"><img src="../deck/assets/lockup.svg" alt="czon agent"></a>
+    <div class="links"><a>产品</a><a>场景</a><a>交付方式</a><a>开源</a><a>客户</a><a>关于知远驭盛</a></div>
+    <a class="btn white">预约现场诊断</a>
+  </div></nav>
+  <div class="wrap">
+    <div>
+      <div class="kick">AI Native  Data to Done</div>
+      <h1>让数据<em>开口</em>，<br>也让它去<em>做事</em>。</h1>
+      <p class="lead">czon agent 是面向制造与流通企业的企业级智能体：读懂企业自己的数据，给出带来源的结论，把动作安排得有分寸。</p>
+      <div class="cta"><a class="btn white">预约现场诊断</a><a class="btn ghost">在 GitHub 查看源码</a></div>
+    </div>
+    <div class="pc">
+      <div class="pc-top"><i></i><i></i><i></i><span>华东工厂 · 计划部</span><em>企业私有部署</em></div>
+      <div class="pc-body">
+        <div class="ask st"><b>李主管</b>下周要开的 48 张工单，哪些缺料？没在途的直接催采购。</div>
+        <div class="skill st"><span class="tag">技能 · 齐套检查</span><span class="src">ERP 工单</span><span class="src">BOM</span><span class="src">WMS 库存</span><span class="src">采购在途</span></div>
+        <div class="ans st"><p><b>12 张工单缺料</b>，卡在 3 个物料上；其中 2 个没有在途。</p>
+          <table><tr><td>铝材 6061</td><td>缺 1.2 t</td><td><span class="no">无在途</span></td></tr><tr><td>M6 螺丝</td><td>缺 2 万颗</td><td><span class="no">无在途</span></td></tr><tr><td>包装箱 B3</td><td>缺 600 个</td><td>在途 · 12/11 到</td></tr></table></div>
+        <div class="acts st"><div class="act">✓ 催货待办<small>已派发给采购专员</small></div><div class="act wait">请购单 × 2<small>等待确认后写入 ERP</small></div></div>
+        <div class="src-note st">示例数据</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glows">
+<section class="story"><div class="wrap">
+  <h2>从判断到落地</h2>
+  <div class="chapters">
+    <div class="chapter" style="--c:#58C1CB"><span>时代之变</span><b>每一次生产力革命，最后都要兑现为经营的结果。</b><p>AI 已经无处不在，企业的经营真的变好了吗？</p></div>
+    <div class="chapter" style="--c:#4A89D1"><span>症结所在</span><b>模型读过整个互联网，却没读过你的一张单据。</b><p>换一个更强的模型，问题就解决了吗？</p></div>
+    <div class="chapter" style="--c:#5B53D9"><span>解决之道</span><b>克制，是企业级智能的最高形式。</b><p>一个智能体，凭什么进入企业的生产系统？</p></div>
+    <div class="chapter" style="--c:#7232DF"><span>落地场景</span><b>答案，本来就在你的数据里。</b><p>第一个场景，应该从哪里开始？</p></div>
+  </div>
+</div></section>
+
+<section class="promise"><div class="wrap row">
+  <div class="it"><i></i><b>开源内核</b><p>代码公开，随时可以带走。</p></div>
+  <div class="it"><i></i><b>驻场落地</b><p>懂业务的团队，在现场交付。</p></div>
+  <div class="it"><i></i><b>数据留在企业</b><p>私有部署，口径与经验归企业所有。</p></div>
+</div></section>
+
+<div class="trust"><div class="wrap">
+  <p>服务过的部分客户</p>
+  <div class="logos"><span class="lg"><img src="../deck/assets/clients/avic.svg" alt="">中航庆安</span><span class="lg"><img src="../deck/assets/clients/hollysys.svg" alt="">和利时</span><span class="lg"><img src="../deck/assets/clients/china-railway.svg" alt="">中国铁路西安局集团</span><span class="lg"><img src="../deck/assets/clients/china-railway.svg" alt="">中国铁路乌鲁木齐局集团</span></div>
+</div></div>
+</div>
+
+<div class="grad close">
+  <div class="wrap">
+    <h2>数据从不说谎。<br>现在，它可以<em>开口</em>了。</h2>
+    <div class="cta"><a class="btn white">预约现场诊断</a><a class="btn ghost">在 GitHub 查看源码</a></div>
+    <footer class="glass"><span>知远驭盛 · czon.cn</span><span>AI Native  Data to Done</span></footer>
+  </div>
+</div>
+
+<div class="concept-tag">官网构思 · 方向 C 色带满版<a href="./">返回对比</a></div>
+</body>
+</html>

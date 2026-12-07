@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知远驭盛官网 · 设计构思</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{ background:var(--pearl); }
+.wrap{ width:min(1120px,100% - 64px); }
+header{ padding:72px 0 40px; }
+header small{ color:var(--violet); font-weight:600; font-size:14px; }
+h1{ font-size:40px; margin:10px 0 14px; }
+header p{ color:var(--grey); max-width:44em; font-size:16px; }
+h2{ font-size:24px; margin:64px 0 8px; }
+.note{ color:var(--grey); font-size:15px; margin-bottom:24px; }
+.dirs{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.dir{ background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 20px 50px -34px rgba(33,16,88,.45); display:flex; flex-direction:column; transition:transform .2s; }
+.dir:hover{ transform:translateY(-3px); }
+.dir img{ width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-bottom:1px solid #eee; }
+.dir div{ padding:22px 24px 26px; }
+.dir b{ font-size:19px; } .dir em{ font-style:normal; display:block; font-size:13px; color:var(--violet); margin:6px 0 12px; }
+.dir p{ font-size:14.5px; color:var(--grey); margin-bottom:8px; }
+.dir .go{ display:inline-block; margin-top:8px; font-size:14px; font-weight:600; color:var(--violet); }
+table{ width:100%; border-collapse:collapse; background:#fff; border-radius:16px; overflow:hidden; font-size:14.5px; box-shadow:0 20px 50px -40px rgba(33,16,88,.4); }
+th,td{ text-align:left; padding:13px 18px; border-bottom:1px solid #EEEBF5; vertical-align:top; }
+th{ font-size:13px; color:var(--grey); font-weight:600; background:#FBFAFE; }
+td:first-child{ font-weight:600; white-space:nowrap; }
+td span{ color:var(--grey); }
+ol.flow{ list-style:none; display:flex; flex-wrap:wrap; gap:8px; counter-reset:s; }
+ol.flow li{ counter-increment:s; padding:9px 16px; border-radius:99px; background:#fff; font-size:14px; box-shadow:0 8px 20px -16px rgba(33,16,88,.5); }
+ol.flow li::before{ content:counter(s); color:var(--violet); font-weight:700; margin-right:8px; }
+ul.q{ padding-left:20px; color:var(--grey); font-size:15px; display:grid; gap:6px; }
+ul.q b{ color:var(--ink); }
+footer{ padding:80px 0 60px; color:var(--grey); font-size:13px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <small>知远驭盛 · czon.cn</small>
+  <h1>官网设计构思 · 第一轮</h1>
+  <p>网站说的话和 PPT 保持一致：同一句主张、同一个产品画面、同一套「判断 → 产品 → 场景 → 落地」的顺序。这一轮先定首页的视觉方向；三个方向用的是同一套文案和结构，区别只在气质和讲法。页面里的产品画面与数字均为示意。</p>
+</div></header>
+
+<main class="wrap">
+  <h2>三个首页方向</h2>
+  <p class="note">点开是可以滚动的完整首页（桌面端）。每个方向都参照了一家一流企业级 AI 公司的官网做法。</p>
+  <div class="dirs">
+    <a class="dir" href="a.html"><img src="shots/a.jpg" alt="方向 A 首屏">
+      <div><b>A · 编辑式</b><em>参照 Harvey、Anthropic</em>
+      <p>珍珠白底，宋体大标题，像一份讲究的行业刊物。靠文字的分量和留白建立信任，产品画面安静地放在一旁。</p>
+      <p>适合：先打动决策层，传递「稳、可信、有见地」。</p><span class="go">打开完整页面 →</span></div></a>
+    <a class="dir" href="b.html"><img src="shots/b.jpg" alt="方向 B 首屏">
+      <div><b>B · 产品为主角</b><em>参照 Linear、Palantir AIP</em>
+      <p>深紫近黑底，首屏就是一个完整的产品窗口：会话列表、对话、运行记录与权限。用产品本身证明「有分寸、可审计」。</p>
+      <p>适合：信息部门、技术决策者，强调专业与掌控感。</p><span class="go">打开完整页面 →</span></div></a>
+    <a class="dir" href="c.html"><img src="shots/c.jpg" alt="方向 C 首屏">
+      <div><b>C · 色带满版</b><em>参照 Writer、Glean；延续 PPT 封面</em>
+      <p>首屏用 PPT 封面同一道青紫色带和毛玻璃，品牌辨识度最强；下面用四张卡片讲完 PPT 的四个章节。</p>
+      <p>适合：网站、PPT、形象墙一眼看出是同一家。</p><span class="go">打开完整页面 →</span></div></a>
+  </div>
+
+  <h2>网站结构</h2>
+  <p class="note">首页负责「一句主张 + 一个产品画面 + 一个行动」；细节分到各自页面。内容主要来自现有 PPT。</p>
+  <table>
+    <tr><th>页面</th><th>要回答的事</th><th>主要内容（来源）</th></tr>
+    <tr><td>首页</td><td>这是什么，为什么值得聊一聊</td><td><span>主张、产品一瞥、四条原则、开源加驻场、客户、预约诊断</span></td></tr>
+    <tr><td>产品 · czon agent</td><td>它怎么工作，凭什么能进生产系统</td><td><span>技能、连接、权限与边界、留痕、部署方式（PPT 第 12–22 页）</span></td></tr>
+    <tr><td>场景</td><td>从哪个岗位开始</td><td><span>计划、销售、财务、采购、设备等岗位技能，图纸 AI 化（PPT 第 24–33 页）</span></td></tr>
+    <tr><td>交付方式</td><td>怎么落地，投入多少</td><td><span>驻场小组三种角色、试点五步、经济性（PPT FDE 相关页）</span></td></tr>
+    <tr><td>开源</td><td>能不能先看看代码</td><td><span>GitHub 仓库、文档、快速开始</span></td></tr>
+    <tr><td>客户</td><td>谁在用</td><td><span>低调的 logo 墙与行业，不展开项目细节</span></td></tr>
+    <tr><td>关于知远驭盛</td><td>团队是谁</td><td><span>团队来历、联系方式</span></td></tr>
+  </table>
+
+  <h2>首页的阅读顺序</h2>
+  <ol class="flow"><li>主张：让数据开口，也让它去做事</li><li>产品一瞥：一句话交代任务</li><li>原则：克制</li><li>场景：按岗位</li><li>开源 + 驻场</li><li>客户</li><li>收尾：数据从不说谎 · 预约诊断</li></ol>
+
+  <h2>三个方向共同遵守的规则</h2>
+  <ul class="q">
+    <li><b>只用品牌色</b>：czon 紫、青、深紫，金色只用于标志节点和极少的强调。</li>
+    <li><b>只用系统字体</b>：苹方 / 微软雅黑；方向 A 的大标题用系统自带的宋体。</li>
+    <li><b>产品画面是主角</b>：用真实的业务问题（缺料、交期），少用抽象插画和 AI 光效。</li>
+    <li><b>一个主行动</b>：「预约现场诊断」；「在 GitHub 查看源码」为次要行动。</li>
+  </ul>
+
+  <h2>需要你定的事</h2>
+  <ul class="q">
+    <li>选一个方向，或者指出要混合的部分（例如 B 的产品窗口放进 C 的色带首屏）。</li>
+    <li>网站先只做中文，还是同时做英文版？</li>
+    <li>主行动用「预约现场诊断」，还是换成电话或微信咨询？</li>
+  </ul>
+</main>
+<footer><div class="wrap">知远驭盛 · 官网设计构思 · 示意稿</div></footer>
+</body>
+</html>
