@@ -146,6 +146,7 @@ def phead(cur, h1, lead):
     return f"""<header class="phead"><div class="wrap">
   <nav class="crumb" aria-label="{x('面包屑', 'Breadcrumb')}">{' / '.join(crumbs)} / <span aria-current="page">{TITLES[cur]}</span></nav>
   <h1>{h1}</h1><p class="lead">{lead}</p>
+  {"" if cur in ("book", "glossary") else f'<div class="cta"><a class="btn book" href="{href(cur, "book")}">{BOOK_ICON}<span>{x("预约现场诊断", "Book an on-site diagnosis")}</span><i class="go">→</i></a><a class="btn line" href="{TEL_HREF}">{x("致电", "Call")} {TEL}</a></div>'}
 </div></header>"""
 
 
@@ -293,6 +294,12 @@ def p_product(cur):
     <p><a class="btn line sm" href="{href(cur, 'governance')}">{x('查看可信与治理', 'Read about trust and governance')} →</a></p>
   </div>
 </div></section>
+{faq(cur, [
+    (x('数据会离开企业吗？', 'Does data leave the company?'), x('不会。入口、内核、技能和连接都部署在企业自己的环境里；模型网关是唯一出口，只接企业自有模型时数据不出内网，调用外部模型时按约定限定字段并脱敏。', 'No. Entry points, core, skills and connections run in your own environment; the model gateway is the only exit. With your own models nothing leaves the network; external calls are limited to agreed, masked fields.')),
+    (x('需要替换现有的 ERP、MES 吗？', 'Do we have to replace ERP or MES?'), x('不需要。智能体通过开放接口、数据库只读账号、文件目录或 MCP 工具协议连接原有系统，在原系统里读写，结果回到原来的流程。', 'No. The agent connects through open APIs, read-only database accounts, file folders or MCP tools, reads and writes in your existing systems and returns results to the same processes.')),
+    (x('用什么大模型？', 'Which models does it use?'), x('模型网关兼容 OpenAI 接口，可以接企业自有模型、国产大模型或外部模型，按任务选用。', 'The gateway is OpenAI-compatible and can use your own models, domestic models or external ones, chosen per task.')),
+    (x('开源的代码能自己改吗？', 'Can we modify the open-source code?'), x('可以。内核和技能机制在 GitHub 公开；企业的定制挂在扩展点上，内核随社区升级时定制原样保留。', 'Yes. The core and skill mechanism are public on GitHub; your customisations attach to extension points and survive core upgrades.')),
+])}
 {close_band(cur)}"""
 
 
@@ -501,7 +508,8 @@ def p_fde(cur):
     return phead(cur, x("驻场交付（FDE）：开源产品，加一支懂业务的驻场团队", "Forward-deployed engineering (FDE): open-source product plus an on-site team"),
                  x("FDE（Forward Deployed Engineering，驻场工程）是知远驭盛交付 czon agent 的方式：工程师进驻企业现场，打通业务、数据和规则，把企业的经验写成技能；驻场期间写下的技能、口径和知识卡全部归企业所有。",
                    "FDE (forward-deployed engineering) is how Zhiyuan Yusheng delivers czon agent: engineers work on the customer’s site, connect business, data and rules, and turn the company’s know-how into skills. Every skill, definition and knowledge card written on site belongs to the customer.")) + f"""
-<section class="sec" style="padding-top:16px"><div class="wrap">{fig(cur, 'fde', x('驻场小组的三种能力，以及产品加驻场带来的经济、安全与数据收敛三点不同', 'The on-site team’s three capabilities and what product-plus-FDE changes'), eager=True)}</div></section>
+<section class="sec"><div class="wrap">{khead(x('驻场交付，四步把一件事做成', 'On-site delivery: four steps to get one job done'), x('每一步都有明确的交付物；用真实数据验证后，再决定往哪些岗位扩展。', 'Every step has clear deliverables; expand to more roles only after real data proves it.'))}{fde_steps(cur, False)}</div></section>
+<section class="sec"><div class="wrap">{khead(x('驻场小组与投入', 'The squad and the commitment'), x('一个试点通常由一名全程驻场的智能体工程师牵头，企业业务骨干每周投入约 4 小时。', 'A pilot is usually led by one full-time on-site agent engineer, with your key users giving about 4 hours a week.'))}{fig(cur, 'fde', x('驻场小组的三种能力，以及产品加驻场带来的经济、安全与数据收敛三点不同', 'The on-site team’s three capabilities and what product-plus-FDE changes'), eager=True)}</div></section>
 {story(cur, 'fails', x('智能体在企业里答错，<br>多半错在上下文', 'When an enterprise agent is wrong,<br>it is usually the context'),
        x('驻场中反复遇到四类错误：资料没取全、叫法对不上、版本用错、口径没定。它们集中在哪类资料里，就决定了知识先从哪里整理。', 'On site we keep meeting four kinds of error: incomplete sources, mismatched names, wrong versions and undefined metrics. Where they cluster decides which knowledge gets organised first.'),
        x('驻场项目经验汇总，示意。', 'Summary of on-site experience; illustrative.'), x('为什么要驻场', 'Why on site'))}
@@ -513,6 +521,12 @@ def p_fde(cur):
 {story(cur, 'start', x('先跑通一件事，再改变一群人', 'Prove one thing, then change how many people work'),
        x('从评估到首个试点上线，大约三个月。驻场团队全程在现场，每个阶段都有明确的交付物；用真实数据验证后，再决定往哪些岗位扩展。', 'From assessment to the first pilot takes about three months. The team stays on site throughout with clear deliverables at each stage; after proving it on real data, you decide which roles to extend to.'),
        x('典型节奏，按项目调整。', 'Typical timeline; adjusted per project.'), x('节奏', 'Timeline'))}
+{faq(cur, [
+    (x('一个试点要多长时间？', 'How long does a pilot take?'), x('从就绪度评估到首个试点上线，通常约三个月：诊断 1–2 周，写技能 2–5 周，试点 5–10 周，推广与交接 10–12 周，按项目调整。', 'About three months from readiness assessment to the first live pilot: diagnosis weeks 1–2, skills weeks 2–5, pilot weeks 5–10, scale-out and handover weeks 10–12, adjusted per project.')),
+    (x('企业需要投入哪些人？', 'What do we need to commit?'), x('驻场方通常是一名全程驻场的智能体工程师，加业务顾问和数据工程师各约半人；企业业务骨干每周约 4 小时，参与访谈、确认口径和验收。', 'Typically one full-time on-site agent engineer plus about half a business consultant and half a data engineer; your key users give about 4 hours a week for interviews, definitions and acceptance.')),
+    (x('驻场期间写下的技能归谁？', 'Who owns the skills written on site?'), x('技能、口径和知识卡全部归企业所有，部署在企业自己的环境里；智能体内核开源，团队离场后企业可以继续使用和修改。', 'Skills, definitions and knowledge cards all belong to you and run in your own environment; the agent core is open source, so you can keep using and changing it after the team leaves.')),
+    (x('数据基础不好，能不能做？', 'What if our data foundations are weak?'), x('就绪度评估会把基础不足的部分如实写进报告，并建议先行补齐；属于信息化建设的工作，不纳入 AI 项目范围。', 'The readiness assessment records gaps honestly and recommends fixing them first; pure IT-build work is kept out of the AI project scope.')),
+])}
 {close_band(cur)}"""
 
 
@@ -673,6 +687,25 @@ def khead(h2, sub=""):
     return f'<div class="khead"><h2>{h2}</h2>{f"<p>{sub}</p>" if sub else ""}</div>'
 
 
+def fde_steps(cur, team_row=True):
+    phases = [("01", x("诊断", "Diagnose"), x("第 1–2 周", "Weeks 1–2"), x("访谈岗位、看数据，评估系统与口径的就绪度，排出值得先做的事。", "Interview roles, check data, assess readiness and rank what to do first."), x("就绪度评估报告 · 场景清单", "Readiness report · scenario list")),
+              ("02", x("写技能", "Build skills"), x("第 2–5 周", "Weeks 2–5"), x("和业务骨干一起，把判断规则、口径和边界写成技能卡与指标卡。", "Write rules, definitions and limits into skill and metric cards with key users."), x("技能卡 · 指标卡 · 测试集", "Skill cards · metric cards · test set")),
+              ("03", x("试点", "Pilot"), x("第 5–10 周", "Weeks 5–10"), x("在一个岗位上用真实数据跑通，按事先约定的工时与差错指标验收。", "Run it on real data in one role and accept it against agreed hours and error targets."), x("运行记录 · 效果对比", "Run logs · before/after results")),
+              ("04", x("推广与交接", "Scale & hand over"), x("第 10–12 周", "Weeks 10–12"), x("复制到相邻岗位，培训企业自己的维护人员，成果全部交给企业。", "Extend to neighbouring roles, train your maintainers and hand everything over."), x("推广计划 · 维护手册 · 培训", "Rollout plan · runbook · training"))]
+    pp = "".join(f'<div class="kstep"><i>{n}</i><b>{a}</b><em>{w}</em><p>{d}</p><span>{x("交付物", "Deliverables")}　{o}</span></div>' for n, a, w, d, o in phases)
+    team = [(x("业务顾问", "Business consultant"), x("懂行业：访谈岗位、梳理流程、定口径", "Knows the industry: roles, processes, definitions")),
+            (x("智能体工程师", "Agent engineer"), x("懂产品：写技能、对接系统、设边界", "Knows the product: skills, integrations, limits")),
+            (x("数据工程师", "Data engineer"), x("懂数据：评估就绪度、清理主数据、建知识卡", "Knows the data: readiness, master data, knowledge cards"))]
+    tt = "".join(f'<li>{CHECK}<b>{a}</b><span>{b}</span></li>' for a, b in team)
+    return f'''<div class="ksteps">{pp}</div>
+  {f'<div class="kteam"><p>{x("一个驻场小组，三种能力，从诊断跟到上线", "One on-site squad, three skill sets, from diagnosis to go-live")}</p><ul>{tt}</ul></div>' if team_row else ""}'''
+
+
+def faq(cur, items):
+    qa = "".join(f'<details class="kfaq"><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
+    return f'<section class="sec"><div class="wrap">{khead(x("常见问题", "FAQ"))}<div class="kfaqs">{qa}</div></div></section>'
+
+
 def p_home2(cur):
     av = asset(cur, "avatar.png")
     photo = asset(cur, "twin/factory-1200.webp")
@@ -684,15 +717,6 @@ def p_home2(cur):
             ("100", "%", x("技能、口径与知识卡归企业所有", "Skills, definitions and knowledge cards belong to you")),
             (x("开源", "Open"), "", x("智能体内核在 GitHub 公开，可逐行审计", "The agent core is public on GitHub, auditable line by line"))]
     nn = "".join(f'<div class="knum"><b>{a}<small>{u}</small></b><span>{d}</span></div>' for a, u, d in nums)
-    phases = [("01", x("诊断", "Diagnose"), x("第 1–2 周", "Weeks 1–2"), x("访谈岗位、看数据，评估系统与口径的就绪度，排出值得先做的事。", "Interview roles, check data, assess readiness and rank what to do first."), x("就绪度评估报告 · 场景清单", "Readiness report · scenario list")),
-              ("02", x("写技能", "Build skills"), x("第 2–5 周", "Weeks 2–5"), x("和业务骨干一起，把判断规则、口径和边界写成技能卡与指标卡。", "Write rules, definitions and limits into skill and metric cards with key users."), x("技能卡 · 指标卡 · 测试集", "Skill cards · metric cards · test set")),
-              ("03", x("试点", "Pilot"), x("第 5–10 周", "Weeks 5–10"), x("在一个岗位上用真实数据跑通，按事先约定的工时与差错指标验收。", "Run it on real data in one role and accept it against agreed hours and error targets."), x("运行记录 · 效果对比", "Run logs · before/after results")),
-              ("04", x("推广与交接", "Scale & hand over"), x("第 10–12 周", "Weeks 10–12"), x("复制到相邻岗位，培训企业自己的维护人员，成果全部交给企业。", "Extend to neighbouring roles, train your maintainers and hand everything over."), x("推广计划 · 维护手册 · 培训", "Rollout plan · runbook · training"))]
-    pp = "".join(f'<div class="kstep"><i>{n}</i><b>{a}</b><em>{w}</em><p>{d}</p><span>{x("交付物", "Deliverables")}　{o}</span></div>' for n, a, w, d, o in phases)
-    team = [(x("业务顾问", "Business consultant"), x("懂行业：访谈岗位、梳理流程、定口径", "Knows the industry: roles, processes, definitions")),
-            (x("智能体工程师", "Agent engineer"), x("懂产品：写技能、对接系统、设边界", "Knows the product: skills, integrations, limits")),
-            (x("数据工程师", "Data engineer"), x("懂数据：评估就绪度、清理主数据、建知识卡", "Knows the data: readiness, master data, knowledge cards"))]
-    tt = "".join(f'<li>{CHECK}<b>{a}</b><span>{b}</span></li>' for a, b in team)
     agent_pts = [(x("一句话交代任务，结论带来源", "One sentence in, answers with sources"), x("每个数字都能追到 ERP、MES、WMS 的具体单据", "Every number traces back to ERP, MES or WMS documents")),
                  (x("私有部署，数据不出企业", "Private deployment"), x("模型网关是唯一出口，可完全内网运行", "The model gateway is the only exit; can run fully offline")),
                  (x("权限随人，动作分级，全程留痕", "Permissions, graded actions, full logs"), x("对外和涉及资金的动作停下来等人确认", "External and money-related actions wait for a person")),
@@ -740,8 +764,7 @@ def p_home2(cur):
 
 <section class="ksec alt"><div class="wrap">
   {khead(x('驻场交付，四步把一件事做成', 'On-site delivery: four steps to get one job done'), x('每一步都有明确的交付物；用真实数据验证后，再决定往哪些岗位扩展。', 'Every step has clear deliverables; expand to more roles only after real data proves it.'))}
-  <div class="ksteps">{pp}</div>
-  <div class="kteam"><p>{x('一个驻场小组，三种能力，从诊断跟到上线', 'One on-site squad, three skill sets, from diagnosis to go-live')}</p><ul>{tt}</ul></div>
+  {fde_steps(cur)}
   <p class="kmore"><a href="{href(cur, 'fde')}">{x('了解驻场交付', 'More about FDE')} →</a></p>
 </div></section>
 
@@ -770,7 +793,7 @@ def p_home2(cur):
 
 {close_band(cur)}"""
 
-BODY = {"home": p_home, "product": p_product, "governance": p_governance, "scenarios": p_scenarios, "kitting": p_kitting, "delivery": p_delivery, "margin": p_margin,
+BODY = {"home": p_home2, "product": p_product, "governance": p_governance, "scenarios": p_scenarios, "kitting": p_kitting, "delivery": p_delivery, "margin": p_margin,
         "drawings": p_drawings, "fde": p_fde, "opensource": p_opensource, "glossary": p_glossary, "book": p_book}
 PAGE_PARENT = {k: parent for k, _, _, parent in PAGES}
 
@@ -811,9 +834,7 @@ def meta():
 
 # ---------------------------------------------------------------- 外壳
 def nav(cur):
-    items = [("home", x("首页", "Home")), ("product", x("产品", "Product")), ("scenarios", x("场景", "Scenarios")), ("fde", "FDE"), ("opensource", x("开源与信创", "Open source"))]
-    if cur == "preview":   # 新版导航：驻场团队是主线
-        items = [("home", x("首页", "Home")), ("fde", x("驻场交付 FDE", "FDE delivery")), ("scenarios", x("落地场景", "Scenarios")), ("product", "czon agent"), ("opensource", x("开源与信创", "Open source"))]
+    items = [("home", x("首页", "Home")), ("fde", x("驻场交付 FDE", "FDE delivery")), ("scenarios", x("落地场景", "Scenarios")), ("product", "czon agent"), ("opensource", x("开源与信创", "Open source"))]
     sec = {k: n for k, _, n, _ in PAGES}.get(cur, "home")
     links = "".join(f'<a href="{href(cur, k)}"{" aria-current=page" if sec == k else ""}>{n}</a>' for k, n in items)
     opts = "".join(f'<li><a href="{href(cur, cur, l)}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}"{" aria-current=true" if l == LANG else ""}>{flag(l)}@@N_{l}@@</a></li>' for l in LANGS)
@@ -828,7 +849,8 @@ def nav(cur):
 
 
 def footer(cur, upd=""):
-    links = "".join(f'<a href="{href(cur, k)}">{TITLES[k]}</a>' for k in ["product", "scenarios", "fde", "opensource", "glossary", "book"])
+    lab = {"fde": x("驻场交付 FDE", "FDE delivery"), "scenarios": x("落地场景", "Scenarios"), "product": "czon agent"}   # 与主导航同名
+    links = "".join(f'<a href="{href(cur, k)}">{lab.get(k, TITLES[k])}</a>' for k in ["fde", "scenarios", "product", "opensource", "glossary", "book"])
     return f"""<footer class="foot"><div class="wrap">
   <div class="top">
     <a class="lockup" href="{href(cur, 'home')}"><img src="{asset(cur, 'lockup-wall-dark.svg')}" alt="czon · AI Native 先行一步" width="300" height="69"></a>
@@ -999,15 +1021,6 @@ Allow: /
 
 Sitemap: {SITE}/sitemap.xml
 """, encoding="utf-8")
-    # 首页新版预览：只出简体中文，不进站点地图，noindex
-    LANG = "zh"
-    TITLES, DESC = meta()
-    PATH["preview"], TITLES["preview"], DESC["preview"], PAGE_PARENT["preview"], BODY["preview"] = "preview/", TITLES["home"], DESC["home"], None, p_home2
-    page = render("preview").replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
-    for l, n in LANG_NAME.items():
-        page = page.replace(f"@@N_{l}@@", n).replace(f"@@S_{l}@@", LANG_SHORT[l])
-    (OUT / "preview").mkdir(exist_ok=True)
-    (OUT / "preview" / "index.html").write_text(page, encoding="utf-8")
     print(f"已生成 {OUT}：{len(PAGES) * len(LANGS)} 个页面 + llms.txt + llms-full.txt + sitemap.xml + robots.txt")
 
 

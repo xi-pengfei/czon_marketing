@@ -2,106 +2,46 @@
 https://czon.cn/
 
 AI Native 先行一步
-让数据 开口 ，
-也让它去 做事 。
-czon agent 是知远驭盛推出的开源企业级智能体，面向制造与流通企业。员工一句话交代任务，它读取 ERP、MES、WMS 等系统中的数据，给出带来源的结论，再把后续动作安排妥当。
-预约 FDE → 在 GitHub 查看源码
-华东工厂 · 计划部 企业私有部署 会话 2 / 3 并行
-＋ 新任务 下周工单缺料排查
-G7 壳体交期答复
-10 月低毛利订单复盘
-华东区回款周报
-每日 07:30 齐套检查
-计划部 · 李主管 下周要开的 48 张工单，哪些缺料？没在途的直接催采购。
-技能 · 齐套检查 v2.1 ERP BOM WMS 库存 采购在途
-48 张工单中 12 张缺料 ，卡在 3 个物料上；其中 2 个没有在途，已安排催货。
-铝材 6061 缺 1.2 t
-M6 螺丝 缺 2 万颗
-包装箱 B3 缺 600 个
-库存 在途 缺口 · 来源：ERP 工单 48 张 · WMS 12-02 07:30 快照
-钉钉待办 · 采购专员 刘洋 M6 螺丝 2 万颗、包装箱 B3 600 个，12/5 前到货
-已派发
-请购单草稿 × 2 采购确认后写入 ERP
-等确认
-本次运行 理解任务 0.8s
-读取 48 张工单 BOM 2.1s
-比对库存与在途 1.4s
-派发钉钉待办 0.6s
-请购单等待确认 —
-数据源 金蝶 ERP 只读
-WMS 库存 只读
-钉钉 待办
-权限与额度 计划主管 · 写入需确认 本月额度 38%
-1 技能在工作 每次调用了哪个技能、读了哪些系统，清晰可查。
-2 结论带来源 每个数字都能追到 ERP、WMS 的具体单据。
-3 动作有分寸 内部待办直接派发；写入 ERP 的单据，等采购确认。
-4 运行可审计 执行步骤、数据源状态、角色权限与用量额度，都记录在侧栏。
+一支自带开源智能体的
+驻场工程团队
+知远驭盛的驻场工程师（FDE）带着开源企业级智能体 czon agent 进驻现场，打通 ERP、MES、WMS 的数据与规则，把业务骨干的经验写成技能。从一个岗位做起，约三个月跑通第一个场景。
+预约现场诊断 → 了解驻场交付
+czon agent · 齐套检查 12 张工单缺料，已派催货
+车间实景 · 示例数据
+说说您想交给智能体的一件事
+写下一个具体的问题，FDE 团队会带着它来做现场诊断。
+交给 FDE →
+下周要开的工单，哪些缺料？ 客户追加 3,000 件，月底前能交吗？ 上个月哪些订单毛利低于 15%？ 这批历史图纸，能变成可编辑的模型吗？
+约 3 个月 从评估到首个试点上线
+1 周 就绪度评估，五个维度逐项打分
+100 % 技能、口径与知识卡归企业所有
+开源 智能体内核在 GitHub 公开，可逐行审计
 服务过的部分客户
 中航庆安
 和利时
 西安交通大学
 中国铁路西安局集团
 中国铁路乌鲁木齐局集团
-时代之变
-人人都在用 AI，
-利润却只落在少数企业
-写材料、查资料，个人效率早已提升。利润要动起来，AI 得进入业务流程、在整个组织里跑起来，这一步多数企业还没有迈过去。
-每 100 位受访者中 每个方阵代表 100 位受访者，着色部分为给出该回答的人数
-80 %
-个人效率提升 受访者自评
-44 %
-AI 在全企业 规模化应用
-37 %
-AI 带来任何 息税前利润贡献
-6 %
-AI 贡献 5% 以上 息税前利润
-数据：McKinsey 全球 AI 调研，2026
-大企业的智能体，正在走出试点 规模化部署智能体的受访企业占比，%
-大型企业指年营收 10 亿美元以上；行业分组为示意。
-智能体会成为企业软件的标配，
-仓促上马的项目也会被淘汰
-企业软件正在把智能体做进去，越来越多的工作由智能体完成。能走下去的项目，立项时就把成本、价值和风险算清楚。
-标配化与淘汰同时发生 行业预测
-33 %
-2028 年 企业软件内置智能体能力
-≈20 %
-2030 年 · 约 2,340 亿美元 企业应用 SaaS 支出受智能体冲击
-40 %+
-2027 年底前 智能体项目被取消
-2024 内置智能体能力的企业软件不足 1%
-2027 四成以上的智能体项目被取消
-2028 33% 的企业软件内置智能体能力
-2030 约 2,340 亿美元 SaaS 支出受冲击
-数据：Gartner 公开预测
-留下来的项目，有三个共同点 项目被取消，多半因为成本攀升、价值不清、风险失控
-1 第一天就算清成本 调用量按部门、按人核算，试点阶段就能算出一件事的单位成本。
-2 从一个能度量的环节起步 先约定节省多少工时、减少哪类差错，再动手。
-3 风险交给机制 权限随人走，对外和涉及资金的动作停下来等人确认，每一步留痕。
-知远驭盛在每个项目启动前，会先与企业就这三点达成一致。
-解决之道
-回答只是起点，
-执行闭环才是价值
-以物料齐套排查为例：同一件事，人工跨四个系统要半天；智能体几分钟完成核对和派发，人员只需处理需要判断的环节。
-同一件事的耗时：下周 48 张工单的齐套排查 分钟，示例测算
-人工处理 跨 4 个系统 · 约 4.3 小时
-导出工单 40′ 逐张展开 BOM 60′ 查库存与在途 80′ 汇总缺口 50′ 通知采购 30′
-czon agent 读取、核对、派发 · 约 13 分钟
-自动读取核对 3′ ＋ 人工确认请购 10′ · 核对时间减少约 95%
-问答工具通常止步于第二步；企业级智能体继续完成后面三步。
-提出任务 一句话说清要什么
-读取数据 工单、BOM、库存、在途
-按规则判断 齐套口径写在技能里
-执行动作 派待办；请购单等确认
-反馈留痕 结果与依据可追溯
-1 句话说清任务
-196 条记录，来自 3 个系统
-12 张缺料工单，按影响排序
-3 个动作：1 条催货待办，2 张请购草稿
-7 条执行记录，可逐条追溯
-示例数据。
-落地场景
-答案，本来就在你的数据里。
-计划、销售、经营、技术……员工每天要问、要做的事，都可以从一句话开始。下面是几件常见的事；能做什么，由企业自己的流程和数据决定。
+驻场交付，四步把一件事做成
+每一步都有明确的交付物；用真实数据验证后，再决定往哪些岗位扩展。
+01 诊断 第 1–2 周 访谈岗位、看数据，评估系统与口径的就绪度，排出值得先做的事。
+交付物　就绪度评估报告 · 场景清单
+02 写技能 第 2–5 周 和业务骨干一起，把判断规则、口径和边界写成技能卡与指标卡。
+交付物　技能卡 · 指标卡 · 测试集
+03 试点 第 5–10 周 在一个岗位上用真实数据跑通，按事先约定的工时与差错指标验收。
+交付物　运行记录 · 效果对比
+04 推广与交接 第 10–12 周 复制到相邻岗位，培训企业自己的维护人员，成果全部交给企业。
+交付物　推广计划 · 维护手册 · 培训
+一个驻场小组，三种能力，从诊断跟到上线
+业务顾问 懂行业：访谈岗位、梳理流程、定口径
+智能体工程师 懂产品：写技能、对接系统、设边界
+数据工程师 懂数据：评估就绪度、清理主数据、建知识卡
+了解驻场交付 →
+看智能体在工厂里怎么工作
+以一家机加工车间为例：经营、生产、设备、质量、物料、仓储、采购、订单，各岗位一句话交代任务，智能体查数、判断并执行。
+进入工厂演示 →
+从一句话开始的落地场景
+每个场景沉淀为一项技能，可以复制到更多部门、更多工厂；能做什么，由企业自己的流程和数据决定。
 计划部 下周要开的工单，哪些缺料？
 技能 · 齐套检查 12 张工单缺料，共 48 张
 物料齐套检查 查看场景 →
@@ -114,136 +54,22 @@ czon agent 读取、核对、派发 · 约 13 分钟
 技术部 这批历史图纸，能变成可编辑的模型吗？
 技能 · 图纸建模 6,000 张历史图纸批量结构化
 图纸 AI 化 查看场景 →
-看智能体在工厂里怎么工作 车间实景 · 示例数据实时演示 · 场景远不止这些
-进入工厂演示 →
-一句话交代一件事，
-上百件事同时在跑
-每个任务按各自的技能、权限和口径运行，互不干扰；需要人确认的停在待办，其余自动完成并留痕。驻场团队从一个岗位做起，再把经验复制到整个工厂。
-108 个技能任务在各岗位并行 —— 一家制造企业的一个工作日（示意）
-催货跟进 采购部
-核对凭证 27 条
-读取批次 51 条
-毛利复盘 财务部
-汇总凭证 38 条
-核对工单 220 条
-交期答复 销售部
-汇总工单 116 条
-读取批次 71 条
-备件预警 设备部
-核对工单 99 条
-比对工单 35 条
-催货跟进 采购部
-汇总批次 235 条
-比对订单 130 条
-合同审查 法务部
-汇总订单 232 条
-比对批次 40 条
-报价测算 销售部
-汇总工单 42 条
-比对订单 182 条
-点检提醒 设备部
-汇总单据 36 条
-读取单据 161 条
-供应商评分 采购部
-核对批次 62 条
-汇总工单 114 条
-报价测算 销售部
-读取库存 232 条
-汇总批次 145 条
-呆滞物料 仓储部
-核对库存 45 条
-核对库存 121 条
-备件预警 设备部
-读取库存 217 条
-比对批次 166 条
-费用报销 财务部
-汇总凭证 207 条
-汇总工单 249 条
-订单录入 销售部
-核对工单 177 条
-读取工单 3 条
-来料检验 质量部
-汇总库存 132 条
-比对批次 189 条
-备件预警 设备部
-读取库存 55 条
-比对单据 138 条
-合同审查 法务部
-比对库存 16 条
-比对单据 49 条
-费用报销 财务部
-比对单据 117 条
-核对库存 208 条
-物料齐套 计划部
-比对凭证 135 条
-核对单据 179 条
-异常判退 质量部
-汇总库存 175 条
-核对凭证 3 条
-凭证生成 财务部
-汇总单据 105 条
-汇总库存 225 条
-毛利复盘 财务部
-核对库存 68 条
-读取库存 241 条
-对账核销 财务部
-读取工单 55 条
-核对凭证 102 条
-工时统计 生产部
-比对订单 217 条
-核对工单 184 条
-对账核销 财务部
-读取凭证 96 条
-读取库存 91 条
-合同审查 法务部
-汇总工单 32 条
-核对库存 144 条
-毛利复盘 财务部
-汇总订单 105 条
-比对凭证 247 条
-来料检验 质量部
-汇总库存 216 条
-读取凭证 229 条
-备件预警 设备部
-读取库存 190 条
-核对订单 73 条
-异常判退 质量部
-核对单据 223 条
-汇总订单 218 条
-物料齐套 计划部
-比对批次 237 条
-汇总单据 12 条
-凭证生成 财务部
-核对工单 46 条
-比对订单 23 条
-示意：一家制造企业的一个工作日。
-落地方式
-开源产品，
-加一支懂业务的驻场团队
-进入生产系统的环节，需要有人在现场打通业务、数据和规则。知远驭盛的驻场工程师（FDE）与 czon agent 一起交付：产品提供机制，团队把企业的经验写成技能，成果全部归企业所有。
-一个驻场小组，三种能力 每个项目由同一组人从诊断跟到上线
-懂行业 业务顾问 访谈岗位、梳理流程、定口径
-懂产品 智能体工程师 编写技能、对接系统、设定边界
-懂数据 数据工程师 评估就绪度、清理主数据、建知识卡
-一个试点的典型投入 示例
-智能体工程师 1 人 · 全程驻场
-业务顾问 0.5 人
-数据工程师 0.5 人
-企业业务骨干 每周约 4 小时
-诊断 写技能 真实数据试点 效果验证 交接与培训
-产品 × 驻场，带来的三点不同 与自有智能体结合的结果
-经济 开源内核没有席位费；模型按任务选择，可用企业自有算力；投入集中在一个可度量的场景上。
-安全 私有部署，代码可审计；权限随人、关键动作人工确认；驻场团队按企业安全制度工作。
-数据收敛 口径只在一处定义；经验沉淀为技能，按运行记录复盘迭代。
-开源
-内核开源，
-价值留给数据、规则和责任
-代码公开，企业随时可以带走。知远驭盛把力气花在代码之外更值钱的三件事上：数据自主、规则透明、实施负责。
-企业自己的智能体 越用越懂业务，能力沉淀在企业内部
-01 数据自主 私有部署，数据保留在企业环境中，不依赖单一供应商。
-02 规则透明 口径、权限和边界以技能形式保存，可查阅、修改和审计，人员变动后依然有效。
-03 实施负责 驻场团队完成业务梳理、技能开发和效果验证，并提供后续支持。
-开源内核 代码公开 · 可审计 · 可迁移 github.com/xi-pengfei/czon_agent
+查看全部场景 →
+驻场团队自带的工具
+czon agent：开源企业级智能体
+驻场团队用它把企业的经验变成能执行的技能。代码公开，部署在企业自己的环境里，团队离场后企业照样能用、能改。
+一句话交代任务，结论带来源 每个数字都能追到 ERP、MES、WMS 的具体单据
+私有部署，数据不出企业 模型网关是唯一出口，可完全内网运行
+权限随人，动作分级，全程留痕 对外和涉及资金的动作停下来等人确认
+开源内核，适配信创 国产芯片、操作系统、数据库和大模型按层接入
+了解 czon agent 开源与信创
+华东工厂 · 计划部 企业私有部署
+计划部 · 李主管 下周要开的工单，哪些缺料？没在途的直接催采购。
+技能 · 齐套检查 ERP BOM WMS 库存
+48 张工单中 12 张缺料 ，卡在 3 个物料上；其中 2 个没有在途，已安排催货。
+钉钉待办 · 采购专员 刘洋 已派发
+请购单草稿 × 2 等确认
+示例数据
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
@@ -256,6 +82,7 @@ https://czon.cn/product/
 首页 / 产品
 czon agent：一句话交代任务，智能体查数、判断并执行
 czon agent 是知远驭盛推出的开源企业级智能体。员工像交代同事一样提出任务，智能体调用技能读取企业系统，给出带来源的结论，再把后续动作安排好；全部部署在企业自己的环境里。
+预约现场诊断 → 致电 400 029 3718
 华东工厂 · 计划部 企业私有部署 会话 2 / 3 并行
 ＋ 新任务 下周工单缺料排查
 G7 壳体交期答复
@@ -415,6 +242,11 @@ czon 内核 跟随社区升级
 权限 · 能力可以共享，权限必须归人
 边界 · 该执行的自动完成，该决策的交给人
 查看可信与治理 →
+常见问题
+数据会离开企业吗？ 不会。入口、内核、技能和连接都部署在企业自己的环境里；模型网关是唯一出口，只接企业自有模型时数据不出内网，调用外部模型时按约定限定字段并脱敏。
+需要替换现有的 ERP、MES 吗？ 不需要。智能体通过开放接口、数据库只读账号、文件目录或 MCP 工具协议连接原有系统，在原系统里读写，结果回到原来的流程。
+用什么大模型？ 模型网关兼容 OpenAI 接口，可以接企业自有模型、国产大模型或外部模型，按任务选用。
+开源的代码能自己改吗？ 可以。内核和技能机制在 GitHub 公开；企业的定制挂在扩展点上，内核随社区升级时定制原样保留。
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
@@ -427,6 +259,7 @@ https://czon.cn/product/governance/
 首页 / 产品 / 可信与治理
 可信与治理：口径、权限、边界与审计
 企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。czon agent 把口径写进技能、权限由内核校验、动作按风险分级、运行全程留痕。
+预约现场诊断 → 致电 400 029 3718
 口径
 回答准不准，取决于口径和语义
 让模型直接查数据库，答错是常态；先把口径和业务含义讲清楚，正确率能高出几倍。czon agent 把这些写进技能，每次查询都照此执行。
@@ -536,6 +369,7 @@ https://czon.cn/scenarios/
 首页 / 场景
 落地场景：员工要做的事，从一句话开始
 员工一句话说清要什么，czon agent 从对应系统查数、判断并执行。下面以一家机加工车间为例；能做的事不止这些，具体由企业自己的流程和数据决定。
+预约现场诊断 → 致电 400 029 3718
 3 号线 · 切管机 82% 昨日达成率 L-03 三色灯 黄灯 18 min 来料 · 不锈钢管 1.46 mm 壁厚 待装配区 缺 3 项 影响 12 张工单 成品暂存区 136 项 超 180 天未动 到货区 71% 供应商 C 准时率 车间产能 78% 本周负荷
 数字孪生 · 机加工车间 经营分析
 实时数据
@@ -702,6 +536,7 @@ https://czon.cn/scenarios/material-kitting/
 首页 / 场景 / 物料齐套检查
 物料齐套检查：缺不缺料，不必等到开工那天
 齐套检查是 czon agent 的计划类技能：每天早上自动核对下周工单的物料，缺口按影响工单数排序；没有在途的直接派催货待办，请购单等采购确认后写入 ERP。
+预约现场诊断 → 致电 400 029 3718
 下周工单缺料排查 每天 07:30 自动运行 · 示例数据
 计划部 · 李主管 下周要开的工单，哪些缺料？
 技能 · 齐套检查 ERP BOM WMS 库存 采购在途
@@ -753,6 +588,7 @@ https://czon.cn/scenarios/order-delivery/
 首页 / 场景 / 订单交期答复
 订单交期答复：产能、物料、工艺一次核对
 交期答复是 czon agent 的销售类技能：客户追加订单时，智能体同时核对产能、物料和工艺三组数据，给出最早交期和卡点；给客户的回复草稿经销售确认后才发出。
+预约现场诊断 → 致电 400 029 3718
 G7 壳体交期答复 销售部 · 示例数据
 销售部 · 王经理 客户追加 G7 壳体 3,000 件，12 月 20 日前能交吗？
 技能 · 交期答复 ERP 订单 · BOM MES 排产 WMS 库存
@@ -803,6 +639,7 @@ https://czon.cn/scenarios/margin-review/
 首页 / 场景 / 毛利复盘
 毛利复盘：拆到料、工、费才看得清
 毛利复盘是 czon agent 的经营分析技能：按财务定义的口径拆解每张订单的料、工、费，与标准成本对照，找出偏差原因，经营会材料自动生成初稿；每项结论都可追溯到具体单据。
+预约现场诊断 → 致电 400 029 3718
 10 月低毛利订单复盘 总经办 · 示例数据
 总经理 上个月哪些订单毛利低于 15%？原因是什么？
 技能 · 毛利复盘 ERP 结账数据 MES 工时 采购价格
@@ -857,6 +694,7 @@ https://czon.cn/scenarios/drawing-ai/
 首页 / 场景 / 图纸 AI 化
 图纸 AI 化：沉睡的图纸，也是企业的数据
 制造企业积累了成千上万张图纸，尺寸、公差和工艺要求都锁在文件里。czon agent 批量读图、建模和校核，把图纸变成可编辑的模型和可查询的数据，经工艺员确认后进入 PLM 与 ERP。
+预约现场诊断 → 致电 400 029 3718
 阶梯轴 HK-0750
 草图 · 轴截面
 旋转
@@ -976,6 +814,19 @@ https://czon.cn/fde/
 首页 / 驻场交付 FDE
 驻场交付（FDE）：开源产品，加一支懂业务的驻场团队
 FDE（Forward Deployed Engineering，驻场工程）是知远驭盛交付 czon agent 的方式：工程师进驻企业现场，打通业务、数据和规则，把企业的经验写成技能；驻场期间写下的技能、口径和知识卡全部归企业所有。
+预约现场诊断 → 致电 400 029 3718
+驻场交付，四步把一件事做成
+每一步都有明确的交付物；用真实数据验证后，再决定往哪些岗位扩展。
+01 诊断 第 1–2 周 访谈岗位、看数据，评估系统与口径的就绪度，排出值得先做的事。
+交付物　就绪度评估报告 · 场景清单
+02 写技能 第 2–5 周 和业务骨干一起，把判断规则、口径和边界写成技能卡与指标卡。
+交付物　技能卡 · 指标卡 · 测试集
+03 试点 第 5–10 周 在一个岗位上用真实数据跑通，按事先约定的工时与差错指标验收。
+交付物　运行记录 · 效果对比
+04 推广与交接 第 10–12 周 复制到相邻岗位，培训企业自己的维护人员，成果全部交给企业。
+交付物　推广计划 · 维护手册 · 培训
+驻场小组与投入
+一个试点通常由一名全程驻场的智能体工程师牵头，企业业务骨干每周投入约 4 小时。
 一个驻场小组，三种能力 每个项目由同一组人从诊断跟到上线
 懂行业 业务顾问 访谈岗位、梳理流程、定口径
 懂产品 智能体工程师 编写技能、对接系统、设定边界
@@ -1061,6 +912,11 @@ W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12
 第5–10 周 试点 交付 运行记录、工时与差错对比 企业投入 试点岗位日常使用与反馈
 第10–12 周 推广 交付 推广计划、维护手册、培训 企业投入 指定技能与口径负责人
 典型节奏，按项目调整。
+常见问题
+一个试点要多长时间？ 从就绪度评估到首个试点上线，通常约三个月：诊断 1–2 周，写技能 2–5 周，试点 5–10 周，推广与交接 10–12 周，按项目调整。
+企业需要投入哪些人？ 驻场方通常是一名全程驻场的智能体工程师，加业务顾问和数据工程师各约半人；企业业务骨干每周约 4 小时，参与访谈、确认口径和验收。
+驻场期间写下的技能归谁？ 技能、口径和知识卡全部归企业所有，部署在企业自己的环境里；智能体内核开源，团队离场后企业可以继续使用和修改。
+数据基础不好，能不能做？ 就绪度评估会把基础不足的部分如实写进报告，并建议先行补齐；属于信息化建设的工作，不纳入 AI 项目范围。
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一件事开始，用企业自己的数据验证。
@@ -1073,6 +929,7 @@ https://czon.cn/open-source/
 首页 / 开源与信创
 开源与信创：代码看得见，每一层都能自主可控
 czon agent 的内核与技能机制在 GitHub 公开，可以逐行审计；模型网关兼容 OpenAI 接口，国产芯片、操作系统、数据库和大模型都能按层接入。知远驭盛的价值放在驻场交付与持续支持上。
+预约现场诊断 → 致电 400 029 3718
 开源 信创 仓库与参与
 企业自己的智能体 越用越懂业务，能力沉淀在企业内部
 01 数据自主 私有部署，数据保留在企业环境中，不依赖单一供应商。
@@ -1240,106 +1097,46 @@ https://czon.cn/book-fde/
 https://czon.cn/zh-hant/
 
 AI Native 先行一步
-讓數據 開口 ，
-也讓它去 做事 。
-czon agent 是知遠馭盛推出的開源企業級智能體，面向製造與流通企業。員工一句話交代任務，它讀取 ERP、MES、WMS 等系統中的數據，給出帶來源的結論，再把後續動作安排妥當。
-預約 FDE → 在 GitHub 查看源碼
-華東工廠 · 計劃部 企業私有部署 會話 2 / 3 並行
-＋ 新任務 下週工單缺料排查
-G7 殼體交期答覆
-10 月低毛利訂單覆盤
-華東區回款週報
-每日 07:30 齊套檢查
-計劃部 · 李主管 下週要開的 48 張工單，哪些缺料？沒在途的直接催採購。
-技能 · 齊套檢查 v2.1 ERP BOM WMS 庫存 採購在途
-48 張工單中 12 張缺料 ，卡在 3 個物料上；其中 2 個沒有在途，已安排催貨。
-鋁材 6061 缺 1.2 t
-M6 螺絲 缺 2 萬顆
-包裝箱 B3 缺 600 個
-庫存 在途 缺口 · 來源：ERP 工單 48 張 · WMS 12-02 07:30 快照
-釘釘待辦 · 採購專員 劉洋 M6 螺絲 2 萬顆、包裝箱 B3 600 個，12/5 前到貨
-已派發
-請購單草稿 × 2 採購確認後寫入 ERP
-等確認
-本次運行 理解任務 0.8s
-讀取 48 張工單 BOM 2.1s
-比對庫存與在途 1.4s
-派發釘釘待辦 0.6s
-請購單等待確認 —
-數據源 金蝶 ERP 只讀
-WMS 庫存 只讀
-釘釘 待辦
-權限與額度 計劃主管 · 寫入需確認 本月額度 38%
-1 技能在工作 每次調用了哪個技能、讀了哪些系統，清晰可查。
-2 結論帶來源 每個數字都能追到 ERP、WMS 的具體單據。
-3 動作有分寸 內部待辦直接派發；寫入 ERP 的單據，等採購確認。
-4 運行可審計 執行步驟、數據源狀態、角色權限與用量額度，都記錄在側欄。
+一支自帶開源智能體的
+駐場工程團隊
+知遠馭盛的駐場工程師（FDE）帶着開源企業級智能體 czon agent 進駐現場，打通 ERP、MES、WMS 的數據與規則，把業務骨幹的經驗寫成技能。從一個崗位做起，約三個月跑通第一個場景。
+預約現場診斷 → 瞭解駐場交付
+czon agent · 齊套檢查 12 張工單缺料，已派催貨
+車間實景 · 示例數據
+說說您想交給智能體的一件事
+寫下一個具體的問題，FDE 團隊會帶着它來做現場診斷。
+交給 FDE →
+下週要開的工單，哪些缺料？ 客戶追加 3,000 件，月底前能交嗎？ 上個月哪些訂單毛利低於 15%？ 這批歷史圖紙，能變成可編輯的模型嗎？
+約 3 個月 從評估到首個試點上線
+1 周 就緒度評估，五個維度逐項打分
+100 % 技能、口徑與知識卡歸企業所有
+開源 智能體內核在 GitHub 公開，可逐行審計
 服務過的部分客戶
 中航慶安
 和利時
 西安交通大學
 中國鐵路西安局集團
 中國鐵路烏魯木齊局集團
-時代之變
-人人都在用 AI，
-利潤卻只落在少數企業
-寫材料、查資料，個人效率早已提升。利潤要動起來，AI 得進入業務流程、在整個組織裏跑起來，這一步多數企業還沒有邁過去。
-每 100 位受訪者中 每個方陣代表 100 位受訪者，着色部分爲給出該回答的人數
-80 %
-個人效率提升 受訪者自評
-44 %
-AI 在全企業 規模化應用
-37 %
-AI 帶來任何 息稅前利潤貢獻
-6 %
-AI 貢獻 5% 以上 息稅前利潤
-數據：McKinsey 全球 AI 調研，2026
-大企業的智能體，正在走出試點 規模化部署智能體的受訪企業佔比，%
-大型企業指年營收 10 億美元以上；行業分組爲示意。
-智能體會成爲企業軟件的標配，
-倉促上馬的項目也會被淘汰
-企業軟件正在把智能體做進去，越來越多的工作由智能體完成。能走下去的項目，立項時就把成本、價值和風險算清楚。
-標配化與淘汰同時發生 行業預測
-33 %
-2028 年 企業軟件內置智能體能力
-≈20 %
-2030 年 · 約 2,340 億美元 企業應用 SaaS 支出受智能體衝擊
-40 %+
-2027 年底前 智能體項目被取消
-2024 內置智能體能力的企業軟件不足 1%
-2027 四成以上的智能體項目被取消
-2028 33% 的企業軟件內置智能體能力
-2030 約 2,340 億美元 SaaS 支出受衝擊
-數據：Gartner 公開預測
-留下來的項目，有三個共同點 項目被取消，多半因爲成本攀升、價值不清、風險失控
-1 第一天就算清成本 調用量按部門、按人覈算，試點階段就能算出一件事的單位成本。
-2 從一個能度量的環節起步 先約定節省多少工時、減少哪類差錯，再動手。
-3 風險交給機制 權限隨人走，對外和涉及資金的動作停下來等人確認，每一步留痕。
-知遠馭盛在每個項目啓動前，會先與企業就這三點達成一致。
-解決之道
-回答只是起點，
-執行閉環纔是價值
-以物料齊套排查爲例：同一件事，人工跨四個系統要半天；智能體幾分鐘完成核對和派發，人員只需處理需要判斷的環節。
-同一件事的耗時：下週 48 張工單的齊套排查 分鐘，示例測算
-人工處理 跨 4 個系統 · 約 4.3 小時
-導出工單 40′ 逐張展開 BOM 60′ 查庫存與在途 80′ 彙總缺口 50′ 通知採購 30′
-czon agent 讀取、覈對、派發 · 約 13 分鐘
-自動讀取覈對 3′ ＋ 人工確認請購 10′ · 覈對時間減少約 95%
-問答工具通常止步於第二步；企業級智能體繼續完成後面三步。
-提出任務 一句話說清要什麼
-讀取數據 工單、BOM、庫存、在途
-按規則判斷 齊套口徑寫在技能裏
-執行動作 派待辦；請購單等確認
-反饋留痕 結果與依據可追溯
-1 句話說清任務
-196 條記錄，來自 3 個系統
-12 張缺料工單，按影響排序
-3 個動作：1 條催貨待辦，2 張請購草稿
-7 條執行記錄，可逐條追溯
-示例數據。
-落地場景
-答案，本來就在你的數據裏。
-計劃、銷售、經營、技術……員工每天要問、要做的事，都可以從一句話開始。下面是幾件常見的事；能做什麼，由企業自己的流程和數據決定。
+駐場交付，四步把一件事做成
+每一步都有明確的交付物；用真實數據驗證後，再決定往哪些崗位擴展。
+01 診斷 第 1–2 周 訪談崗位、看數據，評估系統與口徑的就緒度，排出值得先做的事。
+交付物　就緒度評估報告 · 場景清單
+02 寫技能 第 2–5 周 和業務骨幹一起，把判斷規則、口徑和邊界寫成技能卡與指標卡。
+交付物　技能卡 · 指標卡 · 測試集
+03 試點 第 5–10 周 在一個崗位上用真實數據跑通，按事先約定的工時與差錯指標驗收。
+交付物　運行記錄 · 效果對比
+04 推廣與交接 第 10–12 周 複製到相鄰崗位，培訓企業自己的維護人員，成果全部交給企業。
+交付物　推廣計劃 · 維護手冊 · 培訓
+一個駐場小組，三種能力，從診斷跟到上線
+業務顧問 懂行業：訪談崗位、梳理流程、定口徑
+智能體工程師 懂產品：寫技能、對接系統、設邊界
+數據工程師 懂數據：評估就緒度、清理主數據、建知識卡
+瞭解駐場交付 →
+看智能體在工廠裏怎麼工作
+以一家機加工車間爲例：經營、生產、設備、質量、物料、倉儲、採購、訂單，各崗位一句話交代任務，智能體查數、判斷並執行。
+進入工廠演示 →
+從一句話開始的落地場景
+每個場景沉澱爲一項技能，可以複製到更多部門、更多工廠；能做什麼，由企業自己的流程和數據決定。
 計劃部 下週要開的工單，哪些缺料？
 技能 · 齊套檢查 12 張工單缺料，共 48 張
 物料齊套檢查 查看場景 →
@@ -1352,136 +1149,22 @@ czon agent 讀取、覈對、派發 · 約 13 分鐘
 技術部 這批歷史圖紙，能變成可編輯的模型嗎？
 技能 · 圖紙建模 6,000 張歷史圖紙批量結構化
 圖紙 AI 化 查看場景 →
-看智能體在工廠裏怎麼工作 車間實景 · 示例數據實時演示 · 場景遠不止這些
-進入工廠演示 →
-一句話交代一件事，
-上百件事同時在跑
-每個任務按各自的技能、權限和口徑運行，互不干擾；需要人確認的停在待辦，其餘自動完成並留痕。駐場團隊從一個崗位做起，再把經驗複製到整個工廠。
-108 個技能任務在各崗位並行 —— 一家制造企業的一個工作日（示意）
-催貨跟進 採購部
-覈對憑證 27 條
-讀取批次 51 條
-毛利覆盤 財務部
-彙總憑證 38 條
-覈對工單 220 條
-交期答覆 銷售部
-彙總工單 116 條
-讀取批次 71 條
-備件預警 設備部
-覈對工單 99 條
-比對工單 35 條
-催貨跟進 採購部
-彙總批次 235 條
-比對訂單 130 條
-合同審查 法務部
-彙總訂單 232 條
-比對批次 40 條
-報價測算 銷售部
-彙總工單 42 條
-比對訂單 182 條
-點檢提醒 設備部
-彙總單據 36 條
-讀取單據 161 條
-供應商評分 採購部
-覈對批次 62 條
-彙總工單 114 條
-報價測算 銷售部
-讀取庫存 232 條
-彙總批次 145 條
-呆滯物料 倉儲部
-覈對庫存 45 條
-覈對庫存 121 條
-備件預警 設備部
-讀取庫存 217 條
-比對批次 166 條
-費用報銷 財務部
-彙總憑證 207 條
-彙總工單 249 條
-訂單錄入 銷售部
-覈對工單 177 條
-讀取工單 3 條
-來料檢驗 質量部
-彙總庫存 132 條
-比對批次 189 條
-備件預警 設備部
-讀取庫存 55 條
-比對單據 138 條
-合同審查 法務部
-比對庫存 16 條
-比對單據 49 條
-費用報銷 財務部
-比對單據 117 條
-覈對庫存 208 條
-物料齊套 計劃部
-比對憑證 135 條
-覈對單據 179 條
-異常判退 質量部
-彙總庫存 175 條
-覈對憑證 3 條
-憑證生成 財務部
-彙總單據 105 條
-彙總庫存 225 條
-毛利覆盤 財務部
-覈對庫存 68 條
-讀取庫存 241 條
-對賬覈銷 財務部
-讀取工單 55 條
-覈對憑證 102 條
-工時統計 生產部
-比對訂單 217 條
-覈對工單 184 條
-對賬覈銷 財務部
-讀取憑證 96 條
-讀取庫存 91 條
-合同審查 法務部
-彙總工單 32 條
-覈對庫存 144 條
-毛利覆盤 財務部
-彙總訂單 105 條
-比對憑證 247 條
-來料檢驗 質量部
-彙總庫存 216 條
-讀取憑證 229 條
-備件預警 設備部
-讀取庫存 190 條
-覈對訂單 73 條
-異常判退 質量部
-覈對單據 223 條
-彙總訂單 218 條
-物料齊套 計劃部
-比對批次 237 條
-彙總單據 12 條
-憑證生成 財務部
-覈對工單 46 條
-比對訂單 23 條
-示意：一家制造企業的一個工作日。
-落地方式
-開源產品，
-加一支懂業務的駐場團隊
-進入生產系統的環節，需要有人在現場打通業務、數據和規則。知遠馭盛的駐場工程師（FDE）與 czon agent 一起交付：產品提供機制，團隊把企業的經驗寫成技能，成果全部歸企業所有。
-一個駐場小組，三種能力 每個項目由同一組人從診斷跟到上線
-懂行業 業務顧問 訪談崗位、梳理流程、定口徑
-懂產品 智能體工程師 編寫技能、對接系統、設定邊界
-懂數據 數據工程師 評估就緒度、清理主數據、建知識卡
-一個試點的典型投入 示例
-智能體工程師 1 人 · 全程駐場
-業務顧問 0.5 人
-數據工程師 0.5 人
-企業業務骨幹 每週約 4 小時
-診斷 寫技能 真實數據試點 效果驗證 交接與培訓
-產品 × 駐場，帶來的三點不同 與自有智能體結合的結果
-經濟 開源內核沒有席位費；模型按任務選擇，可用企業自有算力；投入集中在一個可度量的場景上。
-安全 私有部署，代碼可審計；權限隨人、關鍵動作人工確認；駐場團隊按企業安全制度工作。
-數據收斂 口徑只在一處定義；經驗沉澱爲技能，按運行記錄覆盤迭代。
-開源
-內核開源，
-價值留給數據、規則和責任
-代碼公開，企業隨時可以帶走。知遠馭盛把力氣花在代碼之外更值錢的三件事上：數據自主、規則透明、實施負責。
-企業自己的智能體 越用越懂業務，能力沉澱在企業內部
-01 數據自主 私有部署，數據保留在企業環境中，不依賴單一供應商。
-02 規則透明 口徑、權限和邊界以技能形式保存，可查閱、修改和審計，人員變動後依然有效。
-03 實施負責 駐場團隊完成業務梳理、技能開發和效果驗證，並提供後續支持。
-開源內核 代碼公開 · 可審計 · 可遷移 github.com/xi-pengfei/czon_agent
+查看全部場景 →
+駐場團隊自帶的工具
+czon agent：開源企業級智能體
+駐場團隊用它把企業的經驗變成能執行的技能。代碼公開，部署在企業自己的環境裏，團隊離場後企業照樣能用、能改。
+一句話交代任務，結論帶來源 每個數字都能追到 ERP、MES、WMS 的具體單據
+私有部署，數據不出企業 模型網關是唯一出口，可完全內網運行
+權限隨人，動作分級，全程留痕 對外和涉及資金的動作停下來等人確認
+開源內核，適配信創 國產芯片、操作系統、數據庫和大模型按層接入
+瞭解 czon agent 開源與信創
+華東工廠 · 計劃部 企業私有部署
+計劃部 · 李主管 下週要開的工單，哪些缺料？沒在途的直接催採購。
+技能 · 齊套檢查 ERP BOM WMS 庫存
+48 張工單中 12 張缺料 ，卡在 3 個物料上；其中 2 個沒有在途，已安排催貨。
+釘釘待辦 · 採購專員 劉洋 已派發
+請購單草稿 × 2 等確認
+示例數據
 數據從不說謊。
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
@@ -1494,6 +1177,7 @@ https://czon.cn/zh-hant/product/
 首頁 / 產品
 czon agent：一句話交代任務，智能體查數、判斷並執行
 czon agent 是知遠馭盛推出的開源企業級智能體。員工像交代同事一樣提出任務，智能體調用技能讀取企業系統，給出帶來源的結論，再把後續動作安排好；全部部署在企業自己的環境裏。
+預約現場診斷 → 致電 400 029 3718
 華東工廠 · 計劃部 企業私有部署 會話 2 / 3 並行
 ＋ 新任務 下週工單缺料排查
 G7 殼體交期答覆
@@ -1653,6 +1337,11 @@ czon 內核 跟隨社區升級
 權限 · 能力可以共享，權限必須歸人
 邊界 · 該執行的自動完成，該決策的交給人
 查看可信與治理 →
+常見問題
+數據會離開企業嗎？ 不會。入口、內核、技能和連接都部署在企業自己的環境裏；模型網關是唯一出口，只接企業自有模型時數據不出內網，調用外部模型時按約定限定字段並脫敏。
+需要替換現有的 ERP、MES 嗎？ 不需要。智能體通過開放接口、數據庫只讀賬號、文件目錄或 MCP 工具協議連接原有系統，在原系統裏讀寫，結果回到原來的流程。
+用什麼大模型？ 模型網關兼容 OpenAI 接口，可以接企業自有模型、國產大模型或外部模型，按任務選用。
+開源的代碼能自己改嗎？ 可以。內核和技能機制在 GitHub 公開；企業的定製掛在擴展點上，內核隨社區升級時定製原樣保留。
 數據從不說謊。
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
@@ -1665,6 +1354,7 @@ https://czon.cn/zh-hant/product/governance/
 首頁 / 產品 / 可信與治理
 可信與治理：口徑、權限、邊界與審計
 企業敢把生產系統交給智能體，前提是數據留在自己手裏、每一步都查得到。czon agent 把口徑寫進技能、權限由內核校驗、動作按風險分級、運行全程留痕。
+預約現場診斷 → 致電 400 029 3718
 口徑
 回答準不準，取決於口徑和語義
 讓模型直接查數據庫，答錯是常態；先把口徑和業務含義講清楚，正確率能高出幾倍。czon agent 把這些寫進技能，每次查詢都照此執行。
@@ -1774,6 +1464,7 @@ https://czon.cn/zh-hant/scenarios/
 首頁 / 場景
 落地場景：員工要做的事，從一句話開始
 員工一句話說清要什麼，czon agent 從對應系統查數、判斷並執行。下面以一家機加工車間爲例；能做的事不止這些，具體由企業自己的流程和數據決定。
+預約現場診斷 → 致電 400 029 3718
 3 號線 · 切管機 82% 昨日達成率 L-03 三色燈 黃燈 18 min 來料 · 不鏽鋼管 1.46 mm 壁厚 待裝配區 缺 3 項 影響 12 張工單 成品暫存區 136 項 超 180 天未動 到貨區 71% 供應商 C 準時率 車間產能 78% 本週負荷
 數字孿生 · 機加工車間 經營分析
 實時數據
@@ -1940,6 +1631,7 @@ https://czon.cn/zh-hant/scenarios/material-kitting/
 首頁 / 場景 / 物料齊套檢查
 物料齊套檢查：缺不缺料，不必等到開工那天
 齊套檢查是 czon agent 的計劃類技能：每天早上自動覈對下週工單的物料，缺口按影響工單數排序；沒有在途的直接派催貨待辦，請購單等採購確認後寫入 ERP。
+預約現場診斷 → 致電 400 029 3718
 下週工單缺料排查 每天 07:30 自動運行 · 示例數據
 計劃部 · 李主管 下週要開的工單，哪些缺料？
 技能 · 齊套檢查 ERP BOM WMS 庫存 採購在途
@@ -1991,6 +1683,7 @@ https://czon.cn/zh-hant/scenarios/order-delivery/
 首頁 / 場景 / 訂單交期答覆
 訂單交期答覆：產能、物料、工藝一次覈對
 交期答覆是 czon agent 的銷售類技能：客戶追加訂單時，智能體同時覈對產能、物料和工藝三組數據，給出最早交期和卡點；給客戶的回覆草稿經銷售確認後才發出。
+預約現場診斷 → 致電 400 029 3718
 G7 殼體交期答覆 銷售部 · 示例數據
 銷售部 · 王經理 客戶追加 G7 殼體 3,000 件，12 月 20 日前能交嗎？
 技能 · 交期答覆 ERP 訂單 · BOM MES 排產 WMS 庫存
@@ -2041,6 +1734,7 @@ https://czon.cn/zh-hant/scenarios/margin-review/
 首頁 / 場景 / 毛利覆盤
 毛利覆盤：拆到料、工、費纔看得清
 毛利覆盤是 czon agent 的經營分析技能：按財務定義的口徑拆解每張訂單的料、工、費，與標準成本對照，找出偏差原因，經營會材料自動生成初稿；每項結論都可追溯到具體單據。
+預約現場診斷 → 致電 400 029 3718
 10 月低毛利訂單覆盤 總經辦 · 示例數據
 總經理 上個月哪些訂單毛利低於 15%？原因是什麼？
 技能 · 毛利覆盤 ERP 結賬數據 MES 工時 採購價格
@@ -2095,6 +1789,7 @@ https://czon.cn/zh-hant/scenarios/drawing-ai/
 首頁 / 場景 / 圖紙 AI 化
 圖紙 AI 化：沉睡的圖紙，也是企業的數據
 製造企業積累了成千上萬張圖紙，尺寸、公差和工藝要求都鎖在文件裏。czon agent 批量讀圖、建模和校覈，把圖紙變成可編輯的模型和可查詢的數據，經工藝員確認後進入 PLM 與 ERP。
+預約現場診斷 → 致電 400 029 3718
 階梯軸 HK-0750
 草圖 · 軸截面
 旋轉
@@ -2214,6 +1909,19 @@ https://czon.cn/zh-hant/fde/
 首頁 / 駐場交付 FDE
 駐場交付（FDE）：開源產品，加一支懂業務的駐場團隊
 FDE（Forward Deployed Engineering，駐場工程）是知遠馭盛交付 czon agent 的方式：工程師進駐企業現場，打通業務、數據和規則，把企業的經驗寫成技能；駐場期間寫下的技能、口徑和知識卡全部歸企業所有。
+預約現場診斷 → 致電 400 029 3718
+駐場交付，四步把一件事做成
+每一步都有明確的交付物；用真實數據驗證後，再決定往哪些崗位擴展。
+01 診斷 第 1–2 周 訪談崗位、看數據，評估系統與口徑的就緒度，排出值得先做的事。
+交付物　就緒度評估報告 · 場景清單
+02 寫技能 第 2–5 周 和業務骨幹一起，把判斷規則、口徑和邊界寫成技能卡與指標卡。
+交付物　技能卡 · 指標卡 · 測試集
+03 試點 第 5–10 周 在一個崗位上用真實數據跑通，按事先約定的工時與差錯指標驗收。
+交付物　運行記錄 · 效果對比
+04 推廣與交接 第 10–12 周 複製到相鄰崗位，培訓企業自己的維護人員，成果全部交給企業。
+交付物　推廣計劃 · 維護手冊 · 培訓
+駐場小組與投入
+一個試點通常由一名全程駐場的智能體工程師牽頭，企業業務骨幹每週投入約 4 小時。
 一個駐場小組，三種能力 每個項目由同一組人從診斷跟到上線
 懂行業 業務顧問 訪談崗位、梳理流程、定口徑
 懂產品 智能體工程師 編寫技能、對接系統、設定邊界
@@ -2299,6 +2007,11 @@ W1 W2 W3 W4 W5 W6 W7 W8 W9 W10 W11 W12
 第5–10 周 試點 交付 運行記錄、工時與差錯對比 企業投入 試點崗位日常使用與反饋
 第10–12 周 推廣 交付 推廣計劃、維護手冊、培訓 企業投入 指定技能與口徑負責人
 典型節奏，按項目調整。
+常見問題
+一個試點要多長時間？ 從就緒度評估到首個試點上線，通常約三個月：診斷 1–2 周，寫技能 2–5 周，試點 5–10 周，推廣與交接 10–12 周，按項目調整。
+企業需要投入哪些人？ 駐場方通常是一名全程駐場的智能體工程師，加業務顧問和數據工程師各約半人；企業業務骨幹每週約 4 小時，參與訪談、確認口徑和驗收。
+駐場期間寫下的技能歸誰？ 技能、口徑和知識卡全部歸企業所有，部署在企業自己的環境裏；智能體內核開源，團隊離場後企業可以繼續使用和修改。
+數據基礎不好，能不能做？ 就緒度評估會把基礎不足的部分如實寫進報告，並建議先行補齊；屬於信息化建設的工作，不納入 AI 項目範圍。
 數據從不說謊。
 現在，它可以 開口 了。
 從一個崗位、一件事開始，用企業自己的數據驗證。
@@ -2311,6 +2024,7 @@ https://czon.cn/zh-hant/open-source/
 首頁 / 開源與信創
 開源與信創：代碼看得見，每一層都能自主可控
 czon agent 的內核與技能機制在 GitHub 公開，可以逐行審計；模型網關兼容 OpenAI 接口，國產芯片、操作系統、數據庫和大模型都能按層接入。知遠馭盛的價值放在駐場交付與持續支持上。
+預約現場診斷 → 致電 400 029 3718
 開源 信創 倉庫與參與
 企業自己的智能體 越用越懂業務，能力沉澱在企業內部
 01 數據自主 私有部署，數據保留在企業環境中，不依賴單一供應商。
@@ -2478,105 +2192,45 @@ https://czon.cn/zh-hant/book-fde/
 https://czon.cn/en/
 
 AI Native, one step ahead
-Let data speak ,
-and let it act .
-czon agent is an open-source enterprise AI agent for manufacturers and distributors, built by Zhiyuan Yusheng. Staff describe a task in one sentence; the agent reads ERP, MES and WMS data, answers with traceable sources and arranges the follow-up actions.
-Book an FDE visit → View source on GitHub
-East plant · Planning Private deployment 2 of 3 sessions
-＋ New task Next week’s shortages
-G7 housing delivery
-October low-margin review
-East region receipts
-Daily 07:30 kitting check
-Planning · Supervisor Li Which of next week’s 48 work orders are short? Chase purchasing for anything not in transit.
-Skill · kitting check v2.1 ERP BOM WMS stock In transit
-12 of 48 work orders are short, blocked by 3 materials; 2 have nothing in transit, so expediting is arranged.
-Aluminium 6061 −1.2 t
-M6 screws −20k
-Box B3 −600
-Stock In transit Gap · Source: 48 ERP orders · WMS snapshot 12-02 07:30
-DingTalk task · buyer Liu Yang 20k M6 screws and 600 B3 boxes, due Dec 5
-Sent
-Two draft requisitions Written to ERP after approval
-Awaiting
-This run Understand task 0.8s
-Read 48 BOMs 2.1s
-Compare stock & transit 1.4s
-Send DingTalk task 0.6s
-Requisitions await approval —
-Sources Kingdee ERP read
-WMS read
-DingTalk tasks
-Permissions & quota Planning lead · writes need approval Monthly quota 38%
-1 Skills at work Which skill ran and which systems it read are always visible.
-2 Answers with sources Every number traces back to ERP and WMS documents.
-3 Measured actions Internal tasks go straight out; ERP documents wait for approval.
-4 Auditable runs Steps, data sources, role permissions and quota are logged in the side panel.
+An on-site engineering team
+with its own open-source agent
+Zhiyuan Yusheng’s forward-deployed engineers come on site with czon agent, an open-source enterprise AI agent. They connect ERP, MES and WMS data and rules and turn your experts’ know-how into skills, starting with one role and proving the first scenario in about three months.
+Book an on-site diagnosis → How FDE works
+czon agent · kitting check 12 orders short, expediting sent
+Real workshop · sample data
+Tell us one task you’d hand to an agent
+Write down a concrete question and the FDE team will bring it to the on-site diagnosis.
+Send to FDE →
+Which of next week’s orders are short of material? Can we ship 3,000 more units by month-end? Which orders fell below 15% margin last month? Can these legacy drawings become editable models?
+约 3 months From assessment to the first live pilot
+1 week Readiness assessment across five dimensions
+100 % Skills, definitions and knowledge cards belong to you
+Open The agent core is public on GitHub, auditable line by line
 Selected clients
 AVIC Qing'an
 Xi'an Jiaotong University
 China Railway Xi'an Group
 China Railway Urumqi Group
-What is changing
-Everyone uses AI;
-few companies see it in profit
-Writing and searching got faster long ago. For profit to move, AI has to enter business processes and run across the organisation, a step most companies have yet to take.
-Out of every 100 respondents Each square is 100 respondents; coloured cells gave that answer
-80 %
-Personal productivity up self-reported
-44 %
-AI across the company scaled
-37 %
-Any EBIT contribution from AI
-6 %
-AI adds 5%+ of EBIT
-Data: McKinsey global AI survey, 2026
-Large companies’ agents are leaving the pilot stage Share of respondents scaling agents, %
-Large = revenue above $1B; industry groups are illustrative.
-Agents will be standard in enterprise software,
-and rushed projects will be dropped
-Enterprise software is building agents in, and more and more work is done by them. Projects that last settle cost, value and risk before they start.
-Agents become standard as many projects fail Industry forecasts
-33 %
-by 2028 of enterprise software embeds agents
-≈20 %
-by 2030 · about $234B of enterprise SaaS spend disrupted
-40 %+
-by end of 2027 of agent projects cancelled
-2024 Under 1% of enterprise software embeds agents
-2027 40%+ of agent projects cancelled
-2028 33% of enterprise software embeds agents
-2030 About $234B of SaaS spend disrupted
-Data: Gartner forecasts
-Projects that last share three traits Projects are usually cancelled over rising cost, unclear value or weak risk control
-1 Know the cost from day one Usage is tracked by department and person, so the pilot shows the unit cost of a task.
-2 Start with something measurable Agree which hours or errors to save before building.
-3 Let mechanisms carry risk Permissions follow people; external and money actions wait for approval; every step is logged.
-Zhiyuan Yusheng agrees these three points with every customer before a project starts.
-The approach
-An answer is the start;
-closing the loop is the value
-Take a material-kitting check: by hand it means half a day across four systems; the agent checks and dispatches in minutes, leaving people only the decisions that need judgement.
-Time for one task: kitting check for next week’s 48 orders Minutes, illustrative; verified against a baseline during the pilot
-By hand 4 systems · about 4.3 hours
-Export orders 40′ Expand each BOM 60′ Check stock & transit 80′ Sum gaps 50′ Notify buyers 30′
-czon agent Read, check, dispatch · about 13 minutes
-Auto check 3′ + human approval 10′ · checking time down ~95%
-Q&A tools usually stop after step two; an enterprise agent carries on through the last three.
-Brief One sentence
-Read data Orders, BOM, stock, transit
-Apply rules Kitting rules live in the skill
-Act Send tasks; requisitions await approval
-Log & report Results and evidence are traceable
-1 sentence to brief
-196 records from 3 systems
-12 short orders, ranked by impact
-3 actions: 1 chase task, 2 draft requisitions
-7 log entries, each traceable
-Illustrative data.
-Scenarios
-The answers are already in your data.
-Planning, sales, management, engineering: whatever staff need to ask or do can start with one sentence. Here are a few common ones; what is possible depends on your own processes and data.
+On-site delivery: four steps to get one job done
+Every step has clear deliverables; expand to more roles only after real data proves it.
+01 Diagnose Weeks 1–2 Interview roles, check data, assess readiness and rank what to do first.
+Deliverables　Readiness report · scenario list
+02 Build skills Weeks 2–5 Write rules, definitions and limits into skill and metric cards with key users.
+Deliverables　Skill cards · metric cards · test set
+03 Pilot Weeks 5–10 Run it on real data in one role and accept it against agreed hours and error targets.
+Deliverables　Run logs · before/after results
+04 Scale & hand over Weeks 10–12 Extend to neighbouring roles, train your maintainers and hand everything over.
+Deliverables　Rollout plan · runbook · training
+One on-site squad, three skill sets, from diagnosis to go-live
+Business consultant Knows the industry: roles, processes, definitions
+Agent engineer Knows the product: skills, integrations, limits
+Data engineer Knows the data: readiness, master data, knowledge cards
+More about FDE →
+See the agent at work in a plant
+One machining workshop: management, production, maintenance, quality, materials, warehouse, purchasing and orders each hand over tasks in one sentence; the agent checks data, decides and acts.
+Enter the plant demo →
+Scenarios that start with one sentence
+Each scenario becomes a skill you can reuse across departments and plants; what is possible depends on your own processes and data.
 Planning Which of next week’s work orders are short?
 Skill · Kitting check 12 of 48 work orders short
 Material kitting Read more →
@@ -2589,136 +2243,22 @@ Margin review Read more →
 Engineering Can these legacy drawings become editable models?
 Skill · Drawing modelling 6,000 legacy drawings structured
 Drawing AI Read more →
-See the agent at work in a plant Real plant photo · live sample data · and far more scenarios
-Enter the plant demo →
-One sentence per task,
-hundreds of tasks running at once
-Each task runs with its own skill, permissions and definitions; anything that needs approval waits as a task, the rest completes and is logged. The on-site team starts with one role, then spreads the know-how across the plant.
-108 skill tasks running across roles: one working day at a manufacturer (illustration)
-Expedite follow-up Purchasing
-Check vouchers 27
-Read batches 51
-Margin review Finance
-Sum vouchers 38
-Check orders 220
-Delivery reply Sales
-Sum orders 116
-Read batches 71
-Spare-part alert Maintenance
-Check orders 99
-Compare orders 35
-Expedite follow-up Purchasing
-Sum batches 235
-Compare sales orders 130
-Contract review Legal
-Sum sales orders 232
-Compare batches 40
-Quote estimate Sales
-Sum orders 42
-Compare sales orders 182
-Inspection reminder Maintenance
-Sum documents 36
-Read documents 161
-Supplier rating Purchasing
-Check batches 62
-Sum orders 114
-Quote estimate Sales
-Read stock 232
-Sum batches 145
-Slow stock Warehouse
-Check stock 45
-Check stock 121
-Spare-part alert Maintenance
-Read stock 217
-Compare batches 166
-Expense claims Finance
-Sum vouchers 207
-Sum orders 249
-Order entry Sales
-Check orders 177
-Read orders 3
-Incoming QC Quality
-Sum stock 132
-Compare batches 189
-Spare-part alert Maintenance
-Read stock 55
-Compare documents 138
-Contract review Legal
-Compare stock 16
-Compare documents 49
-Expense claims Finance
-Compare documents 117
-Check stock 208
-Kitting Planning
-Compare vouchers 135
-Check documents 179
-Return check Quality
-Sum stock 175
-Check vouchers 3
-Voucher drafting Finance
-Sum documents 105
-Sum stock 225
-Margin review Finance
-Check stock 68
-Read stock 241
-Reconciliation Finance
-Read orders 55
-Check vouchers 102
-Labour hours Production
-Compare sales orders 217
-Check orders 184
-Reconciliation Finance
-Read vouchers 96
-Read stock 91
-Contract review Legal
-Sum orders 32
-Check stock 144
-Margin review Finance
-Sum sales orders 105
-Compare vouchers 247
-Incoming QC Quality
-Sum stock 216
-Read vouchers 229
-Spare-part alert Maintenance
-Read stock 190
-Check sales orders 73
-Return check Quality
-Check documents 223
-Sum sales orders 218
-Kitting Planning
-Compare batches 237
-Sum documents 12
-Voucher drafting Finance
-Check orders 46
-Compare sales orders 23
-Illustration: one working day at a manufacturer.
-How it lands
-An open-source product,
-plus an on-site team that knows the business
-Getting into production systems takes people on site who connect business, data and rules. Zhiyuan Yusheng’s forward-deployed engineers deliver alongside czon agent: the product provides the mechanisms, the team turns your know-how into skills, and everything belongs to you.
-One on-site team, three capabilities The same people from diagnosis to go-live
-Industry Business consultant Interviews roles, maps processes, fixes definitions
-Product Agent engineer Writes skills, connects systems, sets boundaries
-Data Data engineer Assesses readiness, cleans master data, builds knowledge cards
-Typical pilot commitment illustrative
-Agent engineer 1 · on site throughout
-Consultant 0.5
-Data engineer 0.5
-Customer key users ~4 h a week
-Diagnose Write skills Pilot on real data Verify Hand over
-Product × on-site: three differences What it means for your own agent
-Economics No seat fees on the open core; models chosen per task, on your own compute; investment focused on one measurable scenario.
-Security Private deployment, auditable code; permissions follow people, key actions need approval; the team follows your security rules.
-Data convergence Definitions live in one place; know-how becomes skills, improved from run logs.
-Open source
-Open core;
-the value lies in data, rules and accountability
-The code is public and yours to take. Zhiyuan Yusheng invests in what matters beyond the code: data ownership, transparent rules and accountable delivery.
-The company’s own agent Learns the business with use; capability stays in-house
-01 Data ownership Private deployment keeps data in your environment, with no single-vendor dependence.
-02 Transparent rules Definitions, permissions and limits are stored as skills you can read, change and audit, surviving staff changes.
-03 Accountable delivery The on-site team maps the business, builds skills, verifies results and supports you afterwards.
-Open core Public · auditable · portable github.com/xi-pengfei/czon_agent
+All scenarios →
+The team’s own tool
+czon agent: an open-source enterprise AI agent
+The team uses it to turn your know-how into skills that run. The code is public and runs in your own environment, so you can keep using and changing it after the team leaves.
+One sentence in, answers with sources Every number traces back to ERP, MES or WMS documents
+Private deployment The model gateway is the only exit; can run fully offline
+Permissions, graded actions, full logs External and money-related actions wait for a person
+Open core, domestic stacks Domestic chips, OS, databases and models plug in by layer
+About czon agent Open source & domestic stacks
+East plant · Planning Private deployment
+Planning · Li Which of next week’s orders are short of material? Chase purchasing for anything not in transit.
+Skill · kitting ERP BOM WMS stock
+12 of 48 orders are short, blocked by 3 materials; 2 have nothing in transit, so expediting has started.
+DingTalk task · buyer Liu Sent
+2 draft requisitions Awaiting
+Illustrative data
 Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
@@ -2731,6 +2271,7 @@ https://czon.cn/en/product/
 Home / Product
 czon agent: brief it in one sentence; it looks up the data, judges and acts
 czon agent is Zhiyuan Yusheng’s open-source enterprise AI agent. Staff hand over a task as they would to a colleague; the agent uses skills to read company systems, answers with sources and arranges the next steps, all inside the company’s own environment.
+Book an on-site diagnosis → Call 400 029 3718
 East plant · Planning Private deployment 2 of 3 sessions
 ＋ New task Next week’s shortages
 G7 housing delivery
@@ -2890,6 +2431,11 @@ Definitions · The same question always yields the same number
 Permissions · Capabilities are shared; permissions belong to people
 Boundaries · Execute what can be automated, hand decisions to people
 Read about trust and governance →
+FAQ
+Does data leave the company? No. Entry points, core, skills and connections run in your own environment; the model gateway is the only exit. With your own models nothing leaves the network; external calls are limited to agreed, masked fields.
+Do we have to replace ERP or MES? No. The agent connects through open APIs, read-only database accounts, file folders or MCP tools, reads and writes in your existing systems and returns results to the same processes.
+Which models does it use? The gateway is OpenAI-compatible and can use your own models, domestic models or external ones, chosen per task.
+Can we modify the open-source code? Yes. The core and skill mechanism are public on GitHub; your customisations attach to extension points and survive core upgrades.
 Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
@@ -2902,6 +2448,7 @@ https://czon.cn/en/product/governance/
 Home / Product / Trust & governance
 Trust and governance: definitions, permissions, boundaries and audit
 Companies hand production systems to an agent only when data stays in their hands and every step can be traced. czon agent writes definitions into skills, checks permissions in the core, grades actions by risk and logs every run.
+Book an on-site diagnosis → Call 400 029 3718
 Definitions
 Accuracy depends on definitions and semantics
 Let a model query the database directly and wrong answers are routine; define metrics and business meaning first and accuracy rises several-fold. czon agent writes these into skills that every query follows.
@@ -3011,6 +2558,7 @@ https://czon.cn/en/scenarios/
 Home / Scenarios
 Scenarios: whatever staff need, starting with one sentence
 Staff say what they need in one sentence; czon agent looks up the data, judges and acts. Below is a machining plant as an example; there is far more it can do, shaped by each company’s own processes and data.
+Book an on-site diagnosis → Call 400 029 3718
 Line 3 · tube cutter 82% attainment L-03 andon Amber 18 min Incoming · steel tube 1.46 mm wall Staging area 3 short 12 orders hit Finished-goods area 136 items idle 180+ days Receiving 71% Supplier C on time Plant capacity 78% load this week
 Digital twin · machining plant Business review
 Live data
@@ -3177,6 +2725,7 @@ https://czon.cn/en/scenarios/material-kitting/
 Home / Scenarios / Material kitting
 Material kitting: know about shortages long before start day
 Material kitting is a czon agent planning skill. Every morning it checks materials for next week’s work orders, ranks shortages by the number of orders affected, assigns expedite tasks for anything not in transit, and drafts purchase requests that are written to ERP only after purchasing approves.
+Book an on-site diagnosis → Call 400 029 3718
 Next week’s shortage check Runs daily at 07:30 · sample data
 Planning · Supervisor Li Which of next week’s work orders are short?
 Skill · kitting ERP BOM WMS In transit
@@ -3228,6 +2777,7 @@ https://czon.cn/en/scenarios/order-delivery/
 Home / Scenarios / Delivery promising
 Order delivery promises: capacity, materials and routing checked at once
 Delivery promising is a czon agent sales skill. When a customer adds an order, the agent checks capacity, materials and routing together, returns the earliest date and the bottleneck, and drafts a reply that is sent only after sales approves it.
+Book an on-site diagnosis → Call 400 029 3718
 G7 housing delivery promise Sales · sample data
 Sales · Manager Wang The customer adds 3,000 G7 housings. Can we ship by Dec 20?
 Skill · delivery ERP orders · BOM MES WMS
@@ -3278,6 +2828,7 @@ https://czon.cn/en/scenarios/margin-review/
 Home / Scenarios / Margin review
 Margin review: break it down to material, labour and overhead
 Margin review is a czon agent business-analysis skill. It breaks each order into material, labour and overhead using finance’s own definitions, compares against standard cost, explains the variance and drafts the management-meeting pack; every finding traces back to source documents.
+Book an on-site diagnosis → Call 400 029 3718
 October low-margin review GM office · sample data
 General manager Which orders fell below 15% margin last month, and why?
 Skill · margin review ERP closing data MES hours Purchase prices
@@ -3332,6 +2883,7 @@ https://czon.cn/en/scenarios/drawing-ai/
 Home / Scenarios / Drawing AI
 Drawing AI: legacy drawings are company data too
 Manufacturers hold thousands of drawings with dimensions, tolerances and process requirements locked in files. czon agent reads, models and checks them in batches, turning drawings into editable models and queryable data that enter PLM and ERP after a process engineer approves.
+Book an on-site diagnosis → Call 400 029 3718
 Stepped shaft HK-0750
 Sketch · section
 Revolve
@@ -3451,6 +3003,19 @@ https://czon.cn/en/fde/
 Home / FDE delivery
 Forward-deployed engineering (FDE): open-source product plus an on-site team
 FDE (forward-deployed engineering) is how Zhiyuan Yusheng delivers czon agent: engineers work on the customer’s site, connect business, data and rules, and turn the company’s know-how into skills. Every skill, definition and knowledge card written on site belongs to the customer.
+Book an on-site diagnosis → Call 400 029 3718
+On-site delivery: four steps to get one job done
+Every step has clear deliverables; expand to more roles only after real data proves it.
+01 Diagnose Weeks 1–2 Interview roles, check data, assess readiness and rank what to do first.
+Deliverables　Readiness report · scenario list
+02 Build skills Weeks 2–5 Write rules, definitions and limits into skill and metric cards with key users.
+Deliverables　Skill cards · metric cards · test set
+03 Pilot Weeks 5–10 Run it on real data in one role and accept it against agreed hours and error targets.
+Deliverables　Run logs · before/after results
+04 Scale & hand over Weeks 10–12 Extend to neighbouring roles, train your maintainers and hand everything over.
+Deliverables　Rollout plan · runbook · training
+The squad and the commitment
+A pilot is usually led by one full-time on-site agent engineer, with your key users giving about 4 hours a week.
 One on-site team, three capabilities The same people from diagnosis to go-live
 Industry Business consultant Interviews roles, maps processes, fixes definitions
 Product Agent engineer Writes skills, connects systems, sets boundaries
@@ -3536,6 +3101,11 @@ Weeks 2–5 Skills Delivers First skills, metric cards, test sets You provide Ke
 Weeks 5–10 Pilot Delivers Run logs, time and error comparison You provide Daily use and feedback
 Weeks 10–12 Roll-out Delivers Roll-out plan, runbook, training You provide Name skill and metric owners
 Typical timeline; adjusted per project.
+FAQ
+How long does a pilot take? About three months from readiness assessment to the first live pilot: diagnosis weeks 1–2, skills weeks 2–5, pilot weeks 5–10, scale-out and handover weeks 10–12, adjusted per project.
+What do we need to commit? Typically one full-time on-site agent engineer plus about half a business consultant and half a data engineer; your key users give about 4 hours a week for interviews, definitions and acceptance.
+Who owns the skills written on site? Skills, definitions and knowledge cards all belong to you and run in your own environment; the agent core is open source, so you can keep using and changing it after the team leaves.
+What if our data foundations are weak? The readiness assessment records gaps honestly and recommends fixing them first; pure IT-build work is kept out of the AI project scope.
 Data never lies.
 Now it can speak .
 Start with one role and one task, proven on your own data.
@@ -3548,6 +3118,7 @@ https://czon.cn/en/open-source/
 Home / Open source & domestic stacks
 Open source and domestic stacks: visible code, control at every layer
 czon agent’s core and skill mechanism are public on GitHub and can be audited line by line; its OpenAI-compatible gateway lets domestic chips, operating systems, databases and models plug in layer by layer. Zhiyuan Yusheng earns its keep through on-site delivery and support.
+Book an on-site diagnosis → Call 400 029 3718
 Open source Domestic stacks Repository
 The company’s own agent Learns the business with use; capability stays in-house
 01 Data ownership Private deployment keeps data in your environment, with no single-vendor dependence.

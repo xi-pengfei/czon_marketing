@@ -359,3 +359,7 @@
 .vfig > figcaption{ margin-top:16px; }
 .vtbl.log td{ white-space:normal; } .vtbl.log td:first-child, .vtbl.log td:last-child{ white-space:nowrap; }
 @media (max-width:600px){ .vtbl.log table{ min-width:460px; } }
+
+/* 卡片统一：白底细边框，和首页一致 */
+.v{ border-radius:16px; background:#fff; border:1px solid var(--line); backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:0 20px 44px -34px rgba(33,16,88,.4); }
+.v.dark{ border:0; } .v.plain{ border:0; background:transparent; box-shadow:none; }

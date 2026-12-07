@@ -474,3 +474,29 @@ h1, h2, h3{ text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere; } .s
   .kbox{ flex-wrap:wrap; border-radius:16px; padding:12px; } .kbox .btn{ width:100%; }
   .knum b{ font-size:32px; }
 }
+
+/* ================= 全站统一为首页版式 ================= */
+.phead{ background:linear-gradient(180deg,#F1EDFC 0%,#FFFFFF 100%); }
+.phead .wrap{ padding:56px 0 64px; }
+.phead h1{ font-size:40px; line-height:1.35; }
+.phead .cta{ margin-top:28px; display:flex; gap:14px; flex-wrap:wrap; }
+main > section.sec{ background:#fff; }
+main > section.sec:nth-of-type(even){ background:#F6F4FB; }
+.sec + .sec, .trust + .sec{ border-top:0; }
+.sec h2{ font-size:32px; }
+.sec .sub{ font-size:16px; }
+.story .st-head{ text-align:center; margin:0 auto; max-width:820px; }
+.story .st-head .sub{ margin:12px auto 0; max-width:44em; }
+.story .st-head .eyebrow{ margin-bottom:8px; }
+.kfaqs{ max-width:880px; margin:0 auto; display:grid; gap:12px; }
+.kfaq{ border-radius:12px; background:#fff; border:1px solid var(--line); }
+main > section.sec:nth-of-type(odd) .kfaq{ background:#F6F4FB; border-color:transparent; }
+.kfaq summary{ list-style:none; cursor:pointer; padding:18px 24px; font-size:18px; font-weight:700; display:flex; justify-content:space-between; gap:16px; }
+.kfaq summary::-webkit-details-marker{ display:none; }
+.kfaq summary::after{ content:"+"; color:var(--violet); font-size:22px; line-height:1; }
+.kfaq[open] summary::after{ content:"−"; }
+.kfaq p{ padding:0 24px 20px; font-size:16px; color:var(--grey); line-height:1.8; }
+@media (max-width:600px){ .phead h1{ font-size:28px; } .phead .wrap{ padding:32px 0 44px; } .kfaq summary{ font-size:16px; padding:16px 18px; } .kfaq p{ padding:0 18px 16px; } }
+main > section.sec > .wrap > h2:first-child, main > section.sec > .wrap > .eyebrow:first-child, main > section.sec > .wrap > .eyebrow:first-child + h2{ text-align:center; }
+main > section.sec > .wrap > h2:first-child + .sub{ text-align:center; margin-left:auto; margin-right:auto; }
+main > section.sec > .wrap > h2:first-child{ margin-bottom:8px; }
