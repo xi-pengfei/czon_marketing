@@ -12,7 +12,7 @@ from deckkit import render  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "deck"
-OUT = ROOT / "docs" / "deck" / "index.html"
+OUT = ROOT / "docs" / "deck-v1" / "index.html"  # 旧版存档；正式版由 build_deck_v2.py 生成到 docs/deck/
 
 deck = json.loads((SRC / "deck.json").read_text(encoding="utf-8"))
 css = (SRC / "deck.css").read_text(encoding="utf-8")

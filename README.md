@@ -21,20 +21,25 @@ czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和
 | 目录 | 内容 |
 |---|---|
 | `docs/` | GitHub Pages 站点根目录（构建产物，不要手动改） |
-| `docs/deck/` | 网页版演示 |
+| `docs/deck/` | 网页版演示（正式版，由 `deck-v2/` 生成） |
+| `docs/deck-v1/` | 旧版演示存档 |
 | `docs/vi/` | 视觉规范手册（由 `scripts/build_vi.py` 生成，样式在 `vi/vi.css`） |
 | `docs/logo/` | logo 评审页（由 `scripts/build_site.py` 生成） |
-| `deck/` | 演示源文件：`deck.json` 是页序，`deck.css` 是共用样式，`slides/` 每页一个文件 |
+| `deck-v2/` | 正式版演示源文件：`deck.json` 是页序，`extra.css` 叠加在 `deck/deck.css` 之上，`slides/` 每页一个文件 |
+| `deck/` | 共用样式与素材，以及旧版演示源文件 |
 | `文案/` | 逐页文案 |
 | `素材/` | 你提供的素材，需求见 [素材/需求清单.md](素材/需求清单.md) |
 | `scripts/` | 构建脚本 |
 
 ## 更新演示
 
-修改 `deck/` 下的文件后执行：
+修改 `deck-v2/` 或生成脚本后执行：
 
 ```bash
-python3 scripts/build_deck.py
+python3 scripts/gen_deck_v2_pages.py   # 带图表的页面
+python3 scripts/gen_wall.py            # 并行任务墙
+python3 scripts/gen_cad.py             # 图纸 AI 化处理
+python3 scripts/build_deck_v2.py       # 打包成 docs/deck/
 python3 scripts/build_vi.py   # 视觉规范手册
 # 标志文件（需要 Manrope、Noto Sans SC 字体，仅生成时用，不提交）
 FONT_DIR=<字体目录> python3 scripts/build_logo_final.py
