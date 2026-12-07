@@ -22,7 +22,7 @@ page("cover", f'''<img class="cover-mark" src="assets/mark-anim.svg" alt="czon �
 <div class="cover-text">
 <p class="cover-kicker">AI Native · Data to Done</p>
 <h1 class="mark-word">czon agent</h1>
-<p class="cover-sub">企业智能体</p>
+<p class="cover-sub">企业级智能体</p>
 <p class="cover-line">让数据开口，也让它去做事。</p>
 </div>
 <div class="cover-hero hero2">
@@ -61,6 +61,7 @@ dots = dots.replace(ORANGE, DEEP)
 page("value", head("个人效率普遍提升，利润里的回报仍属少数",
                    "八成受访者说 AI 提高了自己的效率，看到任何利润贡献的企业只有 37%，从 AI 获得 5% 以上息税前利润的仅 6%。差距主要出现在把 AI 嵌入业务流程、推广到整个组织的阶段。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.62fr 1fr;">
 <div class="fig"><h4>每 100 位受访者中</h4><p class="u">每个方阵代表 100 位受访者，着色部分为给出该回答的人数</p>{dots}
+<div class="fnl"><div><b>80%</b><span>个人提效</span></div><i>嵌入业务流程</i><div><b>44%</b><span>全企业规模化</span></div><i>形成利润贡献</i><div><b>37%</b><span>看到利润贡献</span></div><i>贡献 5% 以上</i><div class="on"><b>6%</b><span>高绩效企业</span></div></div>
 <p class="src"><b>来源</b>McKinsey《The state of AI in 2026: On the road to ROI》，全球 1,719 位受访者。</p></div>
 <div class="fig dark"><h4>大企业的智能体，正在走出试点</h4><p class="u">规模化部署智能体的受访企业占比，%</p>
 {curve_slope([("大型企业", 27, 40, "hot"), ("其他企业", 22, 22, "real"), ("科技与通信", 33, 48, "demo"), ("金融", 26, 36, "demo"), ("制造", 17, 31, "demo"), ("零售与消费", 20, 27, "demo"), ("能源与公用", 13, 19, "demo")])}
@@ -78,6 +79,7 @@ page("trend", head("智能体正在改写企业软件，也会淘汰一批仓促
 {ring(20, "≈20%", "企业应用 SaaS 支出受智能体冲击", "2030 年｜约 2,340 亿美元", color="url(#g-teal)", size=250)}
 {ring(40, "40%+", "智能体项目被取消", "2027 年底前", color=DEEP, size=250, track="rgba(33,16,88,.1)")}
 </div>
+<div class="tline"><div><b>2024</b><span>内置智能体能力的企业软件不足 1%</span></div><div><b>2027</b><span>四成以上的智能体项目被取消</span></div><div><b>2028</b><span>33% 的企业软件内置智能体能力</span></div><div><b>2030</b><span>约 2,340 亿美元 SaaS 支出受冲击</span></div></div>
 <p class="src"><b>来源</b>Gartner 新闻稿：《Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027》；《Gartner Says $234 Billion in Enterprise Application Software Spend Is at Risk from Agentic AI》。</p></div>
 <div class="fig"><h4>留下来的项目，有三个共同点</h4><p class="u">Gartner 归纳的取消原因：成本攀升、价值不清、风险控制不足</p>
 <div class="lessons">
@@ -100,7 +102,8 @@ page("context", head("回答准不准，取决于口径和语义",
 <div style="padding:14px 20px 16px;"><table class="tbl" style="font-size:16px;">
 <tr><th style="width:90px;">公式</th><td>（收入 − 成本）÷ 收入</td></tr><tr><th>收入</th><td>不含税，扣除退货与折让</td></tr>
 <tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr><tr><th>期间</th><td>按开票日期；未结账月份标注为预估</td></tr></table></div></div>
-<p class="note-lt" style="margin-top:18px;">每个结果都能追溯到一条计算规则；定义缺失时，系统会直接提示，而不会给出一个看似合理的数。</p></div>
+<p class="note-lt" style="margin-top:18px;">每个结果都能追溯到一条计算规则；定义缺失时，系统会直接提示，而不会给出一个看似合理的数。</p>
+<div class="cmpq"><div><span>未定义口径时</span><b>21.3%</b><em>收入含税、未扣退货</em></div><div class="on"><span>按指标卡第 3 版</span><b>19.4%</b><em>不含税、扣除退货与折让</em></div></div><p class="cmpq-n">同一问题「上月毛利率」的两个答案（示意）</p></div>
 </div></div>
 <aside>差值引线：16% 到 54%，+38 个百分点。右侧为 czon agent 的指标卡。</aside>''')
 
@@ -136,25 +139,27 @@ page("iceberg", head("可靠的智能体，建在五层地基上",
 </div></div>
 <aside>五层地基与三方分工（哈维球）。产品提供机制，驻场工程师把业务装进去，企业负责数据与确认。</aside>''')
 
-page("action", head("回答只是起点，把事办完才是价值",
+page("action", head("回答只是起点，执行闭环才是价值",
                     "以物料齐套排查为例：同一件事，人工跨四个系统要半天；智能体几分钟完成核对和派发，人员只需处理需要判断的环节。") + f'''<div class="stage">
 <div class="fig" style="padding:24px 34px 14px;"><h4>同一件事的耗时：下周 48 张工单的齐套排查</h4><p class="u">分钟；示例测算，非客户实测；实际效果在试点中按基线对比</p>{time_compare()}</div>
 <div class="chev">
 <div class="cv"><b>提出任务</b><span>一句话说清要什么</span></div><div class="cv"><b>读取数据</b><span>工单、BOM、库存、在途</span></div>
 <div class="cv on"><b>按规则判断</b><span>齐套口径写在技能里</span></div><div class="cv on"><b>执行动作</b><span>派待办；请购单等确认</span></div><div class="cv on"><b>反馈留痕</b><span>结果与依据可追溯</span></div>
 </div>
-<div class="chev-n"><span>问答工具通常止步于此</span><span>企业智能体继续完成的部分</span></div>
+<div class="chev-n"><span>问答工具通常止步于此</span><span>企业级智能体继续完成的部分</span></div>
+<div class="chev-o"><div><b>1</b><span>句话说清任务</span></div><div><b>196</b><span>条记录，来自 3 个系统</span></div><div><b>12</b><span>张缺料工单，按影响排序</span></div><div><b>3</b><span>个动作：1 条催货待办，2 张请购草稿</span></div><div><b>7</b><span>条执行记录，可逐条追溯</span></div></div>
+<p class="chev-c">每一步的产出（示例）</p>
 </div>
-<aside>上：耗时对比；下：从答案到行动的五步，后三步是企业智能体真正的价值。</aside>''')
+<aside>上：耗时对比；下：从答案到行动的五步，后三步是企业级智能体真正的价值。</aside>''')
 
 # ================= 03 我们的回答 =================
 page("os", head("把智能体当作一台操作系统来设计",
-                "操作系统的内核很小，驱动、进程和应用都能替换和扩展。czon agent 用同样的结构组织智能体，能长期演进，也便于审计。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.05fr;align-items:center;">
+                "操作系统的内核很小，驱动、进程和应用都能替换和扩展。czon agent 用同样的结构组织智能体，能长期演进，也便于审计。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.05fr;">
 <div class="fig" style="align-items:center;padding:16px;">{os_rings()}</div>
 <div class="tri">
-<div class="tr"><b>经济</b><p>模型从网关接入，可以按任务选用大小模型或企业自有模型，算力花在需要的地方。</p></div>
-<div class="tr"><b>安全</b><p>内核小而稳定，代码公开可审计；权限、额度和留痕都在内核统一校验，所有技能调用均须经过。</p></div>
-<div class="tr"><b>演进</b><p>新业务只增加技能，内核跟随开源社区升级，企业的定制原样保留。</p></div>
+<div class="tr"><b>经济</b><p>模型从网关接入，可以按任务选用大小模型或企业自有模型，算力花在需要的地方。</p><em>例：查询类任务用小模型，经营复盘用大模型</em></div>
+<div class="tr"><b>安全</b><p>内核小而稳定，代码公开可审计；权限、额度和留痕都在内核统一校验，所有技能调用均须经过。</p><em>例：越权查询在内核被拦截，并写入审计日志</em></div>
+<div class="tr"><b>演进</b><p>新业务只增加技能，内核跟随开源社区升级，企业的定制原样保留。</p><em>例：新增「报价测算」，只需增加一个技能文件</em></div>
 </div>
 </div></div>
 <aside>同心环：内核在中心，向外依次是驱动、进程、应用与数据。右侧为这一结构带来的三点。</aside>''')
@@ -274,7 +279,7 @@ page("permission", head("能力可以共享，权限必须归人",
 </div></div>
 <aside>授权矩阵：同一个“毛利”技能，总经理看全部，事业部经理只看本部门。</aside>''')
 
-page("boundary", head("该它办的办完，该人定的停下",
+page("boundary", head("该执行的自动完成，该决策的交给人",
                       "动作按两条线分级：影响范围有多大、做了能不能撤回。越靠近客户和资金，越要停下来等人确认。分级写进技能和权限配置，可审计、可调整。") + f'''<div class="stage fill"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
 <div class="fig"><h4>智能体动作的风险分区</h4><p class="u">示例动作的位置为默认配置，企业可调整</p>{risk_matrix()}</div>
 <div class="fig"><h4>四个分区，四种处理方式</h4><p class="u">由技能配置决定，执行时由内核把关</p>
@@ -308,6 +313,7 @@ page("fde", head("开源产品，加一支懂业务的驻场团队",
 <div class="fd"><b>智能体工程师</b><span>编写技能、对接系统、设定边界</span><em>懂产品</em></div>
 <div class="fd"><b>数据工程师</b><span>评估就绪度、清理主数据、建知识卡</span><em>懂数据</em></div>
 </div>
+<div class="fde-in"><h5>一个试点的典型投入<em>示例</em></h5><div><span>智能体工程师</span><i style="--v:100%"></i><b>1 人 · 全程驻场</b></div><div><span>业务顾问</span><i style="--v:50%"></i><b>0.5 人</b></div><div><span>数据工程师</span><i style="--v:50%"></i><b>0.5 人</b></div><div><span>企业业务骨干</span><i style="--v:12%"></i><b>每周约 4 小时</b></div></div>
 <div class="fde-flow"><span>诊断</span><span>写技能</span><span>真实数据试点</span><span>效果验证</span><span>交接与培训</span></div>
 <p class="note-lt">驻场期间写下的技能、口径和知识卡，全部归企业所有；团队离场后，企业自己就能维护和扩展。业务系统重建、全公司主数据治理等基础工程，另行约定范围。</p></div>
 <div class="fig dark"><h4>产品 × 驻场，带来的三点不同</h4><p class="u">与自有智能体结合的结果</p>
@@ -328,6 +334,7 @@ page("priority", head("第一个场景，选价值高、数据已经就绪的那
 <div class="fig dark"><h4>制造与供应链，是智能体最先落地的领域之一</h4><p class="u">政策与市场都在指向同一个方向</p>
 <div class="kp"><b>530<small>亿美元</small></b><span>2030 年具备智能体能力的供应链管理软件支出（Gartner 预测）</span></div>
 <div class="kp"><b>100<small>项</small></b><span>国务院国资委发布的央企人工智能高价值场景</span></div>
+<div class="kp"><b>33<small>%</small></b><span>2028 年内置智能体能力的企业软件占比（Gartner 预测）</span></div>
 <p class="note-dk">清单有助于缩小范围，但起点最终取决于企业自身的数据与系统条件；同一类场景在不同企业的就绪度差异很大。</p>
 <p class="src"><b>来源</b>Gartner 新闻稿《Gartner Forecasts Supply Chain Management Software with Agentic AI Will Grow to $53 Billion in Spend by 2030》；国务院国资委。</p></div>
 </div></div>
@@ -349,7 +356,7 @@ for r, a, b, c in CMP:
     cmp += f'<div class="cr">{r}</div><div class="cc">{harvey(a, 28)}</div><div class="cc">{harvey(b, 28)}</div><div class="cc hl">{harvey(c, 28)}</div>'
 cmp += '</div>'
 page("economics", head("智能体时代，企业为软件付费的方式在变",
-                       "Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体套利（agentic arbitrage）的冲击：智能体跨系统把事办完，人不必逐个打开软件界面。价值随之转向结果、知识和责任。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.15fr;">
+                       "Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体套利（agentic arbitrage）的冲击：智能体跨系统完成任务，人不必逐个打开软件界面。价值随之转向结果、知识和责任。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1.15fr;">
 <div class="fig"><h4>当操作者变成智能体，所需账号数量随之改变</h4><p class="u">示意：一个客服团队部署智能体前后需要的系统账号</p>{seats}
 <div class="kp lt"><b>2,340<small>亿美元</small></b><span>到 2030 年受智能体冲击的企业应用软件支出，约占企业应用 SaaS 支出的 20%</span></div>
 <p class="src"><b>来源</b>Gartner 新闻稿《Gartner Says $234 Billion in Enterprise Application Software Spend Is at Risk from Agentic AI》。</p></div>
@@ -376,6 +383,7 @@ page("github", head("对智能体的理解，写在开源代码里",
 <p class="repo-dk">xi-pengfei / <b>czon_agent</b></p>
 <p class="url-dk">github.com/xi-pengfei/czon_agent</p>
 <ul class="kv-dk"><li><b>技术栈</b>Python · FastAPI · React · TypeScript</li><li><b>部署</b>Ubuntu 服务；Windows / macOS 安装包</li><li><b>模型</b>兼容 OpenAI 接口；可接企业自有模型</li><li><b>接入</b>网页、钉钉、小智 MCP 语音设备</li></ul>
+<div class="join"><h5>参与方式</h5><div><b>试用</b><span>按 README 在本地或内网部署，接入自有模型</span></div><div><b>共建技能</b><span>把行业通用的技能卡提交到社区</span></div><div><b>共建连接器</b><span>适配更多 ERP、MES、OA 系统</span></div><div><b>反馈问题</b><span>在仓库提交 Issue，版本说明公开</span></div></div>
 <p class="note-dk">从研究到现场，再回到代码：驻场项目里验证过的做法，会进入下一个版本。</p></div>
 </div></div>
 <aside>探索地图：哪些已在产品中，哪些在驻场项目中验证，哪些在跟踪研究。右侧为仓库信息。</aside>''')
@@ -385,7 +393,7 @@ page("ready", head("先看清底子，再上智能",
 <div class="fig" style="align-items:center;"><h4 style="align-self:flex-start;">就绪度评估（示例）</h4><p class="u" style="align-self:flex-start;">某离散制造企业，5 分制</p>
 {radar(["数据", "口径", "权限", "知识", "价值"], [([4, 4, 4, 3.5, 4], V1, False, "试点门槛"), ([3.5, 2, 2.5, 1.5, 4.5], V2, True, "现状")])}
 <div class="legend"><span><i style="background:{V2}"></i>现状</span><span><i style="background:none;border:2px dashed {V1};"></i>试点门槛</span></div></div>
-<div class="fig"><h4>评估看什么，交付什么</h4><p class="u">示例企业的主要发现</p>
+<div class="fig rd"><h4>评估看什么，交付什么</h4><p class="u">示例企业的主要发现</p>
 <div class="pairs">
 <div class="pr" style="padding:13px 0;"><div class="p"><b>数据　3.5</b>订单、库存在 ERP；工时在 Excel</div><div class="ar">→</div><div class="s"><b>接入清单</b>先接 ERP、WMS</div></div>
 <div class="pr" style="padding:13px 0;"><div class="p"><b>口径　2.0</b>毛利有三种算法</div><div class="ar">→</div><div class="s"><b>指标卡</b>财务确认后发布</div></div>
@@ -402,7 +410,13 @@ page("start", head("先跑通一件事，再改变一群人",
         ("技能", "规则与口径写成技能", 2, 5, "首批技能 · 指标卡", "url(#g-main)"),
         ("试点", "真实业务全程跑通", 5, 10, "效果记录 · 工时与差错对比", "url(#g-main)"),
         ("推广", "按效果扩展岗位", 10, 12, "推广计划 · 交接培训", "rgba(91,43,201,.45)")]).replace(ORANGE, DEEP)}
-<p class="src"><b>说明</b>◆ 为阶段验收点。驻场团队使用企业真实数据调试和验证。</p></div></div>
+<p class="src"><b>说明</b>◆ 为阶段验收点。驻场团队使用企业真实数据调试和验证。</p></div>
+<div class="ph4">
+<div><h5>诊断<em>第 1–2 周</em></h5><p><b>交付</b>就绪度评估报告、场景清单</p><p><b>企业投入</b>业务负责人访谈、系统只读账号</p></div>
+<div><h5>技能<em>第 2–5 周</em></h5><p><b>交付</b>首批技能、指标卡、测试集</p><p><b>企业投入</b>业务骨干确认规则与口径</p></div>
+<div><h5>试点<em>第 5–10 周</em></h5><p><b>交付</b>运行记录、工时与差错对比</p><p><b>企业投入</b>试点岗位日常使用与反馈</p></div>
+<div><h5>推广<em>第 10–12 周</em></h5><p><b>交付</b>推广计划、维护手册、培训</p><p><b>企业投入</b>指定技能与口径负责人</p></div>
+</div></div>
 <aside>甘特图：四个阶段与交付物。周期为典型示意。</aside>''')
 
 # ---- 回填技能卡和运行记录（界面片段在 deck-v2/snippets/）----
