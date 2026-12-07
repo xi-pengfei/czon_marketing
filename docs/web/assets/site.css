@@ -71,7 +71,7 @@ img{ display:block; max-width:100%; height:auto; }
 .hero .hero-top{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:end; margin-bottom:12px; }
 .hero .hero-top .cta{ margin-top:26px; }
 .kicker{ font-size:14px; letter-spacing:.06em; color:var(--violet); font-weight:700; }
-.hero h1{ font-size:62px; line-height:1.2; font-weight:700; margin:18px 0 24px; letter-spacing:.01em; }
+.hero h1{ font-size:44px; line-height:1.2; font-weight:700; margin:18px 0 24px; letter-spacing:.01em; }
 .hero h1 em, .phead h1 em{ font-style:normal; color:var(--violet); }
 .hero .lead{ font-size:18px; color:var(--grey); max-width:30em; line-height:1.85; }
 .cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
@@ -80,15 +80,26 @@ img{ display:block; max-width:100%; height:auto; }
 .phead .wrap{ padding:72px 0 40px; }
 .crumb{ font-size:14px; color:var(--grey); }
 .crumb a:hover{ color:var(--violet); }
-.phead h1{ font-size:48px; line-height:1.28; margin:14px 0 18px; max-width:22em; }
+.phead h1{ font-size:36px; line-height:1.28; margin:14px 0 18px; max-width:22em; }
 .phead .lead{ font-size:18px; max-width:44em; color:var(--grey); line-height:1.85; }
 
 /* 版块 */
 .sec{ padding:88px 0; }
 .sec + .sec, .trust + .sec{ border-top:1px solid var(--line); }
-.sec h2{ font-size:40px; line-height:1.35; font-weight:700; }
+.sec h2{ font-size:30px; line-height:1.35; font-weight:700; }
 .sec .sub{ font-size:18px; color:var(--grey); margin-top:16px; max-width:46em; line-height:1.85; }
-.sec h3{ font-size:22px; margin-bottom:8px; }
+.sec h3{ font-size:19px; margin-bottom:8px; }
+/* 精简版行业数字：三个数字一行，克制、不过度设计 */
+.brief-nums{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:32px; background:var(--line); border-radius:18px; overflow:hidden; }
+.brief-nums .bn{ background:rgba(255,255,255,.72); padding:26px 28px; }
+.brief-nums .bn b{ display:block; font:700 40px/1.1 Arial,sans-serif; color:var(--violet); }
+.brief-nums .bn.focus b{ color:var(--gold-dk); }
+.brief-nums .bn b small{ font-size:20px; margin-left:2px; }
+.brief-nums .bn span{ display:block; margin-top:8px; font-size:14px; color:var(--grey); }
+.brief-src{ margin-top:14px; font-size:12.5px; color:var(--grey); }
+.brief-src a{ color:var(--violet); text-decoration:underline; text-underline-offset:2px; }
+@media(max-width:600px){ .brief-nums{ grid-template-columns:1fr; } .brief-nums .bn{ padding:18px 20px; } }
+
 .prose{ max-width:46em; font-size:18px; color:#3B3554; line-height:1.85; }
 .prose p + p{ margin-top:14px; }
 .eyebrow{ font-size:14px; font-weight:700; color:var(--violet); letter-spacing:.06em; margin-bottom:12px; }
@@ -169,7 +180,7 @@ table.data td.dim{ color:var(--grey); }
 .close{ background:var(--deep); color:#fff; text-align:center; position:relative; overflow:hidden; }
 .close::before{ content:""; position:absolute; inset:0; background:radial-gradient(50% 80% at 50% 0%,rgba(114,50,223,.45),transparent 70%); }
 .close .wrap{ position:relative; padding:110px 0 100px; }
-.close h2{ font-size:48px; line-height:1.3; }
+.close h2{ font-size:36px; line-height:1.3; }
 .close h2 em{ font-style:normal; color:var(--gold-dk); }
 .close p{ font-size:18px; color:var(--mist); margin-top:16px; }
 .close .cta{ justify-content:center; margin-top:36px; }
@@ -230,7 +241,8 @@ fieldset.field{ border:0; }
 .tw-tag b{ display:block; font-size:12px; } .tw-tag .v{ display:block; font-size:22px; font-weight:700; color:#F4C46B; font-family:Arial,sans-serif; }
 .tw-tag .v small{ font-size:12px; color:#C9C2E8; font-weight:400; margin-left:4px; }
 .tw-hot:not(.on) .tw-tag{ opacity:0; transform:scale(.92); pointer-events:none; }
-.tw-main:hover .tw-hot .tw-tag{ opacity:1; transform:none; }
+/* 悬停只显示当前这一个热点；主屏 hover 不再让全部标签弹出（否则 7 个标签盖满照片） */
+.tw-hot:hover .tw-tag, .tw-hot:focus-visible .tw-tag{ opacity:1; transform:none; pointer-events:none; }
 .tw-hud{ position:absolute; left:20px; top:18px; right:20px; display:flex; align-items:flex-start; justify-content:space-between; color:#fff; pointer-events:none; }
 .tw-hud .l b{ display:block; font-size:12px; letter-spacing:.06em; opacity:.8; } .tw-hud .l .tw-role{ font-size:28px; font-weight:700; }
 .tw-hud .r{ text-align:right; font-size:12px; opacity:.85; font-family:Arial,sans-serif; } .tw-hud .r .live::before{ content:"●"; color:#58C1CB; margin-right:6px; animation:blink 1.4s infinite; }
@@ -275,7 +287,7 @@ fieldset.field{ border:0; }
 
 @media (max-width:960px){
   .hero .wrap, .split, .form-wrap, .story .st-head{ grid-template-columns:1fr; gap:24px; }
-  .hero h1{ font-size:40px; } .phead h1{ font-size:32px; } .sec h2{ font-size:28px; } .close h2{ font-size:32px; }
+  .hero h1{ font-size:32px; } .phead h1{ font-size:28px; } .sec h2{ font-size:24px; } .close h2{ font-size:28px; }
   .cols4, .cols3, .cards, .facts, .icards{ grid-template-columns:1fr 1fr; } .steps{ grid-template-columns:1fr; } .steps li{ padding-bottom:12px; }
   .nav .links, .nav .tel{ display:none; } .foot .top{ grid-template-columns:1fr 1fr; } .role{ grid-template-columns:1fr; gap:6px; } .dl{ grid-template-columns:1fr; }
   .twin{ grid-template-columns:1fr; height:auto; } .tw-main{ height:420px; } .tw-side{ min-height:440px; } .tw-kpi{ grid-template-columns:repeat(2,1fr); }
@@ -366,7 +378,8 @@ a.card:hover .mini .mq{ transform:translateY(-3px); } a.card:hover .mini .ma{ tr
 @media (max-width:960px){ .cards.n3{ grid-template-columns:1fr 1fr; } }
 @media (max-width:600px){
   .cards, .cards.n3, .cols4, .cols3, .facts, .icards{ grid-template-columns:1fr; }
-  .wrap{ width:calc(100% - 32px); } .hero h1{ font-size:40px; } .sec{ padding:64px 0; }
+  .wrap{ width:calc(100% - 32px); } .hero h1{ font-size:30px; } .sec{ padding:64px 0; }
+  .hero .hero-top{ grid-template-columns:1fr; gap:12px; } .hero .lead{ max-width:100%; } .hero h1{ font-size:28px; }
   .nav .wrap{ gap:12px; } .nav .right{ gap:10px; } .nav .btn.book span{ display:none; } .nav .btn.book{ padding:0 12px; }
   .go-band{ padding:20px; } .xc-stack, .xc-side{ padding:20px; }
   .logos{ gap:16px 28px; }
@@ -374,7 +387,7 @@ a.card:hover .mini .mq{ transform:translateY(-3px); } a.card:hover .mini .ma{ tr
 html, body{ overflow-x:clip; }
 
 /* 详情页：引语 + 效果、步骤 + 分工 */
-.sec h2.quote{ font-size:32px; }
+.sec h2.quote{ font-size:26px; }
 .brief{ display:grid; grid-template-columns:1fr 1.2fr; gap:56px; align-items:center; }
 .brief .facts{ margin-top:0; gap:14px; } .brief .fact{ padding:22px; } .brief .fact b{ font-size:28px; }
 .duty{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:32px; }
