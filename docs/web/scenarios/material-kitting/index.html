@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物料齐套检查 · czon agent · 知远驭盛</title>
+<meta name="description" content="每天自动核对下周工单物料，缺口按影响排序，派发催货待办。">
+<link rel="canonical" href="https://czon.cn/scenarios/material-kitting/"><link rel="alternate" hreflang="zh-CN" href="https://czon.cn/scenarios/material-kitting/"><link rel="alternate" hreflang="en" href="https://czon.cn/en/scenarios/material-kitting/"><link rel="alternate" hreflang="x-default" href="https://czon.cn/scenarios/material-kitting/">
+<meta property="og:type" content="website"><meta property="og:title" content="物料齐套检查 · czon agent · 知远驭盛"><meta property="og:description" content="每天自动核对下周工单物料，缺口按影响排序，派发催货待办。"><meta property="og:url" content="https://czon.cn/scenarios/material-kitting/"><meta property="og:site_name" content="czon agent">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://czon.cn/#org","name":"知远驭盛","alternateName":["Zhiyuan Yusheng","czon"],"legalName":"西安财纵软件科技有限公司","url":"https://czon.cn/","logo":"https://czon.cn/assets/mark.svg","telephone":"+86-400-029-3718","contactPoint":{"@type":"ContactPoint","telephone":"+86-400-029-3718","contactType":"sales","areaServed":"CN","availableLanguage":["zh-CN","en"]},"sameAs":["https://github.com/xi-pengfei/czon_agent"]},{"@type":"WebSite","@id":"https://czon.cn/#site","url":"https://czon.cn/","name":"czon agent","publisher":{"@id":"https://czon.cn/#org"},"inLanguage":["zh-CN","en"]},{"@type":"WebPage","@id":"https://czon.cn/scenarios/material-kitting/#page","url":"https://czon.cn/scenarios/material-kitting/","name":"物料齐套检查","description":"每天自动核对下周工单物料，缺口按影响排序，派发催货待办。","inLanguage":"zh-CN","isPartOf":{"@id":"https://czon.cn/#site"},"dateModified":"2026-12-07","about":{"@id":"https://czon.cn/#czon-agent"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://czon.cn/"},{"@type":"ListItem","position":2,"name":"场景","item":"https://czon.cn/scenarios/"},{"@type":"ListItem","position":3,"name":"物料齐套检查","item":"https://czon.cn/scenarios/material-kitting/"}]}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../" aria-label="czon agent 首页"><img src="../../assets/mark-anim.svg" alt="" width="38" height="38">czon agent</a>
+  <nav class="links" aria-label="主导航"><a href="../../product/">产品</a><a href="../../scenarios/" aria-current=page>场景</a><a href="../../fde/">驻场交付 FDE</a><a href="../../open-source/">开源</a></nav>
+  <div class="right"><a class="tel" href="tel:4000293718">400 029 3718</a><a class="lang" href="../../en/scenarios/material-kitting/" hreflang="en" lang="en">English</a>
+  <a class="btn white sm" href="../../book-fde/">预约 FDE</a></div>
+</div></header>
+<main id="main">
+<header class="grad phead"><div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="../../">首页</a> / <a href="../../scenarios/">场景</a> / <span aria-current="page">物料齐套检查</span></nav>
+  <h1>物料齐套检查：缺不缺料，不必等到开工那天</h1><p class="lead">齐套检查是 czon agent 的计划类技能：每天早上自动核对下周工单的物料，缺口按影响工单数排序；没有在途的直接派催货待办，请购单等采购确认后写入 ERP。</p>
+</div></header>
+<section class="sec"><div class="wrap split">
+  <div><p class="eyebrow">一句话交代</p><h2>“下周要开的工单，哪些缺料？没在途的直接催采购。”</h2></div>
+  <div><table class="data" style="margin-top:0"><tr><th>物料</th><th>缺口</th><th>在途</th><th>影响工单</th></tr><tr><td>铝材 6061</td><td>1.2 t</td><td>0.8 t</td><td>7</td></tr><tr><td>M6 螺丝</td><td>2 万颗</td><td>无</td><td>3</td></tr><tr><td>包装箱 B3</td><td>600 个</td><td>无</td><td>2</td></tr></table><p class="note">示例数据</p></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2>处理步骤</h2><ol class="steps"><li><b>工单清单</b>下周开工</li><li><b>展开 BOM</b>算需求</li><li><b>数据对齐</b>库存 · 在途 · 需求</li><li><b>标缺料</b>按影响排序</li><li><b>派请购</b>钉钉待办</li></ol>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2>分工</h2><div class="cols3" style="grid-template-columns:1fr 1fr">
+  <div><i>智能体负责</i><span>每天定时跑齐套；缺料按工单影响排序；派发催货待办；生成请购单草稿。</span></div>
+  <div><i>人负责</i><span>替代料能不能用；请购审批。</span></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <h2>效果示例</h2><div class="facts"><div class="fact"><b>07:30</b><span>每天自动完成齐套核对</span></div><div class="fact"><b>提前 5 天</b><span>缺料比开工日提前发现</span></div><div class="fact"><b>10 h → 1 h</b><span>计划员每周排查耗时</span></div></div><p class="note">示例数据，来自一家典型离散制造企业的场景模拟。</p>
+</div></section>
+<section class="sec"><div class="wrap"><h2>相关场景</h2><div class="cards"><a class="card" href="../../scenarios/order-delivery/" style="--c:#58C1CB"><em>场景</em><b>订单交期答复</b><p>同时核对产能、物料与工艺，给出最早交期和卡点。</p><span class="more">查看场景 →</span></a><a class="card" href="../../scenarios/margin-review/" style="--c:#5B53D9"><em>场景</em><b>毛利复盘</b><p>按口径拆解料、工、费，找出低毛利订单的原因。</p><span class="more">查看场景 →</span></a><a class="card" href="../../scenarios/drawing-ai/" style="--c:#7232DF"><em>场景</em><b>图纸 AI 化</b><p>批量读图、建模和校核，把历史图纸变成可编辑模型与数据。</p><span class="more">查看场景 →</span></a></div></div></section>
+<section class="grad close"><div class="wrap">
+  <h2>数据从不说谎。<br>现在，它可以<em>开口</em>了。</h2>
+  <p>从一个岗位、一个场景开始，用企业自己的数据验证。</p>
+  <div class="cta"><a class="btn white" href="../../book-fde/">预约 FDE</a><a class="btn ghost" href="tel:4000293718">致电 400 029 3718</a></div>
+</div></section>
+<div class="wrap"><p class="updated">最后更新：<time datetime="2026-12-07">2026-12-07</time></p></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="top">
+    <div><a class="brand" href="../../"><img src="../../assets/mark-anim.svg" alt="" width="38" height="38">czon agent</a>
+      <p>知远驭盛 · 企业级智能体</p><p>AI Native  Data to Done</p></div>
+    <div><h4>产品</h4><ul><li><a href="../../product/">产品</a></li><li><a href="../../open-source/">开源</a></li><li><a href="../../glossary/">术语</a></li></ul></div>
+    <div><h4>场景</h4><ul><li><a href="../../scenarios/">场景</a></li><li><a href="../../scenarios/material-kitting/">物料齐套检查</a></li><li><a href="../../scenarios/order-delivery/">订单交期答复</a></li><li><a href="../../scenarios/margin-review/">毛利复盘</a></li><li><a href="../../scenarios/drawing-ai/">图纸 AI 化</a></li></ul></div>
+    <div><h4>交付</h4><ul><li><a href="../../fde/">驻场交付 FDE</a></li><li><a href="../../book-fde/">预约 FDE</a></li></ul></div>
+    <div class="tel"><h4>联系电话</h4><a href="tel:4000293718"><b>400 029 3718</b></a></div>
+  </div>
+  <div class="legal"><span>© 2026 西安财纵软件科技有限公司 版权所有</span>
+    <span><a href="https://beian.miit.gov.cn/" rel="noopener">陕ICP备14003332号-1</a> · czon.cn</span></div>
+</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# 生成式搜索与大模型爬虫：允许抓取，便于被准确引用
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: Baiduspider
+Allow: /
+
+Sitemap: https://czon.cn/sitemap.xml

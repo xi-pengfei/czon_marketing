@@ -63,3 +63,9 @@ python3 scripts/export_pptx/build_pptx.py
 ## 注意
 
 本仓库是公开的。客户资料放在 `素材/内部资料/`，该目录不会上传。
+
+## 官网
+
+- 源：`web/assets/`（样式与表单脚本）+ `scripts/build_web.py`（中英文内容、GEO 元数据）
+- 生成：`python3 scripts/build_web.py` → `docs/web/`（预览：/web/；上线时把 docs/web 整个部署到 czon.cn 根目录）
+- 预约 FDE 表单：在 book-fde 页面的 `data-endpoint` 填写接收地址后，提交的数据才会送达。

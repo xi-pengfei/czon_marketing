@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product · czon agent · Zhiyuan Yusheng</title>
+<meta name="description" content="How czon agent works: architecture, system connections, permissions and boundaries, private deployment and open source.">
+<link rel="canonical" href="https://czon.cn/en/product/"><link rel="alternate" hreflang="zh-CN" href="https://czon.cn/product/"><link rel="alternate" hreflang="en" href="https://czon.cn/en/product/"><link rel="alternate" hreflang="x-default" href="https://czon.cn/product/">
+<meta property="og:type" content="website"><meta property="og:title" content="Product · czon agent · Zhiyuan Yusheng"><meta property="og:description" content="How czon agent works: architecture, system connections, permissions and boundaries, private deployment and open source."><meta property="og:url" content="https://czon.cn/en/product/"><meta property="og:site_name" content="czon agent">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://czon.cn/#org","name":"知远驭盛","alternateName":["Zhiyuan Yusheng","czon"],"legalName":"西安财纵软件科技有限公司","url":"https://czon.cn/","logo":"https://czon.cn/assets/mark.svg","telephone":"+86-400-029-3718","contactPoint":{"@type":"ContactPoint","telephone":"+86-400-029-3718","contactType":"sales","areaServed":"CN","availableLanguage":["zh-CN","en"]},"sameAs":["https://github.com/xi-pengfei/czon_agent"]},{"@type":"WebSite","@id":"https://czon.cn/#site","url":"https://czon.cn/","name":"czon agent","publisher":{"@id":"https://czon.cn/#org"},"inLanguage":["zh-CN","en"]},{"@type":"WebPage","@id":"https://czon.cn/en/product/#page","url":"https://czon.cn/en/product/","name":"Product","description":"How czon agent works: architecture, system connections, permissions and boundaries, private deployment and open source.","inLanguage":"en","isPartOf":{"@id":"https://czon.cn/#site"},"dateModified":"2026-12-07","about":{"@id":"https://czon.cn/#czon-agent"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://czon.cn/en/"},{"@type":"ListItem","position":2,"name":"Product","item":"https://czon.cn/en/product/"}]}},{"@type":"SoftwareApplication","@id":"https://czon.cn/#czon-agent","name":"czon agent","applicationCategory":"BusinessApplication","operatingSystem":"Ubuntu, Windows, macOS","description":"czon agent is an open-source enterprise AI agent for manufacturers: brief it in one sentence; it reads ERP, MES and WMS data, answers with sources and arranges follow-up actions.","url":"https://czon.cn/en/product/","publisher":{"@id":"https://czon.cn/#org"},"isAccessibleForFree":true,"softwareHelp":"https://czon.cn/en/glossary/"},{"@type":"SoftwareSourceCode","@id":"https://czon.cn/#source","name":"czon_agent","codeRepository":"https://github.com/xi-pengfei/czon_agent","programmingLanguage":["Python","TypeScript"],"targetProduct":{"@id":"https://czon.cn/#czon-agent"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../en/" aria-label="czon agent home"><img src="../../assets/mark-anim.svg" alt="" width="38" height="38">czon agent</a>
+  <nav class="links" aria-label="Main"><a href="../../en/product/" aria-current=page>Product</a><a href="../../en/scenarios/">Scenarios</a><a href="../../en/fde/">FDE delivery</a><a href="../../en/open-source/">Open source</a></nav>
+  <div class="right"><a class="tel" href="tel:4000293718">400 029 3718</a><a class="lang" href="../../product/" hreflang="zh-CN" lang="zh-CN">中文</a>
+  <a class="btn white sm" href="../../en/book-fde/">Book FDE</a></div>
+</div></header>
+<main id="main">
+<header class="grad phead"><div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../en/">Home</a> / <span aria-current="page">Product</span></nav>
+  <h1>czon agent: an enterprise AI agent you brief in one sentence</h1><p class="lead">czon agent is an open-source enterprise AI agent. Staff brief it like a colleague; it runs skills against company systems, answers with sources and arranges the follow-up, all inside the company’s own environment.</p>
+</div></header>
+<section class="sec"><div class="wrap split">
+  <div><p class="eyebrow">How it works</p><h2>Look up, judge, then get it done</h2>
+  <div class="prose" style="margin-top:20px"><p>Each task starts as one sentence. The core picks the right skill; the skill reads ERP, MES and WMS data using the company’s own metric definitions, and answers with its evidence. Internal tasks are dispatched directly; anything written back to business systems or sent outside is drafted first and waits for the owner’s approval.</p></div></div>
+  <div class="pc" role="img" aria-label="Product illustration: a planning lead asks which work orders lack materials; the agent runs the kitting skill on ERP and WMS data, answers with sources and assigns follow-ups">
+  <div class="pc-top"><i></i><i></i><i></i><span>East China plant · Planning</span><em>Private deployment</em></div>
+  <div class="pc-body">
+    <div class="ask st"><b>Planning lead</b>Which of next week’s 48 work orders are short of materials? Chase purchasing for anything not in transit.</div>
+    <div class="skill st"><span class="t">Skill · Material kitting</span><span class="s">ERP orders</span><span class="s">BOM</span><span class="s">WMS stock</span><span class="s">In transit</span></div>
+    <div class="ans st"><p><b>12 work orders are short</b>, blocked by 3 materials; 2 of them have nothing in transit.</p>
+      <table><tr><td>Aluminium 6061</td><td>short 1.2 t</td><td>0.8 t in transit</td></tr><tr><td>M6 screws</td><td>short 20,000</td><td><span class="no">none in transit</span></td></tr><tr><td>Carton B3</td><td>short 600</td><td><span class="no">none in transit</span></td></tr></table></div>
+    <div class="acts st"><div class="act">✓ Expedite task<small>Sent to the buyer</small></div><div class="act wait">2 purchase requests<small>Written to ERP after approval</small></div></div>
+    <div class="ex st">Illustrative data</div>
+  </div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>One layer, one job, with clear data boundaries</h2>
+  <p class="sub">Entry points, core, skills and connections all run in the company’s environment. The model gateway is the only exit.</p>
+  <dl class="dl">
+    <dt>Entry points</dt><dd>Web workspace, mobile, DingTalk and WeCom, voice devices and wall displays, sharing one set of accounts and permissions.</dd>
+    <dt>czon core</dt><dd>Sessions, task execution, skill scheduling, tool policy and usage quotas; every call is checked and logged here.</dd>
+    <dt>Skills</dt><dd>Role SOPs written as executable rules: when to use, which data to read, which rules apply, what to deliver and where the limits are.</dd>
+    <dt>Knowledge & definitions</dt><dd>Metric cards, knowledge cards, glossaries and past exceptions, defined by the company and maintained in one place.</dd>
+    <dt>Business systems</dt><dd>ERP, MES, WMS, CRM, OA and databases; nothing is migrated or replaced.</dd>
+    <dt>Model gateway</dt><dd>OpenAI-compatible; can use only in-house models so data never leaves the intranet; external calls are field-limited and masked.</dd>
+  </dl>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>The agent goes where the data is</h2>
+  <p class="sub">Connection skills read from and write to existing systems, and results flow back into existing processes. Each system class has a default access mode.</p>
+  <table class="data"><tr><th>System class</th><th>Typical systems</th><th>Default access</th></tr><tr><td>Business management</td><td>Mainstream ERP (SAP, Oracle, Yonyou, Kingdee…) · finance</td><td><span class="tag rw">Read & write</span></td></tr><tr><td>Manufacturing</td><td>MES · QMS · EAM</td><td><span class="tag ">Read only</span></td></tr><tr><td>Supply chain</td><td>WMS · SRM · TMS</td><td><span class="tag rw">Read & write</span></td></tr><tr><td>Customers & sales</td><td>CRM · e-commerce · quoting</td><td><span class="tag ck">Needs approval</span></td></tr><tr><td>Collaboration</td><td>DingTalk · WeCom · OA approvals</td><td><span class="tag rw">Read & write</span></td></tr><tr><td>Data & documents</td><td>Databases · data warehouse · shared files</td><td><span class="tag ">Read only</span></td></tr></table>
+  <p class="note">Connection methods: open APIs, read-only database accounts, file folders and the MCP tool protocol. Objects, fields and write actions are confirmed one by one during the readiness assessment.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Automate what should run; leave decisions to people</h2>
+  <p class="sub">Actions fall into four zones by reach and reversibility; the closer to customers and money, the more they wait for people. The zones live in skill and permission settings, auditable and adjustable.</p>
+  <table class="data"><tr><th>Zone</th><th>Typical actions</th><th>Handling</th></tr><tr><td>Run directly</td><td>Check stock, build reports, analyse; answers cite sources</td><td class='dim'>No approval · fully logged</td></tr><tr><td>Run, then notify</td><td>Assign tasks, send internal notices</td><td class='dim'>Notified after · reversible</td></tr><tr><td>Draft for approval</td><td>Write back to ERP, reply to customers</td><td class='dim'>Runs after the owner approves</td></tr><tr><td>Advise only</td><td>Payments, ledger changes, pricing</td><td class='dim'>People decide and act</td></tr></table>
+  <div class="cols4">
+    <div><i>Roles</i><b>Shared skills, personal permissions</b><span>The same question returns different data scopes for different roles.</span></div>
+    <div><i>Quotas</i><b>Visible cost</b><span>Monthly usage caps per department and person.</span></div>
+    <div><i>Isolation</i><b>Per-person sessions</b><span>Sessions and generated files are private to their owner.</span></div>
+    <div><i>Audit</i><b>Every change traceable</b><span>Account, role and model changes are all recorded.</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Trust comes from visibility</h2>
+  <p class="sub">Open code, private deployment and a choice of models form the basis of trust.</p>
+  <div class="facts"><div class="fact"><b>1 exit</b><span>The model gateway; can run fully on the intranet</span></div><div class="fact"><b>3 platforms</b><span>Deploys on Ubuntu, Windows or macOS</span></div><div class="fact"><b>100%</b><span>of skill calls logged</span></div></div>
+</div></section>
+<section class="grad close"><div class="wrap">
+  <h2>Data never lies.<br>Now it can <em>speak</em>.</h2>
+  <p>Start with one role and one scenario, proven on your own data.</p>
+  <div class="cta"><a class="btn white" href="../../en/book-fde/">Book an FDE visit</a><a class="btn ghost" href="tel:4000293718">Call 400 029 3718</a></div>
+</div></section>
+<div class="wrap"><p class="updated">Last updated：<time datetime="2026-12-07">2026-12-07</time></p></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="top">
+    <div><a class="brand" href="../../en/"><img src="../../assets/mark-anim.svg" alt="" width="38" height="38">czon agent</a>
+      <p>Zhiyuan Yusheng · Enterprise AI agents</p><p>AI Native  Data to Done</p></div>
+    <div><h4>Product</h4><ul><li><a href="../../en/product/">Product</a></li><li><a href="../../en/open-source/">Open source</a></li><li><a href="../../en/glossary/">Glossary</a></li></ul></div>
+    <div><h4>Scenarios</h4><ul><li><a href="../../en/scenarios/">Scenarios</a></li><li><a href="../../en/scenarios/material-kitting/">Material kitting</a></li><li><a href="../../en/scenarios/order-delivery/">Delivery promising</a></li><li><a href="../../en/scenarios/margin-review/">Margin review</a></li><li><a href="../../en/scenarios/drawing-ai/">Drawing AI</a></li></ul></div>
+    <div><h4>Delivery</h4><ul><li><a href="../../en/fde/">FDE delivery</a></li><li><a href="../../en/book-fde/">Book FDE</a></li></ul></div>
+    <div class="tel"><h4>Phone</h4><a href="tel:4000293718"><b>400 029 3718</b></a></div>
+  </div>
+  <div class="legal"><span>© 2026 西安财纵软件科技有限公司 All rights reserved</span>
+    <span><a href="https://beian.miit.gov.cn/" rel="noopener">陕ICP备14003332号-1</a> · czon.cn</span></div>
+</div></footer>
+
+</body>
+</html>

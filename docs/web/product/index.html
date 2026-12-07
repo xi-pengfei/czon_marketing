@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品 · czon agent · 知远驭盛</title>
+<meta name="description" content="czon agent 的工作方式、架构、系统连接、权限与边界、私有部署与开源。">
+<link rel="canonical" href="https://czon.cn/product/"><link rel="alternate" hreflang="zh-CN" href="https://czon.cn/product/"><link rel="alternate" hreflang="en" href="https://czon.cn/en/product/"><link rel="alternate" hreflang="x-default" href="https://czon.cn/product/">
+<meta property="og:type" content="website"><meta property="og:title" content="产品 · czon agent · 知远驭盛"><meta property="og:description" content="czon agent 的工作方式、架构、系统连接、权限与边界、私有部署与开源。"><meta property="og:url" content="https://czon.cn/product/"><meta property="og:site_name" content="czon agent">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://czon.cn/#org","name":"知远驭盛","alternateName":["Zhiyuan Yusheng","czon"],"legalName":"西安财纵软件科技有限公司","url":"https://czon.cn/","logo":"https://czon.cn/assets/mark.svg","telephone":"+86-400-029-3718","contactPoint":{"@type":"ContactPoint","telephone":"+86-400-029-3718","contactType":"sales","areaServed":"CN","availableLanguage":["zh-CN","en"]},"sameAs":["https://github.com/xi-pengfei/czon_agent"]},{"@type":"WebSite","@id":"https://czon.cn/#site","url":"https://czon.cn/","name":"czon agent","publisher":{"@id":"https://czon.cn/#org"},"inLanguage":["zh-CN","en"]},{"@type":"WebPage","@id":"https://czon.cn/product/#page","url":"https://czon.cn/product/","name":"产品","description":"czon agent 的工作方式、架构、系统连接、权限与边界、私有部署与开源。","inLanguage":"zh-CN","isPartOf":{"@id":"https://czon.cn/#site"},"dateModified":"2026-12-07","about":{"@id":"https://czon.cn/#czon-agent"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://czon.cn/"},{"@type":"ListItem","position":2,"name":"产品","item":"https://czon.cn/product/"}]}},{"@type":"SoftwareApplication","@id":"https://czon.cn/#czon-agent","name":"czon agent","applicationCategory":"BusinessApplication","operatingSystem":"Ubuntu, Windows, macOS","description":"czon agent 是知远驭盛推出的开源企业级智能体，面向制造与流通企业：一句话交代任务，读取 ERP、MES、WMS 数据，给出带来源的结论并安排后续动作。","url":"https://czon.cn/product/","publisher":{"@id":"https://czon.cn/#org"},"isAccessibleForFree":true,"softwareHelp":"https://czon.cn/glossary/"},{"@type":"SoftwareSourceCode","@id":"https://czon.cn/#source","name":"czon_agent","codeRepository":"https://github.com/xi-pengfei/czon_agent","programmingLanguage":["Python","TypeScript"],"targetProduct":{"@id":"https://czon.cn/#czon-agent"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../" aria-label="czon agent 首页"><img src="../assets/mark-anim.svg" alt="" width="38" height="38">czon agent</a>
+  <nav class="links" aria-label="主导航"><a href="../product/" aria-current=page>产品</a><a href="../scenarios/">场景</a><a href="../fde/">驻场交付 FDE</a><a href="../open-source/">开源</a></nav>
+  <div class="right"><a class="tel" href="tel:4000293718">400 029 3718</a><a class="lang" href="../en/product/" hreflang="en" lang="en">English</a>
+  <a class="btn white sm" href="../book-fde/">预约 FDE</a></div>
+</div></header>
+<main id="main">
+<header class="grad phead"><div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="../">首页</a> / <span aria-current="page">产品</span></nav>
+  <h1>czon agent：一句话交代任务的企业级智能体</h1><p class="lead">czon agent 是开源的企业级智能体。员工像交代同事一样提出任务，智能体调用技能读取企业系统，给出带来源的结论，再把后续动作安排好；全部运行在企业自己的环境里。</p>
+</div></header>
+<section class="sec"><div class="wrap split">
+  <div><p class="eyebrow">它怎么工作</p><h2>查数、判断，再把事情安排好</h2>
+  <div class="prose" style="margin-top:20px"><p>一个任务从一句话开始。内核为任务选用合适的技能，技能按企业定义的口径读取 ERP、MES、WMS 中的数据，给出结论并注明依据。需要后续动作时，内部待办直接派发，写回业务系统或对外的动作先生成草稿，等负责人确认。</p></div></div>
+  <div class="pc" role="img" aria-label="产品示意：计划主管询问下周工单缺料，智能体调用齐套检查技能读取 ERP 与 WMS，给出缺料结论并派发催货待办">
+  <div class="pc-top"><i></i><i></i><i></i><span>华东工厂 · 计划部</span><em>企业私有部署</em></div>
+  <div class="pc-body">
+    <div class="ask st"><b>李主管</b>下周要开的 48 张工单，哪些缺料？没在途的直接催采购。</div>
+    <div class="skill st"><span class="t">技能 · 齐套检查</span><span class="s">ERP 工单</span><span class="s">BOM</span><span class="s">WMS 库存</span><span class="s">采购在途</span></div>
+    <div class="ans st"><p><b>12 张工单缺料</b>，卡在 3 个物料上；其中 2 个没有在途。</p>
+      <table><tr><td>铝材 6061</td><td>缺 1.2 t</td><td>在途 0.8 t</td></tr><tr><td>M6 螺丝</td><td>缺 2 万颗</td><td><span class="no">无在途</span></td></tr><tr><td>包装箱 B3</td><td>缺 600 个</td><td><span class="no">无在途</span></td></tr></table></div>
+    <div class="acts st"><div class="act">✓ 催货待办<small>已派发给采购专员</small></div><div class="act wait">请购单 × 2<small>等待确认后写入 ERP</small></div></div>
+    <div class="ex st">示例数据</div>
+  </div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>一层管一件事，数据边界清楚可控</h2>
+  <p class="sub">从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口。</p>
+  <dl class="dl">
+    <dt>入口</dt><dd>网页工作台、手机、钉钉与企业微信、语音设备、大屏；共用一套账号和权限。</dd>
+    <dt>czon 内核</dt><dd>会话、任务执行、技能调度、工具策略、用量额度；每次调用都在这里校验与留痕。</dd>
+    <dt>技能</dt><dd>把岗位 SOP 写成可执行的规则：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。</dd>
+    <dt>知识与口径</dt><dd>指标卡、知识卡、术语表、历史异常；由企业定义，一处维护。</dd>
+    <dt>企业系统</dt><dd>ERP、MES、WMS、CRM、OA 与数据库；原系统不迁移、不推翻。</dd>
+    <dt>模型网关</dt><dd>兼容 OpenAI 接口；可只接企业自有模型，数据不出内网；调用外部模型时限定字段并脱敏。</dd>
+  </dl>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>数据在哪里，智能体就在哪里</h2>
+  <p class="sub">智能体通过连接技能在原有系统里读、在原有系统里写，结果回到原来的流程。每类系统有默认的访问方式。</p>
+  <table class="data"><tr><th>系统类别</th><th>典型系统</th><th>默认访问</th></tr><tr><td>经营管理</td><td>主流 ERP（SAP、Oracle、用友、金蝶等）· 财务</td><td><span class="tag rw">读写</span></td></tr><tr><td>生产制造</td><td>MES · QMS · EAM</td><td><span class="tag ">只读</span></td></tr><tr><td>供应链</td><td>WMS · SRM · TMS</td><td><span class="tag rw">读写</span></td></tr><tr><td>客户与销售</td><td>CRM · 电商平台 · 报价</td><td><span class="tag ck">需确认</span></td></tr><tr><td>协同办公</td><td>钉钉 · 企业微信 · OA 审批</td><td><span class="tag rw">读写</span></td></tr><tr><td>数据与文档</td><td>数据库 · 数据仓库 · 共享文件</td><td><span class="tag ">只读</span></td></tr></table>
+  <p class="note">接入方式：开放接口、数据库只读账号、文件目录、MCP 工具协议。具体对象、字段与读写动作，在就绪度评估中逐项确认。</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>该执行的自动完成，该决策的交给人</h2>
+  <p class="sub">动作按影响范围和能否撤回分为四区；越靠近客户和资金，越要停下来等人确认。分级写进技能和权限配置，可审计、可调整。</p>
+  <table class="data"><tr><th>分区</th><th>典型动作</th><th>处理方式</th></tr><tr><td>直接执行</td><td>查库存、出报表、做分析；结论标明来源</td><td class='dim'>无需确认 · 全程留痕</td></tr><tr><td>执行后通知</td><td>派待办、发内部通知</td><td class='dim'>事后知会 · 可撤回</td></tr><tr><td>生成草稿，人工确认</td><td>写回 ERP、回复客户</td><td class='dim'>业务负责人确认后执行</td></tr><tr><td>只提建议</td><td>付款、改账、调价</td><td class='dim'>由人决策并执行</td></tr></table>
+  <div class="cols4">
+    <div><i>角色</i><b>能力共享，权限归人</b><span>同一个问题，不同角色问，得到的数据范围不同。</span></div>
+    <div><i>额度</i><b>成本看得见</b><span>按部门和个人设置月度用量上限。</span></div>
+    <div><i>隔离</i><b>会话按人隔离</b><span>会话与生成的文件只有本人可见。</span></div>
+    <div><i>审计</i><b>每次变更可追溯</b><span>账号、角色、模型的变更都有记录。</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>看得见，才信得过</h2>
+  <p class="sub">代码开源、私有部署、模型自选，三者共同构成信任的基础。</p>
+  <div class="facts"><div class="fact"><b>1 个出口</b><span>模型网关，可完全内网运行</span></div><div class="fact"><b>3 种系统</b><span>Ubuntu、Windows、macOS 均可部署</span></div><div class="fact"><b>100%</b><span>技能调用留痕</span></div></div>
+</div></section>
+<section class="grad close"><div class="wrap">
+  <h2>数据从不说谎。<br>现在，它可以<em>开口</em>了。</h2>
+  <p>从一个岗位、一个场景开始，用企业自己的数据验证。</p>
+  <div class="cta"><a class="btn white" href="../book-fde/">预约 FDE</a><a class="btn ghost" href="tel:4000293718">致电 400 029 3718</a></div>
+</div></section>
+<div class="wrap"><p class="updated">最后更新：<time datetime="2026-12-07">2026-12-07</time></p></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="top">
+    <div><a class="brand" href="../"><img src="../assets/mark-anim.svg" alt="" width="38" height="38">czon agent</a>
+      <p>知远驭盛 · 企业级智能体</p><p>AI Native  Data to Done</p></div>
+    <div><h4>产品</h4><ul><li><a href="../product/">产品</a></li><li><a href="../open-source/">开源</a></li><li><a href="../glossary/">术语</a></li></ul></div>
+    <div><h4>场景</h4><ul><li><a href="../scenarios/">场景</a></li><li><a href="../scenarios/material-kitting/">物料齐套检查</a></li><li><a href="../scenarios/order-delivery/">订单交期答复</a></li><li><a href="../scenarios/margin-review/">毛利复盘</a></li><li><a href="../scenarios/drawing-ai/">图纸 AI 化</a></li></ul></div>
+    <div><h4>交付</h4><ul><li><a href="../fde/">驻场交付 FDE</a></li><li><a href="../book-fde/">预约 FDE</a></li></ul></div>
+    <div class="tel"><h4>联系电话</h4><a href="tel:4000293718"><b>400 029 3718</b></a></div>
+  </div>
+  <div class="legal"><span>© 2026 西安财纵软件科技有限公司 版权所有</span>
+    <span><a href="https://beian.miit.gov.cn/" rel="noopener">陕ICP备14003332号-1</a> · czon.cn</span></div>
+</div></footer>
+
+</body>
+</html>
