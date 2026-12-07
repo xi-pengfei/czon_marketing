@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """生成演示 v2 中带图表、配图的页面（写入 deck-v2/slides/）。图表函数见 v2charts.py。"""
-import pathlib, sys
+import pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from v2charts import *  # noqa
 
@@ -9,6 +9,8 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "deck-v2" / "slides"
 
 def page(sid, body, cls=""):
     c = ' class="%s"' % cls if cls else ""
+    if "grad" not in cls:  # 内容页：图表中的小字整体放大约 15%
+        body = re.sub(r'font-size="(\d+(?:\.\d+)?)"', lambda m: f'font-size="{float(m.group(1)) * 1.15:.1f}"' if float(m.group(1)) <= 17 else m.group(0), body)
     (OUT / f"{sid}.html").write_text(f'<section id="{sid}"{c} data-transition="fade">\n{body}\n</section>\n', encoding="utf-8")
 
 
@@ -75,7 +77,7 @@ page("trend", head("智能体正在改写企业软件，也会淘汰一批仓促
                    "Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体冲击；同时，四成以上的智能体项目将在 2027 年底前被取消。能够持续推进的项目，通常在立项时就对成本、价值和风险做了安排。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
 <div class="fig"><h4>标配化与淘汰同时发生</h4><p class="u">Gartner 预测</p>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-{ring(33, "33%", "企业软件内置智能体能力", "2028 年｜2024 年不足 1%", size=250)}
+{ring(33, "33%", "企业软件内置智能体能力", "2028 年", size=250)}
 {ring(20, "≈20%", "企业应用 SaaS 支出受智能体冲击", "2030 年｜约 2,340 亿美元", color="url(#g-teal)", size=250)}
 {ring(40, "40%+", "智能体项目被取消", "2027 年底前", color=DEEP, size=250, track="rgba(33,16,88,.1)")}
 </div>
@@ -205,14 +207,18 @@ G = [("经营管理", "主流 ERP（SAP、Oracle、用友、金蝶等）· 财�
      ("客户与销售", "CRM · 电商平台 · 报价", "需确认", "R"), ("协同办公", "钉钉 · 企业微信 · OA 审批", "读写", "R"), ("数据与文档", "数据库 · 数据仓库 · 共享文件", "只读", "R")]
 def gcard(a, b, m):
     return f'<div class="gc"><b>{a}</b><span>{b}</span><em class="m-{ {"读写": "rw", "只读": "ro", "需确认": "ck"}[m] }">{m}</em></div>'
-hub = '<svg viewBox="0 0 440 520" font-family="Arial,PingFang SC,Microsoft YaHei"><defs><linearGradient id="hb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5B53D9"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs>'
-for y in (90, 260, 430):
-    hub += f'<path d="M0 {y} C 120 {y}, 120 260, 170 260" fill="none" stroke="#5B53D9" stroke-opacity=".45" stroke-width="2"/><path d="M440 {y} C 320 {y}, 320 260, 270 260" fill="none" stroke="#5B53D9" stroke-opacity=".45" stroke-width="2"/>'
+HH = 700
+CY = HH // 2
+hub = f'<svg viewBox="0 0 440 {HH}" font-family="Arial,PingFang SC,Microsoft YaHei"><defs><linearGradient id="hb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5B53D9"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs>'
+for y in (HH / 6, HH / 2, HH * 5 / 6):
+    hub += f'<path d="M0 {y:.0f} C 120 {y:.0f}, 120 {CY}, 170 {CY}" fill="none" stroke="#5B53D9" stroke-opacity=".45" stroke-width="2"/><path d="M440 {y:.0f} C 320 {y:.0f}, 320 {CY}, 270 {CY}" fill="none" stroke="#5B53D9" stroke-opacity=".45" stroke-width="2"/>'
+    for x in (0, 440):
+        hub += f'<circle cx="{x}" cy="{y:.0f}" r="5" fill="#5B53D9"/>'
 for r, o in ((150, .06), (110, .1)):
-    hub += f'<circle cx="220" cy="260" r="{r}" fill="rgba(91,83,217,{o})" stroke="rgba(91,43,201,.25)" stroke-dasharray="4 6"/>'
-hub += '<text x="220" y="132" text-anchor="middle" font-size="15" fill="#5D5873">连接技能 · 按角色授权</text>'
-hub += '<circle cx="220" cy="260" r="66" fill="url(#hb)"/><text x="220" y="258" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">czon</text><text x="220" y="282" text-anchor="middle" font-size="14" fill="#fff" fill-opacity=".85">一次对话</text>'
-hub += '<text x="220" y="390" text-anchor="middle" font-size="15" fill="#5D5873">查询 · 汇总 · 生成单据 · 跨系统同步</text></svg>'
+    hub += f'<circle cx="220" cy="{CY}" r="{r}" fill="rgba(91,83,217,{o})" stroke="rgba(91,43,201,.25)" stroke-dasharray="4 6"/>'
+hub += f'<text x="220" y="{CY - 168}" text-anchor="middle" font-size="16" fill="#5D5873">连接技能 · 按角色授权</text>'
+hub += f'<circle cx="220" cy="{CY}" r="66" fill="url(#hb)"/><text x="220" y="{CY - 2}" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">czon</text><text x="220" y="{CY + 22}" text-anchor="middle" font-size="14" fill="#fff" fill-opacity=".85">一次对话</text>'
+hub += f'<text x="220" y="{CY + 180}" text-anchor="middle" font-size="16" fill="#5D5873">查询 · 汇总 · 生成单据 · 跨系统同步</text></svg>'
 page("connect", head("数据在哪里，智能体就在哪里",
                      "数据不迁移，系统不推翻。智能体通过连接技能，在原有系统里读、在原有系统里写，结果回到原来的流程。") + f'''<div class="stage"><div class="hubx">
 <div class="gcol">{"".join(gcard(a, b, m) for a, b, m, s in G if s == "L")}</div>

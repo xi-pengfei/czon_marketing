@@ -355,23 +355,34 @@ def time_compare(w=1600, h=250):
     return uniq(s + "</svg>")
 
 
-def strip(w=900, h=300):
+def strip(w=900, h=360):
     """同一问题问 20 次：未定义口径 vs 已定义口径。"""
     import random
-    rnd = random.Random(3)
+    rnd = random.Random(5)
     L, R = 170, w - 40
     sc = lambda v: L + (v - 16) / 8 * (R - L)
     s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
     for v in range(16, 25):
-        s += f'<line x1="{sc(v):.0f}" y1="20" x2="{sc(v):.0f}" y2="{h - 40}" stroke="rgba(60,40,140,.08)"/><text x="{sc(v):.0f}" y="{h - 14}" text-anchor="middle" font-size="15" fill="{MUTE}">{v}%</text>'
-    s += f'<text x="0" y="86" font-size="19" font-weight="bold" fill="{INK}">未定义口径</text><text x="0" y="110" font-size="14" fill="{MUTE}">模型临时写查询</text>'
-    for _ in range(20):
-        v = rnd.uniform(17.4, 23.2)
-        s += f'<circle cx="{sc(v):.0f}" cy="{92 + rnd.uniform(-22, 22):.0f}" r="9" fill="{V1}" fill-opacity=".35"/>'
-    s += f'<text x="0" y="200" font-size="19" font-weight="bold" fill="{V2}">已定义口径</text><text x="0" y="224" font-size="14" fill="{MUTE}">技能中的指标卡</text>'
+        s += f'<line x1="{sc(v):.0f}" y1="14" x2="{sc(v):.0f}" y2="{h - 40}" stroke="rgba(60,40,140,.08)"/><text x="{sc(v):.0f}" y="{h - 12}" text-anchor="middle" font-size="16" fill="{MUTE}">{v}%</text>'
+    vals = [17.4, 23.2] + [rnd.uniform(17.6, 23.0) for _ in range(18)]
+    y0 = 110
+    s += f'<rect x="{sc(17.4):.0f}" y="{y0 - 62}" width="{sc(23.2) - sc(17.4):.0f}" height="124" rx="14" fill="{V1}" fill-opacity=".07" stroke="{V1}" stroke-opacity=".35" stroke-dasharray="5 6"/>'
+    s += f'<text x="0" y="{y0 - 4}" font-size="20" font-weight="bold" fill="{INK}">未定义口径</text><text x="0" y="{y0 + 20}" font-size="15" fill="{MUTE}">模型临时写查询</text>'
+    pts = []
+    for i, v in enumerate(vals):
+        y = y0 + (-44 if i % 2 else 44) * rnd.uniform(.15, 1)
+        pts.append((sc(v), y, v))
+    for x, y, v in pts:
+        hot = v in (17.4, 23.2)
+        s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{12 if hot else 10}" fill="{TEAL if v < 19.4 else V1}" fill-opacity="{1 if hot else .8}" stroke="#fff" stroke-width="2"/>'
+    s += f'<text x="{sc(17.4):.0f}" y="{y0 - 72}" text-anchor="middle" font-size="16" font-weight="bold" fill="{TEAL}">最低 17.4%</text>'
+    s += f'<text x="{sc(23.2):.0f}" y="{y0 - 72}" text-anchor="middle" font-size="16" font-weight="bold" fill="{V1}">最高 23.2%</text>'
+    s += f'<text x="{(sc(17.4) + sc(23.2)) / 2:.0f}" y="{y0 + 88}" text-anchor="middle" font-size="17" fill="{SUB}">20 次回答相差 <tspan font-weight="bold" fill="{V2}">5.8 个百分点</tspan></text>'
+    y1 = 262
+    s += f'<text x="0" y="{y1 - 4}" font-size="20" font-weight="bold" fill="{V2}">已定义口径</text><text x="0" y="{y1 + 20}" font-size="15" fill="{MUTE}">技能中的指标卡</text>'
     for k in range(20):
-        s += f'<circle cx="{sc(19.4):.0f}" cy="{206 + (k % 5 - 2) * 3}" r="9" fill="{V2}" fill-opacity=".14"/>'
-    s += f'<circle cx="{sc(19.4):.0f}" cy="206" r="11" fill="{V2}"/><text x="{sc(19.4) + 22:.0f}" y="213" font-size="24" font-weight="bold" fill="{V2}">19.4%　20 次结果一致</text>'
+        s += f'<circle cx="{sc(19.4):.0f}" cy="{y1 + (k % 5 - 2) * 3}" r="10" fill="{V2}" fill-opacity=".14"/>'
+    s += f'<circle cx="{sc(19.4):.0f}" cy="{y1}" r="12" fill="{V2}"/><text x="{sc(19.4) + 24:.0f}" y="{y1 + 8}" font-size="25" font-weight="bold" fill="{V2}">19.4%　20 次结果一致</text>'
     return s + "</svg>"
 
 
@@ -419,22 +430,49 @@ def os_rings(w=620, h=600):
     return uniq(s + "</svg>")
 
 
-def loop(w=560, h=520):
-    """技能生命周期飞轮。"""
-    cx, cy, r = w / 2, h / 2, 180
-    steps = [("驻场访谈", "把老师傅的判断问清楚"), ("对话生成", "业务人员描述，系统起草"), ("审核上线", "管理员验证、按部门授权"), ("调用留痕", "每次调用都有记录"), ("迭代改进", "按改写率持续完善")]
+def loop(w=700, h=620):
+    """技能生命周期飞轮：五段彩色环 + 外圈刻度 + 中心改写率走势。"""
+    cx, cy, r = w / 2, h / 2 + 14, 205
+    steps = [("驻场访谈", "把老师傅的判断问清楚"), ("对话生成", "业务人员描述"), ("审核上线", "验证后按部门授权"), ("调用留痕", "每次调用有记录"), ("迭代改进", "按改写率完善")]
+    cols = [TEAL, "#5BA0D3", V1, "#6A3BDB", V2]
     s = f'<svg viewBox="0 0 {w} {h}" {FONT}>{DEFS}'
-    s += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="rgba(91,43,201,.25)" stroke-width="10"/>'
-    s += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#g-main)" stroke-width="10" stroke-dasharray="{2 * math.pi * r * .8:.0f} 2000" transform="rotate(-90 {cx} {cy})"/>'
-    for i, (a, b) in enumerate(steps):
-        ang = -math.pi / 2 + 2 * math.pi * i / len(steps)
-        x, y = cx + r * math.cos(ang), cy + r * math.sin(ang)
-        s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="20" fill="#fff" stroke="{V2}" stroke-width="3"/><text x="{x:.0f}" y="{y + 6:.0f}" text-anchor="middle" font-size="16" font-weight="bold" fill="{V2}">{i + 1}</text>'
-        tx = x + (34 if math.cos(ang) > .2 else -34 if math.cos(ang) < -.2 else 0)
-        anc = "start" if math.cos(ang) > .2 else "end" if math.cos(ang) < -.2 else "middle"
-        ty = y + (-34 if i == 0 else 6)
-        s += f'<text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anc}" font-size="18" font-weight="bold" fill="{INK}">{a}</text><text x="{tx:.0f}" y="{ty + 22:.0f}" text-anchor="{anc}" font-size="13" fill="{SUB}">{b}</text>'
-    s += f'<text x="{cx}" y="{cy - 6}" text-anchor="middle" font-size="40" font-weight="bold" fill="{V2}">6%</text><text x="{cx}" y="{cy + 20}" text-anchor="middle" font-size="14" fill="{SUB}">人工改写率，上线首月 18%</text>'
+    for k in range(60):
+        a = 2 * math.pi * k / 60
+        r1, r2 = r + 30, r + (40 if k % 12 == 0 else 35)
+        s += f'<line x1="{cx + r1 * math.sin(a):.1f}" y1="{cy - r1 * math.cos(a):.1f}" x2="{cx + r2 * math.sin(a):.1f}" y2="{cy - r2 * math.cos(a):.1f}" stroke="{V1}" stroke-opacity=".25" stroke-width="2"/>'
+    s += f'<circle cx="{cx}" cy="{cy}" r="{r - 34}" fill="{V1}" fill-opacity=".05"/>'
+    n = len(steps)
+    for i in range(n):
+        a0 = 2 * math.pi * i / n + .06
+        a1 = 2 * math.pi * (i + 1) / n - .06
+        x0, y0 = cx + r * math.sin(a0), cy - r * math.cos(a0)
+        x1, y1 = cx + r * math.sin(a1), cy - r * math.cos(a1)
+        s += f'<path d="M{x0:.1f} {y0:.1f} A{r} {r} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" stroke="{cols[i]}" stroke-width="22" stroke-linecap="round"/>'
+    # 箭头方向
+    for i in range(n):
+        a = 2 * math.pi * (i + .5) / n
+        x, y = cx + r * math.sin(a), cy - r * math.cos(a)
+        s += f'<path d="M-6 -7 L4 0 L-6 7" fill="none" stroke="#fff" stroke-width="3" transform="translate({x:.1f} {y:.1f}) rotate({math.degrees(a):.0f})"/>'
+    for i, (a_, b_) in enumerate(steps):
+        ang = 2 * math.pi * i / n
+        x, y = cx + r * math.sin(ang), cy - r * math.cos(ang)
+        s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="22" fill="#fff" stroke="{cols[i]}" stroke-width="4"/><text x="{x:.0f}" y="{y + 7:.0f}" text-anchor="middle" font-size="19" font-weight="bold" fill="{cols[i]}">{i + 1}</text>'
+        sx = math.sin(ang)
+        tx = x + (40 if sx > .2 else -40 if sx < -.2 else 0)
+        anc = "start" if sx > .2 else "end" if sx < -.2 else "middle"
+        ty = y + (-52 if i == 0 else 4)
+        s += f'<text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anc}" font-size="20" font-weight="bold" fill="{INK}">{a_}</text><text x="{tx:.0f}" y="{ty + 22:.0f}" text-anchor="{anc}" font-size="14" fill="{SUB}">{b_}</text>'
+    # 中心：改写率逐月下降
+    data = [("首月", 18), ("2 月", 12), ("3 月", 9), ("4 月", 7), ("5 月", 6)]
+    bw, gap, base = 22, 12, cy + 62
+    x0 = cx - (len(data) * bw + (len(data) - 1) * gap) / 2
+    s += f'<text x="{cx}" y="{cy - 92}" text-anchor="middle" font-size="15" fill="{SUB}">人工改写率</text>'
+    s += f'<text x="{cx}" y="{cy - 52}" text-anchor="middle" font-size="40" font-weight="bold" fill="{V2}">18%→6%</text>'
+    for i, (m, v) in enumerate(data):
+        x = x0 + i * (bw + gap)
+        hgt = v / 18 * 70
+        s += f'<rect x="{x:.0f}" y="{base - hgt:.0f}" width="{bw}" height="{hgt:.0f}" rx="5" fill="{V2 if i == len(data) - 1 else V1}" fill-opacity="{1 if i == len(data) - 1 else .35 + i * .1:.2f}"/>'
+        s += f'<text x="{x + bw / 2:.0f}" y="{base + 20}" text-anchor="middle" font-size="12" fill="{MUTE}">{m}</text>'
     return uniq(s + "</svg>")
 
 
