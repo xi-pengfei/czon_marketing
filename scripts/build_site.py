@@ -91,6 +91,8 @@ a.card:hover{{color:#B23F29;}}
 <a class="card" href="logo/tagline/">AI Native / Data to Done · 效果（已定甲，已更新到演示）<span>右上角标志在上、一行小字在下 + 封面顶部小字</span></a>
 <a class="card" href="logo/slogan/">右上角标语组合 · 排版方案（过程稿）<span>现状 / A 眉题式 / B 双语标准字式 / C 一行竖线 / D 只放标志</span></a>
 <a class="card" href="deck/">公司及产品介绍 · 正式版（40 页）<span>时代 → 症结 → 回答 → 场景 → 合作；方向键 / 点击左右翻页，按 F 全屏</span></a>
+<a class="card" href="downloads/czon-agent-intro.pptx">公司及产品介绍 · PPT 下载（40 页，约 13 MB）<span>高清底图 + 可编辑标题 + 逐页讲稿；由 scripts/export_pptx/build_pptx.py 导出</span></a>
+<a class="card" href="downloads/czon-logo-wall-files.zip">形象墙标志文件 · 下载<span>标志与组合 SVG（文字已转曲）+ 总览图，供设计公司使用</span></a>
 <a class="card" href="deck-v1/">公司及产品介绍 · 旧版（存档）<span>v2 定稿前的网页版演示</span></a>
 <a class="card" href="vi/">czon 视觉规范 v3（已定 C 方案 · 深紫）<span>标志、色彩、字体、背景、版式、图表与图标的使用规则</span></a>
 <a class="card" href="vi/v3/">视觉规范 v3 · 方案对比<span>A 全谱 / B 蓝紫 / C 深紫，已选 C</span></a>
