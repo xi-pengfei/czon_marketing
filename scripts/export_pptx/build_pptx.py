@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""把正式版网页演示（docs/deck/）导出为 PowerPoint：每页一张高清底图 + 可编辑的标题、副标题文字 + 讲稿备注。
+"""把正式版网页演示（docs/deck/）导出为 PowerPoint：每页一张高清底图 + 可编辑的标题、副标题文字 + 讲稿备注；
+会动的几处（封面与结尾的标志、数据墙、图纸墙）叠一张 GIF 动图，放映时播放一遍后停在最后一帧。
 
 用法（需要 Google Chrome 与 python-pptx）：
+    python3 scripts/export_pptx/anim_gifs.py      # 先录动图（可选；没有动图时只用静态底图）
     python3 scripts/export_pptx/build_pptx.py [输出路径]
 默认输出到 交付/czon agent 公司及产品介绍.pptx（不提交到仓库）。
 """
@@ -26,6 +28,7 @@ OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "交付" / "czo
 TMP = ROOT / "交付" / ".build"
 EMU_PX = 12192000 / 1920          # 1 px（1920 宽画布）对应的 EMU
 PT_PX = 0.5                       # 1 px 对应的磅数（13.333 英寸 = 1920 px）
+GIF = TMP / "gif"
 SCALE = 1.5                       # 底图倍率：2880 × 1620
 
 HIDE = """<style id="__hide">
@@ -171,6 +174,7 @@ def main():
         for f in ("_m.html", "_h.html"):
             (DECK / f).unlink(missing_ok=True)
 
+    gifs = json.loads((GIF / "meta.json").read_text(encoding="utf-8")) if (GIF / "meta.json").exists() else {}
     prs = Presentation()
     prs.slide_width, prs.slide_height = Emu(12192000), Emu(6858000)
     blank = prs.slide_layouts[6]
@@ -178,6 +182,11 @@ def main():
         s = prs.slides.add_slide(blank)
         pic = s.shapes.add_picture(str(img), 0, 0, prs.slide_width, prs.slide_height)
         pic.name = "页面底图"
+        if sid in gifs and (GIF / f"{sid}.gif").exists():
+            l, t, w, h = gifs[sid]["box"]
+            g = s.shapes.add_picture(str(GIF / f"{sid}.gif"), Emu(int(l * EMU_PX)), Emu(int(t * EMU_PX)),
+                                     Emu(int(w * EMU_PX)), Emu(int(h * EMU_PX)))
+            g.name = "动图"
         for item in m["items"]:
             add_text(s, item)
         s.notes_slide.notes_text_frame.text = notes.get(sid, "")
