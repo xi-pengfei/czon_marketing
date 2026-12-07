@@ -55,15 +55,15 @@ for i, (k, (n, name, line, q)) in enumerate(CH.items(), 1):
     page(k, f'<div class="ch"><b>{n}</b><span>{name}</span></div>\n<p class="big">{line}</p>\n<p class="qline">{q}</p>\n<div class="chap-art">{chap_art(i)}</div>\n<aside>{name}。</aside>', "grad chap")
 
 # ================= 01 时代之变 =================
-dots = dot_multiples([(80, "个人效率提升\n受访者自评", False), (44, "AI 在全企业\n规模化应用", False), (40, "规模化部署智能体\n营收 10 亿美元以上企业", False),
+dots = dot_multiples([(80, "个人效率提升\n受访者自评", False), (44, "AI 在全企业\n规模化应用", False),
                       (37, "AI 带来任何\n息税前利润贡献", False), (6, "AI 贡献 5% 以上\n息税前利润", True)], w=1060, cell=16, gap=5)
 dots = dots.replace(ORANGE, DEEP)
 page("value", head("个人效率普遍提升，利润里的回报仍属少数",
                    "八成受访者说 AI 提高了自己的效率，看到任何利润贡献的企业只有 37%，从 AI 获得 5% 以上息税前利润的仅 6%。差距主要出现在把 AI 嵌入业务流程、推广到整个组织的阶段。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.62fr 1fr;">
-<div class="fig"><h4>每 100 家受访企业中</h4><p class="u">每个方阵代表 100 家企业，着色部分为符合条件的企业数</p>{dots}
+<div class="fig"><h4>每 100 位受访者中</h4><p class="u">每个方阵代表 100 位受访者，着色部分为给出该回答的人数</p>{dots}
 <p class="src"><b>来源</b>McKinsey《The state of AI in 2026: On the road to ROI》，全球 1,719 位受访者。</p></div>
-<div class="fig dark"><h4>大企业的智能体，正在走出试点</h4><p class="u">规模化部署智能体的企业占比</p>
-{radial_bars([("2026 · 大型企业", 40, True), ("2025 · 大型企业", 27, False), ("2026 · 其他企业", 22, False), ("2025 · 其他企业", 22, False)])}
+<div class="fig dark"><h4>大企业的智能体，正在走出试点</h4><p class="u">规模化部署智能体的受访企业占比，%</p>
+{slope([("大型企业", 27, 40, True), ("其他企业", 22, 22, False)], lo=12, hi=44)}
 <p class="u" style="margin:4px 0 0;">大型企业指年营收 10 亿美元以上</p>
 <p class="note-dk">规模化的门槛在流程、数据与治理。知远驭盛的驻场工程师从一条业务流程做起，把智能体嵌进去，再向相邻岗位延伸。</p>
 <p class="src"><b>来源</b>同左。</p></div>
@@ -91,8 +91,8 @@ page("trend", head("智能体正在改写企业软件，也会淘汰一批仓促
 
 # ================= 02 症结所在 =================
 page("context", head("回答准不准，取决于口径和语义",
-                     "同一组企业数据库问题，让模型直接写查询，正确率 16%；补上业务语义后升到 54%。czon agent 将口径和业务对象写进技能，正是基于这一结论。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.2fr 1fr;">
-<div class="fig"><h4>用大模型回答企业数据库中的业务问题</h4><p class="u">正确率，%；同一组问题、同一个模型</p>{delta_cols(16, 54, "直接写 SQL", "补上业务语义")}
+                     "同一组企业数据库问题，让模型直接写查询，正确率 16%；补上业务语义后升到 54%。研究说明了业务语义对准确率的影响；czon agent 将口径和业务对象写进技能，沿用同一思路。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.2fr 1fr;">
+<div class="fig"><h4>用大模型回答企业数据库中的业务问题</h4><p class="u">正确率，%；同一组问题、同一个模型；第三方研究数据</p>{delta_cols(16, 54, "直接写 SQL", "补上业务语义")}
 <p class="src"><b>来源</b>Sequeda 等，《A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model's Accuracy for Question Answering on Enterprise SQL Databases》，data.world。</p></div>
 <div class="fig"><h4>口径先定义，再去查数</h4><p class="u">指标卡由业务部门确认后发布</p>
 <div class="mock" style="flex:none;margin-top:4px;">
@@ -138,7 +138,7 @@ page("iceberg", head("可靠的智能体，建在五层地基上",
 
 page("action", head("回答只是起点，把事办完才是价值",
                     "以物料齐套排查为例：同一件事，人工跨四个系统要半天；智能体几分钟完成核对和派发，人员只需处理需要判断的环节。") + f'''<div class="stage">
-<div class="fig" style="padding:24px 34px 14px;"><h4>同一件事的耗时：下周 48 张工单的齐套排查</h4><p class="u">分钟；按驻场项目的测算口径（示意）</p>{time_compare()}</div>
+<div class="fig" style="padding:24px 34px 14px;"><h4>同一件事的耗时：下周 48 张工单的齐套排查</h4><p class="u">分钟；示例测算，非客户实测；实际效果在试点中按基线对比</p>{time_compare()}</div>
 <div class="chev">
 <div class="cv"><b>提出任务</b><span>一句话说清要什么</span></div><div class="cv"><b>读取数据</b><span>工单、BOM、库存、在途</span></div>
 <div class="cv on"><b>按规则判断</b><span>齐套口径写在技能里</span></div><div class="cv on"><b>执行动作</b><span>派待办；请购单等确认</span></div><div class="cv on"><b>反馈留痕</b><span>结果与依据可追溯</span></div>
@@ -159,8 +159,8 @@ page("os", head("把智能体当作一台操作系统来设计",
 </div></div>
 <aside>同心环：内核在中心，向外依次是驱动、进程、应用与数据。右侧为这一结构带来的三点。</aside>''')
 
-page("arch", head("一层管一件事，数据始终留在企业边界内",
-                  "从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口，可以配置为完全内网运行。") + '''<div class="stage"><div class="bp">
+page("arch", head("一层管一件事，数据边界清楚可控",
+                  "从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口：只接企业自有模型时，数据不出内网；调用外部模型时，请求经网关发出，按约定限定字段并脱敏。") + '''<div class="stage"><div class="bp">
 <div class="bp-rail"><b>身份与权限</b><span>用户 · 组织 · 角色</span></div>
 <div class="bp-env"><div class="bp-tag">企业环境 · 私有部署</div>
 <div class="bp-row"><div class="bp-k">入口</div><div class="bp-cells"><i>网页工作台</i><i>手机</i><i>钉钉 · 企业微信</i><i>语音设备</i><i>大屏</i></div></div>
@@ -171,13 +171,13 @@ page("arch", head("一层管一件事，数据始终留在企业边界内",
 <div class="bp-model"><b>企业自有模型</b><span>GPU 本地推理</span></div>
 </div>
 <div class="bp-rail"><b>全程留痕</b><span>提问 · 取数 · 动作</span></div>
-<div class="bp-out"><b>公有模型 API</b><span>可选；经网关调用，<br>按策略脱敏</span></div>
+<div class="bp-out"><b>外部模型 API</b><span>可选；存在出网请求，<br>限定字段并脱敏</span></div>
 </div></div>
-<aside>架构蓝图：虚线框为企业边界。业务数据、技能、口径和日志都在框内；唯一的出口是模型网关，可以只接企业自有模型。</aside>''')
+<aside>架构蓝图：虚线框为企业边界。业务数据、技能、口径和日志都在框内；唯一的出口是模型网关。完全内网与调用外部模型是两种方案，数据边界不同，需分别审查。</aside>''')
 
 page("harness", head("同一个模型，换一层外壳，效果和成本都不一样",
                      "斯坦福等机构的 Meta-Harness 研究固定底层模型，只优化模型之外的运行框架（harness，即检索、记忆和上下文组织）：准确率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.15fr 1fr;">
-<div class="fig"><h4>只改外壳，不改模型</h4><p class="u">在线文本分类任务，相对 ACE 方法</p>
+<div class="fig"><h4>只改外壳，不改模型</h4><p class="u">在线文本分类任务，相对 ACE 方法；第三方研究数据</p>
 <div class="hx">
 <div class="hx-k"><div class="dv">+7.7<small>分</small></div><p>准确率提升</p></div>
 <div class="hx-k"><div class="dv">1/4</div><p>所用上下文 token</p>
@@ -214,7 +214,8 @@ page("connect", head("数据在哪里，智能体就在哪里",
 <div class="hubsvg">{hub}</div>
 <div class="gcol">{"".join(gcard(a, b, m) for a, b, m, s in G if s == "R")}</div>
 </div>
-<div class="hub-foot"><span><em class="m-ro">只读</em>只取数，不改动</span><span><em class="m-rw">读写</em>按权限写回原系统</span><span><em class="m-ck">需确认</em>对外动作先由人确认</span><span class="r">接入方式：开放接口 · 数据库只读账号 · 文件目录 · MCP 工具协议</span></div></div>
+<div class="hub-foot"><span><em class="m-ro">只读</em>只取数，不改动</span><span><em class="m-rw">读写</em>按权限写回原系统</span><span><em class="m-ck">需确认</em>对外动作先由人确认</span><span class="r">接入方式：开放接口 · 数据库只读账号 · 文件目录 · MCP 工具协议</span></div>
+<p class="hub-note">品牌不代表全版本兼容；具体对象、字段与读写动作，在就绪度评估中逐项确认。</p></div>
 <aside>六类系统围绕智能体；每类标注默认的访问方式。主流 ERP 只是其中一类。</aside>''')
 
 # ---- 技能 ----
@@ -231,7 +232,7 @@ page("extend", head("每家企业都不一样，定制再多，内核也能持�
 <div class="fig"><h4>czon agent 的五个扩展点</h4><p class="u">核心不动，定制都在核心之外</p>
 <div class="xp"><div class="xp-core">czon 内核 · 跟随社区升级</div>
 <div class="xp-slots"><div><b>业务技能</b><span>按部门授权</span></div><div><b>系统连接</b><span>ERP · MES …</span></div><div><b>口径与知识</b><span>企业自管</span></div><div><b>模型</b><span>可私有部署</span></div><div><b>入口</b><span>网页 · IM · 语音</span></div></div></div>
-<ul class="chk"><li>内核升级不影响企业已有技能</li><li>技能是文件：可读、可审、可迁移</li><li>一家企业的改进，可以回馈到共享内核</li></ul></div>
+<ul class="chk"><li>内核升级附兼容说明，技能经回归测试</li><li>技能是文件：可读、可审、可迁移</li><li>一家企业的改进，可以回馈到共享内核</li></ul></div>
 </div></div>
 <aside>左：分支式定制的升级成本随客户数增长；扩展点方式基本持平。右：五个扩展点。</aside>''')
 
@@ -303,12 +304,12 @@ page("fde", head("开源产品，加一支懂业务的驻场团队",
 <div class="fd"><b>数据工程师</b><span>评估就绪度、清理主数据、建知识卡</span><em>懂数据</em></div>
 </div>
 <div class="fde-flow"><span>诊断</span><span>写技能</span><span>真实数据试点</span><span>效果验证</span><span>交接与培训</span></div>
-<p class="note-lt">驻场期间写下的技能、口径和知识卡，全部归企业所有；团队离场后，企业自己就能维护和扩展。</p></div>
+<p class="note-lt">驻场期间写下的技能、口径和知识卡，全部归企业所有；团队离场后，企业自己就能维护和扩展。业务系统重建、全公司主数据治理等基础工程，另行约定范围。</p></div>
 <div class="fig dark"><h4>产品 × 驻场，带来的三点不同</h4><p class="u">与自有智能体结合的结果</p>
 <div class="adv">
 <div><b>经济</b><p>开源内核没有席位费；模型按任务选择，可用企业自有算力；投入集中在一个可度量的场景上。</p></div>
 <div><b>安全</b><p>私有部署，代码可审计；权限随人、关键动作人工确认；驻场团队按企业安全制度工作。</p></div>
-<div><b>数据收敛</b><p>数据不出企业，口径只在一处定义；经验沉淀为技能，越用越准。</p></div>
+<div><b>数据收敛</b><p>口径只在一处定义；经验沉淀为技能，按运行记录复盘迭代。</p></div>
 </div></div>
 </div></div>
 <aside>FDE（驻场工程）能力与产品的结合。与商业智能体并不冲突，可以并存：通用办公交给通用工具，生产系统交给自有智能体。</aside>''')

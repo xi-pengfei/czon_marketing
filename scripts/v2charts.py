@@ -256,11 +256,11 @@ def chap_art(kind, w=720, h=560):
     return s + "</svg>"
 
 
-def slope(pairs, w=520, h=360, dark=True):
+def slope(pairs, w=520, h=360, dark=True, lo=0, hi=50):
     """斜率图。pairs: [(名称, 前, 后, 是否强调)]"""
     fg = "#fff" if dark else INK
     x1, x2, T, B = 120, 400, 60, h - 50
-    sc = lambda v: B - v / 50 * (B - T)
+    sc = lambda v: B - (v - lo) / (hi - lo) * (B - T)
     s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
     s += f'<text x="{x1}" y="30" text-anchor="middle" font-size="17" fill="{fg}" fill-opacity=".7">2025</text><text x="{x2}" y="30" text-anchor="middle" font-size="17" fill="{fg}" fill-opacity=".7">2026</text>'
     s += f'<line x1="{x1}" y1="{T - 14}" x2="{x1}" y2="{B + 10}" stroke="{fg}" stroke-opacity=".2"/><line x1="{x2}" y1="{T - 14}" x2="{x2}" y2="{B + 10}" stroke="{fg}" stroke-opacity=".2"/>'

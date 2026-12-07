@@ -1,6 +1,6 @@
 <section id="arch" data-transition="fade">
-<h2 class="epi">一层管一件事，数据始终留在企业边界内</h2>
-<p class="ans">从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口，可以配置为完全内网运行。</p>
+<h2 class="epi">一层管一件事，数据边界清楚可控</h2>
+<p class="ans">从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口：只接企业自有模型时，数据不出内网；调用外部模型时，请求经网关发出，按约定限定字段并脱敏。</p>
 <div class="stage"><div class="bp">
 <div class="bp-rail"><b>身份与权限</b><span>用户 · 组织 · 角色</span></div>
 <div class="bp-env"><div class="bp-tag">企业环境 · 私有部署</div>
@@ -12,7 +12,7 @@
 <div class="bp-model"><b>企业自有模型</b><span>GPU 本地推理</span></div>
 </div>
 <div class="bp-rail"><b>全程留痕</b><span>提问 · 取数 · 动作</span></div>
-<div class="bp-out"><b>公有模型 API</b><span>可选；经网关调用，<br>按策略脱敏</span></div>
+<div class="bp-out"><b>外部模型 API</b><span>可选；存在出网请求，<br>限定字段并脱敏</span></div>
 </div></div>
-<aside>架构蓝图：虚线框为企业边界。业务数据、技能、口径和日志都在框内；唯一的出口是模型网关，可以只接企业自有模型。</aside>
+<aside>架构蓝图：虚线框为企业边界。业务数据、技能、口径和日志都在框内；唯一的出口是模型网关。完全内网与调用外部模型是两种方案，数据边界不同，需分别审查。</aside>
 </section>

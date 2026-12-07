@@ -615,3 +615,7 @@ section:not(.grad) .brand{ top:26px !important; }
 #cover .hero2{ width:760px !important; right:64px !important; }
 .hero2 .hwin{ margin-left:34px; }
 #opening .open-art{ width:900px !important; right:50px !important; }
+/* v7：可信度标注 */
+.hub-note{ margin:10px 0 0; font-size:14.5px; color:var(--mute); }
+#flow .demo{ margin:0 0 6px; text-align:right; font-size:13px; color:var(--mute); letter-spacing:.1em; }
+#flow .kpis{ position:relative; }
