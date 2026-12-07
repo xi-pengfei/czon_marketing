@@ -166,7 +166,8 @@ def related(cur, keys):
 
 
 # ---------------------------------------------------------------- 各页正文
-FIGSIZE = json.loads((SRC / "assets" / "figs" / "sizes.json").read_text()) if (SRC / "assets" / "figs" / "sizes.json").exists() else {}
+FIGSIZE = json.loads((ROOT / "scripts" / "deck_stage_sizes.json").read_text())   # 各页画面区域的宽高比，用于加载前预留高度
+DECK = (ROOT / "docs" / "deck" / "index.html").read_text(encoding="utf-8")
 
 
 # 每张图的展示方式：loupe 放大镜、pan 悬停跟随放大、focus 先看局部再拉远（x%, y%, 倍数）；其余为点击看大图
@@ -178,64 +179,88 @@ FX = {"product-ui": ("loupe",), "value": ("pan",), "trend": ("pan",), "economics
 LIVE = {"wall", "cad"}
 
 
+# 每张图的看图效果：pan 悬停跟随放大、focus 先看局部再拉远（x%, y%, 倍数）；所有图都可点开放大
+FX = {"product-ui": ("pan",), "value": ("pan",), "trend": ("pan",), "economics": ("pan",), "context": ("pan",), "metric": ("pan",),
+      "harness": ("pan",), "github": ("pan",), "permission": ("pan",), "trust": ("pan",),
+      "action": ("focus", 42, 22, 2.1), "fde": ("focus", 24, 22, 2.0), "iceberg": ("focus", 16, 50, 1.9), "open": ("focus", 50, 48, 1.7),
+      "kitting": ("focus", 22, 30, 2.1), "delivery": ("focus", 22, 28, 2.1), "margin": ("focus", 22, 40, 2.1), "flow": ("focus", 55, 45, 1.8),
+      "os": ("focus", 50, 40, 1.7), "boundary": ("focus", 30, 45, 1.8)}
+LIVE = {"wall", "cad"}                                   # 动画循环播放
+SRCSLIDE = {"product-ui": ("product", ".stage"), "open": ("open", ".house")}
+
+
 def fig(cur, name, alt, cap=None, eager=False):
-    """演示里的图。wall、cad 直接嵌入演示里的动态页面；其余为 scripts/web_figs.py 截取的图片，按 FX 加不同的看图效果。"""
+    """演示里的一页画面，以原生网页嵌入（影子 DOM 隔离样式），文字可选中、随屏幕清晰缩放。"""
     w, h = FIGSIZE.get(name, [2400, 1100])
+    sid, target = SRCSLIDE.get(name, (name, ".stage"))
     note = " · Figure labels are in Chinese." if LANG == "en" else ""
     c = f"<figcaption>{cap}{note}</figcaption>" if cap or note else ""
-    if name in LIVE:
-        return (f'<figure class="fig live" style="--ar:{w}/{h}"><iframe src="{asset(cur, "live/" + name + ".html")}" title="{html.escape(alt)}" loading="lazy" tabindex="-1"></iframe>'
-                f'<span class="fx-chip"><i></i>{x("动态演示", "Live demo")}</span>{c}</figure>')
     fx = FX.get(name, ("zoom",))
     data = f' data-fx="{fx[0]}"' + (f' style="--fx:{fx[1]}%;--fy:{fx[2]}%;--fz:{fx[3]}"' if fx[0] == "focus" else "")
-    chip = {"loupe": x("移动鼠标，放大查看", "Hover to magnify"), "pan": x("鼠标移入，跟随放大", "Hover to zoom"),
-            "focus": x("点击查看大图", "Click to enlarge"), "zoom": x("点击查看大图", "Click to enlarge")}[fx[0]]
-    lazy = "" if eager else ' loading="lazy"'
-    return (f'<figure class="fig"{data}><div class="fig-in"><img src="{asset(cur, "figs/" + name + ".webp")}" width="{w // 2}" height="{h // 2}"{lazy} decoding="async" '
-            f'alt="{html.escape(alt)}"></div><span class="fx-chip">{chip}</span>{c}</figure>')
+    chip = {"pan": x("鼠标移入，跟随放大", "Hover to zoom"), "focus": x("点击放大", "Click to enlarge"), "zoom": x("点击放大", "Click to enlarge")}[fx[0]]
+    if name in LIVE:
+        chip = '<i></i>' + x("动态演示 · 点击放大", "Live · click to enlarge")
+    return (f'<figure class="fig"{data}><div class="fig-in"><div class="dk" role="img" aria-label="{html.escape(alt)}" data-t="{target}"{" data-loop" if name in LIVE else ""} style="aspect-ratio:{w}/{h}">'
+            f'<template shadowrootmode="open"><link rel="stylesheet" href="{asset(cur, "deck.css")}">{slide(cur, sid)}</template></div></div>'
+            f'<span class="fx-chip">{chip}</span>{c}</figure>')
 
 
 def story(cur, name, h2, lead, cap=None, eyebrow="", sid=""):
     eb = f'<p class="eyebrow">{eyebrow}</p>' if eyebrow else ""
     plain = re.sub(r"<[^>]+>", "", h2)
     return f"""<section class="sec story"{f' id="{sid}"' if sid else ''}><div class="wrap">
-  <div class="st-head"><div>{eb}<h2>{h2}</h2></div><p class="sub">{lead}</p></div></div>
-  <div class="wrap wide">{fig(cur, name, x('示意图：', 'Figure: ') + plain, cap)}</div>
-</section>"""
+  <div class="st-head"><div>{eb}<h2>{h2}</h2></div><p class="sub">{lead}</p></div>
+  {fig(cur, name, x('示意图：', 'Figure: ') + plain, cap)}
+</div></section>"""
 
 
 def scene_cards(cur, keys):
-    # 缩略图只取图里最能说明问题的局部（对话框），放大到看得清；悬停时缓慢平移
-    meta_ = {"kitting": ("kitting", "0% 6%", x("计划部", "Planning"), x("下周要开的工单，哪些缺料？", "Which of next week’s work orders are short?")),
-             "delivery": ("delivery", "0% 8%", x("销售部", "Sales"), x("追加 3,000 件，12 月 20 日前能交吗？", "Can we ship 3,000 more units by Dec 20?")),
-             "margin": ("margin", "0% 22%", x("经营管理", "Management"), x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?")),
-             "drawings": ("cad", "4% 40%", x("技术部", "Engineering"), x("这批历史图纸，能变成可编辑的模型吗？", "Can these legacy drawings become editable models?"))}
+    # 缩略图用网页原生的小对话框：一句提问 + 智能体的结论
+    meta_ = {"kitting": (x("计划部", "Planning"), x("下周要开的工单，哪些缺料？", "Which of next week’s work orders are short?"), x("齐套检查", "Kitting check"), "12", x("张工单缺料，共 48 张", "of 48 work orders short"), [72, 46, 30]),
+             "delivery": (x("销售部", "Sales"), x("追加 3,000 件，12 月 20 日前能交吗？", "Can we ship 3,000 more units by Dec 20?"), x("交期评估", "Delivery check"), "12/18", x("最早可交，需 2 种料按时到", "earliest date, if 2 materials arrive"), [88, 64, 40]),
+             "margin": (x("经营管理", "Management"), x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?"), x("毛利复盘", "Margin review"), "27", x("张订单毛利低于 15%", "orders below 15% margin"), [60, 82, 36]),
+             "drawings": (x("技术部", "Engineering"), x("这批历史图纸，能变成可编辑的模型吗？", "Can these legacy drawings become editable models?"), x("图纸建模", "Drawing modelling"), "6,000", x("张历史图纸批量结构化", "legacy drawings structured"), [94, 70, 52])}
+    av = asset(cur, "avatar.png")
     out = ""
     for k in keys:
-        f, pos, dept, q = meta_[k]
-        out += (f'<a class="card" href="{href(cur, k)}"><div class="thumb" style="background-image:url({asset(cur, "figs/" + f + ".webp")});--pos:{pos}"><span class="glass">{dept}</span></div>'
-                f'<div class="tx"><b>{TITLES[k]}</b><q>“{q}”</q><span class="more">{x("查看场景", "Read more")} →</span></div></a>')
+        dept, q, skill, big, lab, bars = meta_[k]
+        bs = "".join(f'<i style="--w:{b}%"></i>' for b in bars)
+        out += (f'<a class="card" href="{href(cur, k)}"><div class="thumb mini"><span class="glass">{dept}</span>'
+                f'<div class="mq">{q}</div><div class="ma"><img src="{av}" alt="" width="26" height="26"><div><span class="sk">{x("技能", "Skill")} · {skill}</span>'
+                f'<p><b>{big}</b>{lab}</p><div class="bars">{bs}</div></div></div></div>'
+                f'<div class="tx"><b>{TITLES[k]}</b><span class="more">{x("查看场景", "Read more")} →</span></div></a>')
     return f'<div class="cards" style="grid-template-columns:repeat({len(keys)},1fr)">{out}</div>'
 
 
-def build_live(names):
-    """把演示里的动态页做成可嵌入网页的小页面（assets/live/*.html）：只显示画面区域，进入视野时播放，停留时循环。"""
-    deck = (ROOT / "docs" / "deck" / "index.html").read_text(encoding="utf-8")
-    css = re.search(r"<style[^>]*>(.*?)</style>", deck, re.S).group(1)
-    (OUT / "assets" / "live").mkdir(parents=True, exist_ok=True)
-    for n in names:
-        a = deck.index(f'<section id="{n}"'); b = deck.index("</section>", a) + len("</section>")
-        sec = deck[a:b].replace(f'<section id="{n}"', f'<section id="{n}" class="active"', 1)
-        page = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>{n}</title>
-<style>{css}</style><style>html,body{{margin:0;overflow:hidden;background:#F7F6FB}}#stage{{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}}
-#stage>section{{position:absolute;inset:0;opacity:1;visibility:visible}}.brand,.pageno,.dots{{display:none!important}}</style></head>
-<body><div id="stage">{sec}</div><script>
-var st=document.getElementById('stage'),sec=st.firstElementChild,g=sec.querySelector('.stage');
-function fit(){{st.style.transform='none';var r=g.getBoundingClientRect(),k=innerWidth/r.width;st.style.transform='scale('+k+') translate('+(-r.left)+'px,'+(-r.top)+'px)';}}
-function play(){{sec.classList.remove('active');void sec.offsetWidth;sec.classList.add('active');}}
-addEventListener('resize',fit);addEventListener('message',function(e){{if(e.data==='play')play();}});fit();
-</script></body></html>"""
-        (OUT / "assets" / "live" / f"{n}.html").write_text(page, encoding="utf-8")
+def build_deck_css():
+    """演示的样式表，改写成在影子 DOM 里使用：:root / html,body 换成 :host，资源路径指向 assets/dk/。"""
+    css = re.search(r"<style[^>]*>(.*?)</style>", DECK, re.S).group(1)
+    css = css.replace("html,body{", ":host{").replace(":root{", ":host{").replace("url(assets/", "url(dk/")
+    css += """
+:host{ display:block; position:relative; overflow:hidden; background:transparent; }
+section{ position:absolute!important; left:0; top:0; width:1920px; height:1080px; display:flex; transform-origin:0 0; background:transparent!important; }
+section > .dots, section > .brand, section > .pageno, section > .deco{ display:none!important; }
+section > .epi, section > .ans{ visibility:hidden; }
+section::before, section::after{ display:none!important; }
+"""
+    (OUT / "assets" / "deck.css").write_text(css, encoding="utf-8")
+    (OUT / "assets" / "dk").mkdir(exist_ok=True)
+    used = set(re.findall(r'src="assets/([^"]+)"', DECK)) | {"deco-line.svg", "deco-violet.svg"}
+    for f in used:
+        d = OUT / "assets" / "dk" / f
+        d.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / "docs" / "deck" / "assets" / f, d)
+
+
+def slide(cur, sid):
+    """从演示里取出一页的原始网页代码（标题与说明保留占位但隐藏，避免重复）。"""
+    a = DECK.index(f'<section id="{sid}"'); b = DECK.index("</section>", a) + len("</section>")
+    s = DECK[a:b]
+    s = re.sub(r'<section id="([^"]+)"[^>]*>', r'<section id="\1">', s, count=1)
+    s = re.sub(r'<div class="brand[^"]*">.*?</div>', "", s, count=1, flags=re.S)
+    s = re.sub(r'<h2 class="epi">(.*?)</h2>', r'<div class="epi" aria-hidden="true">\1</div>', s, count=1, flags=re.S)
+    s = s.replace('<p class="ans">', '<p class="ans" aria-hidden="true">', 1)
+    return re.sub(r'src="assets/([^"]+)"', lambda m: f'src="{asset(cur, "dk/" + m.group(1))}"', s)
 
 
 def p_home(cur):
@@ -250,7 +275,7 @@ def p_home(cur):
     {cta_pair(cur)}
   </div>
 </div>
-<div class="wrap wide">{fig(cur, 'product-ui', x('czon agent 工作台：计划主管询问下周工单缺料，智能体调用齐套检查技能，给出带来源的结论并派发待办', 'czon agent workspace: a planning lead asks about material shortages; the agent runs the kitting skill and answers with sources and follow-up tasks'), eager=True)}</div>
+<div class="wrap">{fig(cur, 'product-ui', x('czon agent 工作台：计划主管询问下周工单缺料，智能体调用齐套检查技能，给出带来源的结论并派发待办', 'czon agent workspace: a planning lead asks about material shortages; the agent runs the kitting skill and answers with sources and follow-up tasks'), eager=True)}</div>
 </header>
 
 <section class="trust"><div class="wrap">
@@ -299,7 +324,7 @@ def p_product(cur):
     return phead(cur, x("czon agent：一句话交代任务，智能体查数、判断并执行", "czon agent: brief it in one sentence; it looks up the data, judges and acts"),
                  x("czon agent 是知远驭盛推出的开源企业级智能体。员工像交代同事一样提出任务，智能体调用技能读取企业系统，给出带来源的结论，再把后续动作安排好；全部部署在企业自己的环境里。",
                    "czon agent is Zhiyuan Yusheng’s open-source enterprise AI agent. Staff hand over a task as they would to a colleague; the agent uses skills to read company systems, answers with sources and arranges the next steps, all inside the company’s own environment.")) + f"""
-<section class="sec" style="padding-top:24px"><div class="wrap wide">{fig(cur, 'product-ui', x('czon agent 工作台：技能在工作、结论带来源、动作有分寸、运行可审计', 'czon agent workspace: skills at work, sourced answers, bounded actions, auditable runs'), x('示例数据。', 'Illustrative data.'), eager=True)}</div></section>
+<section class="sec" style="padding-top:24px"><div class="wrap">{fig(cur, 'product-ui', x('czon agent 工作台：技能在工作、结论带来源、动作有分寸、运行可审计', 'czon agent workspace: skills at work, sourced answers, bounded actions, auditable runs'), x('示例数据。', 'Illustrative data.'), eager=True)}</div></section>
 {story(cur, 'os', x('把智能体当作一台操作系统来设计', 'Designed like an operating system'),
        x('操作系统的内核很小，驱动、进程和应用都能替换和扩展。czon agent 用同样的结构组织智能体，能长期演进，也便于审计。', 'An OS keeps a small kernel while drivers, processes and apps can be swapped and extended. czon agent is organised the same way, so it can evolve for years and stay auditable.'), eyebrow=x('架构', 'Architecture'))}
 {story(cur, 'arch', x('一层管一件事，数据边界清楚可控', 'One job per layer, clear data boundaries'),
@@ -402,7 +427,7 @@ def twin(cur):
     s0 = sc[0]
     calls0 = "".join(f'<span class="{"sk" if k == 0 else ""}">{c}</span>' for k, c in enumerate(s0["calls"]))
     av = asset(cur, "avatar.png")
-    return f"""<section class="twin-sec"><div class="wrap wide">
+    return f"""<section class="twin-sec"><div class="wrap">
   <div class="twin">
     <div class="tw-main" role="img" aria-label="{x('一家机加工车间的实景照片，叠加示例数据热点：切管线、设备三色灯、来料钢管、待装配区、成品暂存区、到货区与车间产能', 'Photo of a machining plant overlaid with sample data hotspots: tube-cutting line, andon light, incoming tube, staging area, finished goods, receiving and capacity')}">
       <div class="tw-stage"><img src="{asset(cur, 'twin/factory.webp')}" srcset="{asset(cur, 'twin/factory-1200.webp')} 1200w, {asset(cur, 'twin/factory.webp')} 2400w" sizes="(max-width:960px) 100vw, 64vw" alt="" width="2400" height="1600"><div class="tw-shade"></div><div class="tw-grid"></div>{hots}</div>
@@ -448,7 +473,7 @@ def p_scenarios(cur):
 
 
 def scenario_page(cur, h1, lead, quote, steps_, agent, human, table, facts_, rel, figname=None):
-    pic = f'<section class="sec" style="padding-top:16px"><div class="wrap wide">{fig(cur, figname, x("示意图：", "Figure: ") + TITLES[cur], x("示例数据。", "Illustrative data."), eager=True)}</div></section>' if figname else ""
+    pic = f'<section class="sec" style="padding-top:16px"><div class="wrap">{fig(cur, figname, x("示意图：", "Figure: ") + TITLES[cur], x("示例数据。", "Illustrative data."), eager=True)}</div></section>' if figname else ""
     return phead(cur, h1, lead) + pic + f"""
 <section class="sec"><div class="wrap split">
   <div><p class="eyebrow">{x('一句话交代', 'The brief')}</p><h2>“{quote}”</h2></div>
@@ -535,7 +560,7 @@ def p_fde(cur):
     return phead(cur, x("驻场交付（FDE）：开源产品，加一支懂业务的驻场团队", "Forward-deployed engineering (FDE): open-source product plus an on-site team"),
                  x("FDE（Forward Deployed Engineering，驻场工程）是知远驭盛交付 czon agent 的方式：工程师进驻企业现场，打通业务、数据和规则，把企业的经验写成技能；驻场期间写下的技能、口径和知识卡全部归企业所有。",
                    "FDE (forward-deployed engineering) is how Zhiyuan Yusheng delivers czon agent: engineers work on the customer’s site, connect business, data and rules, and turn the company’s know-how into skills. Every skill, definition and knowledge card written on site belongs to the customer.")) + f"""
-<section class="sec" style="padding-top:16px"><div class="wrap wide">{fig(cur, 'fde', x('驻场小组的三种能力，以及产品加驻场带来的经济、安全与数据收敛三点不同', 'The on-site team’s three capabilities and what product-plus-FDE changes'), eager=True)}</div></section>
+<section class="sec" style="padding-top:16px"><div class="wrap">{fig(cur, 'fde', x('驻场小组的三种能力，以及产品加驻场带来的经济、安全与数据收敛三点不同', 'The on-site team’s three capabilities and what product-plus-FDE changes'), eager=True)}</div></section>
 <section class="sec"><div class="wrap split">
   <div><p class="eyebrow">{x('团队', 'The team')}</p><h2>{x('一个驻场小组，三种能力', 'One on-site team, three capabilities')}</h2><p class="sub">{x('每个项目由同一组人从诊断跟到上线。', 'The same team follows each project from diagnosis to go-live.')}</p></div>
   <div class="roles">
@@ -618,7 +643,7 @@ def p_opensource(cur):
                  x("czon agent 的内核与技能机制在 GitHub 公开，可以逐行审计；模型网关兼容 OpenAI 接口，国产芯片、操作系统、数据库和大模型都能按层接入。知远驭盛的价值放在驻场交付与持续支持上。",
                    "czon agent’s core and skill mechanism are public on GitHub and can be audited line by line; its OpenAI-compatible gateway lets domestic chips, operating systems, databases and models plug in layer by layer. Zhiyuan Yusheng earns its keep through on-site delivery and support.")) + f"""
 <nav class="subnav wrap"><a href="#oss">{x('开源', 'Open source')}</a><a href="#xc">{x('信创', 'Domestic stacks')}</a><a href="#repo">{x('仓库与参与', 'Repository')}</a></nav>
-<section class="sec" style="padding-top:16px"><div class="wrap wide">{fig(cur, 'open', x('企业自己的智能体：数据自主、规则透明、实施负责，建在开源内核之上', 'The company’s own agent: data ownership, transparent rules and accountable delivery on an open core'), eager=True)}</div></section>
+<section class="sec" style="padding-top:16px"><div class="wrap">{fig(cur, 'open', x('企业自己的智能体：数据自主、规则透明、实施负责，建在开源内核之上', 'The company’s own agent: data ownership, transparent rules and accountable delivery on an open core'), eager=True)}</div></section>
 <section class="sec" id="oss"><div class="wrap">
   <div class="story"><div class="st-head"><div><p class="eyebrow">{x('开源态度', 'Our stance')}</p><h2>{x('接触企业核心数据的软件，<br>应当让企业看得见。', 'Software that touches core data<br>should be visible to the company.')}</h2></div>
   <p class="sub">{x('企业智能体要读 ERP、MES 里的订单、成本和库存，还要替人发起待办、生成单据。这样的软件放进企业内网，代码就应当公开、可查、可带走。开源也让行业少走重复的路：通用的技能和连接器沉淀在社区，每家企业的投入集中在自己独有的流程与口径上。', 'An enterprise agent reads orders, costs and inventory in ERP and MES, and raises tasks and documents for people. Software like that, inside the intranet, should be public, inspectable and portable. Open source also saves the industry from repeating itself: common skills and connectors live in the community, so each company invests in what is unique to it.')}</p></div></div>
@@ -768,14 +793,12 @@ def nav(cur):
 
 
 def footer(cur):
-    col = lambda h, ks: f'<div><h4>{h}</h4><ul>' + "".join(f'<li><a href="{href(cur, k)}">{TITLES[k]}</a></li>' for k in ks) + "</ul></div>"
+    links = "".join(f'<a href="{href(cur, k)}">{TITLES[k]}</a>' for k in ["product", "scenarios", "fde", "opensource", "glossary", "book"])
     return f"""<footer class="foot"><div class="wrap">
   <div class="top">
-    <div><a class="lockup" href="{href(cur, 'home')}"><img src="{asset(cur, 'lockup-wall-dark.svg')}" alt="czon · AI Native 先行一步" width="260" height="60"></a></div>
-    {col(x('产品', 'Product'), ['product', 'governance', 'opensource', 'glossary'])}
-    {col(x('场景', 'Scenarios'), ['scenarios', 'kitting', 'delivery', 'margin', 'drawings'])}
-    {col(x('交付', 'Delivery'), ['fde', 'book'])}
-    <div class="tel"><h4>{x('联系电话', 'Phone')}</h4><a href="{TEL_HREF}"><b>{TEL}</b></a></div>
+    <a class="lockup" href="{href(cur, 'home')}"><img src="{asset(cur, 'lockup-wall-dark.svg')}" alt="czon · AI Native 先行一步" width="300" height="69"></a>
+    <nav class="flinks" aria-label="{x('页脚导航', 'Footer')}">{links}</nav>
+    <a class="ftel" href="{TEL_HREF}">{TEL}</a>
   </div>
   <div class="legal"><span>© 2026 {LEGAL} {x('版权所有', 'All rights reserved')}</span>
     <span><a href="https://beian.miit.gov.cn/" rel="noopener">{ICP}</a> · czon.cn</span></div>
@@ -862,14 +885,14 @@ def main():
     (OUT / "assets" / "clients").mkdir(parents=True)
     for f in ("site.css", "site.js", "twin.js"):
         shutil.copy(SRC / "assets" / f, OUT / "assets" / f)
-    shutil.copytree(SRC / "assets" / "figs", OUT / "assets" / "figs", ignore=shutil.ignore_patterns("*.json", "_*"))   # 演示里的图（scripts/web_figs.py）
+    build_deck_css()
     shutil.copytree(SRC / "assets" / "twin", OUT / "assets" / "twin")                                                # 场景页实景照片（Pexels 许可）
     shutil.copy(SRC / "assets" / "avatar.png", OUT / "assets" / "avatar.png")
     shutil.copy(ROOT / "素材" / "logo" / "定稿" / "标志" / "徽章-圆角方-浅底用.svg", OUT / "assets" / "badge.svg")       # 导航：渐变紫徽章
     wall = (ROOT / "素材" / "logo" / "墙面横排" / "横排logo-矢量.svg").read_text(encoding="utf-8")                     # 页脚：墙面横排标志，深底反白
     wall = re.sub(r'(<g transform="translate\(46 46\) scale\(0.187\)">)\s*<defs>.*?</defs>', r'\1', wall, count=1, flags=re.S)
     (OUT / "assets" / "lockup-wall-dark.svg").write_text(wall.replace('fill="#1B1630"', 'fill="#FFFFFF"').replace('fill="#8A84A8"', 'fill="#FFFFFF" fill-opacity=".35"'), encoding="utf-8")
-    build_live(["wall", "cad"])                                       # czon agent 助手头像（来自 czon_agent 仓库）
+                                       # czon agent 助手头像（来自 czon_agent 仓库）
     shutil.copy(ROOT / "docs" / "deck" / "assets" / "mark.svg", OUT / "assets" / "mark.svg")
     # 动态标志：开启「减少动态效果」的访客直接看到完整的静态标志
     anim = (ROOT / "docs" / "deck" / "assets" / "mark-anim.svg").read_text(encoding="utf-8")
