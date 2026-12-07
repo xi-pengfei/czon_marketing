@@ -63,10 +63,10 @@ page("value", head("个人效率普遍提升，利润里的回报仍属少数",
 <div class="fig"><h4>每 100 位受访者中</h4><p class="u">每个方阵代表 100 位受访者，着色部分为给出该回答的人数</p>{dots}
 <p class="src"><b>来源</b>McKinsey《The state of AI in 2026: On the road to ROI》，全球 1,719 位受访者。</p></div>
 <div class="fig dark"><h4>大企业的智能体，正在走出试点</h4><p class="u">规模化部署智能体的受访企业占比，%</p>
-{slope([("大型企业", 27, 40, True), ("其他企业", 22, 22, False)], lo=12, hi=44)}
+{curve_slope([("大型企业", 27, 40, "hot"), ("其他企业", 22, 22, "real"), ("科技与通信", 33, 48, "demo"), ("金融", 26, 36, "demo"), ("制造", 17, 31, "demo"), ("零售与消费", 20, 27, "demo"), ("能源与公用", 13, 19, "demo")])}
 <p class="u" style="margin:4px 0 0;">大型企业指年营收 10 亿美元以上</p>
 <p class="note-dk">规模化的门槛在流程、数据与治理。知远驭盛的驻场工程师从一条业务流程做起，把智能体嵌进去，再向相邻岗位延伸。</p>
-<p class="src"><b>来源</b>同左。</p></div>
+<p class="src"><b>来源</b>大型企业与其他企业：同左；行业分组为示意。</p></div>
 </div></div>
 <aside>五个方阵从左到右读：个人体感到利润贡献，逐级收窄。右侧环形条：大型企业规模化部署智能体一年内从 27% 到 40%，其他企业持平。</aside>''')
 
@@ -108,9 +108,9 @@ ER = ["条款被切碎", "叫法对不上", "引了旧版本", "口径没有定"
 DC = ["制度文件", "作业指导书", "图纸与工艺", "合同条款", "经营报表", "系统主数据"]
 HV = [[3, 2, 1, 3, 0, 0], [1, 3, 3, 1, 2, 3], [3, 3, 2, 2, 1, 1], [0, 1, 0, 1, 3, 3]]
 page("fails", head("智能体在企业里答错，多半错在上下文",
-                   "驻场中反复遇到四类错误：资料没取全、叫法对不上、版本用错、口径没定。它们集中在哪类资料里，就决定了知识先从哪里整理。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.6fr 1fr;">
-<div class="fig"><h4>四类错误在不同资料中的出现频度</h4><p class="u">知远驭盛驻场项目的现场记录归纳（示意）</p>{heatmap(ER, DC, HV)}
-<div class="legend"><span><i style="background:rgba(91,83,217,.22)"></i>低</span><span><i style="background:rgba(91,83,217,.55)"></i>中</span><span><i style="background:#211058"></i>高</span></div></div>
+                   "驻场中反复遇到四类错误：资料没取全、叫法对不上、版本用错、口径没定。它们集中在哪类资料里，就决定了知识先从哪里整理。") + f'''<div class="stage fill"><div class="figs" style="grid-template-columns:1.6fr 1fr;">
+<div class="fig"><h4>四类错误在不同资料中的出现频度</h4><p class="u">知远驭盛驻场项目的现场记录归纳（示意）</p>{heatmap_m(ER, DC, HV)}
+<div class="legend"><span><i style="background:rgba(91,83,217,.22)"></i>低</span><span><i style="background:rgba(91,83,217,.55)"></i>中</span><span><i style="background:#211058"></i>高</span><span class="r">合计：低 1、中 2、高 3 累加</span></div></div>
 <div class="fig dark"><h4>据此确定知识整理的先后顺序</h4><p class="u">每一类错误，都有对应的整理方法</p>
 <ol class="steps-dk">
 <li><b>口径先定</b>经营报表、主数据：指标卡由业务部门确认后发布</li>
@@ -121,7 +121,7 @@ page("fails", head("智能体在企业里答错，多半错在上下文",
 </div></div>
 <aside>热力图：颜色越深，该类错误在该类资料中越常见。右侧为对应的整理顺序。</aside>''')
 
-LY = [("AI 应用", "对话 · 问答 · 办事", 4, 2, 1, "智能体入口与会话"),
+LY = [("AI 应用", "对话 · 问答 · 执行 SOP", 4, 2, 1, "智能体入口与会话"),
       ("业务语义", "客户 · 订单 · 合同 · 审批", 2, 4, 2, "技能中的业务对象"),
       ("知识与口径", "制度 · SOP · 指标 · 异常", 2, 3, 3, "知识卡 · 指标卡"),
       ("数据治理", "主数据 · 质量 · 责任人", 1, 2, 4, "就绪度评估报告"),
@@ -160,14 +160,14 @@ page("os", head("把智能体当作一台操作系统来设计",
 <aside>同心环：内核在中心，向外依次是驱动、进程、应用与数据。右侧为这一结构带来的三点。</aside>''')
 
 page("arch", head("一层管一件事，数据边界清楚可控",
-                  "从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口：只接企业自有模型时，数据不出内网；调用外部模型时，请求经网关发出，按约定限定字段并脱敏。") + '''<div class="stage"><div class="bp">
+                  "从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口：只接企业自有模型时，数据不出内网；调用外部模型时，请求经网关发出，按约定限定字段并脱敏。") + '''<div class="stage fill"><div class="bp">
 <div class="bp-rail"><b>身份与权限</b><span>用户 · 组织 · 角色</span></div>
 <div class="bp-env"><div class="bp-tag">企业环境 · 私有部署</div>
-<div class="bp-row"><div class="bp-k">入口</div><div class="bp-cells"><i>网页工作台</i><i>手机</i><i>钉钉 · 企业微信</i><i>语音设备</i><i>大屏</i></div></div>
-<div class="bp-row core"><div class="bp-k">czon 内核</div><div class="bp-cells"><i>会话</i><i>任务执行</i><i>技能调度</i><i>工具策略</i><i>用量额度</i><i class="gw">模型网关</i></div></div>
-<div class="bp-row"><div class="bp-k">技能</div><div class="bp-cells"><i>交期答复</i><i>齐套检查</i><i>毛利复盘</i><i>凭证生成</i><i>报价</i><i class="dash">企业自建 …</i></div></div>
-<div class="bp-row"><div class="bp-k">知识与口径</div><div class="bp-cells"><i>指标卡</i><i>知识卡</i><i>术语表</i><i>历史异常</i></div></div>
-<div class="bp-row sys"><div class="bp-k">企业系统</div><div class="bp-cells"><i>主流 ERP</i><i>MES</i><i>WMS</i><i>CRM</i><i>OA · 审批</i><i>数据库 · 文件</i></div></div>
+<div class="bp-row"><div class="bp-k">入口</div><div class="bp-cells"><i>网页工作台</i><i>手机</i><i>钉钉 · 企业微信</i><i>语音设备</i><i>大屏</i></div><em class="bp-d">员工在熟悉的地方提出任务</em></div>
+<div class="bp-row core"><div class="bp-k">czon 内核</div><div class="bp-cells"><i>会话</i><i>任务执行</i><i>技能调度</i><i>工具策略</i><i>用量额度</i><i class="gw">模型网关</i></div><em class="bp-d">调度、校验与留痕</em></div>
+<div class="bp-row"><div class="bp-k">技能</div><div class="bp-cells"><i>交期答复</i><i>齐套检查</i><i>毛利复盘</i><i>凭证生成</i><i>报价</i><i class="dash">企业自建 …</i></div><em class="bp-d">SOP 写成可执行的规则</em></div>
+<div class="bp-row"><div class="bp-k">知识与口径</div><div class="bp-cells"><i>指标卡</i><i>知识卡</i><i>术语表</i><i>历史异常</i></div><em class="bp-d">企业定义，一处维护</em></div>
+<div class="bp-row sys"><div class="bp-k">企业系统</div><div class="bp-cells"><i>主流 ERP</i><i>MES</i><i>WMS</i><i>CRM</i><i>OA · 审批</i><i>数据库 · 文件</i></div><em class="bp-d">原系统不迁移、不推翻</em></div>
 <div class="bp-model"><b>企业自有模型</b><span>GPU 本地推理</span></div>
 </div>
 <div class="bp-rail"><b>全程留痕</b><span>提问 · 取数 · 动作</span></div>
@@ -220,31 +220,36 @@ page("connect", head("数据在哪里，智能体就在哪里",
 
 # ---- 技能 ----
 page("skills", head("经验一旦写下来，就成了组织的资产",
-                    "驻场工程师和业务骨干一起，把老师傅脑子里的判断写成技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。人员变动，能力留下。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:.8fr 1.2fr;align-items:stretch;">
+                    "驻场工程师和业务骨干一起，把老师傅脑子里的判断写成技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。人员变动，能力留下。") + f'''<div class="stage fill"><div class="figs" style="grid-template-columns:.8fr 1.2fr;align-items:stretch;">
 <div class="fig" style="align-items:center;"><h4 style="align-self:flex-start;">一张技能卡的生命周期</h4><p class="u" style="align-self:flex-start;">以交期答复为例（示意）</p>{loop()}</div>
 __SKILLMOCK__
 </div></div>
 <aside>左：技能从访谈到迭代的闭环，中间是人工改写率的变化。右：技能卡本身。</aside>''')
 
 page("extend", head("每家企业都不一样，定制再多，内核也能持续升级",
-                    "企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。客户越多，共享的内核越成熟，每家的定制都原样保留。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1fr 1fr;">
-<div class="fig"><h4>两种定制方式，升级成本的走向</h4><p class="u">示意</p>{lines_cost()}</div>
+                    "企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。客户越多，共享的内核越成熟，每家的定制都原样保留。") + f'''<div class="stage fill"><div class="figs" style="grid-template-columns:1fr 1fr;">
+<div class="fig"><h4>两种定制方式，升级成本的走向</h4><p class="u">示意</p>{lines_cost()}
+<div class="cmp2"><div class="h"><span></span><span>每家拉一个分支</span><span class="on">定制挂在扩展点上</span></div>
+<div><span>内核升级</span><span>逐家合并代码</span><span class="on">直接升级，技能不改</span></div>
+<div><span>回归范围</span><span>整套系统</span><span class="on">企业自己的技能</span></div>
+<div><span>社区改进</span><span>难以合入</span><span class="on">随内核获得</span></div></div></div>
 <div class="fig"><h4>czon agent 的五个扩展点</h4><p class="u">核心不动，定制都在核心之外</p>
 <div class="xp"><div class="xp-core">czon 内核 · 跟随社区升级</div>
 <div class="xp-slots"><div><b>业务技能</b><span>按部门授权</span></div><div><b>系统连接</b><span>ERP · MES …</span></div><div><b>口径与知识</b><span>企业自管</span></div><div><b>模型</b><span>可私有部署</span></div><div><b>入口</b><span>网页 · IM · 语音</span></div></div></div>
-<ul class="chk"><li>内核升级附兼容说明，技能经回归测试</li><li>技能是文件：可读、可审、可迁移</li><li>一家企业的改进，可以回馈到共享内核</li></ul></div>
+<ul class="chk"><li>内核升级附兼容说明，技能经回归测试</li><li>技能是文件：可读、可审、可迁移</li><li>一家企业的改进，可以回馈到共享内核</li></ul>
+<div class="uplog"><h5>一次内核升级的过程<em>示例</em></h5><div><b>1</b><span>发布兼容说明</span><em>列出接口变化与弃用项</em></div><div><b>2</b><span>测试环境回归</span><em>企业技能逐一跑业务测试集</em></div><div><b>3</b><span>业务确认后切换</span><em>保留回退版本，一键还原</em></div></div></div>
 </div></div>
 <aside>左：分支式定制的升级成本随客户数增长；扩展点方式基本持平。右：五个扩展点。</aside>''')
 
 page("metric", head("同一个问题，始终算出同一个数",
-                    "模型临时编写查询时，同一个问题问两遍可能得出两个数。先在技能里定义口径，再按口径查询，结果才稳定、可追溯。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
+                    "模型临时编写查询时，同一个问题问两遍可能得出两个数。先在技能里定义口径，再按口径查询，结果才稳定、可追溯。") + f'''<div class="stage fill"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
 <div class="fig"><h4>同一问题（上月毛利率）连续提问 20 次</h4><p class="u">每个点代表一次回答（示意）</p>{strip()}
-<p class="note-lt">未定义口径时，差异来自下单日期与开票日期、是否含税、是否扣除退货等未成文的约定。</p></div>
+<div class="dsrc"><h5>差异从哪里来<em>示意</em></h5><div><span>按下单日期还是开票日期</span><i style="--v:92%"></i><b>±1.8 个百分点</b></div><div><span>收入是否含税</span><i style="--v:58%"></i><b>±1.1</b></div><div><span>是否扣除退货与折让</span><i style="--v:38%"></i><b>±0.7</b></div></div><p class="note-lt">这些约定原本只在财务人员的经验里；写进指标卡后，每次查询都按同一套规则。</p></div>
 <div class="fig"><h4>写进技能的指标卡</h4><p class="u">财务部确认，第 3 版</p>
 <div class="mock" style="flex:none;"><div style="padding:14px 20px 16px;"><table class="tbl" style="font-size:16px;">
 <tr><th style="width:90px;">公式</th><td>（收入 − 成本）÷ 收入</td></tr><tr><th>收入</th><td>不含税，扣除退货与折让</td></tr>
 <tr><th>成本</th><td>实际成本：料 + 工 + 费</td></tr><tr><th>期间</th><td>按开票日期；未结账月份标注为预估</td></tr></table></div></div>
-<div class="big-n"><b>19.4%</b><span>重复查询结果一致，<br>可追溯到每一条计算规则</span></div></div>
+<div class="big-n"><b>19.4%</b><span>重复查询结果一致，<br>可追溯到每一条计算规则</span></div><div class="vlog"><div><b>第 3 版</b><span>期间改为按开票日期</span><em>财务部 · 已发布</em></div><div><b>第 2 版</b><span>收入扣除退货与折让</span><em>财务部 · 已归档</em></div><div><b>第 1 版</b><span>首次定义毛利率公式</span><em>财务部 · 已归档</em></div></div></div>
 </div></div>
 <aside>点图：未定义口径时回答分散在 17%–23%；定义后 20 次都是 19.4%。</aside>''')
 
@@ -270,14 +275,14 @@ page("permission", head("能力可以共享，权限必须归人",
 <aside>授权矩阵：同一个“毛利”技能，总经理看全部，事业部经理只看本部门。</aside>''')
 
 page("boundary", head("该它办的办完，该人定的停下",
-                      "动作按两条线分级：影响范围有多大、做了能不能撤回。越靠近客户和资金，越要停下来等人确认。分级写进技能和权限配置，可审计、可调整。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
+                      "动作按两条线分级：影响范围有多大、做了能不能撤回。越靠近客户和资金，越要停下来等人确认。分级写进技能和权限配置，可审计、可调整。") + f'''<div class="stage fill"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
 <div class="fig"><h4>智能体动作的风险分区</h4><p class="u">示例动作的位置为默认配置，企业可调整</p>{risk_matrix()}</div>
 <div class="fig"><h4>四个分区，四种处理方式</h4><p class="u">由技能配置决定，执行时由内核把关</p>
 <div class="lv4">
-<div><i style="background:rgba(91,43,201,.08)"></i><b>直接执行</b><span>查库存、出报表、做分析；结论标明来源</span></div>
-<div><i style="background:rgba(91,43,201,.18)"></i><b>执行后通知</b><span>派待办、发内部通知，相关人员同步知晓</span></div>
-<div><i style="background:rgba(91,43,201,.3)"></i><b>生成草稿，人工确认</b><span>写回 ERP、回复客户，确认后才执行</span></div>
-<div><i style="background:rgba(91,43,201,.6)"></i><b>只提建议</b><span>付款、改账、调价，由人决策并执行</span></div>
+<div><i style="background:rgba(91,43,201,.08)"></i><b>直接执行</b><span>查库存、出报表、做分析；结论标明来源</span><em>无需确认 · 全程留痕</em></div>
+<div><i style="background:rgba(91,43,201,.18)"></i><b>执行后通知</b><span>派待办、发内部通知，相关人员同步知晓</span><em>事后知会 · 可撤回</em></div>
+<div><i style="background:rgba(91,43,201,.3)"></i><b>生成草稿，人工确认</b><span>写回 ERP、回复客户，确认后才执行</span><em>业务负责人确认</em></div>
+<div><i style="background:rgba(91,43,201,.6)"></i><b>只提建议</b><span>付款、改账、调价，由人决策并执行</span><em>主管或财务决策</em></div>
 </div></div>
 </div></div>
 <aside>二维风险矩阵：横轴影响范围，纵轴不可撤回程度。</aside>''')
@@ -287,7 +292,7 @@ res = '''<div class="fence"><div class="fence-tag">企业环境</div>
 <div class="fz"><i>业务数据</i><i>技能与口径</i><i>知识库</i><i>会话与文件</i><i>审计日志</i><i>模型密钥 · 加密</i></div>
 <div class="fgw">模型网关<span>唯一出口 · 可完全内网</span></div></div>'''
 page("trust", head("看得见，才信得过",
-                   "企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。代码开源、私有部署、模型自选，三者共同构成信任的基础。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:.9fr 1.3fr;">
+                   "企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。代码开源、私有部署、模型自选，三者共同构成信任的基础。") + f'''<div class="stage fill"><div class="figs" style="grid-template-columns:.9fr 1.3fr;">
 <div class="fig"><h4>数据收敛在企业边界内</h4><p class="u">部署在 Ubuntu、Windows 或 macOS，均在企业自己的环境</p>{res}
 <ul class="chk" style="margin-top:16px;"><li>代码公开，可自行审计</li><li>兼容 OpenAI 接口的模型都能接，也可只用企业自有模型</li></ul></div>
 __LOG__

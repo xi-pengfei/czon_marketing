@@ -619,3 +619,65 @@ section:not(.grad) .brand{ top:26px !important; }
 .hub-note{ margin:10px 0 0; font-size:14.5px; color:var(--mute); }
 #flow .demo{ margin:0 0 6px; text-align:right; font-size:13px; color:var(--mute); letter-spacing:.1em; }
 #flow .kpis{ position:relative; }
+/* ===== v8：撑满版面 ===== */
+.stage.fill{ justify-content:flex-start; }
+.stage.fill > .figs{ flex:1 1 auto; align-items:stretch; }
+.stage.fill .fig > svg{ flex:1 1 0; min-height:0; height:100%; }
+.legend .r{ margin-left:auto; color:var(--mute); }
+#fails .steps-dk{ flex:1; justify-content:space-evenly; }
+/* 架构页 */
+#arch .bp{ flex:1 1 auto; }
+#arch .bp-env{ justify-content:space-between; padding:38px 22px 20px; }
+#arch .bp-row{ flex:1; grid-template-columns:140px 1fr auto; padding:14px 18px; }
+#arch .bp-k{ font-size:20px; } #arch .bp-cells i{ font-size:16.5px; padding:8px 16px; }
+.bp-d{ font-style:normal; font-size:15px; color:var(--mute); white-space:nowrap; } .bp-row.core .bp-d, .bp-row.sys .bp-d{ color:rgba(255,255,255,.7); }
+#arch .bp-rail b{ font-size:24px; }
+/* 技能卡 */
+#skills .fig > svg{ max-height:620px; }
+.vlog{ display:flex; flex-direction:column; border-top:1px solid var(--line); margin-top:8px; }
+.vlog div{ display:grid; grid-template-columns:90px 1fr auto; gap:14px; align-items:center; padding:11px 0; border-bottom:1px solid var(--line); font-size:16px; }
+.vlog b{ font-family:var(--en); color:var(--violet); } .vlog em{ font-style:normal; font-size:14px; color:var(--mute); }
+.vlog div:first-child b::after{ content:"当前"; margin-left:8px; padding:1px 7px; border-radius:6px; font-size:12px; background:rgba(88,193,203,.18); color:#2E7F89; font-family:var(--zh); }
+.tests{ display:grid; grid-template-columns:auto 1fr auto auto; gap:14px; align-items:center; margin-top:6px; font-size:15px; color:var(--sub); }
+.tests i, .dsrc i{ height:12px; border-radius:6px; background:rgba(91,43,201,.1); position:relative; overflow:hidden; }
+.tests i::after, .dsrc i::after{ content:""; position:absolute; inset:0 auto 0 0; width:var(--v); border-radius:6px; background:linear-gradient(90deg,#58C1CB,#5B53D9); }
+.tests b{ color:#2E8C97; } .tests em, .uplog h5 em, .dsrc h5 em, .logsum em{ font-style:normal; font-size:12.5px; color:var(--mute); font-weight:400; margin-left:8px; }
+#skills .mock{ display:flex; flex-direction:column; } #skills .mock > div:last-child{ flex:1; justify-content:space-between; }
+/* 扩展点 */
+.uplog{ margin-top:auto; padding-top:18px; } .uplog h5, .dsrc h5{ margin:0 0 10px; font-size:18px; }
+.uplog div{ display:grid; grid-template-columns:34px 170px 1fr; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:16.5px; }
+.uplog div b{ width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:rgba(91,43,201,.1); color:var(--violet); font-family:var(--en); }
+.uplog div span{ font-weight:700; } .uplog div em{ font-style:normal; color:var(--sub); font-size:15.5px; }
+#extend .fig > svg{ max-height:520px; }
+/* 口径 */
+.dsrc{ margin-top:14px; } .dsrc div{ display:grid; grid-template-columns:230px 1fr 120px; gap:14px; align-items:center; padding:8px 0; font-size:16px; color:var(--sub); }
+.dsrc b{ color:var(--violet); font-size:15px; text-align:right; }
+#metric .fig > svg{ max-height:360px; }
+#metric .vlog{ margin-top:auto; }
+/* 风险分区 */
+#boundary .lv4{ flex:1; justify-content:space-evenly; gap:0; }
+#boundary .lv4 div{ grid-template-columns:22px 1fr auto; padding:18px 0; } #boundary .lv4 i{ grid-row:span 2; }
+#boundary .lv4 em{ grid-column:3; grid-row:1 / span 2; align-self:center; font-style:normal; font-size:14px; padding:4px 10px; border-radius:8px; background:rgba(91,43,201,.08); color:var(--violet); white-space:nowrap; }
+/* 信任 */
+#trust .fence{ flex:1; display:flex; flex-direction:column; } #trust .fz{ flex:1; grid-auto-rows:1fr; } #trust .fz i{ display:grid; place-items:center; font-size:17.5px; }
+#trust .mock{ display:flex; flex-direction:column; } #trust .mock > div:last-child{ flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+.logsum{ display:grid; grid-template-columns:repeat(4,1fr) auto; gap:12px; align-items:end; margin-top:14px; padding-top:16px; border-top:1px solid var(--line); }
+.logsum b{ display:block; font-family:var(--en); font-size:34px; color:var(--violet); line-height:1.1; } .logsum span{ font-size:14.5px; color:var(--sub); }
+/* 九岗位 */
+#scenes .smap{ flex:1; grid-auto-rows:1fr; gap:18px; }
+#scenes .sm{ display:flex; flex-direction:column; padding:20px 24px 18px; }
+#scenes .sm .sys{ margin-bottom:12px; }
+.sm .mt{ margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-top:12px; border-top:1px solid rgba(91,43,201,.1); }
+.sm .mt div{ display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--mute); } .sm .mt em{ font-style:normal; color:var(--sub); }
+.sm .dt{ display:inline-flex; gap:4px; } .sm .dt i{ width:9px; height:9px; border-radius:50%; background:rgba(91,43,201,.15); } .sm .dt i.on{ background:var(--violet); }
+#scenes .sm.on{ border:none; background:linear-gradient(135deg,#5B53D9,#7232DF); color:#fff; box-shadow:0 18px 40px rgba(91,43,201,.3); }
+#scenes .sm.on q{ color:#fff; border-left-color:rgba(255,255,255,.5); }
+#scenes .sm.on .sys span{ background:rgba(255,255,255,.18); color:#fff; }
+#scenes .sm.on .mt{ border-top-color:rgba(255,255,255,.2); } #scenes .sm.on .mt div, #scenes .sm.on .mt em{ color:rgba(255,255,255,.8); }
+#scenes .sm.on .dt i{ background:rgba(255,255,255,.25); } #scenes .sm.on .dt i.on{ background:#F4C46B; }
+.sm-src{ margin:12px 0 0; font-size:13.5px; color:var(--mute); }
+#extend .fig > svg{ max-height:400px; }
+.cmp2{ margin-top:auto; padding-top:10px; } .cmp2 div{ display:grid; grid-template-columns:110px 1fr 1fr; gap:12px; padding:11px 0; border-top:1px solid var(--line); font-size:16px; color:var(--sub); }
+.cmp2 div > span:first-child{ font-weight:700; color:var(--ink); } .cmp2 .on{ color:var(--violet); font-weight:700; }
+.cmp2 .h{ border-top:none; font-size:14px; } .cmp2 .h span{ color:var(--mute) !important; font-weight:400 !important; } .cmp2 .h .on{ color:var(--violet) !important; }
+#trust .tbl{ font-size:17px !important; } #trust .tbl td, #trust .tbl th{ padding-top:11px; padding-bottom:11px; }

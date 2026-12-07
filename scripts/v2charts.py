@@ -492,3 +492,82 @@ def data_speak(w=1010, h=620):
         s += f'<text x="{nx + 218}" y="{y - 12}" font-size="17" fill="#fff">{a}</text>'
         s += f'<text x="{nx + 158}" y="{y + 24}" font-size="15" fill="#fff" fill-opacity=".65">{b}</text>'
     return s + "</svg>"
+
+
+def curve_slope(series, w=520, h=440, lo=10, hi=50):
+    """平滑斜率图（参照 ECharts smooth line）。series: [(名称, 2025, 2026, kind)]，kind: hot / real / demo。"""
+    x1, x2, T, B = 92, 330, 64, h - 58
+    sc = lambda v: B - (v - lo) / (hi - lo) * (B - T)
+    mid = (x1 + x2) / 2
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}><defs><linearGradient id="cs-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GOLD}" stop-opacity=".32"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></linearGradient></defs>'
+    for x, yr in ((x1, "2025"), (x2, "2026")):
+        s += f'<text x="{x}" y="30" text-anchor="middle" font-size="16" fill="#fff" fill-opacity=".65">{yr}</text>'
+        s += f'<line x1="{x}" y1="{T - 18}" x2="{x}" y2="{B + 8}" stroke="#fff" stroke-opacity=".14"/>'
+    for v in range(lo + 10 - lo % 10, hi + 1, 10):
+        s += f'<line x1="{x1}" y1="{sc(v):.0f}" x2="{x2}" y2="{sc(v):.0f}" stroke="#fff" stroke-opacity=".05"/>'
+    order = sorted(series, key=lambda t: {"demo": 0, "real": 1, "hot": 2}[t[3]])
+    for name, a, b, k in order:
+        ya, yb = sc(a), sc(b)
+        d = f'M{x1} {ya:.1f} C {mid} {ya:.1f}, {mid} {yb:.1f}, {x2} {yb:.1f}'
+        if k == "hot":
+            s += f'<path d="{d} L {x2} {B} L {x1} {B} Z" fill="url(#cs-a)"/>'
+            s += f'<path d="{d}" fill="none" stroke="{GOLD}" stroke-width="5" stroke-linecap="round"/>'
+        elif k == "real":
+            s += f'<path d="{d}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>'
+        else:
+            s += f'<path d="{d}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 6"/>'
+        col, r = (GOLD, 7) if k == "hot" else ("#fff", 5 if k == "real" else 4)
+        s += f'<circle cx="{x1}" cy="{ya:.1f}" r="{r}" fill="{col}" fill-opacity="{1 if k != "demo" else .6}"/><circle cx="{x2}" cy="{yb:.1f}" r="{r}" fill="{col}" fill-opacity="{1 if k != "demo" else .6}"/>'
+
+    def spread(items, gap):
+        items = sorted(items, key=lambda t: t[0])
+        for i in range(1, len(items)):
+            if items[i][0] - items[i - 1][0] < gap:
+                items[i] = (items[i - 1][0] + gap,) + items[i][1:]
+        return items
+    left = spread([(sc(a), a, k) for n, a, b, k in series], 22)
+    for y, v, k in left:
+        s += f'<text x="{x1 - 14}" y="{y + 5:.0f}" text-anchor="end" font-size="{17 if k == "hot" else 14}" font-weight="bold" fill="{GOLD if k == "hot" else "#fff"}" fill-opacity="{1 if k != "demo" else .55}">{v}%</text>'
+    right = spread([(sc(b), b, k, n, b - a) for n, a, b, k in series], 26)
+    for y, v, k, n, dv in right:
+        c, op = (GOLD, 1) if k == "hot" else ("#fff", .9 if k == "real" else .6)
+        s += f'<text x="{x2 + 14}" y="{y + 6:.0f}" font-size="{19 if k == "hot" else 15}" font-weight="bold" fill="{c}" fill-opacity="{op}">{v}%<tspan dx="8" font-size="14" font-weight="normal">{n}</tspan>'
+        if k == "hot":
+            s += f'<tspan dx="8" font-size="14">+{dv}</tspan>'
+        s += '</text>'
+    s += f'<g font-size="13" fill="#fff" fill-opacity=".6"><line x1="{x1}" y1="{h - 16}" x2="{x1 + 26}" y2="{h - 16}" stroke="#fff" stroke-width="3" stroke-opacity=".75"/><text x="{x1 + 34}" y="{h - 11}">调研数据</text>'
+    s += f'<line x1="{x1 + 120}" y1="{h - 16}" x2="{x1 + 146}" y2="{h - 16}" stroke="#fff" stroke-width="2" stroke-dasharray="5 6" stroke-opacity=".5"/><text x="{x1 + 154}" y="{h - 11}">行业分组（示意）</text></g>'
+    return s + "</svg>"
+
+
+def heatmap_m(rows, cols, vals, w=980):
+    """带边际合计的热力矩阵：右侧为每类错误的合计，底部为每类资料的合计。"""
+    L, T, R, rh = 150, 64, 150, 70
+    cw = (w - L - R) / len(cols)
+    hb = 80
+    h = T + rh * len(rows) + hb + 10
+    s = f'<svg viewBox="0 0 {w} {h}" {FONT}>'
+    rs = [sum(r) for r in vals]
+    cs = [sum(vals[i][j] for i in range(len(rows))) for j in range(len(cols))]
+    for j, c in enumerate(cols):
+        s += f'<text x="{L + j * cw + cw / 2:.0f}" y="{T - 22}" text-anchor="middle" font-size="17" fill="{SUB}">{c}</text>'
+    s += f'<text x="{w - R + 20}" y="{T - 22}" font-size="15" fill="{MUTE}">合计</text>'
+    for i, r in enumerate(rows):
+        y = T + i * rh
+        s += f'<text x="0" y="{y + rh / 2 + 7:.0f}" font-size="19" font-weight="bold" fill="{INK}">{r}</text>'
+        for j in range(len(cols)):
+            v = vals[i][j]
+            fill = ["rgba(91,83,217,.05)", "rgba(91,83,217,.22)", "rgba(91,83,217,.55)", DEEP][v]
+            s += f'<rect x="{L + j * cw + 3:.0f}" y="{y + 3}" width="{cw - 6:.0f}" height="{rh - 6}" rx="6" fill="{fill}"/>'
+            if v:
+                s += f'<text x="{L + j * cw + cw / 2:.0f}" y="{y + rh / 2 + 6:.0f}" text-anchor="middle" font-size="16" fill="{"#fff" if v >= 2 else SUB}">{"低中高"[v - 1]}</text>'
+        bw = rs[i] / max(rs) * (R - 64)
+        s += f'<rect x="{w - R + 20}" y="{y + rh / 2 - 9:.0f}" width="{bw:.0f}" height="18" rx="9" fill="url(#hm-g)"/><text x="{w - R + 28 + bw:.0f}" y="{y + rh / 2 + 6:.0f}" font-size="15" font-weight="bold" fill="{V2}">{rs[i]}</text>'
+    yb = T + rh * len(rows) + 14
+    for j in range(len(cols)):
+        bh = cs[j] / max(cs) * (hb - 30)
+        x = L + j * cw + cw / 2
+        s += f'<rect x="{x - 14:.0f}" y="{yb:.0f}" width="28" height="{bh:.0f}" rx="6" fill="url(#hm-g2)"/><text x="{x:.0f}" y="{yb + bh + 20:.0f}" text-anchor="middle" font-size="15" font-weight="bold" fill="{V2}">{cs[j]}</text>'
+    s += f'<text x="0" y="{yb + 22}" font-size="15" fill="{MUTE}">合计</text>'
+    s += f'<defs><linearGradient id="hm-g" x1="0" x2="1"><stop offset="0" stop-color="{TEAL}"/><stop offset="1" stop-color="{V1}"/></linearGradient><linearGradient id="hm-g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{V1}"/><stop offset="1" stop-color="{TEAL}"/></linearGradient></defs>'
+    return s + "</svg>"
