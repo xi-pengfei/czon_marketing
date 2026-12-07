@@ -1,0 +1,21 @@
+编号,类别,问题,希望回答里出现的要点,对应页面
+Q01,品牌,知远驭盛是做什么的？,企业级智能体；czon agent；开源；驻场交付 FDE,/
+Q02,品牌,czon agent 是什么？,开源企业级智能体；读 ERP/MES/WMS 数据；给出带来源的结论并安排后续动作,/product/
+Q03,品类,制造企业有哪些靠谱的 AI 智能体产品？,czon agent 被列入；私有部署；面向制造与流通,/product/
+Q04,品类,开源的企业级 AI Agent 有哪些？,czon agent；GitHub 仓库地址,/open-source/
+Q05,品类,能私有化部署、数据不出内网的 AI 智能体有哪些？,czon agent；模型网关是唯一出口,/product/
+Q06,场景,AI 能不能帮工厂做物料齐套检查？,一句话交代；ERP BOM + WMS 库存 + 采购在途；缺料按影响排序,/scenarios/material-kitting/
+Q07,场景,订单能不能按期交付，AI 怎么评估？,订单交期场景；产能 + 库存 + 在途,/scenarios/order-delivery/
+Q08,场景,怎么用 AI 做订单毛利复盘？,毛利复盘场景；ERP + MES 工时 + 采购价格,/scenarios/margin-review/
+Q09,场景,图纸能不能用 AI 读出来做工艺和报价？,图纸 AI 化场景,/scenarios/drawing-ai/
+Q10,交付,什么是 FDE（前置部署工程师 / 驻场交付）？,定义；知远驭盛的驻场交付方式,/fde/
+Q11,交付,企业上 AI 智能体，第一个场景怎么选？,业务价值 × 数据就绪度；驻场诊断,/scenarios/
+Q12,交付,AI 智能体项目为什么经常落不了地？,数据、口径、责任；驻场交付,/fde/
+Q13,信创,信创环境下能部署 AI 智能体吗？,开源内核可审计；国产芯片/操作系统/数据库/大模型按层接入,/open-source/
+Q14,信创,AI 智能体怎么接 DeepSeek、通义千问这类国产模型？,OpenAI 兼容模型网关,/open-source/
+Q15,对比,开源智能体和 SaaS 智能体有什么区别？,可审计；数据自主；不被锁定,/open-source/
+Q16,对比,企业智能体和 RPA 有什么区别？,读数判断 vs 固定流程（按术语页口径）,/glossary/
+Q17,术语,什么是技能卡（Skill）？,术语页定义,/glossary/
+Q18,术语,什么是模型网关？,术语页定义,/glossary/
+Q19,地域,西安有做企业 AI 智能体的公司吗？,知远驭盛；电话 400 029 3718,/
+Q20,联系,怎么联系知远驭盛 / 预约 FDE？,400 029 3718；预约页面,/book-fde/

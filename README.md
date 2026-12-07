@@ -66,8 +66,11 @@ python3 scripts/export_pptx/build_pptx.py
 
 ## 官网
 
-- 源：`web/assets/`（样式、表单与语言下拉脚本、场景页数字孪生 `twin.js`、`vendor/three.module.min.js` r170 MIT）+ `scripts/build_web.py`（简体、英文内容与 GEO 元数据）
-- 语言：简体（根目录）、繁體（`zh-hant/`，由简体整页经 OpenCC s2t 转换）、English（`en/`）；右上角国旗下拉切换（中国 / 新加坡 / 英国）
+- 版式：方向 A（珍珠白底、品牌色柔光，深紫只用于收尾区和页脚）。字体只用微软雅黑与 Arial。
+- 源：`web/assets/`（样式、表单与语言下拉脚本、场景页实景孪生 `twin.js`、助手头像 `avatar.png`、车间照片 `twin/`）+ `scripts/build_web.py`（简体、英文内容与 GEO 元数据）
+- 演示里的图：`python -I scripts/web_figs.py [名称…]` 从 `docs/deck/` 截取，存到 `web/assets/figs/*.webp`。演示改版后重跑，再生成网站。每张图的标题和要点在网页正文里另有文字，供检索和 AI 引用。
+- 场景页照片：Pexels 38804512（YIHAI LASER，Pexels 许可，页面已署名）。热点位置在 `build_web.py` 的 `twin_scenes()` 里，按照片百分比坐标填写，数据均为示例。
+- 语言：简体（根目录）、繁體（`zh-hant/`，由简体整页经 OpenCC s2t 转换）、English（`en/`）；右上角小地球图标下拉切换，国旗只在下拉菜单里显示
 - 生成：`python -I scripts/build_web.py`（需 `pip install opencc-python-reimplemented`）→ `docs/web/`（预览：/web/；上线时把 docs/web 整个部署到 czon.cn 根目录）
-- 场景页数字孪生用 ES 模块加载，本地预览需经 http 打开（如 `python3 -m http.server`），直接双击文件不显示三维场景
+- 检查：`python3 scripts/geo_check.py`（上线后加 `--live`）。持续运维步骤见 `geo/GEO运维手册.md`，监测问题清单 `geo/questions.csv`，记录模板 `geo/监测记录模板.csv`
 - 预约 FDE 表单：在 book-fde 页面的 `data-endpoint` 填写接收地址后，提交的数据才会送达。

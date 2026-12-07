@@ -26,7 +26,8 @@ LANG = "zh"
 LANGS = ("zh", "hant", "en")                      # 简体、繁体（由简体整页转换）、英文
 PREFIX = {"zh": "", "hant": "zh-hant/", "en": "en/"}
 HREFLANG = {"zh": "zh-CN", "hant": "zh-Hant", "en": "en"}
-LANG_NAME = {"zh": "简体中文", "hant": "繁體中文", "en": "English"}   # 以占位符写入，繁体转换后再替换，保证各自字形
+LANG_NAME = {"zh": "简体中文", "hant": "繁體中文", "en": "English"}
+LANG_SHORT = {"zh": "简", "hant": "繁", "en": "EN"}   # 以占位符写入，繁体转换后再替换，保证各自字形
 SLOGAN_ZH, SLOGAN_EN = "AI Native 先行一步", "AI Native, one step ahead"
 
 
@@ -76,6 +77,7 @@ def flag(lang):
 PAGES = [
     ("home", "", None, None),
     ("product", "product/", "product", "home"),
+    ("governance", "product/governance/", "product", "product"),
     ("scenarios", "scenarios/", "scenarios", "home"),
     ("kitting", "scenarios/material-kitting/", "scenarios", "scenarios"),
     ("delivery", "scenarios/order-delivery/", "scenarios", "scenarios"),
@@ -107,20 +109,6 @@ def asset(cur, name):
 
 
 # ---------------------------------------------------------------- 共用组件
-def product_card():
-    return f"""<div class="pc" role="img" aria-label="{x('产品示意：计划主管询问下周工单缺料，智能体调用齐套检查技能读取 ERP 与 WMS，给出缺料结论并派发催货待办', 'Product illustration: a planning lead asks which work orders lack materials; the agent runs the kitting skill on ERP and WMS data, answers with sources and assigns follow-ups')}">
-  <div class="pc-top"><i></i><i></i><i></i><span>{x('华东工厂 · 计划部', 'East China plant · Planning')}</span><em>{x('企业私有部署', 'Private deployment')}</em></div>
-  <div class="pc-body">
-    <div class="ask st"><b>{x('李主管', 'Planning lead')}</b>{x('下周要开的 48 张工单，哪些缺料？没在途的直接催采购。', 'Which of next week’s 48 work orders are short of materials? Chase purchasing for anything not in transit.')}</div>
-    <div class="skill st"><span class="t">{x('技能 · 齐套检查', 'Skill · Material kitting')}</span><span class="s">{x('ERP 工单', 'ERP orders')}</span><span class="s">BOM</span><span class="s">{x('WMS 库存', 'WMS stock')}</span><span class="s">{x('采购在途', 'In transit')}</span></div>
-    <div class="ans st"><p>{x('<b>12 张工单缺料</b>，卡在 3 个物料上；其中 2 个没有在途。', '<b>12 work orders are short</b>, blocked by 3 materials; 2 of them have nothing in transit.')}</p>
-      <table><tr><td>{x('铝材 6061', 'Aluminium 6061')}</td><td>{x('缺 1.2 t', 'short 1.2 t')}</td><td>{x('在途 0.8 t', '0.8 t in transit')}</td></tr><tr><td>{x('M6 螺丝', 'M6 screws')}</td><td>{x('缺 2 万颗', 'short 20,000')}</td><td><span class="no">{x('无在途', 'none in transit')}</span></td></tr><tr><td>{x('包装箱 B3', 'Carton B3')}</td><td>{x('缺 600 个', 'short 600')}</td><td><span class="no">{x('无在途', 'none in transit')}</span></td></tr></table></div>
-    <div class="acts st"><div class="act">✓ {x('催货待办', 'Expedite task')}<small>{x('已派发给采购专员', 'Sent to the buyer')}</small></div><div class="act wait">{x('请购单 × 2', '2 purchase requests')}<small>{x('等待确认后写入 ERP', 'Written to ERP after approval')}</small></div></div>
-    <div class="ex st">{x('示例数据', 'Illustrative data')}</div>
-  </div>
-</div>"""
-
-
 def logos(cur):
     items = [("avic.svg", x("中航庆安", "AVIC Qing'an"), ""), ("hollysys.svg", x("和利时", ""), "wide"),
              ("xjtu.png", x("西安交通大学", "Xi'an Jiaotong University"), "wide"),
@@ -133,15 +121,15 @@ def logos(cur):
 BOOK_ICON = '<svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
-def cta_pair(cur, light=False):
+def cta_pair(cur, light=True):
     return (f'<div class="cta"><a class="btn book" href="{href(cur, "book")}">{BOOK_ICON}<span>{x("预约 FDE", "Book an FDE visit")}</span><i class="go">→</i></a>'
-            f'<a class="btn {"line" if light else "ghost"}" href="{REPO}" rel="noopener">{x("在 GitHub 查看源码", "View source on GitHub")}</a></div>')
+            f'<a class="btn line" href="{REPO}" rel="noopener">{x("在 GitHub 查看源码", "View source on GitHub")}</a></div>')
 
 
 def close_band(cur):
-    return f"""<section class="grad close"><div class="wrap">
+    return f"""<section class="close"><div class="wrap">
   <h2>{x('数据从不说谎。<br>现在，它可以<em>开口</em>了。', 'Data never lies.<br>Now it can <em>speak</em>.')}</h2>
-  <p>{x('从一个岗位、一个场景开始，用企业自己的数据验证。', 'Start with one role and one scenario, proven on your own data.')}</p>
+  <p>{x('从一个岗位、一件事开始，用企业自己的数据验证。', 'Start with one role and one task, proven on your own data.')}</p>
   <div class="cta"><a class="btn book" href="{href(cur, 'book')}">{BOOK_ICON}<span>{x('预约 FDE', 'Book an FDE visit')}</span><i class="go">→</i></a><a class="btn ghost" href="{TEL_HREF}">{x('致电', 'Call')} {TEL}</a></div>
 </div></section>"""
 
@@ -152,7 +140,7 @@ def phead(cur, h1, lead):
     while k:
         crumbs.insert(0, f'<a href="{href(cur, k)}">{TITLES[k]}</a>')
         k = PAGE_PARENT[k]
-    return f"""<header class="grad phead"><div class="wrap">
+    return f"""<header class="phead"><div class="wrap">
   <nav class="crumb" aria-label="{x('面包屑', 'Breadcrumb')}">{' / '.join(crumbs)} / <span aria-current="page">{TITLES[cur]}</span></nav>
   <h1>{h1}</h1><p class="lead">{lead}</p>
 </div></header>"""
@@ -174,14 +162,48 @@ def split_duty(agent, human):
 
 
 def related(cur, keys):
-    c = "".join(f'<a class="card" href="{href(cur, k)}" style="--c:{col}"><em>{x("场景", "Scenario")}</em><b>{TITLES[k]}</b><p>{DESC[k]}</p><span class="more">{x("查看场景", "Read more")} →</span></a>'
-                for k, col in zip(keys, ["#58C1CB", "#5B53D9", "#7232DF"]))
-    return f'<section class="sec"><div class="wrap"><h2>{x("相关场景", "Related scenarios")}</h2><div class="cards">{c}</div></div></section>'
+    return f'<section class="sec"><div class="wrap"><h2>{x("更多场景", "More scenarios")}</h2>{scene_cards(cur, keys)}</div></section>'
 
 
 # ---------------------------------------------------------------- 各页正文
+FIGSIZE = json.loads((SRC / "assets" / "figs" / "sizes.json").read_text()) if (SRC / "assets" / "figs" / "sizes.json").exists() else {}
+
+
+def fig(cur, name, alt, cap=None, eager=False):
+    """演示里的图（scripts/web_figs.py 截取）。图中文字为中文；正文另有 HTML 文字供检索。"""
+    w, h = FIGSIZE.get(name, [2400, 1100])
+    note = " · Figure labels are in Chinese." if LANG == "en" else ""
+    c = f"<figcaption>{cap}{note}</figcaption>" if cap or note else ""
+    lazy = "" if eager else ' loading="lazy"'
+    return (f'<figure class="fig"><img src="{asset(cur, "figs/" + name + ".webp")}" width="{w // 2}" height="{h // 2}"{lazy} decoding="async" '
+            f'alt="{html.escape(alt)}">{c}</figure>')
+
+
+def story(cur, name, h2, lead, cap=None, eyebrow="", sid=""):
+    eb = f'<p class="eyebrow">{eyebrow}</p>' if eyebrow else ""
+    plain = re.sub(r"<[^>]+>", "", h2)
+    return f"""<section class="sec story"{f' id="{sid}"' if sid else ''}><div class="wrap">
+  <div class="st-head"><div>{eb}<h2>{h2}</h2></div><p class="sub">{lead}</p></div>
+  {fig(cur, name, x('示意图：', 'Figure: ') + plain, cap)}
+</div></section>"""
+
+
+def scene_cards(cur, keys):
+    meta_ = {"kitting": ("kitting", x("计划部", "Planning"), x("下周要开的工单，哪些缺料？", "Which of next week’s work orders are short?")),
+             "delivery": ("delivery", x("销售部", "Sales"), x("追加 3,000 件，12 月 20 日前能交吗？", "Can we ship 3,000 more units by Dec 20?")),
+             "margin": ("margin", x("经营管理", "Management"), x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?")),
+             "drawings": ("cad", x("技术部", "Engineering"), x("这批历史图纸，能变成可编辑的模型吗？", "Can these legacy drawings become editable models?"))}
+    out = ""
+    for k in keys:
+        f, dept, q = meta_[k]
+        w, h = FIGSIZE.get(f, [2400, 1100])
+        out += (f'<a class="card" href="{href(cur, k)}"><div class="thumb"><img src="{asset(cur, "figs/" + f + ".webp")}" width="{w // 2}" height="{h // 2}" loading="lazy" alt=""></div>'
+                f'<div class="tx"><em>{dept}</em><b>{TITLES[k]}</b><q>“{q}”</q><span class="more">{x("查看场景", "Read more")} →</span></div></a>')
+    return f'<div class="cards" style="grid-template-columns:repeat({len(keys)},1fr)">{out}</div>'
+
+
 def p_home(cur):
-    return f"""<header class="grad hero"><div class="wrap">
+    return f"""<header class="hero"><div class="wrap">
   <div>
     <div class="kicker">{x(SLOGAN_ZH, SLOGAN_EN)}</div>
     <h1>{x('让数据<em>开口</em>，<br>也让它去<em>做事</em>。', 'Let data <em>speak</em>,<br>and let it <em>act</em>.')}</h1>
@@ -189,222 +211,206 @@ def p_home(cur):
                        'czon agent is an open-source enterprise AI agent for manufacturers and distributors, built by Zhiyuan Yusheng. Staff describe a task in one sentence; the agent reads ERP, MES and WMS data, answers with traceable sources and arranges the follow-up actions.')}</p>
     {cta_pair(cur)}
   </div>
-  {product_card()}
+  {fig(cur, 'product-ui', x('czon agent 工作台：计划主管询问下周工单缺料，智能体调用齐套检查技能，给出带来源的结论并派发待办', 'czon agent workspace: a planning lead asks about material shortages; the agent runs the kitting skill and answers with sources and follow-up tasks'), eager=True)}
 </div></header>
 
-<section class="sec" style="padding:56px 0 64px"><div class="wrap">
-  <p class="eyebrow" style="color:var(--grey);font-weight:400">{x('服务过的部分客户', 'Selected clients')}</p>{logos(cur)}
+<section class="trust"><div class="wrap">
+  <p>{x('服务过的部分客户', 'Selected clients')}</p>{logos(cur)}
 </div></section>
+
+{story(cur, 'value', x('个人效率普遍提升，<br>利润里的回报仍属少数', 'Personal productivity is up;<br>profit impact is still rare'),
+       x('八成受访者说 AI 提高了自己的效率，看到任何利润贡献的企业只有 37%，从 AI 获得 5% 以上息税前利润的仅 6%。差距主要出现在把 AI 嵌入业务流程、推广到整个组织的阶段。',
+         'Eight in ten respondents say AI makes them more productive, yet only 37% of companies see any profit contribution and just 6% get more than 5% of EBIT from AI. The gap opens when AI has to be embedded in business processes and scaled across the organisation.'),
+       x('来源：McKinsey《The state of AI in 2026》，全球 1,719 位受访者。', 'Source: McKinsey, The state of AI in 2026 (1,719 respondents).'), x('时代之变', 'What is changing'))}
+
+{story(cur, 'trend', x('智能体正在改写企业软件，<br>也会淘汰一批仓促上马的项目', 'Agents are rewriting enterprise software,<br>and will sink many rushed projects'),
+       x('Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体冲击；同时，四成以上的智能体项目将在 2027 年底前被取消。能够持续推进的项目，通常在立项时就对成本、价值和风险做了安排。',
+         'Gartner expects about a fifth of enterprise SaaS spend to be disrupted by agents by 2030, while more than 40% of agent projects will be cancelled by the end of 2027. Projects that last plan for cost, value and risk from day one.'),
+       x('来源：Gartner 新闻稿与预测。', 'Source: Gartner press releases and forecasts.'))}
+
+{story(cur, 'action', x('回答只是起点，<br>执行闭环才是价值', 'An answer is the start;<br>closing the loop is the value'),
+       x('以物料齐套排查为例：同一件事，人工跨四个系统要半天；智能体几分钟完成核对和派发，人员只需处理需要判断的环节。',
+         'Take a material-kitting check: by hand it means half a day across four systems; the agent checks and dispatches in minutes, leaving people only the decisions that need judgement.'),
+       x('示例数据。', 'Illustrative data.'), x('解决之道', 'The approach'))}
 
 <section class="sec"><div class="wrap">
-  <h2>{x('克制，<br>是企业级智能的最高形式。', 'Restraint is the highest form<br>of enterprise intelligence.')}</h2>
-  <p class="sub">{x('进入生产系统的智能体，先要守规矩，再谈聪明。', 'An agent inside production systems must follow the rules before it can be clever.')}</p>
-  <div class="cols4">
-    <div><i>01</i><b>{x('技能在工作', 'Skills do the work')}</b><span>{x('每次调用了哪个技能、读了哪些系统，清晰可查。', 'Every run shows which skill was used and which systems were read.')}</span></div>
-    <div><i>02</i><b>{x('结论带来源', 'Answers cite sources')}</b><span>{x('每个数字都能追到 ERP、WMS 的具体单据。', 'Every figure traces back to a specific ERP or WMS record.')}</span></div>
-    <div><i>03</i><b>{x('动作有分寸', 'Actions know their limits')}</b><span>{x('内部待办直接派发；写入 ERP 的单据，等人确认。', 'Internal tasks go out directly; anything written to ERP waits for approval.')}</span></div>
-    <div><i>04</i><b>{x('运行可审计', 'Every run is auditable')}</b><span>{x('执行步骤、数据源、角色权限与用量，全部留痕。', 'Steps, data sources, role permissions and usage are all logged.')}</span></div>
-  </div>
+  <div class="story"><div class="st-head"><div><p class="eyebrow">{x('落地场景', 'Scenarios')}</p><h2>{x('答案，本来就在你的数据里。', 'The answers are already in your data.')}</h2></div>
+  <p class="sub">{x('计划、销售、经营、技术……员工每天要问、要做的事，都可以从一句话开始。下面是几件常见的事；能做什么，由企业自己的流程和数据决定。', 'Planning, sales, management, engineering: whatever staff need to ask or do can start with one sentence. Here are a few common ones; what is possible depends on your own processes and data.')}</p></div></div>
+  {scene_cards(cur, ['kitting', 'delivery', 'margin', 'drawings'])}
+  <p style="margin-top:28px"><a class="btn line sm" href="{href(cur, 'scenarios')}">{x('看智能体在工厂里怎么工作', 'See the agent at work in a plant')} →</a></p>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <h2>{x('答案，本来就在你的数据里。', 'The answers are already in your data.')}</h2>
-  <p class="sub">{x('从一个岗位、一个场景开始。每个场景沉淀为一项技能，可以复制到更多部门。', 'Start with one role and one scenario. Each scenario becomes a reusable skill that spreads to other departments.')}</p>
-  <div class="cards" style="grid-template-columns:repeat(4,1fr)">
-    {''.join(f'<a class="card" href="{href(cur, k)}" style="--c:{c}"><em>{dept}</em><b>{TITLES[k]}</b><q>{q}</q><span class="more">{x("查看场景", "Read more")} →</span></a>' for k, c, dept, q in [
-        ("kitting", "#58C1CB", x("计划部", "Planning"), x("下周要开的工单，哪些缺料？", "Which of next week’s work orders are short?")),
-        ("delivery", "#4A89D1", x("销售部", "Sales"), x("追加 3,000 件，12 月 20 日前能交吗？", "Can we ship 3,000 more units by Dec 20?")),
-        ("margin", "#5B53D9", x("总经办", "Management"), x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?")),
-        ("drawings", "#7232DF", x("技术部", "Engineering"), x("这批历史图纸，能变成可编辑的模型吗？", "Can these legacy drawings become editable models?"))])}
-  </div>
-  <p style="margin-top:28px"><a class="btn line sm" href="{href(cur, 'scenarios')}">{x('查看九个岗位场景', 'See all nine role scenarios')}</a></p>
-</div></section>
+{story(cur, 'wall', x('一句话交代一件事，<br>上百件事同时在跑', 'One sentence per task,<br>hundreds of tasks running at once'),
+       x('每个任务按各自的技能、权限和口径运行，互不干扰；需要人确认的停在待办，其余自动完成并留痕。驻场团队从一个岗位做起，再把经验复制到整个工厂。',
+         'Each task runs with its own skill, permissions and definitions; anything that needs approval waits as a task, the rest completes and is logged. The on-site team starts with one role, then spreads the know-how across the plant.'),
+       x('示意：一家制造企业的一个工作日。', 'Illustration: one working day at a manufacturer.'))}
 
-<section class="sec"><div class="wrap split">
-  <div>
-    <h2>{x('开源产品，<br>加一支懂业务的驻场团队。', 'An open-source product,<br>plus an on-site team that knows the business.')}</h2>
-    <p class="sub">{x('产品提供机制，驻场工程师（FDE）把企业的经验写成技能。驻场期间写下的技能、口径和知识卡，全部归企业所有。', 'The product provides the mechanisms; forward-deployed engineers (FDE) turn the company’s know-how into skills. Every skill, metric definition and knowledge card written on site belongs to the customer.')}</p>
-    {steps([(x('诊断', 'Diagnose'), ''), (x('写技能', 'Write skills'), ''), (x('真实数据试点', 'Pilot on real data'), ''), (x('效果验证', 'Measure'), ''), (x('交接与培训', 'Hand over'), '')])}
-    <p style="margin-top:30px"><a class="btn line sm" href="{href(cur, 'fde')}">{x('了解驻场交付', 'How FDE delivery works')}</a></p>
-  </div>
-  <div class="roles">
-    <div class="role"><b>{x('业务顾问', 'Business consultant')}</b><span>{x('访谈岗位、梳理流程、定口径', 'Interviews roles, maps processes, fixes metric definitions')}</span><em>{x('懂行业', 'Industry')}</em></div>
-    <div class="role"><b>{x('智能体工程师', 'Agent engineer')}</b><span>{x('编写技能、对接系统、设定边界', 'Writes skills, connects systems, sets boundaries')}</span><em>{x('懂产品', 'Product')}</em></div>
-    <div class="role"><b>{x('数据工程师', 'Data engineer')}</b><span>{x('评估就绪度、清理主数据、建知识卡', 'Assesses readiness, cleans master data, builds knowledge cards')}</span><em>{x('懂数据', 'Data')}</em></div>
-  </div>
-</div></section>
+{story(cur, 'fde', x('开源产品，<br>加一支懂业务的驻场团队', 'An open-source product,<br>plus an on-site team that knows the business'),
+       x('进入生产系统的环节，需要有人在现场打通业务、数据和规则。知远驭盛的驻场工程师（FDE）与 czon agent 一起交付：产品提供机制，团队把企业的经验写成技能，成果全部归企业所有。',
+         'Getting into production systems takes people on site who connect business, data and rules. Zhiyuan Yusheng’s forward-deployed engineers deliver alongside czon agent: the product provides the mechanisms, the team turns your know-how into skills, and everything belongs to you.'),
+       eyebrow=x('落地方式', 'How it lands'))}
 
-<section class="sec"><div class="wrap">
-  <div class="cols3">
-    <div><i>{x('开源内核', 'Open-source core')}</i><b>{x('代码公开，随时可以带走', 'Public code you can take with you')}</b><span>{x('内核与技能机制开源，可自行审计与部署。', 'The core and skill mechanism are open source, auditable and self-hostable.')}</span></div>
-    <div><i>{x('驻场落地', 'On-site delivery')}</i><b>{x('懂业务的团队，在现场交付', 'A team that knows the business, on site')}</b><span>{x('从诊断到上线由同一组人负责。', 'The same team stays from diagnosis to go-live.')}</span></div>
-    <div><i>{x('数据留在企业', 'Data stays with you')}</i><b>{x('私有部署，经验归企业所有', 'Private deployment, your know-how stays yours')}</b><span>{x('模型网关是唯一出口，可完全内网运行。', 'The model gateway is the only exit; it can run fully on the intranet.')}</span></div>
-  </div>
-</div></section>
+{story(cur, 'open', x('内核开源，<br>价值留给数据、规则和责任', 'Open core;<br>the value lies in data, rules and accountability'),
+       x('代码公开，企业随时可以带走。知远驭盛把力气花在代码之外更值钱的三件事上：数据自主、规则透明、实施负责。', 'The code is public and yours to take. Zhiyuan Yusheng invests in what matters beyond the code: data ownership, transparent rules and accountable delivery.'),
+       eyebrow=x('开源', 'Open source'))}
 {close_band(cur)}"""
 
 
 def p_product(cur):
-    conn = [(x("经营管理", "Business management"), x("主流 ERP（SAP、Oracle、用友、金蝶等）· 财务", "Mainstream ERP (SAP, Oracle, Yonyou, Kingdee…) · finance"), "rw"),
-            (x("生产制造", "Manufacturing"), "MES · QMS · EAM", "ro"),
-            (x("供应链", "Supply chain"), "WMS · SRM · TMS", "rw"),
-            (x("客户与销售", "Customers & sales"), x("CRM · 电商平台 · 报价", "CRM · e-commerce · quoting"), "ck"),
-            (x("协同办公", "Collaboration"), x("钉钉 · 企业微信 · OA 审批", "DingTalk · WeCom · OA approvals"), "rw"),
-            (x("数据与文档", "Data & documents"), x("数据库 · 数据仓库 · 共享文件", "Databases · data warehouse · shared files"), "ro")]
-    tag = {"rw": ("rw", x("读写", "Read & write")), "ro": ("", x("只读", "Read only")), "ck": ("ck", x("需确认", "Needs approval"))}
-    rows = "".join(f'<tr><td>{a}</td><td>{b}</td><td><span class="tag {tag[t][0]}">{tag[t][1]}</span></td></tr>' for a, b, t in conn)
-    zones = [(x("直接执行", "Run directly"), x("查库存、出报表、做分析；结论标明来源", "Check stock, build reports, analyse; answers cite sources"), x("无需确认 · 全程留痕", "No approval · fully logged")),
-             (x("执行后通知", "Run, then notify"), x("派待办、发内部通知", "Assign tasks, send internal notices"), x("事后知会 · 可撤回", "Notified after · reversible")),
-             (x("生成草稿，人工确认", "Draft for approval"), x("写回 ERP、回复客户", "Write back to ERP, reply to customers"), x("业务负责人确认后执行", "Runs after the owner approves")),
-             (x("只提建议", "Advise only"), x("付款、改账、调价", "Payments, ledger changes, pricing"), x("由人决策并执行", "People decide and act"))]
-    zr = "".join(f"<tr><td>{a}</td><td>{b}</td><td class='dim'>{c}</td></tr>" for a, b, c in zones)
-    return phead(cur, x("czon agent：一句话交代任务的企业级智能体", "czon agent: an enterprise AI agent you brief in one sentence"),
-                 x("czon agent 是开源的企业级智能体。员工像交代同事一样提出任务，智能体调用技能读取企业系统，给出带来源的结论，再把后续动作安排好；全部运行在企业自己的环境里。",
-                   "czon agent is an open-source enterprise AI agent. Staff brief it like a colleague; it runs skills against company systems, answers with sources and arranges the follow-up, all inside the company’s own environment.")) + f"""
+    return phead(cur, x("czon agent：一句话交代任务，智能体查数、判断并执行", "czon agent: brief it in one sentence; it looks up the data, judges and acts"),
+                 x("czon agent 是知远驭盛推出的开源企业级智能体。员工像交代同事一样提出任务，智能体调用技能读取企业系统，给出带来源的结论，再把后续动作安排好；全部部署在企业自己的环境里。",
+                   "czon agent is Zhiyuan Yusheng’s open-source enterprise AI agent. Staff hand over a task as they would to a colleague; the agent uses skills to read company systems, answers with sources and arranges the next steps, all inside the company’s own environment.")) + f"""
+<section class="sec" style="padding-top:24px"><div class="wrap">{fig(cur, 'product-ui', x('czon agent 工作台：技能在工作、结论带来源、动作有分寸、运行可审计', 'czon agent workspace: skills at work, sourced answers, bounded actions, auditable runs'), x('示例数据。', 'Illustrative data.'), eager=True)}</div></section>
+{story(cur, 'os', x('把智能体当作一台操作系统来设计', 'Designed like an operating system'),
+       x('操作系统的内核很小，驱动、进程和应用都能替换和扩展。czon agent 用同样的结构组织智能体，能长期演进，也便于审计。', 'An OS keeps a small kernel while drivers, processes and apps can be swapped and extended. czon agent is organised the same way, so it can evolve for years and stay auditable.'), eyebrow=x('架构', 'Architecture'))}
+{story(cur, 'arch', x('一层管一件事，数据边界清楚可控', 'One job per layer, clear data boundaries'),
+       x('从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口：只接企业自有模型时，数据不出内网；调用外部模型时，请求经网关发出，按约定限定字段并脱敏。', 'Entry points, core, skills and connections all run in the company’s environment. The model gateway is the only exit: with in-house models, data never leaves the intranet; with external models, requests go through the gateway with restricted, masked fields.'))}
+{story(cur, 'connect', x('数据在哪里，智能体就在哪里', 'The agent goes where the data is'),
+       x('数据不迁移，系统不推翻。智能体通过连接技能，在原有系统里读、在原有系统里写，结果回到原来的流程。', 'No data migration, no system replacement. Through connection skills the agent reads and writes in existing systems, and results flow back into existing processes.'))}
+{story(cur, 'skills', x('经验一旦写下来，就成了组织的资产', 'Written-down experience becomes an organisational asset'),
+       x('驻场工程师和业务骨干一起，把老师傅脑子里的判断写成技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。人员变动，能力留下。', 'On-site engineers and key users turn veterans’ judgement into skill cards: when to use them, what data to read, which rules apply, what to deliver and where the limits are. People move on; the capability stays.'), eyebrow=x('技能', 'Skills'))}
+{story(cur, 'harness', x('同一个模型，换一层外壳，效果和成本都不一样', 'Same model, different harness, different results and cost'),
+       x('斯坦福等机构的 Meta-Harness 研究固定底层模型，只优化模型之外的运行框架（检索、记忆和上下文组织）：准确率比此前最好的上下文工程方法高 7.7 分，所用上下文只有四分之一。', 'The Meta-Harness study (Stanford and others) kept the model fixed and optimised only the harness around it (retrieval, memory, context): accuracy rose 7.7 points over the best prior context engineering, using a quarter of the context.'),
+       x('来源：Lee 等，《Meta-Harness: End-to-End Optimization of Model Harnesses》。', 'Source: Lee et al., Meta-Harness: End-to-End Optimization of Model Harnesses.'))}
+{story(cur, 'extend', x('每家企业都不一样，定制再多，内核也能持续升级', 'Every company is different; the core keeps upgrading anyway'),
+       x('企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。客户越多，共享的内核越成熟，每家的定制都原样保留。', 'Skills, connections, definitions and models attach to extension points outside the core. The more customers, the more mature the shared core, while each customer’s customisation stays intact.'))}
+{story(cur, 'entry', x('智能体应该出现在员工工作的地方', 'The agent shows up where people work'),
+       x('网页、手机、钉钉、语音设备和大屏共用一套账号和权限，员工在哪里工作，就在哪里交代任务。', 'Web, mobile, DingTalk, voice devices and wall displays share one set of accounts and permissions; staff brief the agent wherever they work.'))}
 <section class="sec"><div class="wrap split">
-  <div><p class="eyebrow">{x('它怎么工作', 'How it works')}</p><h2>{x('查数、判断，再把事情安排好', 'Look up, judge, then get it done')}</h2>
-  <div class="prose" style="margin-top:20px"><p>{x('一个任务从一句话开始。内核为任务选用合适的技能，技能按企业定义的口径读取 ERP、MES、WMS 中的数据，给出结论并注明依据。需要后续动作时，内部待办直接派发，写回业务系统或对外的动作先生成草稿，等负责人确认。', 'Each task starts as one sentence. The core picks the right skill; the skill reads ERP, MES and WMS data using the company’s own metric definitions, and answers with its evidence. Internal tasks are dispatched directly; anything written back to business systems or sent outside is drafted first and waits for the owner’s approval.')}</p></div></div>
-  {product_card()}
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>{x('一层管一件事，数据边界清楚可控', 'One layer, one job, with clear data boundaries')}</h2>
-  <p class="sub">{x('从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口。', 'Entry points, core, skills and connections all run in the company’s environment. The model gateway is the only exit.')}</p>
-  <dl class="dl">
-    <dt>{x('入口', 'Entry points')}</dt><dd>{x('网页工作台、手机、钉钉与企业微信、语音设备、大屏；共用一套账号和权限。', 'Web workspace, mobile, DingTalk and WeCom, voice devices and wall displays, sharing one set of accounts and permissions.')}</dd>
-    <dt>{x('czon 内核', 'czon core')}</dt><dd>{x('会话、任务执行、技能调度、工具策略、用量额度；每次调用都在这里校验与留痕。', 'Sessions, task execution, skill scheduling, tool policy and usage quotas; every call is checked and logged here.')}</dd>
-    <dt>{x('技能', 'Skills')}</dt><dd>{x('把岗位 SOP 写成可执行的规则：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。', 'Role SOPs written as executable rules: when to use, which data to read, which rules apply, what to deliver and where the limits are.')}</dd>
-    <dt>{x('知识与口径', 'Knowledge & definitions')}</dt><dd>{x('指标卡、知识卡、术语表、历史异常；由企业定义，一处维护。', 'Metric cards, knowledge cards, glossaries and past exceptions, defined by the company and maintained in one place.')}</dd>
-    <dt>{x('企业系统', 'Business systems')}</dt><dd>{x('ERP、MES、WMS、CRM、OA 与数据库；原系统不迁移、不推翻。', 'ERP, MES, WMS, CRM, OA and databases; nothing is migrated or replaced.')}</dd>
-    <dt>{x('模型网关', 'Model gateway')}</dt><dd>{x('兼容 OpenAI 接口；可只接企业自有模型，数据不出内网；调用外部模型时限定字段并脱敏。', 'OpenAI-compatible; can use only in-house models so data never leaves the intranet; external calls are field-limited and masked.')}</dd>
-  </dl>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>{x('数据在哪里，智能体就在哪里', 'The agent goes where the data is')}</h2>
-  <p class="sub">{x('智能体通过连接技能在原有系统里读、在原有系统里写，结果回到原来的流程。每类系统有默认的访问方式。', 'Connection skills read from and write to existing systems, and results flow back into existing processes. Each system class has a default access mode.')}</p>
-  <table class="data"><tr><th>{x('系统类别', 'System class')}</th><th>{x('典型系统', 'Typical systems')}</th><th>{x('默认访问', 'Default access')}</th></tr>{rows}</table>
-  <p class="note">{x('接入方式：开放接口、数据库只读账号、文件目录、MCP 工具协议。具体对象、字段与读写动作，在就绪度评估中逐项确认。', 'Connection methods: open APIs, read-only database accounts, file folders and the MCP tool protocol. Objects, fields and write actions are confirmed one by one during the readiness assessment.')}</p>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>{x('该执行的自动完成，该决策的交给人', 'Automate what should run; leave decisions to people')}</h2>
-  <p class="sub">{x('动作按影响范围和能否撤回分为四区；越靠近客户和资金，越要停下来等人确认。分级写进技能和权限配置，可审计、可调整。', 'Actions fall into four zones by reach and reversibility; the closer to customers and money, the more they wait for people. The zones live in skill and permission settings, auditable and adjustable.')}</p>
-  <table class="data"><tr><th>{x('分区', 'Zone')}</th><th>{x('典型动作', 'Typical actions')}</th><th>{x('处理方式', 'Handling')}</th></tr>{zr}</table>
-  <div class="cols4">
-    <div><i>{x('角色', 'Roles')}</i><b>{x('能力共享，权限归人', 'Shared skills, personal permissions')}</b><span>{x('同一个问题，不同角色问，得到的数据范围不同。', 'The same question returns different data scopes for different roles.')}</span></div>
-    <div><i>{x('额度', 'Quotas')}</i><b>{x('成本看得见', 'Visible cost')}</b><span>{x('按部门和个人设置月度用量上限。', 'Monthly usage caps per department and person.')}</span></div>
-    <div><i>{x('隔离', 'Isolation')}</i><b>{x('会话按人隔离', 'Per-person sessions')}</b><span>{x('会话与生成的文件只有本人可见。', 'Sessions and generated files are private to their owner.')}</span></div>
-    <div><i>{x('审计', 'Audit')}</i><b>{x('每次变更可追溯', 'Every change traceable')}</b><span>{x('账号、角色、模型的变更都有记录。', 'Account, role and model changes are all recorded.')}</span></div>
+  <div><h2>{x('可信与治理', 'Trust and governance')}</h2><p class="sub">{x('口径、权限、动作边界和审计，决定了智能体能不能进生产系统。', 'Definitions, permissions, action boundaries and audit decide whether an agent can enter production systems.')}</p></div>
+  <div class="roles">
+    <div><b>{x('口径', 'Definitions')}</b> · {x('同一个问题，始终算出同一个数', 'The same question always yields the same number')}</div>
+    <div><b>{x('权限', 'Permissions')}</b> · {x('能力可以共享，权限必须归人', 'Capabilities are shared; permissions belong to people')}</div>
+    <div><b>{x('边界', 'Boundaries')}</b> · {x('该执行的自动完成，该决策的交给人', 'Execute what can be automated, hand decisions to people')}</div>
+    <p><a class="btn line sm" href="{href(cur, 'governance')}">{x('查看可信与治理', 'Read about trust and governance')} →</a></p>
   </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>{x('看得见，才信得过', 'Trust comes from visibility')}</h2>
-  <p class="sub">{x('代码开源、私有部署、模型自选，三者共同构成信任的基础。', 'Open code, private deployment and a choice of models form the basis of trust.')}</p>
-  {facts([(x('1 个出口', '1 exit'), x('模型网关，可完全内网运行', 'The model gateway; can run fully on the intranet')), (x('3 种系统', '3 platforms'), x('Ubuntu、Windows、macOS 均可部署', 'Deploys on Ubuntu, Windows or macOS')), ('100%', x('技能调用留痕', 'of skill calls logged'))], note=False)}
 </div></section>
 {close_band(cur)}"""
 
 
-def twin_roles():
-    """九个岗位的数字孪生数据：区域位置（示意工厂平面，x/z）、一句话交代、调用、回答与后续动作。数据均为示例。"""
-    R = [((18, -12), x("经营分析", "Business review"), x("财务部 · 王经理", "Finance · Manager Wang"), x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?"),
-          [x("技能 · 毛利复盘", "Skill · margin review"), x("ERP 销售订单", "ERP sales orders"), x("MES 工时", "MES labour hours"), x("采购价格", "Purchase prices")],
-          x("312 张订单里 <b>27 张</b>毛利低于 15%，主要原因是铝材涨价和返工工时。", "<b>27 of 312</b> orders fell below 15%, mainly from aluminium price rises and rework hours."),
+def p_governance(cur):
+    return phead(cur, x("可信与治理：口径、权限、边界与审计", "Trust and governance: definitions, permissions, boundaries and audit"),
+                 x("企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。czon agent 把口径写进技能、权限由内核校验、动作按风险分级、运行全程留痕。",
+                   "Companies hand production systems to an agent only when data stays in their hands and every step can be traced. czon agent writes definitions into skills, checks permissions in the core, grades actions by risk and logs every run.")) + f"""
+{story(cur, 'context', x('回答准不准，取决于口径和语义', 'Accuracy depends on definitions and semantics'),
+       x('同一组企业数据库问题，让模型直接写查询，正确率 16%；补上业务语义后升到 54%。czon agent 将口径和业务对象写进技能，沿用同一思路。', 'On the same set of enterprise database questions, models writing queries directly scored 16%; adding business semantics raised it to 54%. czon agent writes definitions and business objects into skills along the same lines.'),
+       x('来源：Sequeda 等，《A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model’s Accuracy for Question Answering on Enterprise SQL Databases》。', 'Source: Sequeda et al., knowledge-graph benchmark for enterprise SQL question answering.'), x('口径', 'Definitions'))}
+{story(cur, 'metric', x('同一个问题，始终算出同一个数', 'The same question, always the same number'),
+       x('模型临时编写查询时，同一个问题问两遍可能得出两个数。先在技能里定义口径，再按口径查询，结果才稳定、可追溯。', 'When a model writes ad-hoc queries, asking twice can give two answers. Define the metric in the skill first, then query by that definition, and results become stable and traceable.'), x('示例数据。', 'Illustrative data.'))}
+{story(cur, 'permission', x('能力可以共享，权限必须归人', 'Capabilities are shared; permissions belong to people'),
+       x('同一个问题，不同角色问，得到的数据范围不同。权限在每次执行前由内核校验，随人员角色生效，所有技能调用都须经过这一校验。', 'The same question returns different data scopes for different roles. The core checks permissions before every run, following each person’s role; every skill call goes through it.'), x('示例数据。', 'Illustrative data.'), x('权限', 'Permissions'))}
+{story(cur, 'boundary', x('该执行的自动完成，该决策的交给人', 'Automate execution; hand decisions to people'),
+       x('动作按两条线分级：影响范围有多大、做了能不能撤回。越靠近客户和资金，越要停下来等人确认。分级写进技能和权限配置，可审计、可调整。', 'Actions are graded on two axes: how far the impact reaches and whether it can be undone. The closer to customers and money, the more it waits for a person. The grading lives in skills and permissions, auditable and adjustable.'), x('示例数据。', 'Illustrative data.'), x('边界', 'Boundaries'))}
+{story(cur, 'trust', x('看得见，才信得过', 'Visible, therefore trustworthy'),
+       x('代码开源、私有部署、模型自选，三者共同构成信任的基础。每一次执行的步骤、数据源、角色权限与用量都有记录。', 'Open code, private deployment and a model of your choice form the basis of trust. Every run’s steps, data sources, role permissions and usage are recorded.'), x('示例数据。', 'Illustrative data.'), x('审计', 'Audit'))}
+{close_band(cur)}"""
+
+
+def twin_scenes():
+    """实景孪生的场景：热点位置为照片上的百分比坐标（x, y），zoom 为镜头推近倍数；pos 为空表示全景。数据均为示例。"""
+    S = [(None, 1.0, x("经营分析", "Business review"), ("", "", ""),
+          x("总经办 · 王总", "GM office · Mr Wang"), x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?"),
+          [x("技能 · 毛利复盘", "Skill · margin review"), x("ERP 销售订单", "ERP sales orders"), x("MES 工时", "MES hours"), x("采购价格", "Purchase prices")],
+          x("312 张订单里 <b>27 张</b>毛利低于 15%，主要原因是钢管涨价和返工工时。", "<b>27 of 312</b> orders fell below 15%, mainly from steel-tube prices and rework hours."),
           (x("复盘报告 · 周一经营例会", "Review pack · Monday meeting"), x("27 张订单明细与原因归类", "27 orders with causes grouped"), x("已生成", "Ready"), "ok")),
-         ((26, 11), x("订单交期", "Order delivery"), x("销售部 · 陈经理", "Sales · Manager Chen"), x("追加 3,000 件，12 月 20 日前能交吗？", "Can we ship 3,000 more units by Dec 20?"),
-          [x("技能 · 交期评估", "Skill · delivery check"), x("ERP 订单", "ERP orders"), x("MES 产能", "MES capacity"), x("WMS 库存", "WMS stock")],
-          x("能交，前提是 <b>12 月 14 日</b>前到齐 2 种物料，3 号线加 2 个夜班。", "Yes, if 2 materials arrive by <b>Dec 14</b> and line 3 adds two night shifts."),
-          (x("交期答复草稿 · B 公司", "Draft reply · Customer B"), x("销售确认后发出", "Sent after sales confirms"), x("等确认", "Awaiting"), "wait")),
-         ((-4, -15), x("生产计划", "Production planning"), x("计划部 · 李主管", "Planning · Supervisor Li"), x("急单插进来，明天排产怎么调？", "A rush order came in: how should tomorrow change?"),
-          [x("技能 · 插单排程", "Skill · rush scheduling"), x("MES 排产", "MES schedule"), x("ERP 订单", "ERP orders"), x("模具台账", "Tooling register")],
-          x("急单排在 2 号线早班；<b>4 张工单</b>顺延半天，交期都不受影响。", "Put the rush order on line 2’s early shift; <b>4 work orders</b> slip half a day, all still on time."),
-          (x("排产调整方案", "Schedule change"), x("计划主管确认后下发 MES", "Pushed to MES after approval"), x("等确认", "Awaiting"), "wait")),
-         ((-12, 8), x("物料齐套", "Material kitting"), x("计划部 · 李主管", "Planning · Supervisor Li"), x("下周要开的工单，哪些缺料？", "Which of next week’s work orders are short?"),
-          [x("技能 · 齐套检查", "Skill · kitting check"), x("ERP BOM", "ERP BOM"), x("WMS 库存", "WMS stock"), x("采购在途", "In transit")],
+         ((28, 52), 1.7, x("生产执行", "Shop floor"), (x("3 号线 · 切管机", "Line 3 · tube cutter"), "82%", x("昨日达成率", "attainment")),
+          x("生产部 · 赵班长", "Production · Lead Zhao"), x("3 号线昨天达成率为什么掉到 82%？", "Why did line 3 drop to 82% yesterday?"),
+          [x("技能 · 产线分析", "Skill · line analysis"), x("MES 报工", "MES reporting"), x("设备停机记录", "Downtime log")],
+          x("主要损失是 <b>切管机 L-03 停机 96 分钟</b>（换刀超时），其次是 2 次来料待检。", "Mostly <b>96 minutes of downtime on L-03</b> (slow tool change), then two waits for incoming inspection."),
+          (x("改善待办 · 设备组", "Improvement task · maintenance"), x("复核换刀标准作业", "Review the tool-change standard"), x("已派发", "Sent"), "ok")),
+         ((32.6, 37), 1.9, x("设备管理", "Equipment"), (x("L-03 三色灯", "L-03 andon"), x("黄灯 18 min", "Amber 18 min"), ""),
+          x("设备部 · 周主任", "Maintenance · Head Zhou"), x("本周哪些设备漏了点检？", "Which machines missed inspection this week?"),
+          [x("技能 · 点检核对", "Skill · inspection audit"), x("EAM 点检计划", "EAM plan"), x("点检记录", "Inspection log")],
+          x("本周应检 64 台次，<b>5 台次</b>未完成，其中激光切割机 LC-02 是关键设备。", "<b>5 of 64</b> checks are missing, including key machine LC-02."),
+          (x("钉钉待办 · 点检员", "DingTalk task · inspector"), x("今天下班前补检", "Complete before end of shift"), x("已派发", "Sent"), "ok")),
+         ((76, 62), 1.8, x("质量管理", "Quality"), (x("来料 · 不锈钢管", "Incoming · steel tube"), "1.46", x("mm 壁厚", "mm wall")),
+          x("质量部 · 孙工", "Quality · Engineer Sun"), x("这批不锈钢管壁厚偏薄，能判退吗？", "This batch of steel tube looks thin: can we reject it?"),
+          [x("技能 · 来料判定", "Skill · incoming check"), x("QMS 检验记录", "QMS records"), x("检验标准", "Inspection specs")],
+          x("抽检 20 根，<b>6 根</b>低于协议下限 1.5 mm，按协议可以判退。", "<b>6 of 20</b> samples are below the agreed 1.5 mm minimum, so the batch can be rejected."),
+          (x("不合格品报告草稿", "Non-conformance draft"), x("质量经理签字后发供应商", "Sent once the QA manager signs"), x("等确认", "Awaiting"), "wait")),
+         ((62, 51), 1.7, x("物料齐套", "Material kitting"), (x("待装配区", "Staging area"), x("缺 3 项", "3 short"), x("影响 12 张工单", "12 orders hit")),
+          x("计划部 · 李主管", "Planning · Supervisor Li"), x("下周要开的工单，哪些缺料？", "Which of next week’s work orders are short?"),
+          [x("技能 · 齐套检查", "Skill · kitting check"), "ERP BOM", x("WMS 库存", "WMS stock"), x("采购在途", "In transit")],
           x("48 张工单里 <b>12 张缺料</b>，卡在 3 个料上；其中 2 个没有在途。", "<b>12 of 48</b> work orders are short, blocked by 3 materials; 2 have nothing in transit."),
           (x("钉钉待办 · 采购专员", "DingTalk task · buyer"), x("两项催货，12/5 前到", "Chase two items, due Dec 5"), x("已派发", "Sent"), "ok")),
-         ((2, 1), x("生产执行", "Shop floor"), x("生产部 · 赵班长", "Production · Lead Zhao"), x("3 号线昨天达成率为什么掉到 82%？", "Why did line 3 drop to 82% yesterday?"),
-          [x("技能 · 产线分析", "Skill · line analysis"), x("MES 报工", "MES reporting"), x("设备停机记录", "Downtime log")],
-          x("主要损失是 <b>注塑机 M-07 停机 96 分钟</b>（换模超时），其次是 2 次来料待检。", "Mostly <b>96 minutes of downtime on M-07</b> (slow changeover), then two waits for incoming inspection."),
-          (x("改善待办 · 设备组", "Improvement task · maintenance"), x("复核换模标准作业", "Review changeover standard"), x("已派发", "Sent"), "ok")),
-         ((15, 10), x("质量管理", "Quality"), x("质量部 · 孙工", "Quality · Engineer Sun"), x("这批铝板厚度超差，能判退吗？", "This aluminium batch is out of tolerance: can we reject it?"),
-          [x("技能 · 来料判定", "Skill · incoming check"), x("QMS 检验记录", "QMS records"), x("检验标准", "Inspection specs")],
-          x("抽检 20 张，<b>6 张</b>超出协议公差 ±0.05 mm，按协议可以判退。", "<b>6 of 20</b> samples exceed the agreed ±0.05 mm, so the batch can be rejected."),
-          (x("不合格品报告草稿", "Non-conformance draft"), x("质量经理签字后发供应商", "Sent once the QA manager signs"), x("等确认", "Awaiting"), "wait")),
-         ((8, -12), x("设备管理", "Equipment"), x("设备部 · 周主任", "Maintenance · Head Zhou"), x("本周哪些设备漏了点检？", "Which machines missed inspection this week?"),
-          [x("技能 · 点检核对", "Skill · inspection audit"), x("EAM 点检计划", "EAM plan"), x("点检记录", "Inspection log")],
-          x("本周应检 64 台次，<b>5 台次</b>未完成，其中 CNC-03、CNC-05 是关键设备。", "<b>5 of 64</b> checks are missing, including key machines CNC-03 and CNC-05."),
-          (x("钉钉待办 · 点检员", "DingTalk task · inspector"), x("今天下班前补检", "Complete before end of shift"), x("已派发", "Sent"), "ok")),
-         ((-26, 12), x("采购供应", "Sourcing"), x("采购部 · 刘洋", "Purchasing · Liu Yang"), x("哪家供应商最近到货总是晚？", "Which supplier keeps delivering late?"),
+         ((86, 47), 1.8, x("仓储库存", "Inventory"), (x("成品暂存区", "Finished-goods area"), x("136 项", "136 items"), x("超 180 天未动", "idle 180+ days")),
+          x("仓储部 · 吴主管", "Warehouse · Supervisor Wu"), x("哪些物料超过 180 天没动？", "Which materials haven’t moved in 180 days?"),
+          [x("技能 · 呆滞分析", "Skill · slow-stock analysis"), x("WMS 库存", "WMS stock"), x("ERP 出入库", "ERP movements")],
+          x("共 <b>136 项</b>呆滞物料，占库存金额 8.6%；41 项可在在制订单中替代使用。", "<b>136 items</b> are idle, 8.6% of stock value; 41 can substitute in open orders."),
+          (x("呆滞处理清单", "Slow-stock list"), x("财务与计划会签", "Finance and planning sign-off"), x("等确认", "Awaiting"), "wait")),
+         ((9, 39), 1.8, x("采购供应", "Sourcing"), (x("到货区", "Receiving"), "71%", x("供应商 C 准时率", "Supplier C on time")),
+          x("采购部 · 刘洋", "Purchasing · Liu Yang"), x("哪家供应商最近到货总是晚？", "Which supplier keeps delivering late?"),
           [x("技能 · 供应商评估", "Skill · supplier review"), x("SRM 到货记录", "SRM receipts"), x("ERP 采购订单", "ERP POs")],
           x("近 90 天准时率最低的是 <b>供应商 C（71%）</b>，平均晚 3.2 天，集中在包材。", "<b>Supplier C (71% on time)</b> is the worst over 90 days, 3.2 days late on average, mostly packaging."),
           (x("约谈材料", "Supplier review pack"), x("附 18 笔延迟明细", "With 18 late deliveries"), x("已生成", "Ready"), "ok")),
-         ((-24, -8), x("仓储库存", "Inventory"), x("仓储部 · 吴主管", "Warehouse · Supervisor Wu"), x("哪些物料超过 180 天没动？", "Which materials haven’t moved in 180 days?"),
-          [x("技能 · 呆滞分析", "Skill · slow-stock analysis"), x("WMS 库存", "WMS stock"), x("ERP 出入库", "ERP movements")],
-          x("共 <b>136 项</b>呆滞物料，占库存金额 8.6%；41 项可在在制订单中替代使用。", "<b>136 items</b> are idle, 8.6% of stock value; 41 can substitute in open orders."),
-          (x("呆滞处理清单", "Slow-stock list"), x("财务与计划会签", "Finance and planning sign-off"), x("等确认", "Awaiting"), "wait"))]
-    return [{"pos": list(pos), "name": n, "who": w, "q": q, "calls": c, "a": a, "act": list(act)} for pos, n, w, q, c, a, act in R]
+         ((49, 25), 1.3, x("订单交期", "Order delivery"), (x("车间产能", "Plant capacity"), "78%", x("本周负荷", "load this week")),
+          x("销售部 · 陈经理", "Sales · Manager Chen"), x("追加 3,000 件，12 月 20 日前能交吗？", "Can we ship 3,000 more units by Dec 20?"),
+          [x("技能 · 交期评估", "Skill · delivery check"), x("ERP 订单", "ERP orders"), x("MES 产能", "MES capacity"), x("WMS 库存", "WMS stock")],
+          x("能交，前提是 <b>12 月 14 日</b>前到齐 2 种物料，3 号线加 2 个夜班。", "Yes, if 2 materials arrive by <b>Dec 14</b> and line 3 adds two night shifts."),
+          (x("交期答复草稿 · B 公司", "Draft reply · Customer B"), x("销售确认后发出", "Sent after sales confirms"), x("等确认", "Awaiting"), "wait"))]
+    return [{"pos": list(p) if p else None, "zoom": z, "name": n, "tag": list(tg), "who": w, "q": q, "calls": c, "a": a, "act": list(act)} for p, z, n, tg, w, q, c, a, act in S]
 
 
 def twin(cur):
-    roles = twin_roles()
-    data = json.dumps({"avatar": asset(cur, "mark-light.svg"), "roles": roles}, ensure_ascii=False).replace("</", "<\\/")
-    chips = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{r["name"]}</button>' for i, r in enumerate(roles))
-    r0 = roles[0]
-    calls0 = "".join(f'<span class="{"sk" if k == 0 else ""}">{c}</span>' for k, c in enumerate(r0["calls"]))
+    sc = twin_scenes()
+    data = json.dumps({"avatar": asset(cur, "avatar.png"), "scenes": sc,
+                       "kpi": [x("设备综合效率 OEE", "OEE"), x("在制工单", "Open work orders"), x("今日完工", "Completed today"), x("待人确认", "Awaiting approval")]},
+                      ensure_ascii=False).replace("</", "<\\/")
+    chips = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{s["name"]}</button>' for i, s in enumerate(sc))
+    hots = "".join(f'<button type="button" class="tw-hot" data-i="{i}" style="left:{s["pos"][0]}%;top:{s["pos"][1]}%" aria-label="{s["name"]}"><i></i>'
+                   f'<span class="tw-tag"><b>{s["tag"][0]}</b><span class="v">{s["tag"][1]}<small>{s["tag"][2]}</small></span></span></button>'
+                   for i, s in enumerate(sc) if s["pos"])
+    s0 = sc[0]
+    calls0 = "".join(f'<span class="{"sk" if k == 0 else ""}">{c}</span>' for k, c in enumerate(s0["calls"]))
+    av = asset(cur, "avatar.png")
     return f"""<section class="twin-sec"><div class="wrap wide">
   <div class="twin">
-    <div class="tw-main"><canvas aria-label="{x('示意工厂的三维数字孪生，标出九个岗位区域', '3D digital twin of an illustrative factory with nine role zones')}" role="img"></canvas><div class="tw-labels"></div>
-      <div class="tw-hud"><b>{x('数字孪生 · 示意工厂', 'Digital twin · illustrative plant')}</b><span class="tw-role">{r0['name']}</span></div></div>
-    <aside class="tw-side mock" aria-live="polite"><div class="top"><i></i><i></i><i></i><span class="ttl">czon agent</span><span class="sp"></span><span class="pill">{x('示例数据', 'Sample data')}</span></div>
-      <div class="tw-chat chat"><div class="msg u in"><span class="who">{r0['who']}</span>{r0['q']}</div><div class="msg a in"><img src="{asset(cur, 'mark-light.svg')}" alt=""><div><div class="calls">{calls0}</div><p>{r0['a']}</p></div></div></div>
+    <div class="tw-main" role="img" aria-label="{x('一家机加工车间的实景照片，叠加示例数据热点：切管线、设备三色灯、来料钢管、待装配区、成品暂存区、到货区与车间产能', 'Photo of a machining plant overlaid with sample data hotspots: tube-cutting line, andon light, incoming tube, staging area, finished goods, receiving and capacity')}">
+      <div class="tw-stage"><img src="{asset(cur, 'twin/factory.webp')}" srcset="{asset(cur, 'twin/factory-1200.webp')} 1200w, {asset(cur, 'twin/factory.webp')} 2400w" sizes="(max-width:960px) 100vw, 64vw" alt="" width="2400" height="1600"><div class="tw-shade"></div><div class="tw-grid"></div>{hots}</div>
+      <div class="tw-scan"></div>
+      <div class="tw-hud"><div class="l"><b>{x('数字孪生 · 机加工车间', 'Digital twin · machining plant')}</b><span class="tw-role">{s0['name']}</span></div><div class="r"><span class="live">{x('实时数据', 'Live data')}</span><br><span class="tw-clock">08:30:00</span> · {x('示例', 'sample')}</div></div>
+      <div class="tw-kpi"><div><b data-k="0">78.4%</b>{x('设备综合效率 OEE', 'OEE')}</div><div><b data-k="1">136</b>{x('在制工单', 'Open work orders')}</div><div><b data-k="2">42</b>{x('今日完工', 'Completed today')}</div><div><b data-k="3">3</b>{x('待人确认', 'Awaiting approval')}</div></div>
+      <span class="tw-credit">{x('实景照片：Pexels / YIHAI LASER；数据为示例', 'Photo: Pexels / YIHAI LASER; sample data')}</span>
+    </div>
+    <aside class="tw-side mock" aria-live="polite"><div class="top"><img src="{av}" alt=""><span class="ttl">czon agent<small>{x('在线 · 企业私有部署', 'Online · private deployment')}</small></span><span class="sp"></span><span class="pill">{x('示例数据', 'Sample data')}</span></div>
+      <div class="tw-chat chat"><div class="msg u in"><span class="who">{s0['who']}</span>{s0['q']}</div><div class="msg a in"><img src="{av}" alt=""><div><div class="calls">{calls0}</div><p>{s0['a']}</p></div></div></div>
       <div class="input"><span>{x('一句话交代任务…', 'Brief it in one sentence…')}</span><span class="sp"></span><span class="send"></span></div></aside>
   </div>
-  <div class="tw-chips" role="group" aria-label="{x('选择岗位', 'Choose a role')}">{chips}</div>
+  <div class="tw-chips" role="group" aria-label="{x('选择场景', 'Choose a scenario')}">{chips}<span class="more">{x('场景远不止这些，', 'And many more: ')}<a href="{href(cur, 'book')}">{x('按你的流程梳理', 'map them to your processes')} →</a></span></div>
   <script type="application/json" id="twin-data">{data}</script>
 </div></section>"""
 
 
 def extra_js(cur):
-    return f'<script type="module" src="{asset(cur, "twin.js")}"></script>' if cur == "scenarios" else ""
+    return f'<script src="{asset(cur, "twin.js")}" defer></script>' if cur == "scenarios" else ""
 
 
 def p_scenarios(cur):
-    nine = [(x("经营分析", "Business review"), x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?"), "ERP · MES · " + x("采购价格", "purchase prices"), x("每周例会", "Weekly")),
-            (x("订单交期", "Order delivery"), x("追加 3,000 件，12 月 20 日前能交吗？", "Can we ship 3,000 more units by Dec 20?"), "ERP · MES · WMS", x("每天", "Daily")),
-            (x("生产计划", "Production planning"), x("急单插进来，明天排产怎么调？", "A rush order came in: how should tomorrow’s schedule change?"), "MES · ERP · " + x("模具台账", "tooling register"), x("每天", "Daily")),
-            (x("物料齐套", "Material kitting"), x("下周要开的工单，哪些缺料？", "Which of next week’s work orders are short?"), "ERP · BOM · WMS", x("每天", "Daily")),
-            (x("生产执行", "Shop floor"), x("3 号线昨天达成率为什么掉到 82%？", "Why did line 3 drop to 82% attainment yesterday?"), "MES · " + x("设备停机", "downtime"), x("每班次", "Per shift")),
-            (x("质量管理", "Quality"), x("这批铝板厚度超差，能判退吗？", "This aluminium batch is out of tolerance: can we reject it?"), "QMS · " + x("检验标准", "inspection specs"), x("每批次", "Per batch")),
-            (x("设备管理", "Equipment"), x("本周哪些设备漏了点检？", "Which machines missed inspection this week?"), "EAM · " + x("点检计划", "inspection plan"), x("每周", "Weekly")),
-            (x("采购供应", "Sourcing"), x("哪家供应商最近到货总是晚？", "Which supplier keeps delivering late?"), "SRM · ERP", x("每周", "Weekly")),
-            (x("仓储库存", "Inventory"), x("哪些物料超过 180 天没动？", "Which materials haven’t moved in 180 days?"), "WMS · ERP", x("每月", "Monthly"))]
-    rows = "".join(f"<tr><td>{a}</td><td>{b}</td><td class='dim'>{c}</td><td class='dim'>{d}</td></tr>" for a, b, c, d in nine)
-    cards = "".join(f'<a class="card" href="{href(cur, k)}" style="--c:{c}"><em>{x("场景详解", "Scenario")}</em><b>{TITLES[k]}</b><p>{DESC[k]}</p><span class="more">{x("查看场景", "Read more")} →</span></a>'
-                    for k, c in [("kitting", "#58C1CB"), ("delivery", "#4A89D1"), ("margin", "#5B53D9"), ("drawings", "#7232DF")])
-    return phead(cur, x("落地场景：九个岗位，各用一句话交代", "Scenarios: nine roles, each briefed in one sentence"),
-                 x("以制造企业为例，员工一句话说清要什么，czon agent 从对应系统中查数、判断并执行。第一个场景，选业务价值高、数据已经就绪的那一个。",
-                   "Taking a manufacturer as the example: staff say what they need in one sentence and czon agent looks up the data, judges and acts. The first scenario should be the one with high business value and data that is already ready.")) + twin(cur) + f"""
-<section class="sec"><div class="wrap">
-  <h2>{x('九个岗位场景', 'Nine role scenarios')}</h2>
-  <table class="data"><tr><th>{x('岗位', 'Role')}</th><th>{x('一句话交代', 'The one-sentence brief')}</th><th>{x('数据来源', 'Data sources')}</th><th>{x('频次', 'Frequency')}</th></tr>{rows}</table>
-  <p class="note">{x('频次为一家典型离散制造企业的评估示意；同一类场景在不同企业的数据就绪度差异很大。', 'Frequencies are illustrative for a typical discrete manufacturer; data readiness for the same scenario varies widely between companies.')}</p>
-</div></section>
+    return phead(cur, x("落地场景：员工要做的事，从一句话开始", "Scenarios: whatever staff need, starting with one sentence"),
+                 x("员工一句话说清要什么，czon agent 从对应系统查数、判断并执行。下面以一家机加工车间为例；能做的事不止这些，具体由企业自己的流程和数据决定。",
+                   "Staff say what they need in one sentence; czon agent looks up the data, judges and acts. Below is a machining plant as an example; there is far more it can do, shaped by each company’s own processes and data.")) + twin(cur) + f"""
+{story(cur, 'flow', x('一张订单走完五个系统，<br>全程无需人工转录数据', 'One order through five systems,<br>no manual re-keying'),
+       x('以跨境电商为例：海外平台接单，国内系统发货，异常单经钉钉审批，最后在金蝶出库记账，全程留有记录。', 'A cross-border e-commerce example: orders arrive on an overseas platform, ship from domestic systems, exceptions are approved in DingTalk and the books close in Kingdee, all on record.'),
+       x('示例数据。', 'Illustrative data.'), x('跨系统', 'Across systems'))}
+{story(cur, 'wall', x('一句话交代一件事，<br>上百件事同时在跑', 'One sentence per task,<br>hundreds running at once'),
+       x('每个任务按各自的技能、权限和口径运行，互不干扰；需要人确认的停在待办，其余自动完成并留痕。', 'Each task runs with its own skill, permissions and definitions; anything needing approval waits as a task, the rest completes and is logged.'),
+       x('示意：一家制造企业的一个工作日。', 'Illustration: one working day at a manufacturer.'))}
 <section class="sec"><div class="wrap">
   <h2>{x('场景详解', 'Scenario deep dives')}</h2>
-  <div class="cards" style="grid-template-columns:repeat(4,1fr)">{cards}</div>
+  <p class="sub">{x('每个场景沉淀为一项技能，可以复制到更多部门、更多工厂。', 'Each scenario becomes a skill that can be reused across departments and plants.')}</p>
+  {scene_cards(cur, ['kitting', 'delivery', 'margin', 'drawings'])}
 </div></section>
 <section class="sec"><div class="wrap split">
-  <div><h2>{x('第一个场景，从哪里开始', 'Choosing the first scenario')}</h2></div>
-  <div class="prose"><p>{x('驻场诊断时用两把尺子给场景排序：业务价值看频次、耗时和影响；数据就绪度看数据在不在系统里、口径定没定。两者都高的场景最适合先做。', 'During on-site diagnosis, scenarios are ranked on two scales: business value (frequency, time spent, impact) and data readiness (whether the data is in systems and whether definitions are agreed). Start where both are high.')}</p></div>
+  <div><h2>{x('第一件事，从哪里开始', 'Where to start')}</h2></div>
+  <div class="prose"><p>{x('驻场诊断时用两把尺子给企业里的大小事务排序：业务价值看频次、耗时和影响；数据就绪度看数据在不在系统里、口径定没定。两者都高的先做，跑通一件，再复制到相邻岗位。', 'During on-site diagnosis, every candidate task is ranked on two scales: business value (frequency, time spent, impact) and data readiness (is the data in systems, are definitions agreed). Start where both are high, prove one, then spread to neighbouring roles.')}</p>
+  <p>{x('计划、销售、生产、质量、设备、采购、仓储、财务、技术、售后……哪些事值得先做，以企业自己的流程为准。', 'Planning, sales, production, quality, maintenance, purchasing, warehousing, finance, engineering, after-sales: which come first depends on your own processes.')}</p></div>
 </div></section>
 {close_band(cur)}"""
 
 
-def scenario_page(cur, h1, lead, quote, steps_, agent, human, table, facts_, rel):
-    return phead(cur, h1, lead) + f"""
+def scenario_page(cur, h1, lead, quote, steps_, agent, human, table, facts_, rel, figname=None):
+    pic = f'<section class="sec" style="padding-top:16px"><div class="wrap">{fig(cur, figname, x("示意图：", "Figure: ") + TITLES[cur], x("示例数据。", "Illustrative data."), eager=True)}</div></section>' if figname else ""
+    return phead(cur, h1, lead) + pic + f"""
 <section class="sec"><div class="wrap split">
   <div><p class="eyebrow">{x('一句话交代', 'The brief')}</p><h2>“{quote}”</h2></div>
   <div>{table}</div>
@@ -439,7 +445,7 @@ def p_kitting(cur):
         mini_table([x("物料", "Material"), x("缺口", "Shortage"), x("在途", "In transit"), x("影响工单", "Orders hit")],
                    [[x("铝材 6061", "Aluminium 6061"), "1.2 t", "0.8 t", "7"], [x("M6 螺丝", "M6 screws"), x("2 万颗", "20,000"), x("无", "None"), "3"], [x("包装箱 B3", "Carton B3"), x("600 个", "600"), x("无", "None"), "2"]]),
         [("07:30", x("每天自动完成齐套核对", "Daily automatic kitting check")), (x("提前 5 天", "5 days earlier"), x("缺料比开工日提前发现", "Shortages found before start day")), ("10 h → 1 h", x("计划员每周排查耗时", "Weekly planner effort"))],
-        ["delivery", "margin", "drawings"])
+        ["delivery", "margin", "drawings"], figname="kitting")
 
 
 def p_delivery(cur):
@@ -453,7 +459,7 @@ def p_delivery(cur):
         mini_table([x("数据", "Data"), x("结论", "Finding"), x("依据", "Source")],
                    [[x("产能", "Capacity"), x("2 号线 12/9–12/14 有空档", "Line 2 has slack Dec 9–14"), x("MES 排产", "MES schedule")], [x("物料", "Material"), x("铝材 6061 缺 1.2 t，到货需 5 天", "Aluminium 6061 short 1.2 t, 5 days lead time"), x("WMS · 近 3 次到货", "WMS · last 3 receipts")], [x("工艺", "Routing"), x("阳极氧化外协 2 天", "Outsourced anodising, 2 days"), x("ERP 工艺路线", "ERP routing")]]),
         [(x("15 分钟", "15 min"), x("客户追问后给出有依据的答复", "To a sourced answer after the customer asks")), (x("3 组", "3 sets"), x("产能、物料、工艺同时核对", "Capacity, material and routing checked together")), (x("0 次", "0"), x("未经销售确认发给客户", "Replies sent without sales approval"))],
-        ["kitting", "margin", "drawings"])
+        ["kitting", "margin", "drawings"], figname="delivery")
 
 
 def p_margin(cur):
@@ -467,7 +473,7 @@ def p_margin(cur):
         mini_table([x("项目", "Item"), x("结果", "Result")],
                    [[x("低毛利订单", "Low-margin orders"), x("9 单", "9")], [x("主要原因", "Main causes"), x("铝材单价涨 7%，返工工时偏高", "Aluminium price +7%, high rework hours")], [x("最低一单", "Lowest"), x("G7 壳体 6.8%", "G7 housing, 6.8%")], [x("口径", "Definition"), x("毛利率 =（不含税收入 − 实际成本）÷ 不含税收入", "Margin = (net revenue − actual cost) ÷ net revenue")]]),
         [(x("9 单", "9 orders"), x("低于目标毛利，逐单拆解", "Below target, broken down one by one")), (x("3 类", "3 causes"), x("料价、返工、外协", "Material price, rework, outsourcing")), (x("2 天 → 2 h", "2 days → 2 h"), x("经营会材料准备", "Meeting-pack preparation"))],
-        ["kitting", "delivery", "drawings"])
+        ["kitting", "delivery", "drawings"], figname="margin")
 
 
 def p_drawings(cur):
@@ -481,99 +487,86 @@ def p_drawings(cur):
         mini_table([x("零件", "Part"), x("特征", "Features"), x("状态", "Status")],
                    [[x("支架板 ZJ-0412", "Bracket ZJ-0412"), x("拉伸 · 孔 4×Φ6.6 · 槽 20×6 · R3", "Extrude · 4×Φ6.6 holes · 20×6 slot · R3"), x("待工艺员确认", "Awaiting approval")], [x("阶梯轴 HK-0750", "Stepped shaft HK-0750"), x("旋转 · 键槽 8×40 · M20", "Revolve · 8×40 keyway · M20"), x("缺 1 处公差", "1 tolerance missing")], [x("法兰盘 ZJ-0258", "Flange ZJ-0258"), x("Φ210 · 阵列 6×Φ20", "Φ210 · 6×Φ20 pattern"), x("已入 PLM", "In PLM")]]),
         [("6,000", x("张历史图纸批量结构化", "legacy drawings structured in batch")), (x("3 分钟", "3 min"), x("单张图纸读图到建模", "from drawing to model, per sheet")), (x("100%", "100%"), x("入库前经工艺员确认", "approved by an engineer before loading"))],
-        ["kitting", "delivery", "margin"])
+        ["kitting", "delivery", "margin"], figname="cad")
 
 
 def p_fde(cur):
     inv = mini_table([x("角色", "Role"), x("投入", "Commitment")],
                      [[x("智能体工程师", "Agent engineer"), x("1 人 · 全程驻场", "1 person · on site throughout")], [x("业务顾问", "Business consultant"), x("0.5 人", "0.5 person")], [x("数据工程师", "Data engineer"), x("0.5 人", "0.5 person")], [x("企业业务骨干", "Customer key users"), x("每周约 4 小时", "About 4 hours a week")]])
     return phead(cur, x("驻场交付（FDE）：开源产品，加一支懂业务的驻场团队", "Forward-deployed engineering (FDE): open-source product plus an on-site team"),
-                 x("FDE（Forward Deployed Engineering，驻场工程）是知远驭盛交付 czon agent 的方式：工程师进驻企业现场，打通业务、数据和规则，把企业的经验写成技能。",
-                   "FDE (forward-deployed engineering) is how Zhiyuan Yusheng delivers czon agent: engineers work on the customer’s site, connect business, data and rules, and turn the company’s know-how into skills.")) + f"""
+                 x("FDE（Forward Deployed Engineering，驻场工程）是知远驭盛交付 czon agent 的方式：工程师进驻企业现场，打通业务、数据和规则，把企业的经验写成技能；驻场期间写下的技能、口径和知识卡全部归企业所有。",
+                   "FDE (forward-deployed engineering) is how Zhiyuan Yusheng delivers czon agent: engineers work on the customer’s site, connect business, data and rules, and turn the company’s know-how into skills. Every skill, definition and knowledge card written on site belongs to the customer.")) + f"""
+<section class="sec" style="padding-top:16px"><div class="wrap">{fig(cur, 'fde', x('驻场小组的三种能力，以及产品加驻场带来的经济、安全与数据收敛三点不同', 'The on-site team’s three capabilities and what product-plus-FDE changes'), eager=True)}</div></section>
 <section class="sec"><div class="wrap split">
-  <div><h2>{x('一个驻场小组，三种能力', 'One on-site team, three capabilities')}</h2><p class="sub">{x('每个项目由同一组人从诊断跟到上线。', 'The same team follows each project from diagnosis to go-live.')}</p></div>
+  <div><p class="eyebrow">{x('团队', 'The team')}</p><h2>{x('一个驻场小组，三种能力', 'One on-site team, three capabilities')}</h2><p class="sub">{x('每个项目由同一组人从诊断跟到上线。', 'The same team follows each project from diagnosis to go-live.')}</p></div>
   <div class="roles">
     <div class="role"><b>{x('业务顾问', 'Business consultant')}</b><span>{x('访谈岗位、梳理流程、定口径', 'Interviews roles, maps processes, fixes metric definitions')}</span><em>{x('懂行业', 'Industry')}</em></div>
     <div class="role"><b>{x('智能体工程师', 'Agent engineer')}</b><span>{x('编写技能、对接系统、设定边界', 'Writes skills, connects systems, sets boundaries')}</span><em>{x('懂产品', 'Product')}</em></div>
     <div class="role"><b>{x('数据工程师', 'Data engineer')}</b><span>{x('评估就绪度、清理主数据、建知识卡', 'Assesses readiness, cleans master data, builds knowledge cards')}</span><em>{x('懂数据', 'Data')}</em></div>
   </div>
 </div></section>
-<section class="sec"><div class="wrap">
-  <h2>{x('一个试点的五个阶段', 'Five stages of a pilot')}</h2>
-  {steps([(x('诊断', 'Diagnose'), x('按业务价值与数据就绪度给场景排序', 'Rank scenarios by value and data readiness')), (x('写技能', 'Write skills'), x('与业务骨干一起把 SOP 写成技能卡', 'Turn SOPs into skill cards with key users')), (x('真实数据试点', 'Pilot on real data'), x('在企业环境中用真实数据运行', 'Run on real data in the customer environment')), (x('效果验证', 'Measure'), x('用业务测试集和人工改写率评估', 'Evaluate with business test sets and edit rate')), (x('交接与培训', 'Hand over'), x('企业自己维护和扩展技能', 'The customer maintains and extends the skills'))])}
-</div></section>
+{story(cur, 'fails', x('智能体在企业里答错，<br>多半错在上下文', 'When an enterprise agent is wrong,<br>it is usually the context'),
+       x('驻场中反复遇到四类错误：资料没取全、叫法对不上、版本用错、口径没定。它们集中在哪类资料里，就决定了知识先从哪里整理。', 'On site we keep meeting four kinds of error: incomplete sources, mismatched names, wrong versions and undefined metrics. Where they cluster decides which knowledge gets organised first.'),
+       x('驻场项目经验汇总，示意。', 'Summary of on-site experience; illustrative.'), x('为什么要驻场', 'Why on site'))}
+{story(cur, 'iceberg', x('可靠的智能体，建在五层地基上', 'A reliable agent stands on five layers'),
+       x('应用层之下的四层，决定了智能体能不能用、敢不敢用。每一层都由产品、驻场团队和企业共同承担，分工在项目开始前就说清楚。', 'Beneath the application layer, four layers decide whether an agent is usable and trusted. Product, on-site team and customer share each layer, with the split agreed before the project starts.'))}
+{story(cur, 'ready', x('先看清底子，再上智能', 'Check the foundations before adding intelligence'),
+       x('项目开始前，驻场工程师用一周左右做就绪度评估，五个维度逐项打分。基础不足的部分如实写进报告并建议先行补齐；属于信息化建设的工作，不纳入 AI 项目范围。', 'Before the project, engineers spend about a week on a readiness assessment across five dimensions. Gaps are written into the report with a recommendation to fix them first; general IT build-out is kept outside the AI project scope.'),
+       x('示例评估。', 'Sample assessment.'), x('就绪度评估', 'Readiness'))}
+{story(cur, 'start', x('先跑通一件事，再改变一群人', 'Prove one thing, then change how many people work'),
+       x('从评估到首个试点上线，大约三个月。驻场团队全程在现场，每个阶段都有明确的交付物；用真实数据验证后，再决定往哪些岗位扩展。', 'From assessment to the first pilot takes about three months. The team stays on site throughout with clear deliverables at each stage; after proving it on real data, you decide which roles to extend to.'),
+       x('典型节奏，按项目调整。', 'Typical timeline; adjusted per project.'), x('节奏', 'Timeline'))}
 <section class="sec"><div class="wrap split">
   <div><h2>{x('一个试点的典型投入', 'Typical pilot commitment')}</h2>
-  <div class="prose" style="margin-top:18px"><p>{x('驻场期间写下的技能、口径和知识卡，全部归企业所有；团队离场后，企业自己就能维护和扩展。业务系统重建、全公司主数据治理等基础工程，另行约定范围。', 'Every skill, definition and knowledge card written on site belongs to the customer, who can maintain and extend them after the team leaves. Foundational work such as rebuilding business systems or company-wide master-data governance is scoped separately.')}</p></div></div>
+  <div class="prose" style="margin-top:18px"><p>{x('团队离场后，企业自己就能维护和扩展技能。业务系统重建、全公司主数据治理等基础工程，另行约定范围。', 'After the team leaves, the customer can maintain and extend the skills. Foundational work such as rebuilding business systems or company-wide master-data governance is scoped separately.')}</p></div></div>
   <div>{inv}</div>
 </div></section>
 {close_band(cur)}"""
 
 
 def p_opensource(cur):
-    stance = [(x("内核公开", "Open core, in full"), x("智能体内核与技能机制在 GitHub 公开，企业拿到的代码可以逐行对照。", "The agent core and skill mechanism are public on GitHub; what a company runs can be checked line by line.")),
+    I = {"audit": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.8 10.6l1.9 1.9 3.6-3.8"/>',
+         "data": '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-6M4.5 11.5v6c0 1.6 3.4 2.8 7.5 2.8"/><rect x="15" y="15.5" width="6" height="5" rx="1"/><path d="M16.3 15.5v-1.3a1.7 1.7 0 013.4 0v1.3"/>',
+         "free": '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
+         "chip": '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+         "up": '<circle cx="12" cy="12" r="9"/><path d="M12 16.5v-9M8 11l4-4 4 4"/>',
+         "cost": '<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.8"/>'}
+    gains = [("audit", "#5B53D9", "#7232DF", x("可审计", "Auditable"), x("每一行代码、每一次模型调用、每一个权限都能查。安全与合规检查有据可查，不必凭供应商口头承诺。", "Every line of code, model call and permission can be inspected, so security and compliance reviews rest on evidence."), x("代码 · 调用 · 权限", "Code · calls · permissions")),
+             ("data", "#58C1CB", "#5B53D9", x("数据自主", "Data stays yours"), x("私有部署在企业内网，模型网关是唯一出口；接入哪个模型、数据去哪里，由企业决定。", "Deployed on the intranet with the gateway as the only exit; the company decides which model and where data goes."), x("内网 · 网关唯一出口", "Intranet · single exit")),
+             ("free", "#7232DF", "#3A1D96", x("不被锁定", "No lock-in"), x("代码、技能、口径都在企业手里。换实施方、换模型、换服务器，智能体跟着走。", "Code, skills and definitions stay with you. Change integrator, model or servers and the agent moves with you."), x("可迁移", "Portable")),
+             ("chip", "#5B2BC9", "#211058", x("信创适配", "Domestic-stack fit"), x("开源内核可以在国产芯片、操作系统和数据库上部署，模型网关接入国产大模型。", "The open core runs on domestic chips, operating systems and databases; the gateway connects domestic models."), x("芯片 · 系统 · 数据库 · 模型", "Chips · OS · DB · models")),
+             ("up", "#4A89D1", "#5B53D9", x("持续升级", "Keeps upgrading"), x("定制挂在扩展点上，内核跟随社区升级，每家的定制原样保留。", "Customisation sits on extension points; the core upgrades with the community and your work stays intact."), x("扩展点", "Extension points")),
+             ("cost", "#58C1CB", "#7232DF", x("成本看得清", "Costs you can see"), x("省下许可费与锁定成本，预算集中在真正产生价值的驻场交付与技能开发上。", "No licence fees or lock-in premium; budget goes to the delivery and skill work that create value."), x("开源 ≠ 免费交付", "Open ≠ free delivery"))]
+    ic = "".join(f'<div class="icard" style="--c1:{a};--c2:{b}"><div class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[k]}</svg></div><b>{t}</b><span>{d}</span><br><em class="k">{tag}</em></div>' for k, a, b, t, d, tag in gains)
+    stance = [(x("内核公开", "Open core, in full"), x("智能体内核与技能机制在 GitHub 公开，企业拿到的代码可以逐行对照。", "The core and skill mechanism are public on GitHub; what you run can be checked line by line.")),
               (x("技能与连接器共建", "Skills and connectors, built together"), x("行业通用的技能卡、ERP 与 MES 连接器向社区开放，每家企业都从中受益。", "Industry-wide skill cards and ERP/MES connectors are shared, so every company benefits.")),
-              (x("路线与版本公开", "Roadmap and releases in the open"), x("版本说明、问题处理和后续方向在仓库公开，升级前就知道变了什么。", "Release notes, issue handling and direction are public, so changes are known before an upgrade.")),
-              (x("收费只在服务", "Paid for service, not for the licence"), x("费用来自驻场交付、技能开发与持续支持；代码本身不设许可壁垒。", "Revenue comes from on-site delivery, skill development and ongoing support; the code carries no licence barrier."))]
-    gains = [(x("可审计", "Auditable"), x("每一行代码、每一次模型调用、每一个权限都能查。安全与合规检查有据可查，不必凭供应商口头承诺。", "Every line of code, every model call and every permission can be inspected, so security and compliance reviews rest on evidence.")),
-             (x("数据自主", "Data stays yours"), x("私有部署在企业内网，模型网关是唯一出口；接入哪个模型、数据去哪里，由企业决定。", "Deployed privately on the intranet with the model gateway as the only exit; the company decides which model and where data goes.")),
-             (x("不被锁定", "No lock-in"), x("代码、技能、口径都在企业手里。换实施方、换模型、换服务器，智能体跟着走。", "Code, skills and definitions stay with the company. Change integrator, model or servers and the agent moves with you.")),
-             (x("信创适配", "Fits domestic IT stacks"), x("开源内核可以在国产芯片、操作系统和数据库上部署，模型网关接入国产大模型。", "The open core can be deployed on domestic chips, operating systems and databases, with domestic models through the gateway.")),
-             (x("持续升级", "Keeps upgrading"), x("定制挂在扩展点上，内核跟随社区升级，每家的定制原样保留。", "Customisation sits on extension points, so the core upgrades with the community while each customer’s work stays intact.")),
-             (x("成本看得清", "Costs you can see"), x("省下许可费与锁定成本，预算集中在真正产生价值的驻场交付与技能开发上。", "No licence fees or lock-in premium; budget goes to the on-site delivery and skill work that create value."))]
-    layers = [(x("业务系统", "Business systems"), x("国产 ERP（用友、金蝶等）· MES · OA", "Domestic ERP (Yonyou, Kingdee …) · MES · OA"), x("开放接口 · 只读账号", "Open APIs · read-only accounts")),
-              ("czon agent", x("开源内核 · 技能 · 权限与留痕 · 私有部署", "Open core · skills · permissions and audit trail · private deployment"), x("代码公开，可逐行审计", "Public code, auditable line by line")),
-              (x("大模型", "Models"), x("DeepSeek · 通义千问 · 智谱 GLM 等", "DeepSeek · Qwen · Zhipu GLM, etc."), x("经模型网关接入", "Through the model gateway")),
-              (x("推理服务", "Inference"), "vLLM Ascend · MindIE", x("OpenAI 兼容接口", "OpenAI-compatible API")),
-              (x("数据库", "Databases"), x("达梦 · 人大金仓 · OceanBase · GaussDB", "DM · KingbaseES · OceanBase · GaussDB"), x("只读账号取数", "Read-only queries")),
-              (x("操作系统", "Operating systems"), x("openEuler 系 · 银河麒麟 · 统信 UOS", "openEuler family · Kylin · UOS"), x("Linux 服务部署", "Linux service")),
-              (x("芯片与算力", "Chips and compute"), x("鲲鹏 · 海光 · 飞腾（CPU）· 昇腾（AI 加速）", "Kunpeng · Hygon · Phytium (CPU) · Ascend (AI)"), x("本地推理，数据不出内网", "Local inference, data stays inside"))]
-    rows = "".join(f"<tr{' class=hl' if a == 'czon agent' else ''}><td>{a}</td><td>{b}</td><td class='dim'>{c}</td></tr>" for a, b, c in layers)
-    card = lambda items, tag: "".join(f'<div><i>{tag(i)}</i><b>{a}</b><span>{b}</span></div>' for i, (a, b) in enumerate(items, 1))
+              (x("路线与版本公开", "Roadmap and releases in the open"), x("版本说明、问题处理和后续方向在仓库公开，升级前就知道变了什么。", "Release notes, issues and direction are public, so you know what changes before upgrading.")),
+              (x("收费只在服务", "Paid for service, not licences"), x("费用来自驻场交付、技能开发与持续支持；代码本身不设许可壁垒。", "Revenue comes from on-site delivery, skill development and support; the code has no licence barrier."))]
+    cols = "".join(f'<div><i>0{i}</i><b>{a}</b><span>{b}</span></div>' for i, (a, b) in enumerate(stance, 1))
     return phead(cur, x("开源：代码公开，智能体留在企业手里", "Open source: public code, an agent that stays yours"),
                  x("czon agent 的内核与技能机制在 GitHub 公开。企业可以自行审计代码、在内网部署、接入自有或国产模型；知远驭盛的价值放在驻场交付与持续支持上。",
                    "czon agent’s core and skill mechanism are public on GitHub. Companies can audit the code, deploy on their intranet and connect their own or domestic models; Zhiyuan Yusheng earns its keep through on-site delivery and support.")) + f"""
-<section class="sec"><div class="wrap split">
-  <div><p class="eyebrow">{x('开源态度', 'Our stance')}</p><h2>{x('接触企业核心数据的软件，应当让企业看得见。', 'Software that touches a company’s core data should be visible to that company.')}</h2></div>
-  <div class="prose"><p>{x('企业智能体要读 ERP、MES 里的订单、成本和库存，还要替人发起待办、生成单据。这样的软件放进企业内网，代码就应当公开、可查、可带走。', 'An enterprise agent reads orders, costs and inventory in ERP and MES, and raises tasks and documents on people’s behalf. Software like that, inside the intranet, should be public, inspectable and portable.')}</p>
-  <p>{x('开源也让行业少走重复的路：通用的技能卡和系统连接器沉淀在社区，每家企业的投入集中在自己独有的流程与口径上。', 'Open source also saves the industry from repeating itself: common skill cards and connectors live in the community, so each company invests in what is unique to it.')}</p></div>
-</div>
-<div class="wrap"><div class="cols4">{card(stance, lambda i: f'0{i}')}</div></div></section>
-<section class="sec tint"><div class="wrap">
+<section class="sec" style="padding-top:16px"><div class="wrap">{fig(cur, 'open', x('企业自己的智能体：数据自主、规则透明、实施负责，建在开源内核之上', 'The company’s own agent: data ownership, transparent rules and accountable delivery on an open core'), eager=True)}</div></section>
+<section class="sec"><div class="wrap">
+  <div class="story"><div class="st-head"><div><p class="eyebrow">{x('开源态度', 'Our stance')}</p><h2>{x('接触企业核心数据的软件，<br>应当让企业看得见。', 'Software that touches core data<br>should be visible to the company.')}</h2></div>
+  <p class="sub">{x('企业智能体要读 ERP、MES 里的订单、成本和库存，还要替人发起待办、生成单据。这样的软件放进企业内网，代码就应当公开、可查、可带走。开源也让行业少走重复的路：通用的技能和连接器沉淀在社区，每家企业的投入集中在自己独有的流程与口径上。', 'An enterprise agent reads orders, costs and inventory in ERP and MES, and raises tasks and documents for people. Software like that, inside the intranet, should be public, inspectable and portable. Open source also saves the industry from repeating itself: common skills and connectors live in the community, so each company invests in what is unique to it.')}</p></div></div>
+  <div class="cols4">{cols}</div>
+</div></section>
+<section class="sec"><div class="wrap">
   <h2>{x('开源给企业带来的六项实际好处', 'Six practical gains for the enterprise')}</h2>
-  <p class="sub">{x('开源省下的是许可费与被锁定的成本；驻场交付、技能开发与持续支持按项目收费。', 'Open source removes licence fees and the cost of lock-in; on-site delivery, skill development and support are priced per project.')}</p>
-  <div class="cols3 gains">{card(gains, lambda i: f'0{i}')}</div>
+  <p class="sub">{x('开源省下的是许可费与被锁定的成本；驻场交付、技能开发与持续支持按项目收费。', 'Open source removes licence fees and lock-in costs; delivery, skill development and support are priced per project.')}</p>
+  <div class="icards">{ic}</div>
 </div></section>
-<section class="sec"><div class="wrap">
-  <h2>{x('信创：每一层都可以选国产，智能体这一层保持不变', 'Domestic IT stacks: swap any layer, the agent layer stays the same')}</h2>
-  <p class="sub">{x('开源内核可以逐行审计；模型网关兼容 OpenAI 接口，国产芯片、操作系统、数据库和大模型都能按层接入。', 'The open core can be audited line by line; the gateway is OpenAI-compatible, so domestic chips, operating systems, databases and models plug in layer by layer.')}</p>
-  <table class="data stack"><tr><th>{x('层级', 'Layer')}</th><th>{x('可选的国产组件', 'Domestic options')}</th><th>{x('接入方式', 'How it connects')}</th></tr>{rows}</table>
-  <p class="note">{x('适配路径示意。具体版本的适配在就绪度评估中逐项验证；产品互认证按项目需要办理。', 'Illustrative adaptation path. Specific versions are verified during the readiness assessment; certifications are handled per project.')}</p>
-  <div class="cols4">
-    <div><i>{x('场景', 'Scenario')}</i><b>{x('党政与央国企内网', 'Government and SOE intranets')}</b><span>{x('全栈私有部署，模型网关只接本地模型，数据不出内网。', 'Fully private stack; the gateway only reaches local models and data stays inside.')}</span></div>
-    <div><i>{x('场景', 'Scenario')}</i><b>{x('国产模型 + 国产算力', 'Domestic models on domestic compute')}</b><span>{x('DeepSeek、通义千问等在昇腾上推理，通过网关统一调度。', 'DeepSeek, Qwen and others run on Ascend, routed through one gateway.')}</span></div>
-    <div><i>{x('场景', 'Scenario')}</i><b>{x('国产 ERP 替换期', 'During an ERP migration')}</b><span>{x('新旧系统并行时，智能体跨两套系统取数、对账。', 'While old and new systems run side by side, the agent reads and reconciles across both.')}</span></div>
-    <div><i>{x('场景', 'Scenario')}</i><b>{x('审计与等保检查', 'Audits and security reviews')}</b><span>{x('代码可审、调用留痕、权限可查，检查时有据可查。', 'Auditable code, logged calls and visible permissions give reviewers evidence.')}</span></div>
-  </div>
-  <div class="facts xc">
-    <div class="fact"><b>35%</b><span>{x('2025 年上半年中国加速服务器市场中本土芯片品牌的份额（IDC）', 'Share of domestic chip brands in China’s accelerated server market, H1 2025 (IDC)')}</span></div>
-    <div class="fact"><b>2200{x('万', 'm')}</b><span>{x('openEuler 系操作系统国内累计装机预计规模，2026 年底（openEuler Summit 2026 披露）', 'Expected cumulative installs of openEuler-family OS in China by end-2026 (openEuler Summit 2026)')}</span></div>
-    <div class="fact"><b>800+</b><span>{x('央企“AI+”专项行动在 16 个重点行业形成的应用场景（国务院国资委）', 'Application scenarios built by central SOEs’ “AI+” programme across 16 key industries (SASAC)')}</span></div>
-  </div>
-  <p class="note">{x('来源：IDC 新闻稿《AI 服务器同比增长超一倍，市场环境深化本土化进程》（2025 年 10 月）；openEuler Summit 2026 公开披露；中国政府网《“十四五”时期中央企业“AI+”专项行动效果初显》（2025 年 9 月）。', 'Sources: IDC China press release on AI servers (Oct 2025); openEuler Summit 2026; gov.cn report on central SOEs’ “AI+” programme (Sep 2025).')}</p>
-</div></section>
-<section class="sec"><div class="wrap">
-  <h2>{x('定制再多，内核也能持续升级', 'Customise freely, keep upgrading the core')}</h2>
-  <p class="sub">{x('企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。内核跟随社区升级，每家的定制原样保留。', 'Skills, connections, definitions and models attach to extension points outside the core. The core upgrades with the community while each customer’s customisation stays intact.')}</p>
-  <div class="cols4" style="grid-template-columns:repeat(5,1fr)">
-    <div><i>01</i><b>{x('业务技能', 'Skills')}</b><span>{x('按部门授权', 'Granted by department')}</span></div>
-    <div><i>02</i><b>{x('系统连接', 'Connections')}</b><span>ERP · MES …</span></div>
-    <div><i>03</i><b>{x('口径与知识', 'Definitions')}</b><span>{x('企业自管', 'Owned by the company')}</span></div>
-    <div><i>04</i><b>{x('模型', 'Models')}</b><span>{x('可私有部署', 'Can be private')}</span></div>
-    <div><i>05</i><b>{x('入口', 'Entry points')}</b><span>{x('网页 · IM · 语音', 'Web · IM · voice')}</span></div>
-  </div>
-</div></section>
-<section class="sec tint"><div class="wrap split">
+{story(cur, 'economics', x('智能体时代，<br>企业为软件付费的方式在变', 'In the agent era,<br>how companies pay for software is changing'),
+       x('Gartner 预计到 2030 年，约两成企业应用 SaaS 支出会受到智能体套利的冲击：智能体跨系统完成任务，人不必逐个打开软件界面。价值随之转向结果、知识和责任。', 'Gartner expects about a fifth of enterprise SaaS spend to face agentic arbitrage by 2030: agents complete work across systems without people opening each interface. Value shifts to outcomes, knowledge and accountability.'),
+       x('来源：Gartner《Gartner Says $234 Billion in Enterprise Application Software Spend Is at Risk from Agentic AI》。', 'Source: Gartner press release on $234B of enterprise application spend at risk from agentic AI.'), x('为什么开源', 'Why open source'))}
+{story(cur, 'xinchuang', x('信创：自主可控，<br>从看得见每一行代码开始', 'Domestic IT stacks: control starts<br>with seeing every line of code'),
+       x('开源内核可以逐行审计；模型网关兼容 OpenAI 接口，国产芯片、操作系统、数据库和大模型都能按层接入。每一层都可以选国产，智能体这一层保持不变。', 'The open core can be audited line by line; the OpenAI-compatible gateway lets domestic chips, operating systems, databases and models plug in layer by layer. Swap any layer for a domestic option; the agent layer stays the same.'),
+       x('适配路径示意，具体版本在就绪度评估中逐项验证。来源：IDC（2025 年 10 月）；openEuler Summit 2026；中国政府网（2025 年 9 月）；国务院国资委。', 'Illustrative adaptation path; versions verified during readiness assessment. Sources: IDC (Oct 2025); openEuler Summit 2026; gov.cn (Sep 2025); SASAC.'), x('信创', 'Domestic stacks'))}
+{story(cur, 'github', x('对智能体的理解，写在开源代码里', 'What we know about agents is in the open code'),
+       x('团队持续跟踪模型与智能体工程的前沿：上下文工程、技能、工具协议、外壳优化与评测。每项研究先在驻场项目中验证，再沉淀进开源内核。', 'The team tracks the frontier of model and agent engineering: context engineering, skills, tool protocols, harness optimisation and evaluation. Each idea is proven on site before it lands in the open core.'),
+       eyebrow=x('开源仓库', 'Repository'))}
+<section class="sec"><div class="wrap split">
   <div><h2>{x('仓库与参与方式', 'Repository and ways to take part')}</h2>
   <dl class="dl">
     <dt>{x('仓库', 'Repository')}</dt><dd><a href="{REPO}" rel="noopener" style="color:var(--violet);font-weight:700">github.com/xi-pengfei/czon_agent</a></dd>
@@ -587,7 +580,7 @@ def p_opensource(cur):
     <div><b>{x('共建技能', 'Share skills')}</b> · {x('把行业通用的技能卡提交到社区。', 'Contribute industry-wide skill cards to the community.')}</div>
     <div><b>{x('共建连接器', 'Build connectors')}</b> · {x('适配更多 ERP、MES、OA 系统。', 'Add support for more ERP, MES and OA systems.')}</div>
     <div><b>{x('反馈问题', 'Report issues')}</b> · {x('在仓库提交 Issue，版本说明公开。', 'Open an issue on the repository; release notes are public.')}</div>
-    {cta_pair(cur, light=True)}
+    {cta_pair(cur)}
   </div>
 </div></section>
 {close_band(cur)}"""
@@ -649,30 +642,42 @@ def p_book(cur):
 </div></section>"""
 
 
-BODY = {"home": p_home, "product": p_product, "scenarios": p_scenarios, "kitting": p_kitting, "delivery": p_delivery, "margin": p_margin,
+BODY = {"home": p_home, "product": p_product, "governance": p_governance, "scenarios": p_scenarios, "kitting": p_kitting, "delivery": p_delivery, "margin": p_margin,
         "drawings": p_drawings, "fde": p_fde, "opensource": p_opensource, "glossary": p_glossary, "book": p_book}
 PAGE_PARENT = {k: parent for k, _, _, parent in PAGES}
 
 
 def meta():
     """标题与描述随语言变化，每次切换语言后重算。"""
-    t = {"home": x("czon agent", "czon agent"), "product": x("产品", "Product"), "scenarios": x("场景", "Scenarios"),
+    t = {"home": x("czon agent", "czon agent"), "product": x("产品", "Product"), "governance": x("可信与治理", "Trust & governance"), "scenarios": x("场景", "Scenarios"),
          "kitting": x("物料齐套检查", "Material kitting"), "delivery": x("订单交期答复", "Delivery promising"), "margin": x("毛利复盘", "Margin review"),
          "drawings": x("图纸 AI 化", "Drawing AI"), "fde": x("驻场交付 FDE", "FDE delivery"), "opensource": x("开源", "Open source"),
          "glossary": x("术语", "Glossary"), "book": x("预约 FDE", "Book FDE")}
     t["home"] = x("首页", "Home")
     d = {"home": x("czon agent 是知远驭盛推出的开源企业级智能体，面向制造与流通企业：一句话交代任务，读取 ERP、MES、WMS 数据，给出带来源的结论并安排后续动作。",
-                   "czon agent is an open-source enterprise AI agent for manufacturers: brief it in one sentence; it reads ERP, MES and WMS data, answers with sources and arranges follow-up actions."),
-         "product": x("czon agent 的工作方式、架构、系统连接、权限与边界、私有部署与开源。", "How czon agent works: architecture, system connections, permissions and boundaries, private deployment and open source."),
-         "scenarios": x("制造企业九个岗位的智能体场景，以及物料齐套、订单交期、毛利复盘、图纸 AI 化的详解。", "Agent scenarios across nine manufacturing roles, with deep dives on kitting, delivery promising, margin review and drawing AI."),
-         "kitting": x("每天自动核对下周工单物料，缺口按影响排序，派发催货待办。", "Daily kitting checks for next week’s orders, shortages ranked by impact, expedite tasks assigned."),
-         "delivery": x("同时核对产能、物料与工艺，给出最早交期和卡点。", "Capacity, materials and routing checked together for the earliest date and bottleneck."),
-         "margin": x("按口径拆解料、工、费，找出低毛利订单的原因。", "Material, labour and overhead broken down to explain low-margin orders."),
-         "drawings": x("批量读图、建模和校核，把历史图纸变成可编辑模型与数据。", "Batch reading, modelling and checking turn legacy drawings into editable models and data."),
-         "fde": x("知远驭盛的驻场工程交付方式：三种角色、五个阶段、成果归企业所有。", "Zhiyuan Yusheng’s forward-deployed delivery: three roles, five stages, results owned by the customer."),
-         "opensource": x("知远驭盛的开源态度，以及开源给企业带来的好处：可审计、数据自主、不被锁定、信创适配、持续升级；附 GitHub 仓库与参与方式。", "Zhiyuan Yusheng’s open-source stance and what it gives enterprises: auditability, data ownership, no lock-in, domestic-stack fit and continuous upgrades; plus the GitHub repository."),
-         "glossary": x("企业级智能体、技能卡、口径、模型网关、FDE 等术语定义。", "Definitions of enterprise AI agent, skill card, metric definition, model gateway, FDE and more."),
-         "book": x("预约 czon agent 驻场诊断（FDE），或直接致电 400 029 3718。", "Book an on-site czon agent diagnosis (FDE), or call 400 029 3718.")}
+                   "czon agent is an open-source enterprise AI agent for manufacturers by Zhiyuan Yusheng: brief it in one sentence; it reads ERP, MES and WMS data, answers with sources and arranges follow-up actions."),
+         "product": x("czon agent 的工作方式与架构：操作系统式内核、模型网关唯一出口、连接原有系统、技能卡沉淀经验、扩展点支持定制与持续升级，网页、手机、钉钉与语音多入口。",
+                      "How czon agent works: an OS-style core, a model gateway as the single exit, connections to existing systems, skill cards that capture know-how, extension points for customisation, and multiple entry points."),
+         "governance": x("czon agent 的可信与治理：口径写进技能保证同问同数，权限由内核按角色校验，动作按影响与可撤回性分级，运行全程留痕可审计。",
+                         "Trust and governance in czon agent: definitions in skills give consistent numbers, the core checks role permissions, actions are graded by impact and reversibility, and every run is logged."),
+         "scenarios": x("czon agent 在制造企业的落地场景：以机加工车间实景演示经营分析、生产执行、设备、质量、齐套、仓储、采购、交期等事务，以及跨系统订单流和场景详解。",
+                        "czon agent scenarios in manufacturing, shown on a real machining plant: business review, shop floor, equipment, quality, kitting, inventory, sourcing and delivery, plus cross-system flows and deep dives."),
+         "kitting": x("物料齐套检查：czon agent 每天自动核对下周工单的物料，缺口按影响工单数排序，没有在途的派催货待办，请购单等采购确认后写入 ERP。",
+                      "Material kitting: czon agent checks next week’s work orders every morning, ranks shortages by impact, assigns expedite tasks and drafts purchase requests for approval."),
+         "delivery": x("订单交期答复：客户追加订单时，czon agent 同时核对产能、物料与工艺三组数据，给出最早交期和卡点，回复草稿经销售确认后发出。",
+                       "Delivery promising: when a customer adds an order, czon agent checks capacity, materials and routing together and drafts a reply with the earliest date for sales to approve."),
+         "margin": x("毛利复盘：czon agent 按财务口径拆解每张订单的料、工、费，与标准成本对照找出低毛利原因，自动生成经营会材料初稿。",
+                     "Margin review: czon agent breaks each order into material, labour and overhead using finance’s definitions, explains low margins and drafts the meeting pack."),
+         "drawings": x("图纸 AI 化：czon agent 批量读图、建模和校核，把历史图纸变成可编辑模型和可查询数据，经工艺员确认后写入 PLM 与 ERP。",
+                       "Drawing AI: czon agent reads, models and checks legacy drawings in batches, turning them into editable models and data that enter PLM and ERP after approval."),
+         "fde": x("驻场交付（FDE）是知远驭盛交付 czon agent 的方式：业务顾问、智能体工程师与数据工程师进驻现场，就绪度评估、写技能、真实数据试点，约三个月上线首个场景。",
+                  "FDE is how Zhiyuan Yusheng delivers czon agent: consultants and engineers work on site, assess readiness, write skills and pilot on real data, going live in about three months."),
+         "opensource": x("知远驭盛的开源态度，以及开源给企业带来的好处：可审计、数据自主、不被锁定、信创适配、持续升级、成本看得清；附 GitHub 仓库与参与方式。",
+                         "Zhiyuan Yusheng’s open-source stance and what it gives enterprises: auditability, data ownership, no lock-in, domestic-stack fit, continuous upgrades and clear costs; plus the GitHub repository."),
+         "glossary": x("企业级智能体相关术语定义：智能体、技能卡、口径、模型网关、驻场交付 FDE、就绪度评估等，供理解 czon agent 与引用参考。",
+                       "Definitions of enterprise AI agent terms: agent, skill card, metric definition, model gateway, FDE, readiness assessment and more, for understanding and citing czon agent."),
+         "book": x("预约 czon agent 驻场诊断（FDE）：填写客户名称、联系方式与需求，或直接致电 400 029 3718，与知远驭盛的驻场团队沟通第一个场景。",
+                   "Book an on-site czon agent diagnosis (FDE): leave your company, contact and needs, or call 400 029 3718 to discuss your first scenario with Zhiyuan Yusheng.")}
     return t, d
 
 
@@ -684,10 +689,10 @@ def nav(cur):
     opts = "".join(f'<li><a href="{href(cur, cur, l)}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}"{" aria-current=true" if l == LANG else ""}>{flag(l)}@@N_{l}@@</a></li>' for l in LANGS)
     return f"""<a class="skip" href="#main">{x('跳到正文', 'Skip to content')}</a>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="{href(cur, 'home')}" aria-label="czon agent {x('首页', 'home')}"><img src="{asset(cur, 'mark-anim.svg')}" alt="czon agent" width="40" height="40"></a>
+  <a class="brand" href="{href(cur, 'home')}" aria-label="czon agent {x('首页', 'home')}"><img src="{asset(cur, 'mark-anim-ink.svg')}" alt="czon agent" width="40" height="40"></a>
   <nav class="links" aria-label="{x('主导航', 'Main')}">{links}</nav>
   <div class="right"><a class="tel" href="{TEL_HREF}">{TEL}</a>
-  <details class="langsel"><summary aria-label="{x('切换语言', 'Language')}">{flag(LANG)}<span>@@N_{LANG}@@</span><svg class="caret" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary><ul>{opts}</ul></details>
+  <details class="langsel"><summary aria-label="{x('切换语言', 'Language')}"><svg class="globe" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg><span>@@S_{LANG}@@</span><svg class="caret" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary><ul>{opts}</ul></details>
   <a class="btn book sm" href="{href(cur, 'book')}">{BOOK_ICON}<span>{x('预约 FDE', 'Book FDE')}</span></a></div>
 </div></header>"""
 
@@ -698,7 +703,7 @@ def footer(cur):
   <div class="top">
     <div><a class="brand" href="{href(cur, 'home')}"><img src="{asset(cur, 'mark-anim.svg')}" alt="" width="38" height="38">czon agent</a>
       <p>{x('知远驭盛 · 企业级智能体', 'Zhiyuan Yusheng · Enterprise AI agents')}</p><p>{x(SLOGAN_ZH, SLOGAN_EN)}</p></div>
-    {col(x('产品', 'Product'), ['product', 'opensource', 'glossary'])}
+    {col(x('产品', 'Product'), ['product', 'governance', 'opensource', 'glossary'])}
     {col(x('场景', 'Scenarios'), ['scenarios', 'kitting', 'delivery', 'margin', 'drawings'])}
     {col(x('交付', 'Delivery'), ['fde', 'book'])}
     <div class="tel"><h4>{x('联系电话', 'Phone')}</h4><a href="{TEL_HREF}"><b>{TEL}</b></a></div>
@@ -788,13 +793,15 @@ def main():
     (OUT / "assets" / "clients").mkdir(parents=True)
     for f in ("site.css", "site.js", "twin.js"):
         shutil.copy(SRC / "assets" / f, OUT / "assets" / f)
-    shutil.copytree(SRC / "assets" / "vendor", OUT / "assets" / "vendor")   # three.js r170（MIT）
-    shutil.copy(ROOT / "docs" / "deck" / "assets" / "mark-light.svg", OUT / "assets" / "mark-light.svg")
+    shutil.copytree(SRC / "assets" / "figs", OUT / "assets" / "figs", ignore=shutil.ignore_patterns("*.json", "_*"))   # 演示里的图（scripts/web_figs.py）
+    shutil.copytree(SRC / "assets" / "twin", OUT / "assets" / "twin")                                                # 场景页实景照片（Pexels 许可）
+    shutil.copy(SRC / "assets" / "avatar.png", OUT / "assets" / "avatar.png")                                       # czon agent 助手头像（来自 czon_agent 仓库）
     shutil.copy(ROOT / "docs" / "deck" / "assets" / "mark.svg", OUT / "assets" / "mark.svg")
     # 动态标志：开启「减少动态效果」的访客直接看到完整的静态标志
     anim = (ROOT / "docs" / "deck" / "assets" / "mark-anim.svg").read_text(encoding="utf-8")
     anim = anim.replace("<style>", "<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}", 1)
     (OUT / "assets" / "mark-anim.svg").write_text(anim, encoding="utf-8")
+    (OUT / "assets" / "mark-anim-ink.svg").write_text(anim.replace("#FFFFFF", "#211058"), encoding="utf-8")   # 浅色导航用深紫线条
     for f in ("avic.svg", "hollysys.svg", "xjtu.png", "china-railway.svg"):
         shutil.copy(ROOT / "docs" / "deck" / "assets" / "clients" / f, OUT / "assets" / "clients" / f)
 
@@ -809,7 +816,7 @@ def main():
             if LANG == "hant":
                 page, line = s2t.convert(page), s2t.convert(line)
             for l, n in LANG_NAME.items():
-                page = page.replace(f"@@N_{l}@@", n)
+                page = page.replace(f"@@N_{l}@@", n).replace(f"@@S_{l}@@", LANG_SHORT[l])
             dest = OUT / PREFIX[LANG] / path / "index.html"
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(page, encoding="utf-8")

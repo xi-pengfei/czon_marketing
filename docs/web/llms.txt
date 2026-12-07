@@ -5,42 +5,45 @@
 
 ## 中文页面
 - [首页](https://czon.cn/): czon agent 是知远驭盛推出的开源企业级智能体，面向制造与流通企业：一句话交代任务，读取 ERP、MES、WMS 数据，给出带来源的结论并安排后续动作。
-- [产品](https://czon.cn/product/): czon agent 的工作方式、架构、系统连接、权限与边界、私有部署与开源。
-- [场景](https://czon.cn/scenarios/): 制造企业九个岗位的智能体场景，以及物料齐套、订单交期、毛利复盘、图纸 AI 化的详解。
-- [物料齐套检查](https://czon.cn/scenarios/material-kitting/): 每天自动核对下周工单物料，缺口按影响排序，派发催货待办。
-- [订单交期答复](https://czon.cn/scenarios/order-delivery/): 同时核对产能、物料与工艺，给出最早交期和卡点。
-- [毛利复盘](https://czon.cn/scenarios/margin-review/): 按口径拆解料、工、费，找出低毛利订单的原因。
-- [图纸 AI 化](https://czon.cn/scenarios/drawing-ai/): 批量读图、建模和校核，把历史图纸变成可编辑模型与数据。
-- [驻场交付 FDE](https://czon.cn/fde/): 知远驭盛的驻场工程交付方式：三种角色、五个阶段、成果归企业所有。
-- [开源](https://czon.cn/open-source/): 知远驭盛的开源态度，以及开源给企业带来的好处：可审计、数据自主、不被锁定、信创适配、持续升级；附 GitHub 仓库与参与方式。
-- [术语](https://czon.cn/glossary/): 企业级智能体、技能卡、口径、模型网关、FDE 等术语定义。
-- [预约 FDE](https://czon.cn/book-fde/): 预约 czon agent 驻场诊断（FDE），或直接致电 400 029 3718。
+- [产品](https://czon.cn/product/): czon agent 的工作方式与架构：操作系统式内核、模型网关唯一出口、连接原有系统、技能卡沉淀经验、扩展点支持定制与持续升级，网页、手机、钉钉与语音多入口。
+- [可信与治理](https://czon.cn/product/governance/): czon agent 的可信与治理：口径写进技能保证同问同数，权限由内核按角色校验，动作按影响与可撤回性分级，运行全程留痕可审计。
+- [场景](https://czon.cn/scenarios/): czon agent 在制造企业的落地场景：以机加工车间实景演示经营分析、生产执行、设备、质量、齐套、仓储、采购、交期等事务，以及跨系统订单流和场景详解。
+- [物料齐套检查](https://czon.cn/scenarios/material-kitting/): 物料齐套检查：czon agent 每天自动核对下周工单的物料，缺口按影响工单数排序，没有在途的派催货待办，请购单等采购确认后写入 ERP。
+- [订单交期答复](https://czon.cn/scenarios/order-delivery/): 订单交期答复：客户追加订单时，czon agent 同时核对产能、物料与工艺三组数据，给出最早交期和卡点，回复草稿经销售确认后发出。
+- [毛利复盘](https://czon.cn/scenarios/margin-review/): 毛利复盘：czon agent 按财务口径拆解每张订单的料、工、费，与标准成本对照找出低毛利原因，自动生成经营会材料初稿。
+- [图纸 AI 化](https://czon.cn/scenarios/drawing-ai/): 图纸 AI 化：czon agent 批量读图、建模和校核，把历史图纸变成可编辑模型和可查询数据，经工艺员确认后写入 PLM 与 ERP。
+- [驻场交付 FDE](https://czon.cn/fde/): 驻场交付（FDE）是知远驭盛交付 czon agent 的方式：业务顾问、智能体工程师与数据工程师进驻现场，就绪度评估、写技能、真实数据试点，约三个月上线首个场景。
+- [开源](https://czon.cn/open-source/): 知远驭盛的开源态度，以及开源给企业带来的好处：可审计、数据自主、不被锁定、信创适配、持续升级、成本看得清；附 GitHub 仓库与参与方式。
+- [术语](https://czon.cn/glossary/): 企业级智能体相关术语定义：智能体、技能卡、口径、模型网关、驻场交付 FDE、就绪度评估等，供理解 czon agent 与引用参考。
+- [预约 FDE](https://czon.cn/book-fde/): 预约 czon agent 驻场诊断（FDE）：填写客户名称、联系方式与需求，或直接致电 400 029 3718，与知远驭盛的驻场团队沟通第一个场景。
 
 ## 繁體中文頁面
 - [首頁](https://czon.cn/zh-hant/): czon agent 是知遠馭盛推出的開源企業級智能體，面向製造與流通企業：一句話交代任務，讀取 ERP、MES、WMS 數據，給出帶來源的結論並安排後續動作。
-- [產品](https://czon.cn/zh-hant/product/): czon agent 的工作方式、架構、系統連接、權限與邊界、私有部署與開源。
-- [場景](https://czon.cn/zh-hant/scenarios/): 製造企業九個崗位的智能體場景，以及物料齊套、訂單交期、毛利覆盤、圖紙 AI 化的詳解。
-- [物料齊套檢查](https://czon.cn/zh-hant/scenarios/material-kitting/): 每天自動覈對下週工單物料，缺口按影響排序，派發催貨待辦。
-- [訂單交期答覆](https://czon.cn/zh-hant/scenarios/order-delivery/): 同時覈對產能、物料與工藝，給出最早交期和卡點。
-- [毛利覆盤](https://czon.cn/zh-hant/scenarios/margin-review/): 按口徑拆解料、工、費，找出低毛利訂單的原因。
-- [圖紙 AI 化](https://czon.cn/zh-hant/scenarios/drawing-ai/): 批量讀圖、建模和校覈，把歷史圖紙變成可編輯模型與數據。
-- [駐場交付 FDE](https://czon.cn/zh-hant/fde/): 知遠馭盛的駐場工程交付方式：三種角色、五個階段、成果歸企業所有。
-- [開源](https://czon.cn/zh-hant/open-source/): 知遠馭盛的開源態度，以及開源給企業帶來的好處：可審計、數據自主、不被鎖定、信創適配、持續升級；附 GitHub 倉庫與參與方式。
-- [術語](https://czon.cn/zh-hant/glossary/): 企業級智能體、技能卡、口徑、模型網關、FDE 等術語定義。
-- [預約 FDE](https://czon.cn/zh-hant/book-fde/): 預約 czon agent 駐場診斷（FDE），或直接致電 400 029 3718。
+- [產品](https://czon.cn/zh-hant/product/): czon agent 的工作方式與架構：操作系統式內核、模型網關唯一出口、連接原有系統、技能卡沉澱經驗、擴展點支持定製與持續升級，網頁、手機、釘釘與語音多入口。
+- [可信與治理](https://czon.cn/zh-hant/product/governance/): czon agent 的可信與治理：口徑寫進技能保證同問同數，權限由內核按角色校驗，動作按影響與可撤回性分級，運行全程留痕可審計。
+- [場景](https://czon.cn/zh-hant/scenarios/): czon agent 在製造企業的落地場景：以機加工車間實景演示經營分析、生產執行、設備、質量、齊套、倉儲、採購、交期等事務，以及跨系統訂單流和場景詳解。
+- [物料齊套檢查](https://czon.cn/zh-hant/scenarios/material-kitting/): 物料齊套檢查：czon agent 每天自動覈對下週工單的物料，缺口按影響工單數排序，沒有在途的派催貨待辦，請購單等採購確認後寫入 ERP。
+- [訂單交期答覆](https://czon.cn/zh-hant/scenarios/order-delivery/): 訂單交期答覆：客戶追加訂單時，czon agent 同時覈對產能、物料與工藝三組數據，給出最早交期和卡點，回覆草稿經銷售確認後發出。
+- [毛利覆盤](https://czon.cn/zh-hant/scenarios/margin-review/): 毛利覆盤：czon agent 按財務口徑拆解每張訂單的料、工、費，與標準成本對照找出低毛利原因，自動生成經營會材料初稿。
+- [圖紙 AI 化](https://czon.cn/zh-hant/scenarios/drawing-ai/): 圖紙 AI 化：czon agent 批量讀圖、建模和校覈，把歷史圖紙變成可編輯模型和可查詢數據，經工藝員確認後寫入 PLM 與 ERP。
+- [駐場交付 FDE](https://czon.cn/zh-hant/fde/): 駐場交付（FDE）是知遠馭盛交付 czon agent 的方式：業務顧問、智能體工程師與數據工程師進駐現場，就緒度評估、寫技能、真實數據試點，約三個月上線首個場景。
+- [開源](https://czon.cn/zh-hant/open-source/): 知遠馭盛的開源態度，以及開源給企業帶來的好處：可審計、數據自主、不被鎖定、信創適配、持續升級、成本看得清；附 GitHub 倉庫與參與方式。
+- [術語](https://czon.cn/zh-hant/glossary/): 企業級智能體相關術語定義：智能體、技能卡、口徑、模型網關、駐場交付 FDE、就緒度評估等，供理解 czon agent 與引用參考。
+- [預約 FDE](https://czon.cn/zh-hant/book-fde/): 預約 czon agent 駐場診斷（FDE）：填寫客戶名稱、聯繫方式與需求，或直接致電 400 029 3718，與知遠馭盛的駐場團隊溝通第一個場景。
 
 ## English pages
-- [Home](https://czon.cn/en/): czon agent is an open-source enterprise AI agent for manufacturers: brief it in one sentence; it reads ERP, MES and WMS data, answers with sources and arranges follow-up actions.
-- [Product](https://czon.cn/en/product/): How czon agent works: architecture, system connections, permissions and boundaries, private deployment and open source.
-- [Scenarios](https://czon.cn/en/scenarios/): Agent scenarios across nine manufacturing roles, with deep dives on kitting, delivery promising, margin review and drawing AI.
-- [Material kitting](https://czon.cn/en/scenarios/material-kitting/): Daily kitting checks for next week’s orders, shortages ranked by impact, expedite tasks assigned.
-- [Delivery promising](https://czon.cn/en/scenarios/order-delivery/): Capacity, materials and routing checked together for the earliest date and bottleneck.
-- [Margin review](https://czon.cn/en/scenarios/margin-review/): Material, labour and overhead broken down to explain low-margin orders.
-- [Drawing AI](https://czon.cn/en/scenarios/drawing-ai/): Batch reading, modelling and checking turn legacy drawings into editable models and data.
-- [FDE delivery](https://czon.cn/en/fde/): Zhiyuan Yusheng’s forward-deployed delivery: three roles, five stages, results owned by the customer.
-- [Open source](https://czon.cn/en/open-source/): Zhiyuan Yusheng’s open-source stance and what it gives enterprises: auditability, data ownership, no lock-in, domestic-stack fit and continuous upgrades; plus the GitHub repository.
-- [Glossary](https://czon.cn/en/glossary/): Definitions of enterprise AI agent, skill card, metric definition, model gateway, FDE and more.
-- [Book FDE](https://czon.cn/en/book-fde/): Book an on-site czon agent diagnosis (FDE), or call 400 029 3718.
+- [Home](https://czon.cn/en/): czon agent is an open-source enterprise AI agent for manufacturers by Zhiyuan Yusheng: brief it in one sentence; it reads ERP, MES and WMS data, answers with sources and arranges follow-up actions.
+- [Product](https://czon.cn/en/product/): How czon agent works: an OS-style core, a model gateway as the single exit, connections to existing systems, skill cards that capture know-how, extension points for customisation, and multiple entry points.
+- [Trust & governance](https://czon.cn/en/product/governance/): Trust and governance in czon agent: definitions in skills give consistent numbers, the core checks role permissions, actions are graded by impact and reversibility, and every run is logged.
+- [Scenarios](https://czon.cn/en/scenarios/): czon agent scenarios in manufacturing, shown on a real machining plant: business review, shop floor, equipment, quality, kitting, inventory, sourcing and delivery, plus cross-system flows and deep dives.
+- [Material kitting](https://czon.cn/en/scenarios/material-kitting/): Material kitting: czon agent checks next week’s work orders every morning, ranks shortages by impact, assigns expedite tasks and drafts purchase requests for approval.
+- [Delivery promising](https://czon.cn/en/scenarios/order-delivery/): Delivery promising: when a customer adds an order, czon agent checks capacity, materials and routing together and drafts a reply with the earliest date for sales to approve.
+- [Margin review](https://czon.cn/en/scenarios/margin-review/): Margin review: czon agent breaks each order into material, labour and overhead using finance’s definitions, explains low margins and drafts the meeting pack.
+- [Drawing AI](https://czon.cn/en/scenarios/drawing-ai/): Drawing AI: czon agent reads, models and checks legacy drawings in batches, turning them into editable models and data that enter PLM and ERP after approval.
+- [FDE delivery](https://czon.cn/en/fde/): FDE is how Zhiyuan Yusheng delivers czon agent: consultants and engineers work on site, assess readiness, write skills and pilot on real data, going live in about three months.
+- [Open source](https://czon.cn/en/open-source/): Zhiyuan Yusheng’s open-source stance and what it gives enterprises: auditability, data ownership, no lock-in, domestic-stack fit, continuous upgrades and clear costs; plus the GitHub repository.
+- [Glossary](https://czon.cn/en/glossary/): Definitions of enterprise AI agent terms: agent, skill card, metric definition, model gateway, FDE, readiness assessment and more, for understanding and citing czon agent.
+- [Book FDE](https://czon.cn/en/book-fde/): Book an on-site czon agent diagnosis (FDE): leave your company, contact and needs, or call 400 029 3718 to discuss your first scenario with Zhiyuan Yusheng.
 
 ## Optional
 - [全文 / Full text](https://czon.cn/llms-full.txt)
