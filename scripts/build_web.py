@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """czon.cn 官网生成器：中英双语、多页面、静态 HTML，为生成式引擎优化（GEO）准备。
 
-python3 scripts/build_web.py            → docs/web/（GitHub Pages 预览；上线时整个目录部署到 czon.cn 根目录）
+$S/venv/bin/python -I scripts/build_web.py   → docs/web/（繁体版需要 opencc-python-reimplemented）（GitHub Pages 预览；上线时整个目录部署到 czon.cn 根目录）
 
 GEO 相关：每页独立的标题与描述、canonical 与 hreflang、JSON-LD 结构化数据、面包屑；
 正文全部是静态 HTML（不依赖脚本渲染）；首段即定义句；另生成 sitemap.xml、robots.txt、llms.txt、llms-full.txt。
@@ -18,15 +18,57 @@ OUT = ROOT / "docs" / "web"
 SITE = "https://czon.cn"
 UPDATED = "2026-12-07"
 TEL, TEL_HREF = "400 029 3718", "tel:4000293718"
-LEGAL = "西安财纵软件科技有限公司"
+LEGAL = "知远驭盛"   # 版权署名；ICP 备案主体如与此不一致，上线前需按备案信息核对
 ICP = "陕ICP备14003332号-1"
 REPO = "https://github.com/xi-pengfei/czon_agent"
 
 LANG = "zh"
+LANGS = ("zh", "hant", "en")                      # 简体、繁体（由简体整页转换）、英文
+PREFIX = {"zh": "", "hant": "zh-hant/", "en": "en/"}
+HREFLANG = {"zh": "zh-CN", "hant": "zh-Hant", "en": "en"}
+LANG_NAME = {"zh": "简体中文", "hant": "繁體中文", "en": "English"}   # 以占位符写入，繁体转换后再替换，保证各自字形
+SLOGAN_ZH, SLOGAN_EN = "AI Native 先行一步", "AI Native, one step ahead"
 
 
 def x(zh, en):
-    return zh if LANG == "zh" else en
+    return en if LANG == "en" else zh
+
+
+def star(cx, cy, r, rot=0):
+    import math
+    pts = []
+    for i in range(10):
+        a = math.radians(-90 + rot + i * 36)
+        rr = r if i % 2 == 0 else r * 0.382
+        pts.append(f"{cx + rr * math.cos(a):.2f},{cy + rr * math.sin(a):.2f}")
+    return '<polygon points="' + " ".join(pts) + '"/>'
+
+
+_FLAG_N = [0]
+
+
+def flag(lang):
+    """国旗小图标：简体中文用中国国旗，繁体中文用新加坡国旗，英文用英国国旗。"""
+    _FLAG_N[0] += 1
+    n = _FLAG_N[0]
+    if lang == "zh":
+        import math
+        small = ""
+        for sx, sy in ((10, 2), (12, 4), (12, 7), (10, 9)):
+            rot = math.degrees(math.atan2(5 - sy, 5 - sx)) + 90
+            small += star(sx, sy, 1, rot)
+        body = f'<rect width="30" height="20" fill="#DE2910"/><g fill="#FFDE00">{star(5, 5, 3)}{small}</g>'
+    elif lang == "hant":
+        import math
+        stars = "".join(star(9.6 + 1.7 * math.cos(math.radians(-90 + i * 72)), 5.2 + 1.7 * math.sin(math.radians(-90 + i * 72)), .62) for i in range(5))
+        body = (f'<rect width="30" height="20" fill="#fff"/><rect width="30" height="10" fill="#EF3340"/>'
+                f'<circle cx="6.4" cy="5.2" r="3.7" fill="#fff"/><circle cx="7.8" cy="5.2" r="3.5" fill="#EF3340"/><g fill="#fff">{stars}</g>')
+    else:
+        body = (f'<clipPath id="uk{n}"><path d="M15,10h15v10zv10h-15zh-15v-10zv-10h15z"/></clipPath><rect width="30" height="20" fill="#012169"/>'
+                '<path d="M0,0L30,20M30,0L0,20" stroke="#fff" stroke-width="4"/>'
+                f'<path d="M0,0L30,20M30,0L0,20" clip-path="url(#uk{n})" stroke="#C8102E" stroke-width="2.4"/>'
+                '<path d="M15,0v20M0,10h30" stroke="#fff" stroke-width="6.5"/><path d="M15,0v20M0,10h30" stroke="#C8102E" stroke-width="4"/>')
+    return f'<svg class="flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true">{body}</svg>'
 
 
 # ---------------------------------------------------------------- 页面清单
@@ -49,18 +91,18 @@ PATH = {k: p for k, p, _, _ in PAGES}
 
 def url(key, lang=None):
     lang = lang or LANG
-    return f"{SITE}/{'en/' if lang == 'en' else ''}{PATH[key]}"
+    return f"{SITE}/{PREFIX[lang]}{PATH[key]}"
 
 
 def href(cur, key, lang=None):
     """当前页到目标页的相对链接（GitHub Pages 子路径与正式域名都可用）。"""
     lang = lang or LANG
-    depth = (1 if LANG == "en" else 0) + PATH[cur].count("/")
-    return "../" * depth + ("en/" if lang == "en" else "") + PATH[key] or "./"
+    depth = PREFIX[LANG].count("/") + PATH[cur].count("/")
+    return "../" * depth + PREFIX[lang] + PATH[key] or "./"
 
 
 def asset(cur, name):
-    depth = (1 if LANG == "en" else 0) + PATH[cur].count("/")
+    depth = PREFIX[LANG].count("/") + PATH[cur].count("/")
     return "../" * depth + "assets/" + name
 
 
@@ -88,8 +130,11 @@ def logos(cur):
     return f'<ul class="logos" aria-label="{x("服务过的部分客户", "Selected clients")}" style="list-style:none">{li}</ul>'
 
 
+BOOK_ICON = '<svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
 def cta_pair(cur, light=False):
-    return (f'<div class="cta"><a class="btn {"solid" if light else "white"}" href="{href(cur, "book")}">{x("预约 FDE", "Book an FDE visit")}</a>'
+    return (f'<div class="cta"><a class="btn book" href="{href(cur, "book")}">{BOOK_ICON}<span>{x("预约 FDE", "Book an FDE visit")}</span><i class="go">→</i></a>'
             f'<a class="btn {"line" if light else "ghost"}" href="{REPO}" rel="noopener">{x("在 GitHub 查看源码", "View source on GitHub")}</a></div>')
 
 
@@ -97,7 +142,7 @@ def close_band(cur):
     return f"""<section class="grad close"><div class="wrap">
   <h2>{x('数据从不说谎。<br>现在，它可以<em>开口</em>了。', 'Data never lies.<br>Now it can <em>speak</em>.')}</h2>
   <p>{x('从一个岗位、一个场景开始，用企业自己的数据验证。', 'Start with one role and one scenario, proven on your own data.')}</p>
-  <div class="cta"><a class="btn white" href="{href(cur, 'book')}">{x('预约 FDE', 'Book an FDE visit')}</a><a class="btn ghost" href="{TEL_HREF}">{x('致电', 'Call')} {TEL}</a></div>
+  <div class="cta"><a class="btn book" href="{href(cur, 'book')}">{BOOK_ICON}<span>{x('预约 FDE', 'Book an FDE visit')}</span><i class="go">→</i></a><a class="btn ghost" href="{TEL_HREF}">{x('致电', 'Call')} {TEL}</a></div>
 </div></section>"""
 
 
@@ -138,7 +183,7 @@ def related(cur, keys):
 def p_home(cur):
     return f"""<header class="grad hero"><div class="wrap">
   <div>
-    <div class="kicker">AI Native  Data to Done</div>
+    <div class="kicker">{x(SLOGAN_ZH, SLOGAN_EN)}</div>
     <h1>{x('让数据<em>开口</em>，<br>也让它去<em>做事</em>。', 'Let data <em>speak</em>,<br>and let it <em>act</em>.')}</h1>
     <p class="lead">{x('czon agent 是知远驭盛推出的开源企业级智能体，面向制造与流通企业。员工一句话交代任务，它读取 ERP、MES、WMS 等系统中的数据，给出带来源的结论，再把后续动作安排妥当。',
                        'czon agent is an open-source enterprise AI agent for manufacturers and distributors, built by Zhiyuan Yusheng. Staff describe a task in one sentence; the agent reads ERP, MES and WMS data, answers with traceable sources and arranges the follow-up actions.')}</p>
@@ -262,6 +307,70 @@ def p_product(cur):
 {close_band(cur)}"""
 
 
+def twin_roles():
+    """九个岗位的数字孪生数据：区域位置（示意工厂平面，x/z）、一句话交代、调用、回答与后续动作。数据均为示例。"""
+    R = [((18, -12), x("经营分析", "Business review"), x("财务部 · 王经理", "Finance · Manager Wang"), x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?"),
+          [x("技能 · 毛利复盘", "Skill · margin review"), x("ERP 销售订单", "ERP sales orders"), x("MES 工时", "MES labour hours"), x("采购价格", "Purchase prices")],
+          x("312 张订单里 <b>27 张</b>毛利低于 15%，主要原因是铝材涨价和返工工时。", "<b>27 of 312</b> orders fell below 15%, mainly from aluminium price rises and rework hours."),
+          (x("复盘报告 · 周一经营例会", "Review pack · Monday meeting"), x("27 张订单明细与原因归类", "27 orders with causes grouped"), x("已生成", "Ready"), "ok")),
+         ((26, 11), x("订单交期", "Order delivery"), x("销售部 · 陈经理", "Sales · Manager Chen"), x("追加 3,000 件，12 月 20 日前能交吗？", "Can we ship 3,000 more units by Dec 20?"),
+          [x("技能 · 交期评估", "Skill · delivery check"), x("ERP 订单", "ERP orders"), x("MES 产能", "MES capacity"), x("WMS 库存", "WMS stock")],
+          x("能交，前提是 <b>12 月 14 日</b>前到齐 2 种物料，3 号线加 2 个夜班。", "Yes, if 2 materials arrive by <b>Dec 14</b> and line 3 adds two night shifts."),
+          (x("交期答复草稿 · B 公司", "Draft reply · Customer B"), x("销售确认后发出", "Sent after sales confirms"), x("等确认", "Awaiting"), "wait")),
+         ((-4, -15), x("生产计划", "Production planning"), x("计划部 · 李主管", "Planning · Supervisor Li"), x("急单插进来，明天排产怎么调？", "A rush order came in: how should tomorrow change?"),
+          [x("技能 · 插单排程", "Skill · rush scheduling"), x("MES 排产", "MES schedule"), x("ERP 订单", "ERP orders"), x("模具台账", "Tooling register")],
+          x("急单排在 2 号线早班；<b>4 张工单</b>顺延半天，交期都不受影响。", "Put the rush order on line 2’s early shift; <b>4 work orders</b> slip half a day, all still on time."),
+          (x("排产调整方案", "Schedule change"), x("计划主管确认后下发 MES", "Pushed to MES after approval"), x("等确认", "Awaiting"), "wait")),
+         ((-12, 8), x("物料齐套", "Material kitting"), x("计划部 · 李主管", "Planning · Supervisor Li"), x("下周要开的工单，哪些缺料？", "Which of next week’s work orders are short?"),
+          [x("技能 · 齐套检查", "Skill · kitting check"), x("ERP BOM", "ERP BOM"), x("WMS 库存", "WMS stock"), x("采购在途", "In transit")],
+          x("48 张工单里 <b>12 张缺料</b>，卡在 3 个料上；其中 2 个没有在途。", "<b>12 of 48</b> work orders are short, blocked by 3 materials; 2 have nothing in transit."),
+          (x("钉钉待办 · 采购专员", "DingTalk task · buyer"), x("两项催货，12/5 前到", "Chase two items, due Dec 5"), x("已派发", "Sent"), "ok")),
+         ((2, 1), x("生产执行", "Shop floor"), x("生产部 · 赵班长", "Production · Lead Zhao"), x("3 号线昨天达成率为什么掉到 82%？", "Why did line 3 drop to 82% yesterday?"),
+          [x("技能 · 产线分析", "Skill · line analysis"), x("MES 报工", "MES reporting"), x("设备停机记录", "Downtime log")],
+          x("主要损失是 <b>注塑机 M-07 停机 96 分钟</b>（换模超时），其次是 2 次来料待检。", "Mostly <b>96 minutes of downtime on M-07</b> (slow changeover), then two waits for incoming inspection."),
+          (x("改善待办 · 设备组", "Improvement task · maintenance"), x("复核换模标准作业", "Review changeover standard"), x("已派发", "Sent"), "ok")),
+         ((15, 10), x("质量管理", "Quality"), x("质量部 · 孙工", "Quality · Engineer Sun"), x("这批铝板厚度超差，能判退吗？", "This aluminium batch is out of tolerance: can we reject it?"),
+          [x("技能 · 来料判定", "Skill · incoming check"), x("QMS 检验记录", "QMS records"), x("检验标准", "Inspection specs")],
+          x("抽检 20 张，<b>6 张</b>超出协议公差 ±0.05 mm，按协议可以判退。", "<b>6 of 20</b> samples exceed the agreed ±0.05 mm, so the batch can be rejected."),
+          (x("不合格品报告草稿", "Non-conformance draft"), x("质量经理签字后发供应商", "Sent once the QA manager signs"), x("等确认", "Awaiting"), "wait")),
+         ((8, -12), x("设备管理", "Equipment"), x("设备部 · 周主任", "Maintenance · Head Zhou"), x("本周哪些设备漏了点检？", "Which machines missed inspection this week?"),
+          [x("技能 · 点检核对", "Skill · inspection audit"), x("EAM 点检计划", "EAM plan"), x("点检记录", "Inspection log")],
+          x("本周应检 64 台次，<b>5 台次</b>未完成，其中 CNC-03、CNC-05 是关键设备。", "<b>5 of 64</b> checks are missing, including key machines CNC-03 and CNC-05."),
+          (x("钉钉待办 · 点检员", "DingTalk task · inspector"), x("今天下班前补检", "Complete before end of shift"), x("已派发", "Sent"), "ok")),
+         ((-26, 12), x("采购供应", "Sourcing"), x("采购部 · 刘洋", "Purchasing · Liu Yang"), x("哪家供应商最近到货总是晚？", "Which supplier keeps delivering late?"),
+          [x("技能 · 供应商评估", "Skill · supplier review"), x("SRM 到货记录", "SRM receipts"), x("ERP 采购订单", "ERP POs")],
+          x("近 90 天准时率最低的是 <b>供应商 C（71%）</b>，平均晚 3.2 天，集中在包材。", "<b>Supplier C (71% on time)</b> is the worst over 90 days, 3.2 days late on average, mostly packaging."),
+          (x("约谈材料", "Supplier review pack"), x("附 18 笔延迟明细", "With 18 late deliveries"), x("已生成", "Ready"), "ok")),
+         ((-24, -8), x("仓储库存", "Inventory"), x("仓储部 · 吴主管", "Warehouse · Supervisor Wu"), x("哪些物料超过 180 天没动？", "Which materials haven’t moved in 180 days?"),
+          [x("技能 · 呆滞分析", "Skill · slow-stock analysis"), x("WMS 库存", "WMS stock"), x("ERP 出入库", "ERP movements")],
+          x("共 <b>136 项</b>呆滞物料，占库存金额 8.6%；41 项可在在制订单中替代使用。", "<b>136 items</b> are idle, 8.6% of stock value; 41 can substitute in open orders."),
+          (x("呆滞处理清单", "Slow-stock list"), x("财务与计划会签", "Finance and planning sign-off"), x("等确认", "Awaiting"), "wait"))]
+    return [{"pos": list(pos), "name": n, "who": w, "q": q, "calls": c, "a": a, "act": list(act)} for pos, n, w, q, c, a, act in R]
+
+
+def twin(cur):
+    roles = twin_roles()
+    data = json.dumps({"avatar": asset(cur, "mark-light.svg"), "roles": roles}, ensure_ascii=False).replace("</", "<\\/")
+    chips = "".join(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}">{r["name"]}</button>' for i, r in enumerate(roles))
+    r0 = roles[0]
+    calls0 = "".join(f'<span class="{"sk" if k == 0 else ""}">{c}</span>' for k, c in enumerate(r0["calls"]))
+    return f"""<section class="twin-sec"><div class="wrap wide">
+  <div class="twin">
+    <div class="tw-main"><canvas aria-label="{x('示意工厂的三维数字孪生，标出九个岗位区域', '3D digital twin of an illustrative factory with nine role zones')}" role="img"></canvas><div class="tw-labels"></div>
+      <div class="tw-hud"><b>{x('数字孪生 · 示意工厂', 'Digital twin · illustrative plant')}</b><span class="tw-role">{r0['name']}</span></div></div>
+    <aside class="tw-side mock" aria-live="polite"><div class="top"><i></i><i></i><i></i><span class="ttl">czon agent</span><span class="sp"></span><span class="pill">{x('示例数据', 'Sample data')}</span></div>
+      <div class="tw-chat chat"><div class="msg u in"><span class="who">{r0['who']}</span>{r0['q']}</div><div class="msg a in"><img src="{asset(cur, 'mark-light.svg')}" alt=""><div><div class="calls">{calls0}</div><p>{r0['a']}</p></div></div></div>
+      <div class="input"><span>{x('一句话交代任务…', 'Brief it in one sentence…')}</span><span class="sp"></span><span class="send"></span></div></aside>
+  </div>
+  <div class="tw-chips" role="group" aria-label="{x('选择岗位', 'Choose a role')}">{chips}</div>
+  <script type="application/json" id="twin-data">{data}</script>
+</div></section>"""
+
+
+def extra_js(cur):
+    return f'<script type="module" src="{asset(cur, "twin.js")}"></script>' if cur == "scenarios" else ""
+
+
 def p_scenarios(cur):
     nine = [(x("经营分析", "Business review"), x("上个月哪些订单毛利低于 15%？", "Which orders fell below 15% margin last month?"), "ERP · MES · " + x("采购价格", "purchase prices"), x("每周例会", "Weekly")),
             (x("订单交期", "Order delivery"), x("追加 3,000 件，12 月 20 日前能交吗？", "Can we ship 3,000 more units by Dec 20?"), "ERP · MES · WMS", x("每天", "Daily")),
@@ -277,7 +386,7 @@ def p_scenarios(cur):
                     for k, c in [("kitting", "#58C1CB"), ("delivery", "#4A89D1"), ("margin", "#5B53D9"), ("drawings", "#7232DF")])
     return phead(cur, x("落地场景：九个岗位，各用一句话交代", "Scenarios: nine roles, each briefed in one sentence"),
                  x("以制造企业为例，员工一句话说清要什么，czon agent 从对应系统中查数、判断并执行。第一个场景，选业务价值高、数据已经就绪的那一个。",
-                   "Taking a manufacturer as the example: staff say what they need in one sentence and czon agent looks up the data, judges and acts. The first scenario should be the one with high business value and data that is already ready.")) + f"""
+                   "Taking a manufacturer as the example: staff say what they need in one sentence and czon agent looks up the data, judges and acts. The first scenario should be the one with high business value and data that is already ready.")) + twin(cur) + f"""
 <section class="sec"><div class="wrap">
   <h2>{x('九个岗位场景', 'Nine role scenarios')}</h2>
   <table class="data"><tr><th>{x('岗位', 'Role')}</th><th>{x('一句话交代', 'The one-sentence brief')}</th><th>{x('数据来源', 'Data sources')}</th><th>{x('频次', 'Frequency')}</th></tr>{rows}</table>
@@ -402,17 +511,56 @@ def p_fde(cur):
 
 
 def p_opensource(cur):
-    return phead(cur, x("开源：czon agent 的代码公开，欢迎审阅与共建", "Open source: czon agent’s code is public, open to review and contribution"),
-                 x("czon agent 的内核与技能机制在 GitHub 公开。企业可以自行审计代码、在内网部署，并接入自有模型。", "czon agent’s core and skill mechanism are public on GitHub. Companies can audit the code, deploy on their intranet and connect their own models.")) + f"""
+    stance = [(x("内核公开", "Open core, in full"), x("智能体内核与技能机制在 GitHub 公开，企业拿到的代码可以逐行对照。", "The agent core and skill mechanism are public on GitHub; what a company runs can be checked line by line.")),
+              (x("技能与连接器共建", "Skills and connectors, built together"), x("行业通用的技能卡、ERP 与 MES 连接器向社区开放，每家企业都从中受益。", "Industry-wide skill cards and ERP/MES connectors are shared, so every company benefits.")),
+              (x("路线与版本公开", "Roadmap and releases in the open"), x("版本说明、问题处理和后续方向在仓库公开，升级前就知道变了什么。", "Release notes, issue handling and direction are public, so changes are known before an upgrade.")),
+              (x("收费只在服务", "Paid for service, not for the licence"), x("费用来自驻场交付、技能开发与持续支持；代码本身不设许可壁垒。", "Revenue comes from on-site delivery, skill development and ongoing support; the code carries no licence barrier."))]
+    gains = [(x("可审计", "Auditable"), x("每一行代码、每一次模型调用、每一个权限都能查。安全与合规检查有据可查，不必凭供应商口头承诺。", "Every line of code, every model call and every permission can be inspected, so security and compliance reviews rest on evidence.")),
+             (x("数据自主", "Data stays yours"), x("私有部署在企业内网，模型网关是唯一出口；接入哪个模型、数据去哪里，由企业决定。", "Deployed privately on the intranet with the model gateway as the only exit; the company decides which model and where data goes.")),
+             (x("不被锁定", "No lock-in"), x("代码、技能、口径都在企业手里。换实施方、换模型、换服务器，智能体跟着走。", "Code, skills and definitions stay with the company. Change integrator, model or servers and the agent moves with you.")),
+             (x("信创适配", "Fits domestic IT stacks"), x("开源内核可以在国产芯片、操作系统和数据库上部署，模型网关接入国产大模型。", "The open core can be deployed on domestic chips, operating systems and databases, with domestic models through the gateway.")),
+             (x("持续升级", "Keeps upgrading"), x("定制挂在扩展点上，内核跟随社区升级，每家的定制原样保留。", "Customisation sits on extension points, so the core upgrades with the community while each customer’s work stays intact.")),
+             (x("成本看得清", "Costs you can see"), x("省下许可费与锁定成本，预算集中在真正产生价值的驻场交付与技能开发上。", "No licence fees or lock-in premium; budget goes to the on-site delivery and skill work that create value."))]
+    layers = [(x("业务系统", "Business systems"), x("国产 ERP（用友、金蝶等）· MES · OA", "Domestic ERP (Yonyou, Kingdee …) · MES · OA"), x("开放接口 · 只读账号", "Open APIs · read-only accounts")),
+              ("czon agent", x("开源内核 · 技能 · 权限与留痕 · 私有部署", "Open core · skills · permissions and audit trail · private deployment"), x("代码公开，可逐行审计", "Public code, auditable line by line")),
+              (x("大模型", "Models"), x("DeepSeek · 通义千问 · 智谱 GLM 等", "DeepSeek · Qwen · Zhipu GLM, etc."), x("经模型网关接入", "Through the model gateway")),
+              (x("推理服务", "Inference"), "vLLM Ascend · MindIE", x("OpenAI 兼容接口", "OpenAI-compatible API")),
+              (x("数据库", "Databases"), x("达梦 · 人大金仓 · OceanBase · GaussDB", "DM · KingbaseES · OceanBase · GaussDB"), x("只读账号取数", "Read-only queries")),
+              (x("操作系统", "Operating systems"), x("openEuler 系 · 银河麒麟 · 统信 UOS", "openEuler family · Kylin · UOS"), x("Linux 服务部署", "Linux service")),
+              (x("芯片与算力", "Chips and compute"), x("鲲鹏 · 海光 · 飞腾（CPU）· 昇腾（AI 加速）", "Kunpeng · Hygon · Phytium (CPU) · Ascend (AI)"), x("本地推理，数据不出内网", "Local inference, data stays inside"))]
+    rows = "".join(f"<tr{' class=hl' if a == 'czon agent' else ''}><td>{a}</td><td>{b}</td><td class='dim'>{c}</td></tr>" for a, b, c in layers)
+    card = lambda items, tag: "".join(f'<div><i>{tag(i)}</i><b>{a}</b><span>{b}</span></div>' for i, (a, b) in enumerate(items, 1))
+    return phead(cur, x("开源：代码公开，智能体留在企业手里", "Open source: public code, an agent that stays yours"),
+                 x("czon agent 的内核与技能机制在 GitHub 公开。企业可以自行审计代码、在内网部署、接入自有或国产模型；知远驭盛的价值放在驻场交付与持续支持上。",
+                   "czon agent’s core and skill mechanism are public on GitHub. Companies can audit the code, deploy on their intranet and connect their own or domestic models; Zhiyuan Yusheng earns its keep through on-site delivery and support.")) + f"""
+<section class="sec"><div class="wrap split">
+  <div><p class="eyebrow">{x('开源态度', 'Our stance')}</p><h2>{x('接触企业核心数据的软件，应当让企业看得见。', 'Software that touches a company’s core data should be visible to that company.')}</h2></div>
+  <div class="prose"><p>{x('企业智能体要读 ERP、MES 里的订单、成本和库存，还要替人发起待办、生成单据。这样的软件放进企业内网，代码就应当公开、可查、可带走。', 'An enterprise agent reads orders, costs and inventory in ERP and MES, and raises tasks and documents on people’s behalf. Software like that, inside the intranet, should be public, inspectable and portable.')}</p>
+  <p>{x('开源也让行业少走重复的路：通用的技能卡和系统连接器沉淀在社区，每家企业的投入集中在自己独有的流程与口径上。', 'Open source also saves the industry from repeating itself: common skill cards and connectors live in the community, so each company invests in what is unique to it.')}</p></div>
+</div>
+<div class="wrap"><div class="cols4">{card(stance, lambda i: f'0{i}')}</div></div></section>
+<section class="sec tint"><div class="wrap">
+  <h2>{x('开源给企业带来的六项实际好处', 'Six practical gains for the enterprise')}</h2>
+  <p class="sub">{x('开源省下的是许可费与被锁定的成本；驻场交付、技能开发与持续支持按项目收费。', 'Open source removes licence fees and the cost of lock-in; on-site delivery, skill development and support are priced per project.')}</p>
+  <div class="cols3 gains">{card(gains, lambda i: f'0{i}')}</div>
+</div></section>
 <section class="sec"><div class="wrap">
-  <h2>{x('仓库与技术栈', 'Repository and stack')}</h2>
-  <dl class="dl">
-    <dt>{x('仓库', 'Repository')}</dt><dd><a href="{REPO}" rel="noopener" style="color:var(--violet);font-weight:700">github.com/xi-pengfei/czon_agent</a></dd>
-    <dt>{x('技术栈', 'Stack')}</dt><dd>Python · FastAPI · React · TypeScript</dd>
-    <dt>{x('部署', 'Deployment')}</dt><dd>{x('Ubuntu 服务；Windows / macOS 安装包', 'Ubuntu service; Windows and macOS installers')}</dd>
-    <dt>{x('模型', 'Models')}</dt><dd>{x('兼容 OpenAI 接口；可接企业自有模型', 'OpenAI-compatible; works with in-house models')}</dd>
-    <dt>{x('接入', 'Entry points')}</dt><dd>{x('网页、钉钉、MCP 语音设备', 'Web, DingTalk, MCP voice devices')}</dd>
-  </dl>
+  <h2>{x('信创：每一层都可以选国产，智能体这一层保持不变', 'Domestic IT stacks: swap any layer, the agent layer stays the same')}</h2>
+  <p class="sub">{x('开源内核可以逐行审计；模型网关兼容 OpenAI 接口，国产芯片、操作系统、数据库和大模型都能按层接入。', 'The open core can be audited line by line; the gateway is OpenAI-compatible, so domestic chips, operating systems, databases and models plug in layer by layer.')}</p>
+  <table class="data stack"><tr><th>{x('层级', 'Layer')}</th><th>{x('可选的国产组件', 'Domestic options')}</th><th>{x('接入方式', 'How it connects')}</th></tr>{rows}</table>
+  <p class="note">{x('适配路径示意。具体版本的适配在就绪度评估中逐项验证；产品互认证按项目需要办理。', 'Illustrative adaptation path. Specific versions are verified during the readiness assessment; certifications are handled per project.')}</p>
+  <div class="cols4">
+    <div><i>{x('场景', 'Scenario')}</i><b>{x('党政与央国企内网', 'Government and SOE intranets')}</b><span>{x('全栈私有部署，模型网关只接本地模型，数据不出内网。', 'Fully private stack; the gateway only reaches local models and data stays inside.')}</span></div>
+    <div><i>{x('场景', 'Scenario')}</i><b>{x('国产模型 + 国产算力', 'Domestic models on domestic compute')}</b><span>{x('DeepSeek、通义千问等在昇腾上推理，通过网关统一调度。', 'DeepSeek, Qwen and others run on Ascend, routed through one gateway.')}</span></div>
+    <div><i>{x('场景', 'Scenario')}</i><b>{x('国产 ERP 替换期', 'During an ERP migration')}</b><span>{x('新旧系统并行时，智能体跨两套系统取数、对账。', 'While old and new systems run side by side, the agent reads and reconciles across both.')}</span></div>
+    <div><i>{x('场景', 'Scenario')}</i><b>{x('审计与等保检查', 'Audits and security reviews')}</b><span>{x('代码可审、调用留痕、权限可查，检查时有据可查。', 'Auditable code, logged calls and visible permissions give reviewers evidence.')}</span></div>
+  </div>
+  <div class="facts xc">
+    <div class="fact"><b>35%</b><span>{x('2025 年上半年中国加速服务器市场中本土芯片品牌的份额（IDC）', 'Share of domestic chip brands in China’s accelerated server market, H1 2025 (IDC)')}</span></div>
+    <div class="fact"><b>2200{x('万', 'm')}</b><span>{x('openEuler 系操作系统国内累计装机预计规模，2026 年底（openEuler Summit 2026 披露）', 'Expected cumulative installs of openEuler-family OS in China by end-2026 (openEuler Summit 2026)')}</span></div>
+    <div class="fact"><b>800+</b><span>{x('央企“AI+”专项行动在 16 个重点行业形成的应用场景（国务院国资委）', 'Application scenarios built by central SOEs’ “AI+” programme across 16 key industries (SASAC)')}</span></div>
+  </div>
+  <p class="note">{x('来源：IDC 新闻稿《AI 服务器同比增长超一倍，市场环境深化本土化进程》（2025 年 10 月）；openEuler Summit 2026 公开披露；中国政府网《“十四五”时期中央企业“AI+”专项行动效果初显》（2025 年 9 月）。', 'Sources: IDC China press release on AI servers (Oct 2025); openEuler Summit 2026; gov.cn report on central SOEs’ “AI+” programme (Sep 2025).')}</p>
 </div></section>
 <section class="sec"><div class="wrap">
   <h2>{x('定制再多，内核也能持续升级', 'Customise freely, keep upgrading the core')}</h2>
@@ -425,15 +573,22 @@ def p_opensource(cur):
     <div><i>05</i><b>{x('入口', 'Entry points')}</b><span>{x('网页 · IM · 语音', 'Web · IM · voice')}</span></div>
   </div>
 </div></section>
-<section class="sec"><div class="wrap">
-  <h2>{x('参与方式', 'Ways to take part')}</h2>
-  <div class="cols4">
-    <div><i>{x('试用', 'Try')}</i><span>{x('按 README 在本地或内网部署，接入自有模型。', 'Deploy locally or on the intranet following the README, with your own model.')}</span></div>
-    <div><i>{x('共建技能', 'Share skills')}</i><span>{x('把行业通用的技能卡提交到社区。', 'Contribute industry-wide skill cards to the community.')}</span></div>
-    <div><i>{x('共建连接器', 'Build connectors')}</i><span>{x('适配更多 ERP、MES、OA 系统。', 'Add support for more ERP, MES and OA systems.')}</span></div>
-    <div><i>{x('反馈问题', 'Report issues')}</i><span>{x('在仓库提交 Issue，版本说明公开。', 'Open an issue on the repository; release notes are public.')}</span></div>
+<section class="sec tint"><div class="wrap split">
+  <div><h2>{x('仓库与参与方式', 'Repository and ways to take part')}</h2>
+  <dl class="dl">
+    <dt>{x('仓库', 'Repository')}</dt><dd><a href="{REPO}" rel="noopener" style="color:var(--violet);font-weight:700">github.com/xi-pengfei/czon_agent</a></dd>
+    <dt>{x('技术栈', 'Stack')}</dt><dd>Python · FastAPI · React · TypeScript</dd>
+    <dt>{x('部署', 'Deployment')}</dt><dd>{x('Ubuntu 服务；Windows / macOS 安装包', 'Ubuntu service; Windows and macOS installers')}</dd>
+    <dt>{x('模型', 'Models')}</dt><dd>{x('兼容 OpenAI 接口；可接企业自有或国产模型', 'OpenAI-compatible; works with in-house or domestic models')}</dd>
+    <dt>{x('接入', 'Entry points')}</dt><dd>{x('网页、钉钉、MCP 语音设备', 'Web, DingTalk, MCP voice devices')}</dd>
+  </dl></div>
+  <div class="roles">
+    <div><b>{x('试用', 'Try')}</b> · {x('按 README 在本地或内网部署，接入自有模型。', 'Deploy locally or on the intranet following the README, with your own model.')}</div>
+    <div><b>{x('共建技能', 'Share skills')}</b> · {x('把行业通用的技能卡提交到社区。', 'Contribute industry-wide skill cards to the community.')}</div>
+    <div><b>{x('共建连接器', 'Build connectors')}</b> · {x('适配更多 ERP、MES、OA 系统。', 'Add support for more ERP, MES and OA systems.')}</div>
+    <div><b>{x('反馈问题', 'Report issues')}</b> · {x('在仓库提交 Issue，版本说明公开。', 'Open an issue on the repository; release notes are public.')}</div>
+    {cta_pair(cur, light=True)}
   </div>
-  {cta_pair(cur, light=True)}
 </div></section>
 {close_band(cur)}"""
 
@@ -515,7 +670,7 @@ def meta():
          "margin": x("按口径拆解料、工、费，找出低毛利订单的原因。", "Material, labour and overhead broken down to explain low-margin orders."),
          "drawings": x("批量读图、建模和校核，把历史图纸变成可编辑模型与数据。", "Batch reading, modelling and checking turn legacy drawings into editable models and data."),
          "fde": x("知远驭盛的驻场工程交付方式：三种角色、五个阶段、成果归企业所有。", "Zhiyuan Yusheng’s forward-deployed delivery: three roles, five stages, results owned by the customer."),
-         "opensource": x("czon agent 的 GitHub 仓库、技术栈、部署方式与参与方式。", "czon agent’s GitHub repository, stack, deployment and ways to contribute."),
+         "opensource": x("知远驭盛的开源态度，以及开源给企业带来的好处：可审计、数据自主、不被锁定、信创适配、持续升级；附 GitHub 仓库与参与方式。", "Zhiyuan Yusheng’s open-source stance and what it gives enterprises: auditability, data ownership, no lock-in, domestic-stack fit and continuous upgrades; plus the GitHub repository."),
          "glossary": x("企业级智能体、技能卡、口径、模型网关、FDE 等术语定义。", "Definitions of enterprise AI agent, skill card, metric definition, model gateway, FDE and more."),
          "book": x("预约 czon agent 驻场诊断（FDE），或直接致电 400 029 3718。", "Book an on-site czon agent diagnosis (FDE), or call 400 029 3718.")}
     return t, d
@@ -523,16 +678,17 @@ def meta():
 
 # ---------------------------------------------------------------- 外壳
 def nav(cur):
-    items = [("product", x("产品", "Product")), ("scenarios", x("场景", "Scenarios")), ("fde", x("驻场交付 FDE", "FDE delivery")), ("opensource", x("开源", "Open source"))]
+    items = [("product", x("产品", "Product")), ("scenarios", x("场景", "Scenarios")), ("fde", "FDE"), ("opensource", x("开源", "Open source"))]
     sec = {k: n for k, _, n, _ in PAGES}[cur]
     links = "".join(f'<a href="{href(cur, k)}"{" aria-current=page" if sec == k else ""}>{n}</a>' for k, n in items)
-    other = "en" if LANG == "zh" else "zh"
+    opts = "".join(f'<li><a href="{href(cur, cur, l)}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}"{" aria-current=true" if l == LANG else ""}>{flag(l)}@@N_{l}@@</a></li>' for l in LANGS)
     return f"""<a class="skip" href="#main">{x('跳到正文', 'Skip to content')}</a>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="{href(cur, 'home')}" aria-label="czon agent {x('首页', 'home')}"><img src="{asset(cur, 'mark-anim.svg')}" alt="" width="38" height="38">czon agent</a>
+  <a class="brand" href="{href(cur, 'home')}" aria-label="czon agent {x('首页', 'home')}"><img src="{asset(cur, 'mark-anim.svg')}" alt="czon agent" width="40" height="40"></a>
   <nav class="links" aria-label="{x('主导航', 'Main')}">{links}</nav>
-  <div class="right"><a class="tel" href="{TEL_HREF}">{TEL}</a><a class="lang" href="{href(cur, cur, other)}" hreflang="{'en' if other == 'en' else 'zh-CN'}" lang="{'en' if other == 'en' else 'zh-CN'}">{'English' if other == 'en' else '中文'}</a>
-  <a class="btn white sm" href="{href(cur, 'book')}">{x('预约 FDE', 'Book FDE')}</a></div>
+  <div class="right"><a class="tel" href="{TEL_HREF}">{TEL}</a>
+  <details class="langsel"><summary aria-label="{x('切换语言', 'Language')}">{flag(LANG)}<span>@@N_{LANG}@@</span><svg class="caret" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary><ul>{opts}</ul></details>
+  <a class="btn book sm" href="{href(cur, 'book')}">{BOOK_ICON}<span>{x('预约 FDE', 'Book FDE')}</span></a></div>
 </div></header>"""
 
 
@@ -541,7 +697,7 @@ def footer(cur):
     return f"""<footer class="foot"><div class="wrap">
   <div class="top">
     <div><a class="brand" href="{href(cur, 'home')}"><img src="{asset(cur, 'mark-anim.svg')}" alt="" width="38" height="38">czon agent</a>
-      <p>{x('知远驭盛 · 企业级智能体', 'Zhiyuan Yusheng · Enterprise AI agents')}</p><p>AI Native  Data to Done</p></div>
+      <p>{x('知远驭盛 · 企业级智能体', 'Zhiyuan Yusheng · Enterprise AI agents')}</p><p>{x(SLOGAN_ZH, SLOGAN_EN)}</p></div>
     {col(x('产品', 'Product'), ['product', 'opensource', 'glossary'])}
     {col(x('场景', 'Scenarios'), ['scenarios', 'kitting', 'delivery', 'margin', 'drawings'])}
     {col(x('交付', 'Delivery'), ['fde', 'book'])}
@@ -553,11 +709,11 @@ def footer(cur):
 
 
 def jsonld(cur):
-    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "知远驭盛", "alternateName": ["Zhiyuan Yusheng", "czon"], "legalName": LEGAL,
+    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "知远驭盛", "alternateName": ["Zhiyuan Yusheng", "czon"], "slogan": SLOGAN_ZH,
            "url": f"{SITE}/", "logo": f"{SITE}/assets/mark.svg", "telephone": "+86-400-029-3718",
-           "contactPoint": {"@type": "ContactPoint", "telephone": "+86-400-029-3718", "contactType": "sales", "areaServed": "CN", "availableLanguage": ["zh-CN", "en"]},
+           "contactPoint": {"@type": "ContactPoint", "telephone": "+86-400-029-3718", "contactType": "sales", "areaServed": "CN", "availableLanguage": ["zh-CN", "zh-Hant", "en"]},
            "sameAs": [REPO]}
-    site = {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "czon agent", "publisher": {"@id": f"{SITE}/#org"}, "inLanguage": ["zh-CN", "en"]}
+    site = {"@type": "WebSite", "@id": f"{SITE}/#site", "url": f"{SITE}/", "name": "czon agent", "publisher": {"@id": f"{SITE}/#org"}, "inLanguage": ["zh-CN", "zh-Hant", "en"]}
     app = {"@type": "SoftwareApplication", "@id": f"{SITE}/#czon-agent", "name": "czon agent", "applicationCategory": "BusinessApplication",
            "operatingSystem": "Ubuntu, Windows, macOS", "description": DESC["home"], "url": url("product"), "publisher": {"@id": f"{SITE}/#org"},
            "isAccessibleForFree": True, "softwareHelp": url("glossary")}
@@ -569,7 +725,7 @@ def jsonld(cur):
         k = PAGE_PARENT[k]
     bc = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": TITLES[k], "item": url(k)} for i, k in enumerate(crumbs, 1)]}
     page = {"@type": "WebPage", "@id": url(cur) + "#page", "url": url(cur), "name": TITLES[cur], "description": DESC[cur],
-            "inLanguage": "zh-CN" if LANG == "zh" else "en", "isPartOf": {"@id": f"{SITE}/#site"}, "dateModified": UPDATED,
+            "inLanguage": HREFLANG[LANG], "isPartOf": {"@id": f"{SITE}/#site"}, "dateModified": UPDATED,
             "about": {"@id": f"{SITE}/#czon-agent"}, "breadcrumb": bc}
     graph = [org, site, page]
     if cur in ("home", "product"):
@@ -587,8 +743,8 @@ def jsonld(cur):
 
 def render(cur):
     title = f"{TITLES[cur]} · czon agent · {x('知远驭盛', 'Zhiyuan Yusheng')}" if cur != "home" else x("czon agent · 知远驭盛企业级智能体 · 让数据开口，也让它去做事", "czon agent · Open-source enterprise AI agent by Zhiyuan Yusheng")
-    lang = "zh-CN" if LANG == "zh" else "en"
-    alt = "".join(f'<link rel="alternate" hreflang="{h}" href="{url(cur, l)}">' for h, l in (("zh-CN", "zh"), ("en", "en"), ("x-default", "zh")))
+    lang = HREFLANG[LANG]
+    alt = "".join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{url(cur, l)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{url(cur, "zh")}">'
     body = BODY[cur](cur)
     upd = f'<div class="wrap"><p class="updated">{x("最后更新", "Last updated")}：<time datetime="{UPDATED}">{UPDATED}</time></p></div>' if cur not in ("home", "book") else ""
     return f"""<!DOCTYPE html>
@@ -611,7 +767,7 @@ def render(cur):
 {upd}
 </main>
 {footer(cur)}
-{'<script src="' + asset(cur, 'site.js') + '" defer></script>' if cur == 'book' else ''}
+<script src="{asset(cur, 'site.js')}" defer></script>{extra_js(cur)}
 </body>
 </html>
 """
@@ -630,8 +786,10 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "assets" / "clients").mkdir(parents=True)
-    for f in ("site.css", "site.js"):
+    for f in ("site.css", "site.js", "twin.js"):
         shutil.copy(SRC / "assets" / f, OUT / "assets" / f)
+    shutil.copytree(SRC / "assets" / "vendor", OUT / "assets" / "vendor")   # three.js r170（MIT）
+    shutil.copy(ROOT / "docs" / "deck" / "assets" / "mark-light.svg", OUT / "assets" / "mark-light.svg")
     shutil.copy(ROOT / "docs" / "deck" / "assets" / "mark.svg", OUT / "assets" / "mark.svg")
     # 动态标志：开启「减少动态效果」的访客直接看到完整的静态标志
     anim = (ROOT / "docs" / "deck" / "assets" / "mark-anim.svg").read_text(encoding="utf-8")
@@ -640,21 +798,27 @@ def main():
     for f in ("avic.svg", "hollysys.svg", "xjtu.png", "china-railway.svg"):
         shutil.copy(ROOT / "docs" / "deck" / "assets" / "clients" / f, OUT / "assets" / "clients" / f)
 
-    llms, full, sm = {"zh": [], "en": []}, [], []
-    for LANG in ("zh", "en"):
+    import opencc
+    s2t = opencc.OpenCC("s2t")
+    llms, full, sm = {l: [] for l in LANGS}, [], []
+    for LANG in LANGS:
         TITLES, DESC = meta()
         for key, path, _, _ in PAGES:
             page = render(key)
-            dest = OUT / ("en/" if LANG == "en" else "") / path / "index.html"
+            line = f"- [{TITLES[key]}]({url(key)}): {DESC[key]}"
+            if LANG == "hant":
+                page, line = s2t.convert(page), s2t.convert(line)
+            for l, n in LANG_NAME.items():
+                page = page.replace(f"@@N_{l}@@", n)
+            dest = OUT / PREFIX[LANG] / path / "index.html"
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(page, encoding="utf-8")
-            llms[LANG].append(f"- [{TITLES[key]}]({url(key)}): {DESC[key]}")
+            llms[LANG].append(line)
             main_html = re.search(r"<main id=\"main\">(.*)</main>", page, re.S).group(1)
-            full.append(f"# {TITLES[key]}\n{url(key)}\n\n{text_of(main_html)}\n")
+            full.append(f"# {re.search(r'<title>(.*?)</title>', page).group(1)}\n{url(key)}\n\n{text_of(main_html)}\n")
             if LANG == "zh":
-                alts = "".join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{url(key, l)}"/>' for h, l in (("zh-CN", "zh"), ("en", "en")))
-                sm.append(f"<url><loc>{url(key, 'zh')}</loc><lastmod>{UPDATED}</lastmod>{alts}</url>")
-                sm.append(f"<url><loc>{url(key, 'en')}</loc><lastmod>{UPDATED}</lastmod>{alts}</url>")
+                alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{url(key, l)}"/>' for l in LANGS)
+                sm += [f"<url><loc>{url(key, l)}</loc><lastmod>{UPDATED}</lastmod>{alts}</url>" for l in LANGS]
 
     (OUT / "llms.txt").write_text(f"""# czon agent · 知远驭盛
 
@@ -663,6 +827,9 @@ def main():
 
 ## 中文页面
 {chr(10).join(llms['zh'])}
+
+## 繁體中文頁面
+{chr(10).join(llms['hant'])}
 
 ## English pages
 {chr(10).join(llms['en'])}
@@ -694,7 +861,7 @@ Allow: /
 
 Sitemap: {SITE}/sitemap.xml
 """, encoding="utf-8")
-    print(f"已生成 {OUT}：{len(PAGES) * 2} 个页面 + llms.txt + llms-full.txt + sitemap.xml + robots.txt")
+    print(f"已生成 {OUT}：{len(PAGES) * len(LANGS)} 个页面 + llms.txt + llms-full.txt + sitemap.xml + robots.txt")
 
 
 TITLES, DESC = meta()

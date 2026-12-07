@@ -33,7 +33,7 @@ SCALE = 1.5                       # 底图倍率：2880 × 1620
 
 HIDE = """<style id="__hide">
 section > .epi, section > .ans, section > .lead, section > .ch, section > .ch *, section > .big, section > .qline,
-.open2 .pre, .open2 .main, .open2 .main *, .cover-text > *, .end2 .el > .big, .end2 .el > .big *, section > .ans *, section > .epi *, section > .lead *
+.open2 .pre, .open2 .main, .open2 .main *, .cover-text > *, .end2 .el > .big, .end2 .el > .big *, .brand .bt, section > .ans *, section > .epi *, section > .lead *
 { color:transparent !important; -webkit-text-fill-color:transparent !important; text-shadow:none !important; }
 </style>"""
 

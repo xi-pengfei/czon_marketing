@@ -1,11 +1,11 @@
-# 首页
+# czon agent · 知远驭盛企业级智能体 · 让数据开口，也让它去做事
 https://czon.cn/
 
-AI Native Data to Done
+AI Native 先行一步
 让数据 开口 ，
 也让它去 做事 。
 czon agent 是知远驭盛推出的开源企业级智能体，面向制造与流通企业。员工一句话交代任务，它读取 ERP、MES、WMS 等系统中的数据，给出带来源的结论，再把后续动作安排妥当。
-预约 FDE 在 GitHub 查看源码
+预约 FDE → 在 GitHub 查看源码
 华东工厂 · 计划部 企业私有部署
 李主管 下周要开的 48 张工单，哪些缺料？没在途的直接催采购。
 技能 · 齐套检查 ERP 工单 BOM WMS 库存 采购在途
@@ -51,10 +51,10 @@ M6 螺丝 缺 2 万颗 无在途
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 
 
-# 产品
+# 产品 · czon agent · 知远驭盛
 https://czon.cn/product/
 
 首页 / 产品
@@ -116,16 +116,23 @@ ERP、MES、WMS、CRM、OA 与数据库；原系统不迁移、不推翻。
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 最后更新： 2026-12-07
 
 
-# 场景
+# 场景 · czon agent · 知远驭盛
 https://czon.cn/scenarios/
 
 首页 / 场景
 落地场景：九个岗位，各用一句话交代
 以制造企业为例，员工一句话说清要什么，czon agent 从对应系统中查数、判断并执行。第一个场景，选业务价值高、数据已经就绪的那一个。
+数字孪生 · 示意工厂 经营分析
+czon agent 示例数据
+财务部 · 王经理 上个月哪些订单毛利低于 15%？
+技能 · 毛利复盘 ERP 销售订单 MES 工时 采购价格
+312 张订单里 27 张 毛利低于 15%，主要原因是铝材涨价和返工工时。
+一句话交代任务…
+经营分析 订单交期 生产计划 物料齐套 生产执行 质量管理 设备管理 采购供应 仓储库存
 九个岗位场景
 岗位 一句话交代 数据来源 频次
 经营分析 上个月哪些订单毛利低于 15%？ ERP · MES · 采购价格 每周例会
@@ -149,11 +156,11 @@ https://czon.cn/scenarios/
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 最后更新： 2026-12-07
 
 
-# 物料齐套检查
+# 物料齐套检查 · czon agent · 知远驭盛
 https://czon.cn/scenarios/material-kitting/
 
 首页 / 场景 / 物料齐套检查
@@ -188,11 +195,11 @@ M6 螺丝 2 万颗 无 3
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 最后更新： 2026-12-07
 
 
-# 订单交期答复
+# 订单交期答复 · czon agent · 知远驭盛
 https://czon.cn/scenarios/order-delivery/
 
 首页 / 场景 / 订单交期答复
@@ -227,11 +234,11 @@ https://czon.cn/scenarios/order-delivery/
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 最后更新： 2026-12-07
 
 
-# 毛利复盘
+# 毛利复盘 · czon agent · 知远驭盛
 https://czon.cn/scenarios/margin-review/
 
 首页 / 场景 / 毛利复盘
@@ -267,11 +274,11 @@ https://czon.cn/scenarios/margin-review/
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 最后更新： 2026-12-07
 
 
-# 图纸 AI 化
+# 图纸 AI 化 · czon agent · 知远驭盛
 https://czon.cn/scenarios/drawing-ai/
 
 首页 / 场景 / 图纸 AI 化
@@ -306,11 +313,11 @@ https://czon.cn/scenarios/drawing-ai/
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 最后更新： 2026-12-07
 
 
-# 驻场交付 FDE
+# 驻场交付 FDE · czon agent · 知远驭盛
 https://czon.cn/fde/
 
 首页 / 驻场交付 FDE
@@ -338,27 +345,51 @@ FDE（Forward Deployed Engineering，驻场工程）是知远驭盛交付 czon a
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 最后更新： 2026-12-07
 
 
-# 开源
+# 开源 · czon agent · 知远驭盛
 https://czon.cn/open-source/
 
 首页 / 开源
-开源：czon agent 的代码公开，欢迎审阅与共建
-czon agent 的内核与技能机制在 GitHub 公开。企业可以自行审计代码、在内网部署，并接入自有模型。
-仓库与技术栈
-仓库
-github.com/xi-pengfei/czon_agent
-技术栈
-Python · FastAPI · React · TypeScript
-部署
-Ubuntu 服务；Windows / macOS 安装包
-模型
-兼容 OpenAI 接口；可接企业自有模型
-接入
-网页、钉钉、MCP 语音设备
+开源：代码公开，智能体留在企业手里
+czon agent 的内核与技能机制在 GitHub 公开。企业可以自行审计代码、在内网部署、接入自有或国产模型；知远驭盛的价值放在驻场交付与持续支持上。
+开源态度
+接触企业核心数据的软件，应当让企业看得见。
+企业智能体要读 ERP、MES 里的订单、成本和库存，还要替人发起待办、生成单据。这样的软件放进企业内网，代码就应当公开、可查、可带走。
+开源也让行业少走重复的路：通用的技能卡和系统连接器沉淀在社区，每家企业的投入集中在自己独有的流程与口径上。
+01 内核公开 智能体内核与技能机制在 GitHub 公开，企业拿到的代码可以逐行对照。
+02 技能与连接器共建 行业通用的技能卡、ERP 与 MES 连接器向社区开放，每家企业都从中受益。
+03 路线与版本公开 版本说明、问题处理和后续方向在仓库公开，升级前就知道变了什么。
+04 收费只在服务 费用来自驻场交付、技能开发与持续支持；代码本身不设许可壁垒。
+开源给企业带来的六项实际好处
+开源省下的是许可费与被锁定的成本；驻场交付、技能开发与持续支持按项目收费。
+01 可审计 每一行代码、每一次模型调用、每一个权限都能查。安全与合规检查有据可查，不必凭供应商口头承诺。
+02 数据自主 私有部署在企业内网，模型网关是唯一出口；接入哪个模型、数据去哪里，由企业决定。
+03 不被锁定 代码、技能、口径都在企业手里。换实施方、换模型、换服务器，智能体跟着走。
+04 信创适配 开源内核可以在国产芯片、操作系统和数据库上部署，模型网关接入国产大模型。
+05 持续升级 定制挂在扩展点上，内核跟随社区升级，每家的定制原样保留。
+06 成本看得清 省下许可费与锁定成本，预算集中在真正产生价值的驻场交付与技能开发上。
+信创：每一层都可以选国产，智能体这一层保持不变
+开源内核可以逐行审计；模型网关兼容 OpenAI 接口，国产芯片、操作系统、数据库和大模型都能按层接入。
+层级 可选的国产组件 接入方式
+业务系统 国产 ERP（用友、金蝶等）· MES · OA 开放接口 · 只读账号
+czon agent 开源内核 · 技能 · 权限与留痕 · 私有部署 代码公开，可逐行审计
+大模型 DeepSeek · 通义千问 · 智谱 GLM 等 经模型网关接入
+推理服务 vLLM Ascend · MindIE OpenAI 兼容接口
+数据库 达梦 · 人大金仓 · OceanBase · GaussDB 只读账号取数
+操作系统 openEuler 系 · 银河麒麟 · 统信 UOS Linux 服务部署
+芯片与算力 鲲鹏 · 海光 · 飞腾（CPU）· 昇腾（AI 加速） 本地推理，数据不出内网
+适配路径示意。具体版本的适配在就绪度评估中逐项验证；产品互认证按项目需要办理。
+场景 党政与央国企内网 全栈私有部署，模型网关只接本地模型，数据不出内网。
+场景 国产模型 + 国产算力 DeepSeek、通义千问等在昇腾上推理，通过网关统一调度。
+场景 国产 ERP 替换期 新旧系统并行时，智能体跨两套系统取数、对账。
+场景 审计与等保检查 代码可审、调用留痕、权限可查，检查时有据可查。
+35% 2025 年上半年中国加速服务器市场中本土芯片品牌的份额（IDC）
+2200万 openEuler 系操作系统国内累计装机预计规模，2026 年底（openEuler Summit 2026 披露）
+800+ 央企“AI+”专项行动在 16 个重点行业形成的应用场景（国务院国资委）
+来源：IDC 新闻稿《AI 服务器同比增长超一倍，市场环境深化本土化进程》（2025 年 10 月）；openEuler Summit 2026 公开披露；中国政府网《“十四五”时期中央企业“AI+”专项行动效果初显》（2025 年 9 月）。
 定制再多，内核也能持续升级
 企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。内核跟随社区升级，每家的定制原样保留。
 01 业务技能 按部门授权
@@ -366,20 +397,30 @@ Ubuntu 服务；Windows / macOS 安装包
 03 口径与知识 企业自管
 04 模型 可私有部署
 05 入口 网页 · IM · 语音
-参与方式
-试用 按 README 在本地或内网部署，接入自有模型。
-共建技能 把行业通用的技能卡提交到社区。
-共建连接器 适配更多 ERP、MES、OA 系统。
-反馈问题 在仓库提交 Issue，版本说明公开。
-预约 FDE 在 GitHub 查看源码
+仓库与参与方式
+仓库
+github.com/xi-pengfei/czon_agent
+技术栈
+Python · FastAPI · React · TypeScript
+部署
+Ubuntu 服务；Windows / macOS 安装包
+模型
+兼容 OpenAI 接口；可接企业自有或国产模型
+接入
+网页、钉钉、MCP 语音设备
+试用 · 按 README 在本地或内网部署，接入自有模型。
+共建技能 · 把行业通用的技能卡提交到社区。
+共建连接器 · 适配更多 ERP、MES、OA 系统。
+反馈问题 · 在仓库提交 Issue，版本说明公开。
+预约 FDE → 在 GitHub 查看源码
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 最后更新： 2026-12-07
 
 
-# 术语
+# 术语 · czon agent · 知远驭盛
 https://czon.cn/glossary/
 
 首页 / 术语
@@ -406,11 +447,11 @@ czon agent 访问大模型的唯一出口，兼容 OpenAI 接口；可只接企�
 数据从不说谎。
 现在，它可以 开口 了。
 从一个岗位、一个场景开始，用企业自己的数据验证。
-预约 FDE 致电 400 029 3718
+预约 FDE → 致电 400 029 3718
 最后更新： 2026-12-07
 
 
-# 预约 FDE
+# 预约 FDE · czon agent · 知远驭盛
 https://czon.cn/book-fde/
 
 首页 / 预约 FDE
@@ -433,14 +474,490 @@ https://czon.cn/book-fde/
 电话： 400 029 3718
 
 
-# Home
+# czon agent · 知遠馭盛企業級智能體 · 讓數據開口，也讓它去做事
+https://czon.cn/zh-hant/
+
+AI Native 先行一步
+讓數據 開口 ，
+也讓它去 做事 。
+czon agent 是知遠馭盛推出的開源企業級智能體，面向製造與流通企業。員工一句話交代任務，它讀取 ERP、MES、WMS 等系統中的數據，給出帶來源的結論，再把後續動作安排妥當。
+預約 FDE → 在 GitHub 查看源碼
+華東工廠 · 計劃部 企業私有部署
+李主管 下週要開的 48 張工單，哪些缺料？沒在途的直接催採購。
+技能 · 齊套檢查 ERP 工單 BOM WMS 庫存 採購在途
+12 張工單缺料 ，卡在 3 個物料上；其中 2 個沒有在途。
+鋁材 6061 缺 1.2 t 在途 0.8 t
+M6 螺絲 缺 2 萬顆 無在途
+包裝箱 B3 缺 600 個 無在途
+✓ 催貨待辦 已派發給採購專員
+請購單 × 2 等待確認後寫入 ERP
+示例數據
+服務過的部分客戶
+中航慶安
+和利時
+西安交通大學
+中國鐵路西安局集團
+中國鐵路烏魯木齊局集團
+剋制，
+是企業級智能的最高形式。
+進入生產系統的智能體，先要守規矩，再談聰明。
+01 技能在工作 每次調用了哪個技能、讀了哪些系統，清晰可查。
+02 結論帶來源 每個數字都能追到 ERP、WMS 的具體單據。
+03 動作有分寸 內部待辦直接派發；寫入 ERP 的單據，等人確認。
+04 運行可審計 執行步驟、數據源、角色權限與用量，全部留痕。
+答案，本來就在你的數據裏。
+從一個崗位、一個場景開始。每個場景沉澱爲一項技能，可以複製到更多部門。
+計劃部 物料齊套檢查 下週要開的工單，哪些缺料？ 查看場景 → 銷售部 訂單交期答覆 追加 3,000 件，12 月 20 日前能交嗎？ 查看場景 → 總經辦 毛利覆盤 上個月哪些訂單毛利低於 15%？ 查看場景 → 技術部 圖紙 AI 化 這批歷史圖紙，能變成可編輯的模型嗎？ 查看場景 →
+查看九個崗位場景
+開源產品，
+加一支懂業務的駐場團隊。
+產品提供機制，駐場工程師（FDE）把企業的經驗寫成技能。駐場期間寫下的技能、口徑和知識卡，全部歸企業所有。
+診斷
+寫技能
+真實數據試點
+效果驗證
+交接與培訓
+瞭解駐場交付
+業務顧問 訪談崗位、梳理流程、定口徑 懂行業
+智能體工程師 編寫技能、對接系統、設定邊界 懂產品
+數據工程師 評估就緒度、清理主數據、建知識卡 懂數據
+開源內核 代碼公開，隨時可以帶走 內核與技能機制開源，可自行審計與部署。
+駐場落地 懂業務的團隊，在現場交付 從診斷到上線由同一組人負責。
+數據留在企業 私有部署，經驗歸企業所有 模型網關是唯一出口，可完全內網運行。
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+
+
+# 產品 · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/product/
+
+首頁 / 產品
+czon agent：一句話交代任務的企業級智能體
+czon agent 是開源的企業級智能體。員工像交代同事一樣提出任務，智能體調用技能讀取企業系統，給出帶來源的結論，再把後續動作安排好；全部運行在企業自己的環境裏。
+它怎麼工作
+查數、判斷，再把事情安排好
+一個任務從一句話開始。內核爲任務選用合適的技能，技能按企業定義的口徑讀取 ERP、MES、WMS 中的數據，給出結論並註明依據。需要後續動作時，內部待辦直接派發，寫回業務系統或對外的動作先生成草稿，等負責人確認。
+華東工廠 · 計劃部 企業私有部署
+李主管 下週要開的 48 張工單，哪些缺料？沒在途的直接催採購。
+技能 · 齊套檢查 ERP 工單 BOM WMS 庫存 採購在途
+12 張工單缺料 ，卡在 3 個物料上；其中 2 個沒有在途。
+鋁材 6061 缺 1.2 t 在途 0.8 t
+M6 螺絲 缺 2 萬顆 無在途
+包裝箱 B3 缺 600 個 無在途
+✓ 催貨待辦 已派發給採購專員
+請購單 × 2 等待確認後寫入 ERP
+示例數據
+一層管一件事，數據邊界清楚可控
+從入口、內核、技能到企業系統，全部部署在企業自己的環境裏。模型網關是唯一的出口。
+入口
+網頁工作臺、手機、釘釘與企業微信、語音設備、大屏；共用一套賬號和權限。
+czon 內核
+會話、任務執行、技能調度、工具策略、用量額度；每次調用都在這裏校驗與留痕。
+技能
+把崗位 SOP 寫成可執行的規則：什麼時候用、讀哪些數據、按什麼規則、交付什麼、邊界在哪。
+知識與口徑
+指標卡、知識卡、術語表、歷史異常；由企業定義，一處維護。
+企業系統
+ERP、MES、WMS、CRM、OA 與數據庫；原系統不遷移、不推翻。
+模型網關
+兼容 OpenAI 接口；可只接企業自有模型，數據不出內網；調用外部模型時限定字段並脫敏。
+數據在哪裏，智能體就在哪裏
+智能體通過連接技能在原有系統裏讀、在原有系統裏寫，結果回到原來的流程。每類系統有默認的訪問方式。
+系統類別 典型系統 默認訪問
+經營管理 主流 ERP（SAP、Oracle、用友、金蝶等）· 財務 讀寫
+生產製造 MES · QMS · EAM 只讀
+供應鏈 WMS · SRM · TMS 讀寫
+客戶與銷售 CRM · 電商平臺 · 報價 需確認
+協同辦公 釘釘 · 企業微信 · OA 審批 讀寫
+數據與文檔 數據庫 · 數據倉庫 · 共享文件 只讀
+接入方式：開放接口、數據庫只讀賬號、文件目錄、MCP 工具協議。具體對象、字段與讀寫動作，在就緒度評估中逐項確認。
+該執行的自動完成，該決策的交給人
+動作按影響範圍和能否撤回分爲四區；越靠近客戶和資金，越要停下來等人確認。分級寫進技能和權限配置，可審計、可調整。
+分區 典型動作 處理方式
+直接執行 查庫存、出報表、做分析；結論標明來源 無需確認 · 全程留痕
+執行後通知 派待辦、發內部通知 事後知會 · 可撤回
+生成草稿，人工確認 寫回 ERP、回覆客戶 業務負責人確認後執行
+只提建議 付款、改賬、調價 由人決策並執行
+角色 能力共享，權限歸人 同一個問題，不同角色問，得到的數據範圍不同。
+額度 成本看得見 按部門和個人設置月度用量上限。
+隔離 會話按人隔離 會話與生成的文件只有本人可見。
+審計 每次變更可追溯 賬號、角色、模型的變更都有記錄。
+看得見，纔信得過
+代碼開源、私有部署、模型自選，三者共同構成信任的基礎。
+1 個出口 模型網關，可完全內網運行
+3 種系統 Ubuntu、Windows、macOS 均可部署
+100% 技能調用留痕
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+最後更新： 2026-12-07
+
+
+# 場景 · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/scenarios/
+
+首頁 / 場景
+落地場景：九個崗位，各用一句話交代
+以製造企業爲例，員工一句話說清要什麼，czon agent 從對應系統中查數、判斷並執行。第一個場景，選業務價值高、數據已經就緒的那一個。
+數字孿生 · 示意工廠 經營分析
+czon agent 示例數據
+財務部 · 王經理 上個月哪些訂單毛利低於 15%？
+技能 · 毛利覆盤 ERP 銷售訂單 MES 工時 採購價格
+312 張訂單裏 27 張 毛利低於 15%，主要原因是鋁材漲價和返工工時。
+一句話交代任務…
+經營分析 訂單交期 生產計劃 物料齊套 生產執行 質量管理 設備管理 採購供應 倉儲庫存
+九個崗位場景
+崗位 一句話交代 數據來源 頻次
+經營分析 上個月哪些訂單毛利低於 15%？ ERP · MES · 採購價格 每週例會
+訂單交期 追加 3,000 件，12 月 20 日前能交嗎？ ERP · MES · WMS 每天
+生產計劃 急單插進來，明天排產怎麼調？ MES · ERP · 模具臺賬 每天
+物料齊套 下週要開的工單，哪些缺料？ ERP · BOM · WMS 每天
+生產執行 3 號線昨天達成率爲什麼掉到 82%？ MES · 設備停機 每班次
+質量管理 這批鋁板厚度超差，能判退嗎？ QMS · 檢驗標準 每批次
+設備管理 本週哪些設備漏了點檢？ EAM · 點檢計劃 每週
+採購供應 哪家供應商最近到貨總是晚？ SRM · ERP 每週
+倉儲庫存 哪些物料超過 180 天沒動？ WMS · ERP 每月
+頻次爲一家典型離散製造企業的評估示意；同一類場景在不同企業的數據就緒度差異很大。
+場景詳解
+場景詳解 物料齊套檢查 每天自動覈對下週工單物料，缺口按影響排序，派發催貨待辦。
+查看場景 → 場景詳解 訂單交期答覆 同時覈對產能、物料與工藝，給出最早交期和卡點。
+查看場景 → 場景詳解 毛利覆盤 按口徑拆解料、工、費，找出低毛利訂單的原因。
+查看場景 → 場景詳解 圖紙 AI 化 批量讀圖、建模和校覈，把歷史圖紙變成可編輯模型與數據。
+查看場景 →
+第一個場景，從哪裏開始
+駐場診斷時用兩把尺子給場景排序：業務價值看頻次、耗時和影響；數據就緒度看數據在不在系統裏、口徑定沒定。兩者都高的場景最適合先做。
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+最後更新： 2026-12-07
+
+
+# 物料齊套檢查 · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/scenarios/material-kitting/
+
+首頁 / 場景 / 物料齊套檢查
+物料齊套檢查：缺不缺料，不必等到開工那天
+齊套檢查是 czon agent 的計劃類技能：每天早上自動覈對下週工單的物料，缺口按影響工單數排序；沒有在途的直接派催貨待辦，請購單等採購確認後寫入 ERP。
+一句話交代
+“下週要開的工單，哪些缺料？沒在途的直接催採購。”
+物料 缺口 在途 影響工單
+鋁材 6061 1.2 t 0.8 t 7
+M6 螺絲 2 萬顆 無 3
+包裝箱 B3 600 個 無 2
+示例數據
+處理步驟
+工單清單 下週開工
+展開 BOM 算需求
+數據對齊 庫存 · 在途 · 需求
+標缺料 按影響排序
+派請購 釘釘待辦
+分工
+智能體負責 每天定時跑齊套；缺料按工單影響排序；派發催貨待辦；生成請購單草稿。
+人負責 替代料能不能用；請購審批。
+效果示例
+07:30 每天自動完成齊套覈對
+提前 5 天 缺料比開工日提前發現
+10 h → 1 h 計劃員每週排查耗時
+示例數據，來自一家典型離散製造企業的場景模擬。
+相關場景
+場景 訂單交期答覆 同時覈對產能、物料與工藝，給出最早交期和卡點。
+查看場景 → 場景 毛利覆盤 按口徑拆解料、工、費，找出低毛利訂單的原因。
+查看場景 → 場景 圖紙 AI 化 批量讀圖、建模和校覈，把歷史圖紙變成可編輯模型與數據。
+查看場景 →
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+最後更新： 2026-12-07
+
+
+# 訂單交期答覆 · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/scenarios/order-delivery/
+
+首頁 / 場景 / 訂單交期答覆
+訂單交期答覆：產能、物料、工藝一次覈對
+交期答覆是 czon agent 的銷售類技能：客戶追加訂單時，智能體同時覈對產能、物料和工藝三組數據，給出最早交期和卡點；給客戶的回覆草稿經銷售確認後才發出。
+一句話交代
+“客戶追加 G7 殼體 3,000 件，12 月 20 日前能交嗎？”
+數據 結論 依據
+產能 2 號線 12/9–12/14 有空檔 MES 排產
+物料 鋁材 6061 缺 1.2 t，到貨需 5 天 WMS · 近 3 次到貨
+工藝 陽極氧化外協 2 天 ERP 工藝路線
+示例數據
+處理步驟
+拉訂單 ERP
+展開 BOM 算用料
+數據對齊 產能 · 物料 · 工藝
+找卡點 取最晚的那個
+給交期 附卡點說明
+分工
+智能體負責 算交期、找卡點；寫回復草稿；派補料待辦。
+人負責 對客戶的最終承諾；插單的優先級。
+效果示例
+15 分鐘 客戶追問後給出有依據的答覆
+3 組 產能、物料、工藝同時覈對
+0 次 未經銷售確認發給客戶
+示例數據，來自一家典型離散製造企業的場景模擬。
+相關場景
+場景 物料齊套檢查 每天自動覈對下週工單物料，缺口按影響排序，派發催貨待辦。
+查看場景 → 場景 毛利覆盤 按口徑拆解料、工、費，找出低毛利訂單的原因。
+查看場景 → 場景 圖紙 AI 化 批量讀圖、建模和校覈，把歷史圖紙變成可編輯模型與數據。
+查看場景 →
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+最後更新： 2026-12-07
+
+
+# 毛利覆盤 · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/scenarios/margin-review/
+
+首頁 / 場景 / 毛利覆盤
+毛利覆盤：拆到料、工、費纔看得清
+毛利覆盤是 czon agent 的經營分析技能：按財務定義的口徑拆解每張訂單的料、工、費，與標準成本對照，找出偏差原因，經營會材料自動生成初稿；每項結論都可追溯到具體單據。
+一句話交代
+“上個月哪些訂單毛利低於 15%？原因是什麼？”
+項目 結果
+低毛利訂單 9 單
+主要原因 鋁材單價漲 7%，返工工時偏高
+最低一單 G7 殼體 6.8%
+口徑 毛利率 =（不含稅收入 − 實際成本）÷ 不含稅收入
+示例數據
+處理步驟
+拉收入 ERP
+歸集成本 料 · 工 · 費
+對標準 標準成本
+定原因 追到單據
+出覆盤 經營會材料
+分工
+智能體負責 月度毛利與成本拆解；經營會材料初稿。
+人負責 定價與接單策略；成本責任認定。
+效果示例
+9 單 低於目標毛利，逐單拆解
+3 類 料價、返工、外協
+2 天 → 2 h 經營會材料準備
+示例數據，來自一家典型離散製造企業的場景模擬。
+相關場景
+場景 物料齊套檢查 每天自動覈對下週工單物料，缺口按影響排序，派發催貨待辦。
+查看場景 → 場景 訂單交期答覆 同時覈對產能、物料與工藝，給出最早交期和卡點。
+查看場景 → 場景 圖紙 AI 化 批量讀圖、建模和校覈，把歷史圖紙變成可編輯模型與數據。
+查看場景 →
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+最後更新： 2026-12-07
+
+
+# 圖紙 AI 化 · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/scenarios/drawing-ai/
+
+首頁 / 場景 / 圖紙 AI 化
+圖紙 AI 化：沉睡的圖紙，也是企業的數據
+製造企業積累了成千上萬張圖紙，尺寸、公差和工藝要求都鎖在文件裏。czon agent 批量讀圖、建模和校覈，把圖紙變成可編輯的模型和可查詢的數據，經工藝員確認後進入 PLM 與 ERP。
+一句話交代
+“這批歷史圖紙，能變成可編輯的模型嗎？”
+零件 特徵 狀態
+支架板 ZJ-0412 拉伸 · 孔 4×Φ6.6 · 槽 20×6 · R3 待工藝員確認
+階梯軸 HK-0750 旋轉 · 鍵槽 8×40 · M20 缺 1 處公差
+法蘭盤 ZJ-0258 Φ210 · 陣列 6×Φ20 已入 PLM
+示例數據
+處理步驟
+讀圖 視圖、尺寸、公差、材料；PDF 與掃描件
+建模 生成可繼續修改的特徵樹
+校覈 對照標準庫與工藝能力
+確認 工藝員逐項確認
+入系統 物料、BOM 與工藝路線寫入 PLM 與 ERP
+分工
+智能體負責 批量讀圖、建模、標出缺尺寸和加工不了的地方。
+人負責 工藝判斷與最終確認；入庫前的審覈。
+效果示例
+6,000 張歷史圖紙批量結構化
+3 分鐘 單張圖紙讀圖到建模
+100% 入庫前經工藝員確認
+示例數據，來自一家典型離散製造企業的場景模擬。
+相關場景
+場景 物料齊套檢查 每天自動覈對下週工單物料，缺口按影響排序，派發催貨待辦。
+查看場景 → 場景 訂單交期答覆 同時覈對產能、物料與工藝，給出最早交期和卡點。
+查看場景 → 場景 毛利覆盤 按口徑拆解料、工、費，找出低毛利訂單的原因。
+查看場景 →
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+最後更新： 2026-12-07
+
+
+# 駐場交付 FDE · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/fde/
+
+首頁 / 駐場交付 FDE
+駐場交付（FDE）：開源產品，加一支懂業務的駐場團隊
+FDE（Forward Deployed Engineering，駐場工程）是知遠馭盛交付 czon agent 的方式：工程師進駐企業現場，打通業務、數據和規則，把企業的經驗寫成技能。
+一個駐場小組，三種能力
+每個項目由同一組人從診斷跟到上線。
+業務顧問 訪談崗位、梳理流程、定口徑 懂行業
+智能體工程師 編寫技能、對接系統、設定邊界 懂產品
+數據工程師 評估就緒度、清理主數據、建知識卡 懂數據
+一個試點的五個階段
+診斷 按業務價值與數據就緒度給場景排序
+寫技能 與業務骨幹一起把 SOP 寫成技能卡
+真實數據試點 在企業環境中用真實數據運行
+效果驗證 用業務測試集和人工改寫率評估
+交接與培訓 企業自己維護和擴展技能
+一個試點的典型投入
+駐場期間寫下的技能、口徑和知識卡，全部歸企業所有；團隊離場後，企業自己就能維護和擴展。業務系統重建、全公司主數據治理等基礎工程，另行約定範圍。
+角色 投入
+智能體工程師 1 人 · 全程駐場
+業務顧問 0.5 人
+數據工程師 0.5 人
+企業業務骨幹 每週約 4 小時
+示例數據
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+最後更新： 2026-12-07
+
+
+# 開源 · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/open-source/
+
+首頁 / 開源
+開源：代碼公開，智能體留在企業手裏
+czon agent 的內核與技能機制在 GitHub 公開。企業可以自行審計代碼、在內網部署、接入自有或國產模型；知遠馭盛的價值放在駐場交付與持續支持上。
+開源態度
+接觸企業核心數據的軟件，應當讓企業看得見。
+企業智能體要讀 ERP、MES 裏的訂單、成本和庫存，還要替人發起待辦、生成單據。這樣的軟件放進企業內網，代碼就應當公開、可查、可帶走。
+開源也讓行業少走重複的路：通用的技能卡和系統連接器沉澱在社區，每家企業的投入集中在自己獨有的流程與口徑上。
+01 內核公開 智能體內核與技能機制在 GitHub 公開，企業拿到的代碼可以逐行對照。
+02 技能與連接器共建 行業通用的技能卡、ERP 與 MES 連接器向社區開放，每家企業都從中受益。
+03 路線與版本公開 版本說明、問題處理和後續方向在倉庫公開，升級前就知道變了什麼。
+04 收費只在服務 費用來自駐場交付、技能開發與持續支持；代碼本身不設許可壁壘。
+開源給企業帶來的六項實際好處
+開源省下的是許可費與被鎖定的成本；駐場交付、技能開發與持續支持按項目收費。
+01 可審計 每一行代碼、每一次模型調用、每一個權限都能查。安全與合規檢查有據可查，不必憑供應商口頭承諾。
+02 數據自主 私有部署在企業內網，模型網關是唯一出口；接入哪個模型、數據去哪裏，由企業決定。
+03 不被鎖定 代碼、技能、口徑都在企業手裏。換實施方、換模型、換服務器，智能體跟着走。
+04 信創適配 開源內核可以在國產芯片、操作系統和數據庫上部署，模型網關接入國產大模型。
+05 持續升級 定製掛在擴展點上，內核跟隨社區升級，每家的定製原樣保留。
+06 成本看得清 省下許可費與鎖定成本，預算集中在真正產生價值的駐場交付與技能開發上。
+信創：每一層都可以選國產，智能體這一層保持不變
+開源內核可以逐行審計；模型網關兼容 OpenAI 接口，國產芯片、操作系統、數據庫和大模型都能按層接入。
+層級 可選的國產組件 接入方式
+業務系統 國產 ERP（用友、金蝶等）· MES · OA 開放接口 · 只讀賬號
+czon agent 開源內核 · 技能 · 權限與留痕 · 私有部署 代碼公開，可逐行審計
+大模型 DeepSeek · 通義千問 · 智譜 GLM 等 經模型網關接入
+推理服務 vLLM Ascend · MindIE OpenAI 兼容接口
+數據庫 達夢 · 人大金倉 · OceanBase · GaussDB 只讀賬號取數
+操作系統 openEuler 系 · 銀河麒麟 · 統信 UOS Linux 服務部署
+芯片與算力 鯤鵬 · 海光 · 飛騰（CPU）· 昇騰（AI 加速） 本地推理，數據不出內網
+適配路徑示意。具體版本的適配在就緒度評估中逐項驗證；產品互認證按項目需要辦理。
+場景 黨政與央國企內網 全棧私有部署，模型網關只接本地模型，數據不出內網。
+場景 國產模型 + 國產算力 DeepSeek、通義千問等在昇騰上推理，通過網關統一調度。
+場景 國產 ERP 替換期 新舊系統並行時，智能體跨兩套系統取數、對賬。
+場景 審計與等保檢查 代碼可審、調用留痕、權限可查，檢查時有據可查。
+35% 2025 年上半年中國加速服務器市場中本土芯片品牌的份額（IDC）
+2200萬 openEuler 系操作系統國內累計裝機預計規模，2026 年底（openEuler Summit 2026 披露）
+800+ 央企“AI+”專項行動在 16 個重點行業形成的應用場景（國務院國資委）
+來源：IDC 新聞稿《AI 服務器同比增長超一倍，市場環境深化本土化進程》（2025 年 10 月）；openEuler Summit 2026 公開披露；中國政府網《“十四五”時期中央企業“AI+”專項行動效果初顯》（2025 年 9 月）。
+定製再多，內核也能持續升級
+企業的技能、系統連接、口徑和模型都掛在內核之外的擴展點上。內核跟隨社區升級，每家的定製原樣保留。
+01 業務技能 按部門授權
+02 系統連接 ERP · MES …
+03 口徑與知識 企業自管
+04 模型 可私有部署
+05 入口 網頁 · IM · 語音
+倉庫與參與方式
+倉庫
+github.com/xi-pengfei/czon_agent
+技術棧
+Python · FastAPI · React · TypeScript
+部署
+Ubuntu 服務；Windows / macOS 安裝包
+模型
+兼容 OpenAI 接口；可接企業自有或國產模型
+接入
+網頁、釘釘、MCP 語音設備
+試用 · 按 README 在本地或內網部署，接入自有模型。
+共建技能 · 把行業通用的技能卡提交到社區。
+共建連接器 · 適配更多 ERP、MES、OA 系統。
+反饋問題 · 在倉庫提交 Issue，版本說明公開。
+預約 FDE → 在 GitHub 查看源碼
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+最後更新： 2026-12-07
+
+
+# 術語 · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/glossary/
+
+首頁 / 術語
+術語
+czon agent 與企業級智能體相關的常用術語及其定義。
+企業級智能體
+在企業自己的環境中運行、按角色權限讀取業務系統數據、能給出帶來源的結論並執行受控動作的 AI 系統。czon agent 是知遠馭盛推出的開源企業級智能體。
+技能（技能卡）
+把崗位 SOP 寫成的可執行規則，包含觸發條件、讀取的數據、判斷規則、交付物和邊界。技能是文件，可讀、可審、可遷移。
+知識卡與指標卡
+企業定義的知識與計算口徑，例如毛利率的計算方法、有效的制度版本；一處維護，所有技能共用。
+口徑
+同一個指標在企業內部統一的計算方法與數據來源。口徑不統一，同一個問題會得到不同答案。
+模型網關
+czon agent 訪問大模型的唯一出口，兼容 OpenAI 接口；可只接企業自有模型，也可在限定字段並脫敏後調用外部模型。
+駐場工程（FDE）
+工程師進駐客戶現場，與業務骨幹一起診斷場景、編寫技能、在真實數據上試點並交接的交付方式。
+數據就緒度
+一個場景所需的數據是否已在系統中、是否完整、口徑是否確定，是選擇第一個場景的兩把尺子之一。
+人工改寫率
+智能體產出被人工修改的比例，用於衡量技能質量和迭代效果。
+私有部署
+把入口、內核、技能和連接全部部署在企業自己的服務器或內網環境中，業務數據和日誌不出企業邊界。
+數據從不說謊。
+現在，它可以 開口 了。
+從一個崗位、一個場景開始，用企業自己的數據驗證。
+預約 FDE → 致電 400 029 3718
+最後更新： 2026-12-07
+
+
+# 預約 FDE · czon agent · 知遠馭盛
+https://czon.cn/zh-hant/book-fde/
+
+首頁 / 預約 FDE
+預約 FDE
+留下企業名稱、聯繫方式和關心的場景，FDE 團隊會聯繫您安排現場診斷。着急的話，可以直接撥打 400 029 3718。
+客戶名稱
+聯繫方式 手機、座機或郵箱
+需求 可多選 物料齊套 訂單交期 經營分析 · 毛利 生產計劃 採購供應 質量管理 設備管理 倉儲庫存 圖紙 AI 化 私有部署與開源 其他
+提交預約
+預約已提交。FDE 團隊會盡快聯繫您；
+不想等待的話，現在就可以打過來：
+400 029 3718
+立即撥打
+一次現場診斷會做什麼
+訪談崗位 瞭解高頻、耗時的工作
+看數據 評估系統與口徑的就緒度
+排場景 按價值與就緒度排序
+定試點 選出第一個場景
+出方案 投入、週期與驗收標準
+電話： 400 029 3718
+
+
+# czon agent · Open-source enterprise AI agent by Zhiyuan Yusheng
 https://czon.cn/en/
 
-AI Native Data to Done
+AI Native, one step ahead
 Let data speak ,
 and let it act .
 czon agent is an open-source enterprise AI agent for manufacturers and distributors, built by Zhiyuan Yusheng. Staff describe a task in one sentence; the agent reads ERP, MES and WMS data, answers with traceable sources and arranges the follow-up actions.
-Book an FDE visit View source on GitHub
+Book an FDE visit → View source on GitHub
 East China plant · Planning Private deployment
 Planning lead Which of next week’s 48 work orders are short of materials? Chase purchasing for anything not in transit.
 Skill · Material kitting ERP orders BOM WMS stock In transit
@@ -485,10 +1002,10 @@ Data stays with you Private deployment, your know-how stays yours The model gate
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 
 
-# Product
+# Product · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/product/
 
 Home / Product
@@ -550,16 +1067,23 @@ Open code, private deployment and a choice of models form the basis of trust.
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 Last updated： 2026-12-07
 
 
-# Scenarios
+# Scenarios · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/scenarios/
 
 Home / Scenarios
 Scenarios: nine roles, each briefed in one sentence
 Taking a manufacturer as the example: staff say what they need in one sentence and czon agent looks up the data, judges and acts. The first scenario should be the one with high business value and data that is already ready.
+Digital twin · illustrative plant Business review
+czon agent Sample data
+Finance · Manager Wang Which orders fell below 15% margin last month?
+Skill · margin review ERP sales orders MES labour hours Purchase prices
+27 of 312 orders fell below 15%, mainly from aluminium price rises and rework hours.
+Brief it in one sentence…
+Business review Order delivery Production planning Material kitting Shop floor Quality Equipment Sourcing Inventory
 Nine role scenarios
 Role The one-sentence brief Data sources Frequency
 Business review Which orders fell below 15% margin last month? ERP · MES · purchase prices Weekly
@@ -583,11 +1107,11 @@ During on-site diagnosis, scenarios are ranked on two scales: business value (fr
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 Last updated： 2026-12-07
 
 
-# Material kitting
+# Material kitting · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/scenarios/material-kitting/
 
 Home / Scenarios / Material kitting
@@ -622,11 +1146,11 @@ Read more →
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 Last updated： 2026-12-07
 
 
-# Delivery promising
+# Delivery promising · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/scenarios/order-delivery/
 
 Home / Scenarios / Delivery promising
@@ -661,11 +1185,11 @@ Read more →
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 Last updated： 2026-12-07
 
 
-# Margin review
+# Margin review · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/scenarios/margin-review/
 
 Home / Scenarios / Margin review
@@ -701,11 +1225,11 @@ Read more →
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 Last updated： 2026-12-07
 
 
-# Drawing AI
+# Drawing AI · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/scenarios/drawing-ai/
 
 Home / Scenarios / Drawing AI
@@ -740,11 +1264,11 @@ Read more →
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 Last updated： 2026-12-07
 
 
-# FDE delivery
+# FDE delivery · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/fde/
 
 Home / FDE delivery
@@ -772,27 +1296,51 @@ Illustrative data
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 Last updated： 2026-12-07
 
 
-# Open source
+# Open source · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/open-source/
 
 Home / Open source
-Open source: czon agent’s code is public, open to review and contribution
-czon agent’s core and skill mechanism are public on GitHub. Companies can audit the code, deploy on their intranet and connect their own models.
-Repository and stack
-Repository
-github.com/xi-pengfei/czon_agent
-Stack
-Python · FastAPI · React · TypeScript
-Deployment
-Ubuntu service; Windows and macOS installers
-Models
-OpenAI-compatible; works with in-house models
-Entry points
-Web, DingTalk, MCP voice devices
+Open source: public code, an agent that stays yours
+czon agent’s core and skill mechanism are public on GitHub. Companies can audit the code, deploy on their intranet and connect their own or domestic models; Zhiyuan Yusheng earns its keep through on-site delivery and support.
+Our stance
+Software that touches a company’s core data should be visible to that company.
+An enterprise agent reads orders, costs and inventory in ERP and MES, and raises tasks and documents on people’s behalf. Software like that, inside the intranet, should be public, inspectable and portable.
+Open source also saves the industry from repeating itself: common skill cards and connectors live in the community, so each company invests in what is unique to it.
+01 Open core, in full The agent core and skill mechanism are public on GitHub; what a company runs can be checked line by line.
+02 Skills and connectors, built together Industry-wide skill cards and ERP/MES connectors are shared, so every company benefits.
+03 Roadmap and releases in the open Release notes, issue handling and direction are public, so changes are known before an upgrade.
+04 Paid for service, not for the licence Revenue comes from on-site delivery, skill development and ongoing support; the code carries no licence barrier.
+Six practical gains for the enterprise
+Open source removes licence fees and the cost of lock-in; on-site delivery, skill development and support are priced per project.
+01 Auditable Every line of code, every model call and every permission can be inspected, so security and compliance reviews rest on evidence.
+02 Data stays yours Deployed privately on the intranet with the model gateway as the only exit; the company decides which model and where data goes.
+03 No lock-in Code, skills and definitions stay with the company. Change integrator, model or servers and the agent moves with you.
+04 Fits domestic IT stacks The open core can be deployed on domestic chips, operating systems and databases, with domestic models through the gateway.
+05 Keeps upgrading Customisation sits on extension points, so the core upgrades with the community while each customer’s work stays intact.
+06 Costs you can see No licence fees or lock-in premium; budget goes to the on-site delivery and skill work that create value.
+Domestic IT stacks: swap any layer, the agent layer stays the same
+The open core can be audited line by line; the gateway is OpenAI-compatible, so domestic chips, operating systems, databases and models plug in layer by layer.
+Layer Domestic options How it connects
+Business systems Domestic ERP (Yonyou, Kingdee …) · MES · OA Open APIs · read-only accounts
+czon agent Open core · skills · permissions and audit trail · private deployment Public code, auditable line by line
+Models DeepSeek · Qwen · Zhipu GLM, etc. Through the model gateway
+Inference vLLM Ascend · MindIE OpenAI-compatible API
+Databases DM · KingbaseES · OceanBase · GaussDB Read-only queries
+Operating systems openEuler family · Kylin · UOS Linux service
+Chips and compute Kunpeng · Hygon · Phytium (CPU) · Ascend (AI) Local inference, data stays inside
+Illustrative adaptation path. Specific versions are verified during the readiness assessment; certifications are handled per project.
+Scenario Government and SOE intranets Fully private stack; the gateway only reaches local models and data stays inside.
+Scenario Domestic models on domestic compute DeepSeek, Qwen and others run on Ascend, routed through one gateway.
+Scenario During an ERP migration While old and new systems run side by side, the agent reads and reconciles across both.
+Scenario Audits and security reviews Auditable code, logged calls and visible permissions give reviewers evidence.
+35% Share of domestic chip brands in China’s accelerated server market, H1 2025 (IDC)
+2200m Expected cumulative installs of openEuler-family OS in China by end-2026 (openEuler Summit 2026)
+800+ Application scenarios built by central SOEs’ “AI+” programme across 16 key industries (SASAC)
+Sources: IDC China press release on AI servers (Oct 2025); openEuler Summit 2026; gov.cn report on central SOEs’ “AI+” programme (Sep 2025).
 Customise freely, keep upgrading the core
 Skills, connections, definitions and models attach to extension points outside the core. The core upgrades with the community while each customer’s customisation stays intact.
 01 Skills Granted by department
@@ -800,20 +1348,30 @@ Skills, connections, definitions and models attach to extension points outside t
 03 Definitions Owned by the company
 04 Models Can be private
 05 Entry points Web · IM · voice
-Ways to take part
-Try Deploy locally or on the intranet following the README, with your own model.
-Share skills Contribute industry-wide skill cards to the community.
-Build connectors Add support for more ERP, MES and OA systems.
-Report issues Open an issue on the repository; release notes are public.
-Book an FDE visit View source on GitHub
+Repository and ways to take part
+Repository
+github.com/xi-pengfei/czon_agent
+Stack
+Python · FastAPI · React · TypeScript
+Deployment
+Ubuntu service; Windows and macOS installers
+Models
+OpenAI-compatible; works with in-house or domestic models
+Entry points
+Web, DingTalk, MCP voice devices
+Try · Deploy locally or on the intranet following the README, with your own model.
+Share skills · Contribute industry-wide skill cards to the community.
+Build connectors · Add support for more ERP, MES and OA systems.
+Report issues · Open an issue on the repository; release notes are public.
+Book an FDE visit → View source on GitHub
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 Last updated： 2026-12-07
 
 
-# Glossary
+# Glossary · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/glossary/
 
 Home / Glossary
@@ -840,11 +1398,11 @@ Running entry points, core, skills and connections on the company’s own server
 Data never lies.
 Now it can speak .
 Start with one role and one scenario, proven on your own data.
-Book an FDE visit Call 400 029 3718
+Book an FDE visit → Call 400 029 3718
 Last updated： 2026-12-07
 
 
-# Book FDE
+# Book FDE · czon agent · Zhiyuan Yusheng
 https://czon.cn/en/book-fde/
 
 Home / Book FDE

@@ -915,3 +915,29 @@ section.active .cw.c .tp{ animation:clift .7s cubic-bezier(.3,0,.2,1) 1.1s both;
 @media (prefers-reduced-motion: reduce){ section.active .cw.c .sk, section.active .cw.c .sk *, section.active .cw.c .sd, section.active .cw.c .tp{ animation:none !important; } .cw.c .sk{ display:none; } }
 /* 客户页：回到最初的 3×2，不撑满 */
 #clients .lwall{ flex:none !important; grid-auto-rows:auto !important; margin-top:30px; } #clients .lw{ height:190px !important; } #clients .lw .lk img{ height:64px !important; } #clients .lw .lk b{ font-size:26px !important; }
+
+/* v12 右上角标语组合：标志 + 一行「AI Native 先行一步」，微软雅黑 Bold */
+.brand{ flex-direction:column; align-items:center; }
+.brand img{ width:140px !important; height:140px !important; }
+.brand .bt{ margin-top:-12px; font:700 14px/1.2 "Microsoft YaHei","微软雅黑","PingFang SC","Heiti SC",sans-serif; letter-spacing:.04em; white-space:nowrap; color:#fff; }
+.brand.lt .bt{ color:#1B1630; }
+
+/* v12 信创页 */
+#xinchuang .stage{ display:flex; flex-direction:column; gap:18px; }
+#xinchuang .figs{ flex:1 1 auto; }
+#xinchuang .fig.dark{ justify-content:space-between; }
+#xinchuang .xc-kp{ display:flex; align-items:center; gap:22px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.12); }
+#xinchuang .xc-kp > span{ font-size:16.5px; line-height:1.55; color:rgba(255,255,255,.72); }
+#xinchuang .xc-kp > span b{ display:block; font-size:20px; color:#fff; margin-bottom:2px; }
+#xinchuang .xc-big{ font-family:var(--en); font-size:64px; line-height:1; color:#F4C46B; min-width:112px; text-align:center; }
+#xinchuang .xc-big small{ font-size:34px; }
+#xinchuang .xc-scn{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+#xinchuang .xc-scn div{ padding:18px 22px; border-radius:16px; background:rgba(91,43,201,.07); }
+#xinchuang .xc-scn b{ display:block; font-size:21px; color:#211058; margin-bottom:4px; }
+#xinchuang .xc-scn span{ font-size:16.5px; line-height:1.55; color:#5D5873; }
+#xinchuang .figs{ min-height:0; }
+#xinchuang .fig{ min-height:0; overflow:hidden; }
+#xinchuang .fig > svg{ flex:1 1 auto; min-height:0; width:100%; height:auto; max-height:452px; }
+#xinchuang .xc-kp svg{ flex:none !important; width:auto !important; max-width:none !important; height:118px !important; }
+#xinchuang .xc-kp{ padding:16px 0; }
+#xinchuang .fig.dark .src{ font-size:13px; line-height:1.5; }

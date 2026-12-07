@@ -1,6 +1,6 @@
 // 注入到演示页：测量当前页标题类文字的逐行位置与样式，写入页面末尾的输出节点（供 headless Chrome --dump-dom 读取）。
 (function () {
-  var SEL = ".epi, .ans, .lead, .ch b, .ch span, .big, .qline, .open2 .pre, .open2 .main, .cover-kicker, .mark-word, .cover-sub, .cover-line";
+  var SEL = ".epi, .ans, .lead, .ch b, .ch span, .big, .qline, .open2 .pre, .open2 .main, .cover-kicker, .mark-word, .cover-sub, .cover-line, .brand .bt";
   function run() {
     var sec = document.querySelector("section.active") || document.querySelector("section");
     var sr = sec.getBoundingClientRect();

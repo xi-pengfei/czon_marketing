@@ -11,7 +11,7 @@ czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和
 ## 视觉规范要点（v3 · 深紫）
 
 - 渐变页（封面、开篇、章节、结尾）：色带四色满版渐变 + 细颗粒 + 白色标志线稿水印；内容页：珍珠白 #F7F6FB + 淡淡的品牌色光 + 顶部青→紫渐变色带 + 右下角紫色标志水印；卡片、窗口、封面文字区、尾页底栏为毛玻璃。
-- 每页右上角：标志在上 + 一行 AI Native  Data to Done（居中）；结尾页用完整横排组合；页面内容中放大品牌时用一行组合（标志 ｜ 标语）。标语大小写按原文。
+- 每页右上角：标志在上 + 一行「AI Native 先行一步」（居中，微软雅黑 Bold，导出 PPT 时为可编辑文字）；结尾页用完整横排组合；页面内容中放大品牌时用一行组合（标志 ｜ 标语）。标语大小写按原文。
 - 强调色 czon 紫 #5B2BC9；金色 #E9A92E 只属于标志节点。
 - 字体只用系统自带：中文微软雅黑，英文数字 Arial，兜底黑体。不用 3D、纯色平铺、衬线字体。
 - 标志文件与配色说明：[素材/logo/定稿/README.md](素材/logo/定稿/README.md)
@@ -66,6 +66,8 @@ python3 scripts/export_pptx/build_pptx.py
 
 ## 官网
 
-- 源：`web/assets/`（样式与表单脚本）+ `scripts/build_web.py`（中英文内容、GEO 元数据）
-- 生成：`python3 scripts/build_web.py` → `docs/web/`（预览：/web/；上线时把 docs/web 整个部署到 czon.cn 根目录）
+- 源：`web/assets/`（样式、表单与语言下拉脚本、场景页数字孪生 `twin.js`、`vendor/three.module.min.js` r170 MIT）+ `scripts/build_web.py`（简体、英文内容与 GEO 元数据）
+- 语言：简体（根目录）、繁體（`zh-hant/`，由简体整页经 OpenCC s2t 转换）、English（`en/`）；右上角国旗下拉切换（中国 / 新加坡 / 英国）
+- 生成：`python -I scripts/build_web.py`（需 `pip install opencc-python-reimplemented`）→ `docs/web/`（预览：/web/；上线时把 docs/web 整个部署到 czon.cn 根目录）
+- 场景页数字孪生用 ES 模块加载，本地预览需经 http 打开（如 `python3 -m http.server`），直接双击文件不显示三维场景
 - 预约 FDE 表单：在 book-fde 页面的 `data-endpoint` 填写接收地址后，提交的数据才会送达。

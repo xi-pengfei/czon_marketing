@@ -12,9 +12,22 @@
 - [毛利复盘](https://czon.cn/scenarios/margin-review/): 按口径拆解料、工、费，找出低毛利订单的原因。
 - [图纸 AI 化](https://czon.cn/scenarios/drawing-ai/): 批量读图、建模和校核，把历史图纸变成可编辑模型与数据。
 - [驻场交付 FDE](https://czon.cn/fde/): 知远驭盛的驻场工程交付方式：三种角色、五个阶段、成果归企业所有。
-- [开源](https://czon.cn/open-source/): czon agent 的 GitHub 仓库、技术栈、部署方式与参与方式。
+- [开源](https://czon.cn/open-source/): 知远驭盛的开源态度，以及开源给企业带来的好处：可审计、数据自主、不被锁定、信创适配、持续升级；附 GitHub 仓库与参与方式。
 - [术语](https://czon.cn/glossary/): 企业级智能体、技能卡、口径、模型网关、FDE 等术语定义。
 - [预约 FDE](https://czon.cn/book-fde/): 预约 czon agent 驻场诊断（FDE），或直接致电 400 029 3718。
+
+## 繁體中文頁面
+- [首頁](https://czon.cn/zh-hant/): czon agent 是知遠馭盛推出的開源企業級智能體，面向製造與流通企業：一句話交代任務，讀取 ERP、MES、WMS 數據，給出帶來源的結論並安排後續動作。
+- [產品](https://czon.cn/zh-hant/product/): czon agent 的工作方式、架構、系統連接、權限與邊界、私有部署與開源。
+- [場景](https://czon.cn/zh-hant/scenarios/): 製造企業九個崗位的智能體場景，以及物料齊套、訂單交期、毛利覆盤、圖紙 AI 化的詳解。
+- [物料齊套檢查](https://czon.cn/zh-hant/scenarios/material-kitting/): 每天自動覈對下週工單物料，缺口按影響排序，派發催貨待辦。
+- [訂單交期答覆](https://czon.cn/zh-hant/scenarios/order-delivery/): 同時覈對產能、物料與工藝，給出最早交期和卡點。
+- [毛利覆盤](https://czon.cn/zh-hant/scenarios/margin-review/): 按口徑拆解料、工、費，找出低毛利訂單的原因。
+- [圖紙 AI 化](https://czon.cn/zh-hant/scenarios/drawing-ai/): 批量讀圖、建模和校覈，把歷史圖紙變成可編輯模型與數據。
+- [駐場交付 FDE](https://czon.cn/zh-hant/fde/): 知遠馭盛的駐場工程交付方式：三種角色、五個階段、成果歸企業所有。
+- [開源](https://czon.cn/zh-hant/open-source/): 知遠馭盛的開源態度，以及開源給企業帶來的好處：可審計、數據自主、不被鎖定、信創適配、持續升級；附 GitHub 倉庫與參與方式。
+- [術語](https://czon.cn/zh-hant/glossary/): 企業級智能體、技能卡、口徑、模型網關、FDE 等術語定義。
+- [預約 FDE](https://czon.cn/zh-hant/book-fde/): 預約 czon agent 駐場診斷（FDE），或直接致電 400 029 3718。
 
 ## English pages
 - [Home](https://czon.cn/en/): czon agent is an open-source enterprise AI agent for manufacturers: brief it in one sentence; it reads ERP, MES and WMS data, answers with sources and arranges follow-up actions.
@@ -25,7 +38,7 @@
 - [Margin review](https://czon.cn/en/scenarios/margin-review/): Material, labour and overhead broken down to explain low-margin orders.
 - [Drawing AI](https://czon.cn/en/scenarios/drawing-ai/): Batch reading, modelling and checking turn legacy drawings into editable models and data.
 - [FDE delivery](https://czon.cn/en/fde/): Zhiyuan Yusheng’s forward-deployed delivery: three roles, five stages, results owned by the customer.
-- [Open source](https://czon.cn/en/open-source/): czon agent’s GitHub repository, stack, deployment and ways to contribute.
+- [Open source](https://czon.cn/en/open-source/): Zhiyuan Yusheng’s open-source stance and what it gives enterprises: auditability, data ownership, no lock-in, domestic-stack fit and continuous upgrades; plus the GitHub repository.
 - [Glossary](https://czon.cn/en/glossary/): Definitions of enterprise AI agent, skill card, metric definition, model gateway, FDE and more.
 - [Book FDE](https://czon.cn/en/book-fde/): Book an on-site czon agent diagnosis (FDE), or call 400 029 3718.
 

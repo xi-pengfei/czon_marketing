@@ -1,3 +1,11 @@
+// 语言下拉：点击别处或按 Esc 收起
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.langsel[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') document.querySelectorAll('details.langsel[open]').forEach(function (d) { d.open = false; });
+});
+
 // 预约 FDE 表单：校验后显示公司电话，客户可以直接打过来，不必干等回电。
 // 表单数据要真正送达，需在 <form data-endpoint="..."> 填写接收地址（企业微信机器人、表单服务或自有接口）。
 document.addEventListener('DOMContentLoaded', function () {

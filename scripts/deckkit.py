@@ -110,8 +110,8 @@ def render(title, sections, css, faces, out, assets=()):
         chrome = '<div class="dots"></div>'
         if "nochrome" not in head:
             dark = any(c in head for c in ('"grad', ' grad', '"sky', ' sky', '"gold', ' gold'))
-            mark = "slogan-stack.svg" if dark else "slogan-stack-light.svg"  # 右上角：标志在上 + 一行 AI Native  Data to Done
-            chrome += (f'<div class="brand"><img src="assets/{mark}" alt="czon · AI Native  Data to Done"></div>'
+            mark = "mark.svg" if dark else "mark-light.svg"  # 右上角：标志在上 + 一行「AI Native 先行一步」（雅黑 Bold，导出 PPT 时为可编辑文字）
+            chrome += (f'<div class="brand {"dk" if dark else "lt"}"><img src="assets/{mark}" alt="czon"><span class="bt">AI Native 先行一步</span></div>'
                        f'<div class="pageno">{n:02d} / {total:02d}</div>')
         slides.append(head + ">" + chrome + rest)
     page = f"""<!DOCTYPE html>
