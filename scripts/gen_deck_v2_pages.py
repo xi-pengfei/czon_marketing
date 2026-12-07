@@ -274,38 +274,46 @@ page("permission", head("能力可以共享，权限必须归人",
                         "同一个问题，不同角色问，得到的数据范围不同。权限在每次执行前由内核校验，随人员角色生效，所有技能调用都须经过这一校验。") + f'''<div class="stage"><div class="figs" style="grid-template-columns:1.35fr 1fr;">
 <div class="fig"><h4>角色 × 数据范围</h4><p class="u">某制造企业的授权矩阵（示意）</p>
 <div class="pm"><div></div>{cells}</div>
-<p class="src" style="padding-top:14px;">{harvey(4, 18)} 全部　{harvey(2, 18)} 本部门　{harvey(1, 18)} 仅汇总　— 无权限</p></div>
+<p class="src" style="padding-top:14px;">{harvey(4, 18)} 全部　{harvey(2, 18)} 本部门　{harvey(1, 18)} 仅汇总　— 无权限</p>
+<div class="ask4"><h5>同一句“上月毛利率是多少”，四个人问<em>示例</em></h5>
+<div class="a-all"><span>总经理</span><b>19.4%</b><i>全公司，含各事业部明细</i></div>
+<div class="a-dep"><span>事业部经理</span><b>21.2%</b><i>仅二事业部</i></div>
+<div class="a-sum"><span>财务</span><b>19.4%</b><i>全公司，含成本拆解</i></div>
+<div class="a-no"><span>采购专员</span><b>已拦截</b><i>无经营数据权限，记入审计</i></div></div></div>
 <div class="fig dark"><h4>四道约束，都在内核里</h4><p class="u">技能共享，边界各自独立</p>
 <ol class="steps-dk">
-<li><b>角色</b>按角色限定可用的技能、工具和模型</li>
-<li><b>额度</b>按部门和个人设置月度用量上限，成本看得见</li>
-<li><b>隔离</b>会话与生成的文件按人隔离</li>
-<li><b>审计</b>账号、角色、模型的每次变更都有记录</li>
+<li><b>角色</b>按角色限定可用的技能、工具和模型<em class="ex">例：采购专员可用 6 个采购类技能</em></li>
+<li><b>额度</b>按部门和个人设置月度用量上限，成本看得见<em class="ex qb"><span>计划部本月用量</span><s style="--v:38%"></s><span>38%</span></em></li>
+<li><b>隔离</b>会话与生成的文件按人隔离<em class="ex">例：报价员的报价文件，同组同事也看不到</em></li>
+<li><b>审计</b>账号、角色、模型的每次变更都有记录<em class="ex">例：本月角色变更 12 次，每次可追溯到审批人</em></li>
 </ol></div>
 </div></div>
 <aside>授权矩阵：同一个“毛利”技能，总经理看全部，事业部经理只看本部门。</aside>''')
 
 page("boundary", head("该执行的自动完成，该决策的交给人",
                       "动作按两条线分级：影响范围有多大、做了能不能撤回。越靠近客户和资金，越要停下来等人确认。分级写进技能和权限配置，可审计、可调整。") + f'''<div class="stage fill"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
-<div class="fig"><h4>智能体动作的风险分区</h4><p class="u">示例动作的位置为默认配置，企业可调整</p>{risk_matrix()}</div>
+<div class="fig"><h4>智能体动作的风险分区</h4><p class="u">示例动作的位置为默认配置，企业可调整</p>{risk_matrix()}
+<div class="dist"><h5>一个工作日 128 个动作的分布<em>示例</em></h5><div class="dbar"><i style="--v:62%">直接执行 79</i><i style="--v:20%">执行后通知 26</i><i style="--v:14%">待确认 19</i><i style="--v:4%">4</i></div><p>九成以上的动作无需打扰人；需要人的，都是真正该人来定的事。</p></div></div>
 <div class="fig"><h4>四个分区，四种处理方式</h4><p class="u">由技能配置决定，执行时由内核把关</p>
 <div class="lv4">
 <div><i style="background:rgba(91,43,201,.08)"></i><b>直接执行</b><span>查库存、出报表、做分析；结论标明来源</span><em>无需确认 · 全程留痕</em></div>
 <div><i style="background:rgba(91,43,201,.18)"></i><b>执行后通知</b><span>派待办、发内部通知，相关人员同步知晓</span><em>事后知会 · 可撤回</em></div>
 <div><i style="background:rgba(91,43,201,.3)"></i><b>生成草稿，人工确认</b><span>写回 ERP、回复客户，确认后才执行</span><em>业务负责人确认</em></div>
 <div><i style="background:rgba(91,43,201,.6)"></i><b>只提建议</b><span>付款、改账、调价，由人决策并执行</span><em>主管或财务决策</em></div>
-</div></div>
+</div>
+<div class="cfm"><h5>一次“回复客户”的确认过程<em>示例</em></h5><div><b>10:21</b><span>智能体生成交期回复草稿</span></div><div><b>10:26</b><span>销售王经理修改一句后确认</span></div><div><b>10:26</b><span>发出，草稿与修改记录一并留存</span></div></div></div>
 </div></div>
 <aside>二维风险矩阵：横轴影响范围，纵轴不可撤回程度。</aside>''')
 
 # 信任页：左侧改为数据收敛示意
 res = '''<div class="fence"><div class="fence-tag">企业环境</div>
-<div class="fz"><i>业务数据</i><i>技能与口径</i><i>知识库</i><i>会话与文件</i><i>审计日志</i><i>模型密钥 · 加密</i></div>
+<div class="fz"><i>业务数据<small>ERP、MES 等按权限连接</small></i><i>技能与口径<small>技能文件、指标卡</small></i><i>知识库<small>制度、SOP、图纸</small></i><i>会话与文件<small>按人隔离保存</small></i><i>审计日志<small>每次调用与变更</small></i><i>模型密钥 · 加密<small>只存在网关</small></i></div>
 <div class="fgw">模型网关<span>唯一出口 · 可完全内网</span></div></div>'''
 page("trust", head("看得见，才信得过",
                    "企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。代码开源、私有部署、模型自选，三者共同构成信任的基础。") + f'''<div class="stage fill"><div class="figs" style="grid-template-columns:.9fr 1.3fr;">
 <div class="fig"><h4>数据收敛在企业边界内</h4><p class="u">部署在 Ubuntu、Windows 或 macOS，均在企业自己的环境</p>{res}
-<ul class="chk" style="margin-top:16px;"><li>代码公开，可自行审计</li><li>兼容 OpenAI 接口的模型都能接，也可只用企业自有模型</li></ul></div>
+<div class="tk3"><div><b>1</b><span>个出口：模型网关</span></div><div><b>3</b><span>种部署系统</span></div><div><b>100%</b><span>调用留痕</span></div></div>
+<ul class="chk" style="margin-top:14px;"><li>代码公开，可自行审计</li><li>兼容 OpenAI 接口的模型都能接，也可只用企业自有模型</li></ul></div>
 __LOG__
 </div></div>
 <aside>左：所有资产都在企业边界内，模型网关是唯一出口。右：运行记录。</aside>''')

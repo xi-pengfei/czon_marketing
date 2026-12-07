@@ -1008,10 +1008,7 @@ section.active .wn.c .ws{ animation:wrow .4s ease-out 1.7s both; }
 .res3 span, .tline span, .ph4 p, .fde-in div, .join div, .mx div{ font-size:16.5px !important; }
 .how .s b{ font-size:21px; } .how .s span{ font-size:15px; } .bound p{ font-size:19px; } .bound h4{ font-size:17px; }
 .logsum span{ font-size:16px; } .wall-cap span{ font-size:17px; }
-/* 客户页：不突出客户，logo 缩小 */
-#clients .lwall{ flex:none !important; grid-auto-rows:auto; max-width:1320px; margin:40px auto 0; gap:20px; }
-#clients .lw{ height:150px !important; } #clients .lw .lk img{ height:48px !important; } #clients .lw .lk b{ font-size:22px !important; } #clients .lw img{ max-width:52% !important; } #clients .lw .wm{ font-size:24px !important; }
-#clients .tags{ text-align:center; }
+
 /* ===== 图纸 AI 化处理（动效） ===== */
 #cad .stage{ margin-top:26px; }
 .cad2{ flex:1; display:grid; grid-template-columns:1fr 470px; gap:24px; min-height:0; }
@@ -1071,6 +1068,33 @@ section.active #cad .wall-cap, section.active .cad-v .wall-cap{ animation:wcap .
 #connect .gc:has(.m-rw){ background:linear-gradient(135deg,rgba(91,83,217,.13),rgba(114,50,223,.07)) !important; }
 #connect .gc:has(.m-ro){ background:linear-gradient(135deg,rgba(88,193,203,.2),rgba(88,193,203,.08)) !important; }
 #connect .gc:has(.m-ck){ background:linear-gradient(135deg,#2A1670,#211058) !important; } #connect .gc:has(.m-ck) b{ color:#fff; } #connect .gc:has(.m-ck) span{ color:rgba(255,255,255,.78) !important; } #connect .gc:has(.m-ck) .m-ck{ background:var(--gold-on-dark); color:#211058; }
+/* ===== v11：竖条边框改为底色；第 20–22 页补充 ===== */
+.smap q{ border-left:none !important; padding:10px 14px !important; border-radius:10px; background:rgba(91,43,201,.07); }
+#os .tr em{ border-left:none !important; padding:6px 12px !important; border-radius:8px; background:rgba(91,43,201,.07); display:inline-block !important; }
+.ask4{ margin-top:auto; padding-top:16px; border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ask4 h5{ grid-column:1/-1; margin:0 0 2px; font-size:18px; } .ask4 h5 em, .dist h5 em, .cfm h5 em{ font-style:normal; font-size:13px; color:var(--mute); font-weight:400; margin-left:8px; }
+.ask4 div{ display:grid; grid-template-columns:auto 1fr; column-gap:12px; align-items:baseline; padding:12px 16px; border-radius:12px; }
+.ask4 span{ font-size:16px; color:var(--sub); } .ask4 b{ font-family:var(--en); font-size:26px; text-align:right; } .ask4 i{ grid-column:1/-1; font-style:normal; font-size:14.5px; color:var(--sub); margin-top:2px; }
+.ask4 .a-all{ background:rgba(91,43,201,.12); } .ask4 .a-all b{ color:var(--violet); }
+.ask4 .a-dep{ background:rgba(91,83,217,.07); } .ask4 .a-dep b{ color:#5B53D9; }
+.ask4 .a-sum{ background:rgba(88,193,203,.16); } .ask4 .a-sum b{ color:#2E8C97; }
+.ask4 .a-no{ background:#211058; } .ask4 .a-no span, .ask4 .a-no i{ color:rgba(255,255,255,.75); } .ask4 .a-no b{ color:var(--gold-on-dark); font-family:var(--zh); font-size:22px; }
+.steps-dk em.ex{ display:block; font-style:normal; margin-top:8px; padding:7px 12px; border-radius:8px; background:rgba(255,255,255,.08); font-size:15.5px; color:var(--gold-on-dark); }
+.steps-dk em.qb{ display:flex; align-items:center; gap:10px; } .steps-dk em.qb span{ color:rgba(255,255,255,.8); } .steps-dk em.qb s{ flex:1; height:8px; border-radius:4px; background:rgba(255,255,255,.15); position:relative; overflow:hidden; text-decoration:none; }
+.steps-dk em.qb s::after{ content:""; position:absolute; inset:0 auto 0 0; width:var(--v); background:linear-gradient(90deg,#58C1CB,#F4C46B); border-radius:4px; } .steps-dk em.qb span:last-child{ color:var(--gold-on-dark); font-weight:700; }
+#permission .fig.dark .steps-dk{ flex:1; justify-content:space-evenly; }
+.dist{ margin-top:auto; padding-top:14px; border-top:1px solid var(--line); } .dist h5, .cfm h5{ margin:0 0 10px; font-size:18px; }
+.dbar{ display:flex; height:44px; border-radius:10px; overflow:hidden; gap:3px; } .dbar i{ width:var(--v); font-style:normal; display:flex; align-items:center; padding-left:12px; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; }
+.dbar i:nth-child(1){ background:rgba(91,43,201,.14); color:var(--violet); } .dbar i:nth-child(2){ background:rgba(91,43,201,.3); color:#3B1C8F; } .dbar i:nth-child(3){ background:#7232DF; color:#fff; } .dbar i:nth-child(4){ background:#211058; color:#fff; padding-left:6px; }
+.dist p{ margin:10px 0 0; font-size:16.5px; color:var(--sub); }
+.cfm{ margin-top:auto; padding:16px 18px; border-radius:14px; background:rgba(91,43,201,.07); } .cfm div{ display:grid; grid-template-columns:64px 1fr; gap:10px; padding:7px 0; font-size:16.5px; } .cfm b{ font-family:var(--en); color:var(--violet); } .cfm span{ color:var(--ink); }
+#boundary .lv4{ flex:1; justify-content:space-evenly; }
+.fz i small{ display:block; margin-top:6px; font-size:14.5px; font-weight:400; color:var(--sub); font-style:normal; }
+.tk3{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; } .tk3 div{ padding:12px 16px; border-radius:12px; background:rgba(91,43,201,.08); } .tk3 div:first-child{ background:#211058; } .tk3 div:first-child b{ color:var(--gold-on-dark); } .tk3 div:first-child span{ color:rgba(255,255,255,.78); }
+.tk3 b{ display:block; font-family:var(--en); font-size:30px; color:var(--violet); line-height:1.15; } .tk3 span{ font-size:15px; color:var(--sub); }
+#trust .fence{ flex:1; display:flex; flex-direction:column; } #trust .fz{ flex:1; }
+#permission .stage > .figs{ max-height:100%; } #permission .fig.dark .steps-dk li{ padding-top:10px !important; padding-bottom:10px !important; } #permission .steps-dk em.ex{ margin-top:6px; padding:5px 12px; }
+#permission .pm-c, #permission .pm-r{ padding-top:6px !important; padding-bottom:6px !important; } #permission .ask4 div{ padding:9px 14px; }
 
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
@@ -1437,13 +1461,18 @@ body.shownotes #notes{display:block;}
 <div class="stage"><div class="figs" style="grid-template-columns:1.35fr 1fr;">
 <div class="fig"><h4>角色 × 数据范围</h4><p class="u">某制造企业的授权矩阵（示意）</p>
 <div class="pm"><div></div><div class="pm-h">经营与利润</div><div class="pm-h">订单与交期</div><div class="pm-h">库存与在途</div><div class="pm-h">采购与供应商</div><div class="pm-h">成本明细</div><div class="pm-r">总经理</div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-r">事业部经理</div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 14.00 26.00 Z" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 14.00 26.00 Z" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 14.00 26.00 Z" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 14.00 26.00 Z" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 14.00 26.00 Z" fill="#7232DF"/></svg></div><div class="pm-r">计划主管</div><div class="pm-c"><em>—</em></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 14.00 26.00 Z" fill="#7232DF"/></svg></div><div class="pm-c"><em>—</em></div><div class="pm-r">采购专员</div><div class="pm-c"><em>—</em></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 26.00 14.00 Z" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-c"><em>—</em></div><div class="pm-r">财务</div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 26.00 14.00 Z" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 26.00 14.00 Z" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M14.0 14.0 L14.0 2.0 A12.0 12.0 0 0 1 14.00 26.00 Z" fill="#7232DF"/></svg></div><div class="pm-c"><svg class="hv" viewBox="0 0 28 28" style="width:28px;height:28px"><circle cx="14.0" cy="14.0" r="12.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="14.0" cy="14.0" r="12.0" fill="#7232DF"/></svg></div></div>
-<p class="src" style="padding-top:14px;"><svg class="hv" viewBox="0 0 18 18" style="width:18px;height:18px"><circle cx="9.0" cy="9.0" r="7.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="9.0" cy="9.0" r="7.0" fill="#7232DF"/></svg> 全部　<svg class="hv" viewBox="0 0 18 18" style="width:18px;height:18px"><circle cx="9.0" cy="9.0" r="7.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M9.0 9.0 L9.0 2.0 A7.0 7.0 0 0 1 9.00 16.00 Z" fill="#7232DF"/></svg> 本部门　<svg class="hv" viewBox="0 0 18 18" style="width:18px;height:18px"><circle cx="9.0" cy="9.0" r="7.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M9.0 9.0 L9.0 2.0 A7.0 7.0 0 0 1 16.00 9.00 Z" fill="#7232DF"/></svg> 仅汇总　— 无权限</p></div>
+<p class="src" style="padding-top:14px;"><svg class="hv" viewBox="0 0 18 18" style="width:18px;height:18px"><circle cx="9.0" cy="9.0" r="7.0" fill="none" stroke="#7232DF" stroke-width="2"/><circle cx="9.0" cy="9.0" r="7.0" fill="#7232DF"/></svg> 全部　<svg class="hv" viewBox="0 0 18 18" style="width:18px;height:18px"><circle cx="9.0" cy="9.0" r="7.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M9.0 9.0 L9.0 2.0 A7.0 7.0 0 0 1 9.00 16.00 Z" fill="#7232DF"/></svg> 本部门　<svg class="hv" viewBox="0 0 18 18" style="width:18px;height:18px"><circle cx="9.0" cy="9.0" r="7.0" fill="none" stroke="#7232DF" stroke-width="2"/><path d="M9.0 9.0 L9.0 2.0 A7.0 7.0 0 0 1 16.00 9.00 Z" fill="#7232DF"/></svg> 仅汇总　— 无权限</p>
+<div class="ask4"><h5>同一句“上月毛利率是多少”，四个人问<em>示例</em></h5>
+<div class="a-all"><span>总经理</span><b>19.4%</b><i>全公司，含各事业部明细</i></div>
+<div class="a-dep"><span>事业部经理</span><b>21.2%</b><i>仅二事业部</i></div>
+<div class="a-sum"><span>财务</span><b>19.4%</b><i>全公司，含成本拆解</i></div>
+<div class="a-no"><span>采购专员</span><b>已拦截</b><i>无经营数据权限，记入审计</i></div></div></div>
 <div class="fig dark"><h4>四道约束，都在内核里</h4><p class="u">技能共享，边界各自独立</p>
 <ol class="steps-dk">
-<li><b>角色</b>按角色限定可用的技能、工具和模型</li>
-<li><b>额度</b>按部门和个人设置月度用量上限，成本看得见</li>
-<li><b>隔离</b>会话与生成的文件按人隔离</li>
-<li><b>审计</b>账号、角色、模型的每次变更都有记录</li>
+<li><b>角色</b>按角色限定可用的技能、工具和模型<em class="ex">例：采购专员可用 6 个采购类技能</em></li>
+<li><b>额度</b>按部门和个人设置月度用量上限，成本看得见<em class="ex qb"><span>计划部本月用量</span><s style="--v:38%"></s><span>38%</span></em></li>
+<li><b>隔离</b>会话与生成的文件按人隔离<em class="ex">例：报价员的报价文件，同组同事也看不到</em></li>
+<li><b>审计</b>账号、角色、模型的每次变更都有记录<em class="ex">例：本月角色变更 12 次，每次可追溯到审批人</em></li>
 </ol></div>
 </div></div>
 
@@ -1452,14 +1481,16 @@ body.shownotes #notes{display:block;}
 <h2 class="epi">该执行的自动完成，该决策的交给人</h2>
 <p class="ans">动作按两条线分级：影响范围有多大、做了能不能撤回。越靠近客户和资金，越要停下来等人确认。分级写进技能和权限配置，可审计、可调整。</p>
 <div class="stage fill"><div class="figs" style="grid-template-columns:1.25fr 1fr;">
-<div class="fig"><h4>智能体动作的风险分区</h4><p class="u">示例动作的位置为默认配置，企业可调整</p><svg viewBox="0 0 900 560" font-family="Arial,PingFang SC,Microsoft YaHei"><rect x="93" y="258.0" width="389.0" height="229.0" rx="12" fill="rgba(91,43,201,0.05)"/><text x="110" y="289.0" font-size="18" font-weight="bold" fill="#7232DF">直接执行</text><rect x="488.0" y="258.0" width="389.0" height="229.0" rx="12" fill="rgba(91,43,201,0.12)"/><text x="505.0" y="289.0" font-size="18" font-weight="bold" fill="#7232DF">执行后通知</text><rect x="93" y="23" width="389.0" height="229.0" rx="12" fill="rgba(91,43,201,0.22)"/><text x="110" y="54" font-size="18" font-weight="bold" fill="#7232DF">生成草稿 · 人工确认</text><rect x="488.0" y="23" width="389.0" height="229.0" rx="12" fill="rgba(91,43,201,0.42)"/><text x="505.0" y="54" font-size="18" font-weight="bold" fill="#fff">只提建议 · 由人决策</text><circle cx="232" cy="434" r="8" fill="#7232DF"/><text x="246" y="440" font-size="19.5" fill="#1B1630">查库存</text><circle cx="343" cy="396" r="8" fill="#7232DF"/><text x="357" y="402" font-size="19.5" fill="#1B1630">出日报</text><circle cx="280" cy="349" r="8" fill="#7232DF"/><text x="294" y="355" font-size="19.5" fill="#1B1630">做分析</text><circle cx="580" cy="405" r="8" fill="#7232DF"/><text x="594" y="411" font-size="19.5" fill="#1B1630">派待办</text><circle cx="706" cy="358" r="8" fill="#7232DF"/><text x="720" y="364" font-size="19.5" fill="#1B1630">内部通知</text><circle cx="327" cy="152" r="8" fill="#7232DF"/><text x="341" y="158" font-size="19.5" fill="#1B1630">写回 ERP 单据</text><circle cx="406" cy="199" r="8" fill="#7232DF"/><text x="420" y="205" font-size="19.5" fill="#1B1630">回复客户</text><circle cx="232" cy="217" r="8" fill="#7232DF"/><text x="246" y="223" font-size="19.5" fill="#1B1630">催货函</text><circle cx="722" cy="76" r="8" fill="#fff"/><text x="736" y="82" font-size="19.5" fill="#fff">付款</text><circle cx="611" cy="114" r="8" fill="#fff"/><text x="625" y="120" font-size="19.5" fill="#fff">改账</text><circle cx="785" cy="161" r="8" fill="#fff"/><text x="799" y="167" font-size="19.5" fill="#fff">调价</text><text x="485.0" y="530" text-anchor="middle" font-size="19.5" fill="#5D5873">影响范围 →　企业内部　……　客户与资金</text><text x="56" y="255.0" text-anchor="middle" font-size="19.5" fill="#5D5873" transform="rotate(-90 56 255.0)">不可撤回程度 →</text></svg></div>
+<div class="fig"><h4>智能体动作的风险分区</h4><p class="u">示例动作的位置为默认配置，企业可调整</p><svg viewBox="0 0 900 560" font-family="Arial,PingFang SC,Microsoft YaHei"><rect x="93" y="258.0" width="389.0" height="229.0" rx="12" fill="rgba(91,43,201,0.05)"/><text x="110" y="289.0" font-size="18" font-weight="bold" fill="#7232DF">直接执行</text><rect x="488.0" y="258.0" width="389.0" height="229.0" rx="12" fill="rgba(91,43,201,0.12)"/><text x="505.0" y="289.0" font-size="18" font-weight="bold" fill="#7232DF">执行后通知</text><rect x="93" y="23" width="389.0" height="229.0" rx="12" fill="rgba(91,43,201,0.22)"/><text x="110" y="54" font-size="18" font-weight="bold" fill="#7232DF">生成草稿 · 人工确认</text><rect x="488.0" y="23" width="389.0" height="229.0" rx="12" fill="rgba(91,43,201,0.42)"/><text x="505.0" y="54" font-size="18" font-weight="bold" fill="#fff">只提建议 · 由人决策</text><circle cx="232" cy="434" r="8" fill="#7232DF"/><text x="246" y="440" font-size="19.5" fill="#1B1630">查库存</text><circle cx="343" cy="396" r="8" fill="#7232DF"/><text x="357" y="402" font-size="19.5" fill="#1B1630">出日报</text><circle cx="280" cy="349" r="8" fill="#7232DF"/><text x="294" y="355" font-size="19.5" fill="#1B1630">做分析</text><circle cx="580" cy="405" r="8" fill="#7232DF"/><text x="594" y="411" font-size="19.5" fill="#1B1630">派待办</text><circle cx="706" cy="358" r="8" fill="#7232DF"/><text x="720" y="364" font-size="19.5" fill="#1B1630">内部通知</text><circle cx="327" cy="152" r="8" fill="#7232DF"/><text x="341" y="158" font-size="19.5" fill="#1B1630">写回 ERP 单据</text><circle cx="406" cy="199" r="8" fill="#7232DF"/><text x="420" y="205" font-size="19.5" fill="#1B1630">回复客户</text><circle cx="232" cy="217" r="8" fill="#7232DF"/><text x="246" y="223" font-size="19.5" fill="#1B1630">催货函</text><circle cx="722" cy="76" r="8" fill="#fff"/><text x="736" y="82" font-size="19.5" fill="#fff">付款</text><circle cx="611" cy="114" r="8" fill="#fff"/><text x="625" y="120" font-size="19.5" fill="#fff">改账</text><circle cx="785" cy="161" r="8" fill="#fff"/><text x="799" y="167" font-size="19.5" fill="#fff">调价</text><text x="485.0" y="530" text-anchor="middle" font-size="19.5" fill="#5D5873">影响范围 →　企业内部　……　客户与资金</text><text x="56" y="255.0" text-anchor="middle" font-size="19.5" fill="#5D5873" transform="rotate(-90 56 255.0)">不可撤回程度 →</text></svg>
+<div class="dist"><h5>一个工作日 128 个动作的分布<em>示例</em></h5><div class="dbar"><i style="--v:62%">直接执行 79</i><i style="--v:20%">执行后通知 26</i><i style="--v:14%">待确认 19</i><i style="--v:4%">4</i></div><p>九成以上的动作无需打扰人；需要人的，都是真正该人来定的事。</p></div></div>
 <div class="fig"><h4>四个分区，四种处理方式</h4><p class="u">由技能配置决定，执行时由内核把关</p>
 <div class="lv4">
 <div><i style="background:rgba(91,43,201,.08)"></i><b>直接执行</b><span>查库存、出报表、做分析；结论标明来源</span><em>无需确认 · 全程留痕</em></div>
 <div><i style="background:rgba(91,43,201,.18)"></i><b>执行后通知</b><span>派待办、发内部通知，相关人员同步知晓</span><em>事后知会 · 可撤回</em></div>
 <div><i style="background:rgba(91,43,201,.3)"></i><b>生成草稿，人工确认</b><span>写回 ERP、回复客户，确认后才执行</span><em>业务负责人确认</em></div>
 <div><i style="background:rgba(91,43,201,.6)"></i><b>只提建议</b><span>付款、改账、调价，由人决策并执行</span><em>主管或财务决策</em></div>
-</div></div>
+</div>
+<div class="cfm"><h5>一次“回复客户”的确认过程<em>示例</em></h5><div><b>10:21</b><span>智能体生成交期回复草稿</span></div><div><b>10:26</b><span>销售王经理修改一句后确认</span></div><div><b>10:26</b><span>发出，草稿与修改记录一并留存</span></div></div></div>
 </div></div>
 
 </section>
@@ -1468,9 +1499,10 @@ body.shownotes #notes{display:block;}
 <p class="ans">企业敢把生产系统交给智能体，前提是数据留在自己手里、每一步都查得到。代码开源、私有部署、模型自选，三者共同构成信任的基础。</p>
 <div class="stage fill"><div class="figs" style="grid-template-columns:.9fr 1.3fr;">
 <div class="fig"><h4>数据收敛在企业边界内</h4><p class="u">部署在 Ubuntu、Windows 或 macOS，均在企业自己的环境</p><div class="fence"><div class="fence-tag">企业环境</div>
-<div class="fz"><i>业务数据</i><i>技能与口径</i><i>知识库</i><i>会话与文件</i><i>审计日志</i><i>模型密钥 · 加密</i></div>
+<div class="fz"><i>业务数据<small>ERP、MES 等按权限连接</small></i><i>技能与口径<small>技能文件、指标卡</small></i><i>知识库<small>制度、SOP、图纸</small></i><i>会话与文件<small>按人隔离保存</small></i><i>审计日志<small>每次调用与变更</small></i><i>模型密钥 · 加密<small>只存在网关</small></i></div>
 <div class="fgw">模型网关<span>唯一出口 · 可完全内网</span></div></div>
-<ul class="chk" style="margin-top:16px;"><li>代码公开，可自行审计</li><li>兼容 OpenAI 接口的模型都能接，也可只用企业自有模型</li></ul></div>
+<div class="tk3"><div><b>1</b><span>个出口：模型网关</span></div><div><b>3</b><span>种部署系统</span></div><div><b>100%</b><span>调用留痕</span></div></div>
+<ul class="chk" style="margin-top:14px;"><li>代码公开，可自行审计</li><li>兼容 OpenAI 接口的模型都能接，也可只用企业自有模型</li></ul></div>
 <div class="mock">
 <div class="top"><span class="ttl" style="margin:0;">运行记录</span><span class="sp"></span><span class="pill">今天 · 计划部</span><span class="pill">已脱敏</span></div>
 <div style="padding:16px 22px;">
@@ -1716,12 +1748,12 @@ body.shownotes #notes{display:block;}
 <p class="ans">从装备制造、高校科研到轨道交通、跨境电商，czon agent 已在不同行业的真实系统上运行。</p>
 <div class="stage">
 <div class="lwall">
-<div class="lw"><div class="lk"><img src="assets/clients/avic.svg" alt="中航工业"><b>中航庆安</b></div><span class="ind">航空装备制造</span></div>
+<div class="lw"><div class="lk"><img src="assets/clients/avic.svg" alt="中航工业" style="height:64px;"><b>中航庆安</b></div><span class="ind">航空装备制造</span></div>
 <div class="lw"><img src="assets/clients/xjtu.png" alt="西安交通大学" style="max-width:62%;"><span class="ind">高校科研</span></div>
-<div class="lw"><div class="lk"><img src="assets/clients/hollysys.svg" alt="和利时" style="height:36px !important;"><b>和利时</b></div><span class="ind">工业自动化</span></div>
+<div class="lw"><div class="lk"><img src="assets/clients/hollysys.svg" alt="和利时" style="height:46px;"><b>和利时</b></div><span class="ind">工业自动化</span></div>
 <div class="lw"><div class="lk"><img src="assets/clients/china-railway.svg" alt="中国铁路"><b>中国铁路西安局集团</b></div><span class="ind">轨道交通</span></div>
 <div class="lw"><div class="lk"><img src="assets/clients/china-railway.svg" alt="中国铁路"><b>中国铁路乌鲁木齐局集团</b></div><span class="ind">轨道交通</span></div>
-<div class="lw"><span class="wm">跨境电商客户</span><span class="ind">海外电商 · 国内 ERP</span></div>
+<div class="lw"><span class="wm" style="font-size:30px;">跨境电商客户</span><span class="ind">海外电商 · 国内 ERP</span></div>
 </div>
 <p class="tags">装备制造 · 高校科研 · 轨道交通 · 工业自动化 · 跨境电商</p>
 </div>
