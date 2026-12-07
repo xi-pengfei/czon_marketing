@@ -864,3 +864,8 @@ section.active #cad .wall-cap, section.active .cad-v .wall-cap{ animation:wcap .
 #connect .gcol:first-child{ padding-left:60px; } #connect .gcol:last-child{ padding-right:60px; }
 #connect .gcol .gc{ width:500px !important; }
 #connect .gcol:first-child{ justify-self:end !important; padding:0 !important; width:auto !important; } #connect .gcol:last-child{ justify-self:start !important; padding:0 !important; width:auto !important; }
+/* 连接页：去掉竖条边框，按访问方式用底色区分 */
+#connect .gcol .gc{ border:none !important; }
+#connect .gc:has(.m-rw){ background:linear-gradient(135deg,rgba(91,83,217,.13),rgba(114,50,223,.07)) !important; }
+#connect .gc:has(.m-ro){ background:linear-gradient(135deg,rgba(88,193,203,.2),rgba(88,193,203,.08)) !important; }
+#connect .gc:has(.m-ck){ background:linear-gradient(135deg,#2A1670,#211058) !important; } #connect .gc:has(.m-ck) b{ color:#fff; } #connect .gc:has(.m-ck) span{ color:rgba(255,255,255,.78) !important; } #connect .gc:has(.m-ck) .m-ck{ background:var(--gold-on-dark); color:#211058; }
