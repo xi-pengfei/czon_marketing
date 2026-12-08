@@ -13,6 +13,8 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!form) return;
   var done = document.querySelector('.done');
   var err = form.querySelector('.err');
+  var q0 = new URLSearchParams(location.search).get('q');
+  if (q0 && form.q) form.q.value = q0.trim().slice(0, 300);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var company = form.company.value.trim();
@@ -21,9 +23,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var msg = form.dataset;
     if (!company) { err.textContent = msg.errCompany; form.company.focus(); return; }
     if (!/[0-9]{6,}/.test(contact.replace(/[\s-]/g, '')) && contact.indexOf('@') < 0) { err.textContent = msg.errContact; form.contact.focus(); return; }
-    if (!needs.length) { err.textContent = msg.errNeed; return; }
+    var q = form.q ? form.q.value.trim() : '';
+    if (!needs.length && !q) { err.textContent = msg.errNeed; return; }
     err.textContent = '';
-    var payload = { company: company, contact: contact, needs: needs, page: location.pathname, time: new Date().toISOString() };
+    var payload = { company: company, contact: contact, needs: needs, question: q, page: location.pathname, time: new Date().toISOString() };
     if (form.dataset.endpoint) {
       fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
     }

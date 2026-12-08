@@ -1078,6 +1078,7 @@ https://czon.cn/book-fde/
 留下企业名称、联系方式和关心的场景，FDE 团队会联系您安排现场诊断。着急的话，可以直接拨打 400 029 3718。
 客户名称
 联系方式 手机、座机或邮箱
+想交给智能体的事 选填，一句话即可
 需求 可多选 物料齐套 订单交期 经营分析 · 毛利 生产计划 采购供应 质量管理 设备管理 仓储库存 图纸 AI 化 私有部署与开源 其他
 提交预约
 预约已提交。FDE 团队会尽快联系您；
@@ -2173,6 +2174,7 @@ https://czon.cn/zh-hant/book-fde/
 留下企業名稱、聯繫方式和關心的場景，FDE 團隊會聯繫您安排現場診斷。着急的話，可以直接撥打 400 029 3718。
 客戶名稱
 聯繫方式 手機、座機或郵箱
+想交給智能體的事 選填，一句話即可
 需求 可多選 物料齊套 訂單交期 經營分析 · 毛利 生產計劃 採購供應 質量管理 設備管理 倉儲庫存 圖紙 AI 化 私有部署與開源 其他
 提交預約
 預約已提交。FDE 團隊會盡快聯繫您；
@@ -3267,6 +3269,7 @@ Book an FDE visit
 Leave your company name, contact details and the scenarios you care about, and the FDE team will arrange an on-site diagnosis. In a hurry? Call 400 029 3718.
 Company name
 Contact Phone or email
+What would you hand to an agent? Optional, one sentence is enough
 Needs Choose any Material kitting Order delivery Margin review Production planning Sourcing Quality Equipment Inventory Drawing AI Private deployment & open source Other
 Submit
 Thanks, your request is in. The FDE team will contact you soon;

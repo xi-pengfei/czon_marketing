@@ -658,9 +658,10 @@ def p_book(cur):
 <section class="sec"><div class="wrap form-wrap">
   <div>
     <form class="book" novalidate data-endpoint=""
-      data-err-company="{x('请填写客户名称', 'Please enter your company name')}" data-err-contact="{x('请填写手机、座机或邮箱', 'Please enter a phone number or email')}" data-err-need="{x('请至少选择一项需求', 'Please choose at least one need')}">
+      data-err-company="{x('请填写客户名称', 'Please enter your company name')}" data-err-contact="{x('请填写手机、座机或邮箱', 'Please enter a phone number or email')}" data-err-need="{x('请至少选择一项需求，或写下想交给智能体的事', 'Choose at least one need, or describe what you would hand to an agent')}">
       <div class="field"><label for="company">{x('客户名称', 'Company name')}</label><input type="text" id="company" name="company" autocomplete="organization" placeholder="{x('企业全称', 'Full company name')}"></div>
       <div class="field"><label for="contact">{x('联系方式', 'Contact')}<small>{x('手机、座机或邮箱', 'Phone or email')}</small></label><input type="text" id="contact" name="contact" autocomplete="tel" placeholder="{x('例如 138 0000 0000', 'e.g. +86 138 0000 0000')}"></div>
+      <div class="field"><label for="q">{x('想交给智能体的事', 'What would you hand to an agent?')}<small>{x('选填，一句话即可', 'Optional, one sentence is enough')}</small></label><textarea id="q" name="q" rows="3" maxlength="300" placeholder="{x('例如：下周要开的工单，哪些缺料？', 'e.g. Which of next week’s orders are short of material?')}"></textarea></div>
       <fieldset class="field"><legend>{x('需求', 'Needs')}<small>{x('可多选', 'Choose any')}</small></legend><div class="chips">{chips}</div></fieldset>
       <p class="err" role="alert"></p>
       <button class="btn solid" type="submit">{x('提交预约', 'Submit')}</button>

@@ -30,9 +30,10 @@
 <section class="sec"><div class="wrap form-wrap">
   <div>
     <form class="book" novalidate data-endpoint=""
-      data-err-company="Please enter your company name" data-err-contact="Please enter a phone number or email" data-err-need="Please choose at least one need">
+      data-err-company="Please enter your company name" data-err-contact="Please enter a phone number or email" data-err-need="Choose at least one need, or describe what you would hand to an agent">
       <div class="field"><label for="company">Company name</label><input type="text" id="company" name="company" autocomplete="organization" placeholder="Full company name"></div>
       <div class="field"><label for="contact">Contact<small>Phone or email</small></label><input type="text" id="contact" name="contact" autocomplete="tel" placeholder="e.g. +86 138 0000 0000"></div>
+      <div class="field"><label for="q">What would you hand to an agent?<small>Optional, one sentence is enough</small></label><textarea id="q" name="q" rows="3" maxlength="300" placeholder="e.g. Which of next week’s orders are short of material?"></textarea></div>
       <fieldset class="field"><legend>Needs<small>Choose any</small></legend><div class="chips"><label><input type="checkbox" name="need" value="kitting"><span>Material kitting</span></label><label><input type="checkbox" name="need" value="delivery"><span>Order delivery</span></label><label><input type="checkbox" name="need" value="margin"><span>Margin review</span></label><label><input type="checkbox" name="need" value="planning"><span>Production planning</span></label><label><input type="checkbox" name="need" value="sourcing"><span>Sourcing</span></label><label><input type="checkbox" name="need" value="quality"><span>Quality</span></label><label><input type="checkbox" name="need" value="equipment"><span>Equipment</span></label><label><input type="checkbox" name="need" value="inventory"><span>Inventory</span></label><label><input type="checkbox" name="need" value="drawings"><span>Drawing AI</span></label><label><input type="checkbox" name="need" value="deploy"><span>Private deployment & open source</span></label><label><input type="checkbox" name="need" value="other"><span>Other</span></label></div></fieldset>
       <p class="err" role="alert"></p>
       <button class="btn solid" type="submit">Submit</button>
