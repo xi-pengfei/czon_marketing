@@ -80,162 +80,139 @@ czon agent：开源企业级智能体
 https://czon.cn/product/
 
 首页 / 产品
-czon agent：一句话交代任务，智能体查数、判断并执行
-czon agent 是知远驭盛推出的开源企业级智能体。员工像交代同事一样提出任务，智能体调用技能读取企业系统，给出带来源的结论，再把后续动作安排好；全部部署在企业自己的环境里。
+czon agent：说出结果，AI 去办，你来拍板
+czon agent 是知远驭盛推出的开源企业级智能体。员工说出要的结果，技能按时把要定的事带到面前，AI 用员工的身份去查、去算、去起草，写回业务系统之前先问人，每一步都留下记录；全部部署在企业自己的环境里。
 预约现场诊断 → 致电 400 029 3718
-华东工厂 · 计划部 企业私有部署 会话 2 / 3 并行
-＋ 新任务 下周工单缺料排查
-G7 壳体交期答复
-10 月低毛利订单复盘
-华东区回款周报
-每日 07:30 齐套检查
-计划部 · 李主管 下周要开的 48 张工单，哪些缺料？没在途的直接催采购。
-技能 · 齐套检查 v2.1 ERP BOM WMS 库存 采购在途
-48 张工单中 12 张缺料 ，卡在 3 个物料上；其中 2 个没有在途，已安排催货。
-铝材 6061 缺 1.2 t
-M6 螺丝 缺 2 万颗
-包装箱 B3 缺 600 个
-库存 在途 缺口 · 来源：ERP 工单 48 张 · WMS 12-02 07:30 快照
-钉钉待办 · 采购专员 刘洋 M6 螺丝 2 万颗、包装箱 B3 600 个，12/5 前到货
-已派发
-请购单草稿 × 2 采购确认后写入 ERP
-等确认
-本次运行 理解任务 0.8s
-读取 48 张工单 BOM 2.1s
-比对库存与在途 1.4s
-派发钉钉待办 0.6s
-请购单等待确认 —
-数据源 金蝶 ERP 只读
-WMS 库存 只读
-钉钉 待办
-权限与额度 计划主管 · 写入需确认 本月额度 38%
-1 技能在工作 每次调用了哪个技能、读了哪些系统，清晰可查。
-2 结论带来源 每个数字都能追到 ERP、WMS 的具体单据。
-3 动作有分寸 内部待办直接派发；写入 ERP 的单据，等采购确认。
-4 运行可审计 执行步骤、数据源状态、角色权限与用量额度，都记录在侧栏。
-示例数据。
-架构
-把智能体当作一台操作系统来设计
-操作系统的内核很小，驱动、进程和应用都能替换和扩展。czon agent 用同样的结构组织智能体，能长期演进，也便于审计。
-操作系统的结构 内核小而稳定，其余都可替换和扩展
-企业数据与工作区 ≈ 文件系统
-业务技能 ≈ 应用
-会话 · 任务 ≈ 进程
-模型网关 · 系统连接 ≈ 驱动
-内核 权限 · 审计
-经济 模型从网关接入，可以按任务选用大小模型或企业自有模型，算力花在需要的地方。 例：查询类任务用小模型，经营复盘用大模型
-安全 内核小而稳定，代码公开可审计；权限、额度和留痕都在内核统一校验，所有技能调用均须经过。 例：越权查询在内核被拦截，并写入审计日志
-演进 新业务只增加技能，内核跟随开源社区升级，企业的定制原样保留。 例：新增「报价测算」，只需增加一个技能文件
-一层管一件事，数据边界清楚可控
-从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口：只接企业自有模型时，数据不出内网；调用外部模型时，请求经网关发出，按约定限定字段并脱敏。
-企业环境 · 私有部署 · 全程留痕
-入口 网页工作台 手机 钉钉 · 企业微信 语音设备 大屏
-员工在熟悉的地方提出任务
-czon 内核 会话 任务执行 技能调度 工具策略 用量额度 模型网关
-调度、校验与留痕
-技能 交期答复 齐套检查 毛利复盘 凭证生成 报价 企业自建 …
-SOP 写成可执行的规则
-知识与口径 指标卡 知识卡 术语表 历史异常
-企业定义，一处维护
-企业系统 主流 ERP MES WMS CRM OA · 审批 数据库 · 文件
-原系统不迁移、不推翻
-企业自有模型 GPU 本地推理 · 数据不出内网
-外部模型 API 可选；经网关出网，限定字段并脱敏
-身份与权限 用户 · 组织 · 角色
-数据在哪里，智能体就在哪里
-数据不迁移，系统不推翻。智能体通过连接技能，在原有系统里读、在原有系统里写，结果回到原来的流程。
-czon 一次对话 查询 · 汇总 · 生成单据 · 跨系统同步
-经营管理 主流 ERP（SAP、Oracle、用友、金蝶等）· 财务 读写
-生产制造 MES · QMS · EAM 只读
-供应链 WMS · SRM · TMS 读写
-客户与销售 CRM · 电商平台 · 报价 需确认
-协同办公 钉钉 · 企业微信 · OA 审批 读写
-数据与文档 数据库 · 数据仓库 · 共享文件 只读
-只读 只取数，不改动 读写 按权限写回原系统 需确认 对外动作先由人确认
-接入方式：开放接口 · 数据库只读账号 · 文件目录 · MCP 工具协议。品牌不代表全版本兼容；具体对象、字段与读写动作，在就绪度评估中逐项确认。
+Vibe Coding 时代的企业级底座 人人都能用 AI 写代码了，底座还得有人负责
+AI 写得出一个报表工具、一张填报单，写不稳登录、权限、审批和密钥保管，这些一出错就是安全事故。czon 把它们做好、测好、持续升级，AI 只写业务这一层，测试和审查也集中在这一层。
+各自手搓 每个工具底下各写一套
+采购比价工具
+登录 自己写
+权限 写死在代码里
+密钥 明文放在代码里
+审计 没有
+应收报表助手
+登录 共用一个账号
+权限 看得到全公司
+密钥 写在配置文件里
+审计 没有
+请假审批小程序
+登录 自己写
+审批 自己写了一套
+通知 群机器人
+人离职 脚本照样跑
+工具越多，漏洞越多，没人说得清谁能看到什么。
+VS
+在 czon 上写 底座只有一套，已经做好、测好
+AI 写 采购比价工具
+应收报表助手
+请假审批小程序
+审查只看这一层
+czon 平台 登录与组织 权限 凭据保管 连接器 审批 定时 通知 知识库 隔离运行 审计 离线安装与升级
+持续维护和升级，AI 不重写
+示意。
+技能与应用的上架审核 AI 写之前先读规矩，交上来先过检查
+业务骨干说一句话、驻场工程师动手、外部编码智能体提交，写出的技能和小应用都走同一条路。
+谁来写 业务骨干 说一句话，平台的创造智能体来写
+驻场工程师 和业务一起写技能卡
+外部编码智能体 Claude Code、Codex 等按规范写，命令行提交
+写之前先读 平台开发技能 每个平台能力都附一份给 AI 看的用法说明，换人、换模型写出来都是同一种结构。
+登录和身份：调平台的，不自己写
+读金蝶：走连接器，用使用者的权限
+发通知、发起审批：调平台接口
+密钥：一个都不许放进包里
+1 自动检查 格式、危险内容、包里有没有密钥；用示例问题测它能不能被正确选中
+2 自己先试 通过检查后只对提交人生效
+3 审核 一屏看清要用哪些连接器、读写哪些数据、发布给谁
+4 发布 按部门或个人定谁能用
+5 改版与回退 新版本重走检查，旧版保留，一键回退或下架
+示意。创造与发布流程在 czon agent 2.0 中开发。
+开放标准 跟着行业通行的标准走，不被锁定
+模型、技能、连接、登录都用通行的接口和格式，换模型、接新系统都不用推倒重来。
+模型 OpenAI 兼容接口 私有部署模型、国产大模型、云端模型，按任务选用
+技能 Agent Skills 开放格式 一个文件夹一个 SKILL.md，Claude Code、Codex 写的技能直接能用
+连接 MCP 协议 另有 HTTP 接口和数据库连接器，金蝶等业务系统有现成模板 开发中
+czon agent 协议开放，运行器可以替换
+登录 企业统一身份 钉钉、本地账号已支持；OIDC、LDAP 等按需接入
+部署 私有化部署 单机部署、离线安装包、备份与恢复，纯内网可用
+信创 国产数据库 连接器支持达梦、人大金仓等 开发中
+标「开发中」的在 czon agent 2.0 中开发。
+智能体工作流 一件事，在 czon 里这样走完
+以金蝶付款审批为例：AI 做查、算、写的活，决定留给人。
+技能 按时醒来 每天 08:00 查一遍金蝶里待你审批的付款单
+AI 用你的身份去读 带着你的凭据，你看得到的，它才看得到
+AI 在隔离容器里算 一个任务一个容器，默认不通外网
+AI 把事放到你面前 写清要你定什么、它怎么看、依据在哪
+你 拍板 同意、退回或改一改，决定权在人
+系统 写回并留痕 确认后才写回金蝶，每一步可回放
+示意。色带标出 AI 在工作的环节，深色是人拍板的环节。
+AI 原生工作台 事情找上门，打开就知道今天该定什么
+首页上的每一条，都来自某个技能的输出，并标明来自哪个技能。
+首页
+判断 3
+交办
 技能
-经验一旦写下来，就成了组织的资产
-驻场工程师和业务骨干一起，把老师傅脑子里的判断写成技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。人员变动，能力留下。
-驻场访谈 把老师傅的判断问清楚
-对话生成 业务人员描述
-审核上线 验证后按部门授权
-调用留痕 每次调用有记录
-迭代改进 按改写率完善
-技能 · 交期答复 v1.3 已上线
-销售部 · 王经理 通过对话创建 · 管理员 2026-11-28 审核 · 授权：销售部、计划部
-什么时候用
-客户询问某型号 N 件、某日前能否交付
-读哪些数据
-ERP 销售订单 · BOM · 工艺路线；MES 排产；WMS 库存与在途
-按什么规则
-对齐产能、物料、工艺三组数据；取三者中最晚的日期；外协按近 3 次平均周期
-交付什么
-最早交期 + 卡点清单 + 给客户的回复草稿
-边界
-回复客户前 必须由销售确认 ；插单优先级不自动改
-缺数据时
-标注待补充，说明缺少的数据
-近 30 天调用 214 次 人工改写率 6% 业务测试集 12 / 12 通过
-版本记录 每次修改都有确认人
-v1.3 外协周期改为近 3 次平均 2026-11-28 · 计划部确认
-v1.2 增加缺数据时的处理方式 2026-11-10 · 销售部确认
-v1.1 首次上线，授权销售部 2026-10-22 · 管理员审核
-人工改写率 示例
-18% 首月
-14% 2 月
-11% 3 月
-8% 4 月
-6% 5 月
-同一个模型，换一层外壳，效果和成本都不一样
-模型相同，检索、记忆和上下文怎么组织，决定了答得准不准、花多少钱。czon agent 把这层外壳拆成五个部分，每一部分都由企业自己掌握。
-只改外壳，不改模型 同一模型，对比此前最好的上下文方法
-+7.7 分 准确率提升
-1/4 所用上下文 token
-此前最好方法 100%
-新外壳 25%
-在模型不变的前提下，上下文的组织方式同时影响准确率与调用成本。
-数据：Meta-Harness 公开研究，2026
-外壳在 czon agent 中的五个部分 模型之外的运行层，属于企业自己的资产
-提示与规则 → 技能卡 触发条件、规则、边界
-上下文 → 知识卡 · 指标卡 有效版本、计算口径
-工具 → 工具策略 能调什么、何时等人确认
-记忆与经验 → 技能迭代 调用记录、人工改写率
-任务分配 → 内核调度 多会话并行、可中断
-每家企业都不一样，定制再多，内核也能持续升级
-企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。客户越多，共享的内核越成熟，每家的定制都原样保留。
-两种定制方式，升级成本的走向 示意
-每家拉一个分支 定制挂在扩展点上
-内核升级 逐家合并代码 直接升级，技能不改
-回归范围 整套系统 企业自己的技能
-社区改进 难以合入 随内核获得
-czon agent 的五个扩展点 核心不动，定制都在核心之外
-czon 内核 跟随社区升级
-业务技能 按部门授权
-系统连接 ERP · MES …
-口径与知识 企业自管
-模型 可私有部署
-入口 网页 · IM · 语音
-发布兼容说明 列出接口变化与弃用项
-测试环境回归 企业技能逐一跑业务测试集
-业务确认后切换 保留回退版本，一键还原
-智能体应该出现在员工工作的地方
-网页、手机、钉钉、语音设备和大屏共用一套账号和权限，员工在哪里工作，就在哪里交代任务。
-网页工作台 WEB
-把 10 月低毛利订单整理成经营会材料
-已生成 9 单明细和 3 页结论摘要。
-10 月低毛利订单复盘.xlsx
-手机 MOBILE
-交期答复 · 进行中 已核对产能与物料，正在查工艺路线……
-3 待我确认：请购单草稿 × 2
-钉钉 · 企业微信 IM
-@czon 华东区本周回款多少？
-本周回款 1,286 万元，较上周 +8%，明细已发送。
-语音设备 VOICE
-问 ERP 里现在有多少个商品？
-答 库存 326 个品项，其中 12 个低于安全库存。
-大屏 DISPLAY
-昨日交付 126 单，准时率 96%，2 单卡在外协环节。
-各渠道共用一套账号和权限，会话和结果同步。
+应用
+成果
+此刻 离月底还有 23 天，回款才过半，催款函可以先热热身了。 08:15 应付到期 刚更新 本周到期应付 38.6 万，其中 2 笔供应商已来电催款。 应付到期
+华东区回款完成 52%，离月底还有 23 天。 回款进度
+下周 14 张工单里有 3 张缺料，采购已在跟。 物料齐套
+下面有 3 件事需要你判断，与你有关的 5 个流程在进行，其中 1 个卡住了。
+需要你判断 3
+金蝶待我审批 FK-1203
+要你定什么 付款单 FK-1203：付华信精密 18.4 万，是否按时付？
+AI 看法 建议按时付。逾期有利息，余额够，货已验收。
+依据 合同约定 11 月 30 日前付款，逾期按日计息 0.05% 采购合同 HT-0921 第 6 条
+入库 3 批全部质检合格 金蝶 · 入库单
+同意付款 退回 问一句
+交办中 客户 A 追加 3,000 件交期评估 AI 在执行
+供应商 B 对账差异 在等别人 · 采购
+十月毛利复盘报告 已完成，等你验收
+czon agent 2.0 工作台，示意数据。
+人在回路 · 判断卡 AI 把话说清楚，人只做决定
+每张卡片四栏：要你定什么、AI 看法、依据、选项。依据逐条标出处，有风险的单独标出；AI 拿不准时直接写「无法判断」和原因。
+审批、写入确认、数据冲突、AI 问你、审阅草稿，都用这一张卡。
+金蝶待我审批 FK-1203
+要你定什么 付款单 FK-1203：付华信精密 18.4 万，是否按时付？
+AI 看法 建议按时付。逾期有利息，余额够，货已验收。
+依据 合同约定 11 月 30 日前付款，逾期按日计息 0.05% 采购合同 HT-0921 第 6 条
+入库 3 批全部质检合格 金蝶 · 入库单
+本账户本周余额够付，付后余额 126 万 金蝶 · 资金日报
+过去一年对这家平均晚付 9 天 金蝶 · 付款记录
+同意付款 退回 问一句
+示意数据。
+最小权限 AI 用你的身份办事，权限不会比你大
+同一个技能，谁在用，就带着谁的凭据去读。系统里你看得到什么，AI 就只看得到什么。
+采购 · 张工 华东采购部
+财务 · 李经理 财务部，全公司应付
+同一个技能 应付查询
+金蝶 · 应付单
+张工看到 12 张：本部门的 李经理看到 86 张：全公司的
+示意。人员离职、账号停用时，他名下运行中的任务立即停止。
+沙箱隔离 每个任务一间隔离的屋子
+AI 写的代码在容器里跑，容器默认不通外网、读不到密钥、看不到别人的任务。
+企业内网
+czon 平台
+物料齐套 张工的任务
+毛利复盘 李经理的任务
+应付审批 定时任务
+凭据保管 加密保存，只按引用使用，不进容器
+审计记录 谁、何时、用什么权限、调了什么
+写操作确认 写回业务系统之前先问人
+金蝶 · 钉钉 · 数据库 经连接器，按你的权限
+私有部署的大模型 模型也可以在内网
+互联网 容器默认不通
+示意。模型可以私有部署，数据不出内网。
+全链路审计 AI 做过的每一步，都能一秒一秒回放
+谁在什么时候、用谁的权限、读了什么、写了什么、人怎么定的，全部记下。出了问题，顺着记录就能查到哪一步。
+FK-1203 一件事的完整记录
+08:00:02 技能 「金蝶待我审批」按时运行
+08:00:05 AI 以 李经理 的身份读取付款单 FK-1203 只读
+08:00:09 AI 对照合同、入库单、资金日报，生成判断卡
+09:12:40 李经理 选择「同意付款」 人确认
+09:12:41 系统 在金蝶提交付款单审批 写入
+09:12:43 金蝶 返回成功，单据状态：已审核
+示意数据。
 可信与治理
 口径、权限、动作边界和审计，决定了智能体能不能进生产系统。
 口径 · 同一个问题，始终算出同一个数
@@ -246,6 +223,7 @@ czon 内核 跟随社区升级
 数据会离开企业吗？ 不会。入口、内核、技能和连接都部署在企业自己的环境里；模型网关是唯一出口，只接企业自有模型时数据不出内网，调用外部模型时按约定限定字段并脱敏。
 需要替换现有的 ERP、MES 吗？ 不需要。智能体通过开放接口、数据库只读账号、文件目录或 MCP 工具协议连接原有系统，在原系统里读写，结果回到原来的流程。
 用什么大模型？ 模型网关兼容 OpenAI 接口，可以接企业自有模型、国产大模型或外部模型，按任务选用。
+企业自己用 AI 写的工具，能放到 czon 上吗？ 能。按 Agent Skills 格式写的技能和轻量小应用，提交后经过自动检查和审核再发布；登录、权限、凭据都用平台现成的，不用自己写。创造与发布流程在 czon agent 2.0 中开发。
 开源的代码能自己改吗？ 可以。内核和技能机制在 GitHub 公开；企业的定制挂在扩展点上，内核随社区升级时定制原样保留。
 数据从不说谎。
 现在，它可以 开口 了。
@@ -1176,162 +1154,139 @@ czon agent：開源企業級智能體
 https://czon.cn/zh-hant/product/
 
 首頁 / 產品
-czon agent：一句話交代任務，智能體查數、判斷並執行
-czon agent 是知遠馭盛推出的開源企業級智能體。員工像交代同事一樣提出任務，智能體調用技能讀取企業系統，給出帶來源的結論，再把後續動作安排好；全部部署在企業自己的環境裏。
+czon agent：說出結果，AI 去辦，你來拍板
+czon agent 是知遠馭盛推出的開源企業級智能體。員工說出要的結果，技能按時把要定的事帶到面前，AI 用員工的身份去查、去算、去起草，寫回業務系統之前先問人，每一步都留下記錄；全部部署在企業自己的環境裏。
 預約現場診斷 → 致電 400 029 3718
-華東工廠 · 計劃部 企業私有部署 會話 2 / 3 並行
-＋ 新任務 下週工單缺料排查
-G7 殼體交期答覆
-10 月低毛利訂單覆盤
-華東區回款週報
-每日 07:30 齊套檢查
-計劃部 · 李主管 下週要開的 48 張工單，哪些缺料？沒在途的直接催採購。
-技能 · 齊套檢查 v2.1 ERP BOM WMS 庫存 採購在途
-48 張工單中 12 張缺料 ，卡在 3 個物料上；其中 2 個沒有在途，已安排催貨。
-鋁材 6061 缺 1.2 t
-M6 螺絲 缺 2 萬顆
-包裝箱 B3 缺 600 個
-庫存 在途 缺口 · 來源：ERP 工單 48 張 · WMS 12-02 07:30 快照
-釘釘待辦 · 採購專員 劉洋 M6 螺絲 2 萬顆、包裝箱 B3 600 個，12/5 前到貨
-已派發
-請購單草稿 × 2 採購確認後寫入 ERP
-等確認
-本次運行 理解任務 0.8s
-讀取 48 張工單 BOM 2.1s
-比對庫存與在途 1.4s
-派發釘釘待辦 0.6s
-請購單等待確認 —
-數據源 金蝶 ERP 只讀
-WMS 庫存 只讀
-釘釘 待辦
-權限與額度 計劃主管 · 寫入需確認 本月額度 38%
-1 技能在工作 每次調用了哪個技能、讀了哪些系統，清晰可查。
-2 結論帶來源 每個數字都能追到 ERP、WMS 的具體單據。
-3 動作有分寸 內部待辦直接派發；寫入 ERP 的單據，等採購確認。
-4 運行可審計 執行步驟、數據源狀態、角色權限與用量額度，都記錄在側欄。
-示例數據。
-架構
-把智能體當作一臺操作系統來設計
-操作系統的內核很小，驅動、進程和應用都能替換和擴展。czon agent 用同樣的結構組織智能體，能長期演進，也便於審計。
-操作系統的結構 內核小而穩定，其餘都可替換和擴展
-企業數據與工作區 ≈ 文件系統
-業務技能 ≈ 應用
-會話 · 任務 ≈ 進程
-模型網關 · 系統連接 ≈ 驅動
-內核 權限 · 審計
-經濟 模型從網關接入，可以按任務選用大小模型或企業自有模型，算力花在需要的地方。 例：查詢類任務用小模型，經營覆盤用大模型
-安全 內核小而穩定，代碼公開可審計；權限、額度和留痕都在內核統一校驗，所有技能調用均須經過。 例：越權查詢在內核被攔截，並寫入審計日誌
-演進 新業務只增加技能，內核跟隨開源社區升級，企業的定製原樣保留。 例：新增「報價測算」，只需增加一個技能文件
-一層管一件事，數據邊界清楚可控
-從入口、內核、技能到企業系統，全部部署在企業自己的環境裏。模型網關是唯一的出口：只接企業自有模型時，數據不出內網；調用外部模型時，請求經網關發出，按約定限定字段並脫敏。
-企業環境 · 私有部署 · 全程留痕
-入口 網頁工作臺 手機 釘釘 · 企業微信 語音設備 大屏
-員工在熟悉的地方提出任務
-czon 內核 會話 任務執行 技能調度 工具策略 用量額度 模型網關
-調度、校驗與留痕
-技能 交期答覆 齊套檢查 毛利覆盤 憑證生成 報價 企業自建 …
-SOP 寫成可執行的規則
-知識與口徑 指標卡 知識卡 術語表 歷史異常
-企業定義，一處維護
-企業系統 主流 ERP MES WMS CRM OA · 審批 數據庫 · 文件
-原系統不遷移、不推翻
-企業自有模型 GPU 本地推理 · 數據不出內網
-外部模型 API 可選；經網關出網，限定字段並脫敏
-身份與權限 用戶 · 組織 · 角色
-數據在哪裏，智能體就在哪裏
-數據不遷移，系統不推翻。智能體通過連接技能，在原有系統裏讀、在原有系統裏寫，結果回到原來的流程。
-czon 一次對話 查詢 · 彙總 · 生成單據 · 跨系統同步
-經營管理 主流 ERP（SAP、Oracle、用友、金蝶等）· 財務 讀寫
-生產製造 MES · QMS · EAM 只讀
-供應鏈 WMS · SRM · TMS 讀寫
-客戶與銷售 CRM · 電商平臺 · 報價 需確認
-協同辦公 釘釘 · 企業微信 · OA 審批 讀寫
-數據與文檔 數據庫 · 數據倉庫 · 共享文件 只讀
-只讀 只取數，不改動 讀寫 按權限寫回原系統 需確認 對外動作先由人確認
-接入方式：開放接口 · 數據庫只讀賬號 · 文件目錄 · MCP 工具協議。品牌不代表全版本兼容；具體對象、字段與讀寫動作，在就緒度評估中逐項確認。
+Vibe Coding 時代的企業級底座 人人都能用 AI 寫代碼了，底座還得有人負責
+AI 寫得出一個報表工具、一張填報單，寫不穩登錄、權限、審批和密鑰保管，這些一出錯就是安全事故。czon 把它們做好、測好、持續升級，AI 只寫業務這一層，測試和審查也集中在這一層。
+各自手搓 每個工具底下各寫一套
+採購比價工具
+登錄 自己寫
+權限 寫死在代碼裏
+密鑰 明文放在代碼裏
+審計 沒有
+應收報表助手
+登錄 共用一個賬號
+權限 看得到全公司
+密鑰 寫在配置文件裏
+審計 沒有
+請假審批小程序
+登錄 自己寫
+審批 自己寫了一套
+通知 羣機器人
+人離職 腳本照樣跑
+工具越多，漏洞越多，沒人說得清誰能看到什麼。
+VS
+在 czon 上寫 底座只有一套，已經做好、測好
+AI 寫 採購比價工具
+應收報表助手
+請假審批小程序
+審查只看這一層
+czon 平臺 登錄與組織 權限 憑據保管 連接器 審批 定時 通知 知識庫 隔離運行 審計 離線安裝與升級
+持續維護和升級，AI 不重寫
+示意。
+技能與應用的上架審覈 AI 寫之前先讀規矩，交上來先過檢查
+業務骨幹說一句話、駐場工程師動手、外部編碼智能體提交，寫出的技能和小應用都走同一條路。
+誰來寫 業務骨幹 說一句話，平臺的創造智能體來寫
+駐場工程師 和業務一起寫技能卡
+外部編碼智能體 Claude Code、Codex 等按規範寫，命令行提交
+寫之前先讀 平臺開發技能 每個平臺能力都附一份給 AI 看的用法說明，換人、換模型寫出來都是同一種結構。
+登錄和身份：調平臺的，不自己寫
+讀金蝶：走連接器，用使用者的權限
+發通知、發起審批：調平臺接口
+密鑰：一個都不許放進包裏
+1 自動檢查 格式、危險內容、包裏有沒有密鑰；用示例問題測它能不能被正確選中
+2 自己先試 通過檢查後只對提交人生效
+3 審覈 一屏看清要用哪些連接器、讀寫哪些數據、發佈給誰
+4 發佈 按部門或個人定誰能用
+5 改版與回退 新版本重走檢查，舊版保留，一鍵回退或下架
+示意。創造與發佈流程在 czon agent 2.0 中開發。
+開放標準 跟着行業通行的標準走，不被鎖定
+模型、技能、連接、登錄都用通行的接口和格式，換模型、接新系統都不用推倒重來。
+模型 OpenAI 兼容接口 私有部署模型、國產大模型、雲端模型，按任務選用
+技能 Agent Skills 開放格式 一個文件夾一個 SKILL.md，Claude Code、Codex 寫的技能直接能用
+連接 MCP 協議 另有 HTTP 接口和數據庫連接器，金蝶等業務系統有現成模板 開發中
+czon agent 協議開放，運行器可以替換
+登錄 企業統一身份 釘釘、本地賬號已支持；OIDC、LDAP 等按需接入
+部署 私有化部署 單機部署、離線安裝包、備份與恢復，純內網可用
+信創 國產數據庫 連接器支持達夢、人大金倉等 開發中
+標「開發中」的在 czon agent 2.0 中開發。
+智能體工作流 一件事，在 czon 裏這樣走完
+以金蝶付款審批爲例：AI 做查、算、寫的活，決定留給人。
+技能 按時醒來 每天 08:00 查一遍金蝶裏待你審批的付款單
+AI 用你的身份去讀 帶着你的憑據，你看得到的，它纔看得到
+AI 在隔離容器裏算 一個任務一個容器，默認不通外網
+AI 把事放到你面前 寫清要你定什麼、它怎麼看、依據在哪
+你 拍板 同意、退回或改一改，決定權在人
+系統 寫回並留痕 確認後才寫回金蝶，每一步可回放
+示意。色帶標出 AI 在工作的環節，深色是人拍板的環節。
+AI 原生工作臺 事情找上門，打開就知道今天該定什麼
+首頁上的每一條，都來自某個技能的輸出，並標明來自哪個技能。
+首頁
+判斷 3
+交辦
 技能
-經驗一旦寫下來，就成了組織的資產
-駐場工程師和業務骨幹一起，把老師傅腦子裏的判斷寫成技能卡：什麼時候用、讀哪些數據、按什麼規則、交付什麼、邊界在哪。人員變動，能力留下。
-駐場訪談 把老師傅的判斷問清楚
-對話生成 業務人員描述
-審覈上線 驗證後按部門授權
-調用留痕 每次調用有記錄
-迭代改進 按改寫率完善
-技能 · 交期答覆 v1.3 已上線
-銷售部 · 王經理 通過對話創建 · 管理員 2026-11-28 審覈 · 授權：銷售部、計劃部
-什麼時候用
-客戶詢問某型號 N 件、某日前能否交付
-讀哪些數據
-ERP 銷售訂單 · BOM · 工藝路線；MES 排產；WMS 庫存與在途
-按什麼規則
-對齊產能、物料、工藝三組數據；取三者中最晚的日期；外協按近 3 次平均週期
-交付什麼
-最早交期 + 卡點清單 + 給客戶的回覆草稿
-邊界
-回覆客戶前 必須由銷售確認 ；插單優先級不自動改
-缺數據時
-標註待補充，說明缺少的數據
-近 30 天調用 214 次 人工改寫率 6% 業務測試集 12 / 12 通過
-版本記錄 每次修改都有確認人
-v1.3 外協週期改爲近 3 次平均 2026-11-28 · 計劃部確認
-v1.2 增加缺數據時的處理方式 2026-11-10 · 銷售部確認
-v1.1 首次上線，授權銷售部 2026-10-22 · 管理員審覈
-人工改寫率 示例
-18% 首月
-14% 2 月
-11% 3 月
-8% 4 月
-6% 5 月
-同一個模型，換一層外殼，效果和成本都不一樣
-模型相同，檢索、記憶和上下文怎麼組織，決定了答得準不準、花多少錢。czon agent 把這層外殼拆成五個部分，每一部分都由企業自己掌握。
-只改外殼，不改模型 同一模型，對比此前最好的上下文方法
-+7.7 分 準確率提升
-1/4 所用上下文 token
-此前最好方法 100%
-新外殼 25%
-在模型不變的前提下，上下文的組織方式同時影響準確率與調用成本。
-數據：Meta-Harness 公開研究，2026
-外殼在 czon agent 中的五個部分 模型之外的運行層，屬於企業自己的資產
-提示與規則 → 技能卡 觸發條件、規則、邊界
-上下文 → 知識卡 · 指標卡 有效版本、計算口徑
-工具 → 工具策略 能調什麼、何時等人確認
-記憶與經驗 → 技能迭代 調用記錄、人工改寫率
-任務分配 → 內核調度 多會話並行、可中斷
-每家企業都不一樣，定製再多，內核也能持續升級
-企業的技能、系統連接、口徑和模型都掛在內核之外的擴展點上。客戶越多，共享的內核越成熟，每家的定製都原樣保留。
-兩種定製方式，升級成本的走向 示意
-每家拉一個分支 定製掛在擴展點上
-內核升級 逐家合併代碼 直接升級，技能不改
-迴歸範圍 整套系統 企業自己的技能
-社區改進 難以合入 隨內核獲得
-czon agent 的五個擴展點 核心不動，定製都在覈心之外
-czon 內核 跟隨社區升級
-業務技能 按部門授權
-系統連接 ERP · MES …
-口徑與知識 企業自管
-模型 可私有部署
-入口 網頁 · IM · 語音
-發佈兼容說明 列出接口變化與棄用項
-測試環境迴歸 企業技能逐一跑業務測試集
-業務確認後切換 保留回退版本，一鍵還原
-智能體應該出現在員工工作的地方
-網頁、手機、釘釘、語音設備和大屏共用一套賬號和權限，員工在哪裏工作，就在哪裏交代任務。
-網頁工作臺 WEB
-把 10 月低毛利訂單整理成經營會材料
-已生成 9 單明細和 3 頁結論摘要。
-10 月低毛利訂單覆盤.xlsx
-手機 MOBILE
-交期答覆 · 進行中 已覈對產能與物料，正在查工藝路線……
-3 待我確認：請購單草稿 × 2
-釘釘 · 企業微信 IM
-@czon 華東區本週回款多少？
-本週回款 1,286 萬元，較上週 +8%，明細已發送。
-語音設備 VOICE
-問 ERP 裏現在有多少個商品？
-答 庫存 326 個品項，其中 12 個低於安全庫存。
-大屏 DISPLAY
-昨日交付 126 單，準時率 96%，2 單卡在外協環節。
-各渠道共用一套賬號和權限，會話和結果同步。
+應用
+成果
+此刻 離月底還有 23 天，回款才過半，催款函可以先熱熱身了。 08:15 應付到期 剛更新 本週到期應付 38.6 萬，其中 2 筆供應商已來電催款。 應付到期
+華東區回款完成 52%，離月底還有 23 天。 回款進度
+下週 14 張工單裏有 3 張缺料，採購已在跟。 物料齊套
+下面有 3 件事需要你判斷，與你有關的 5 個流程在進行，其中 1 個卡住了。
+需要你判斷 3
+金蝶待我審批 FK-1203
+要你定什麼 付款單 FK-1203：付華信精密 18.4 萬，是否按時付？
+AI 看法 建議按時付。逾期有利息，餘額夠，貨已驗收。
+依據 合同約定 11 月 30 日前付款，逾期按日計息 0.05% 採購合同 HT-0921 第 6 條
+入庫 3 批全部質檢合格 金蝶 · 入庫單
+同意付款 退回 問一句
+交辦中 客戶 A 追加 3,000 件交期評估 AI 在執行
+供應商 B 對賬差異 在等別人 · 採購
+十月毛利覆盤報告 已完成，等你驗收
+czon agent 2.0 工作臺，示意數據。
+人在迴路 · 判斷卡 AI 把話說清楚，人只做決定
+每張卡片四欄：要你定什麼、AI 看法、依據、選項。依據逐條標出處，有風險的單獨標出；AI 拿不準時直接寫「無法判斷」和原因。
+審批、寫入確認、數據衝突、AI 問你、審閱草稿，都用這一張卡。
+金蝶待我審批 FK-1203
+要你定什麼 付款單 FK-1203：付華信精密 18.4 萬，是否按時付？
+AI 看法 建議按時付。逾期有利息，餘額夠，貨已驗收。
+依據 合同約定 11 月 30 日前付款，逾期按日計息 0.05% 採購合同 HT-0921 第 6 條
+入庫 3 批全部質檢合格 金蝶 · 入庫單
+本賬戶本週餘額夠付，付後餘額 126 萬 金蝶 · 資金日報
+過去一年對這家平均晚付 9 天 金蝶 · 付款記錄
+同意付款 退回 問一句
+示意數據。
+最小權限 AI 用你的身份辦事，權限不會比你大
+同一個技能，誰在用，就帶着誰的憑據去讀。系統裏你看得到什麼，AI 就只看得到什麼。
+採購 · 張工 華東採購部
+財務 · 李經理 財務部，全公司應付
+同一個技能 應付查詢
+金蝶 · 應付單
+張工看到 12 張：本部門的 李經理看到 86 張：全公司的
+示意。人員離職、賬號停用時，他名下運行中的任務立即停止。
+沙箱隔離 每個任務一間隔離的屋子
+AI 寫的代碼在容器裏跑，容器默認不通外網、讀不到密鑰、看不到別人的任務。
+企業內網
+czon 平臺
+物料齊套 張工的任務
+毛利覆盤 李經理的任務
+應付審批 定時任務
+憑據保管 加密保存，只按引用使用，不進容器
+審計記錄 誰、何時、用什麼權限、調了什麼
+寫操作確認 寫回業務系統之前先問人
+金蝶 · 釘釘 · 數據庫 經連接器，按你的權限
+私有部署的大模型 模型也可以在內網
+互聯網 容器默認不通
+示意。模型可以私有部署，數據不出內網。
+全鏈路審計 AI 做過的每一步，都能一秒一秒回放
+誰在什麼時候、用誰的權限、讀了什麼、寫了什麼、人怎麼定的，全部記下。出了問題，順着記錄就能查到哪一步。
+FK-1203 一件事的完整記錄
+08:00:02 技能 「金蝶待我審批」按時運行
+08:00:05 AI 以 李經理 的身份讀取付款單 FK-1203 只讀
+08:00:09 AI 對照合同、入庫單、資金日報，生成判斷卡
+09:12:40 李經理 選擇「同意付款」 人確認
+09:12:41 系統 在金蝶提交付款單審批 寫入
+09:12:43 金蝶 返回成功，單據狀態：已審覈
+示意數據。
 可信與治理
 口徑、權限、動作邊界和審計，決定了智能體能不能進生產系統。
 口徑 · 同一個問題，始終算出同一個數
@@ -1342,6 +1297,7 @@ czon 內核 跟隨社區升級
 數據會離開企業嗎？ 不會。入口、內核、技能和連接都部署在企業自己的環境裏；模型網關是唯一出口，只接企業自有模型時數據不出內網，調用外部模型時按約定限定字段並脫敏。
 需要替換現有的 ERP、MES 嗎？ 不需要。智能體通過開放接口、數據庫只讀賬號、文件目錄或 MCP 工具協議連接原有系統，在原系統裏讀寫，結果回到原來的流程。
 用什麼大模型？ 模型網關兼容 OpenAI 接口，可以接企業自有模型、國產大模型或外部模型，按任務選用。
+企業自己用 AI 寫的工具，能放到 czon 上嗎？ 能。按 Agent Skills 格式寫的技能和輕量小應用，提交後經過自動檢查和審覈再發布；登錄、權限、憑據都用平臺現成的，不用自己寫。創造與發佈流程在 czon agent 2.0 中開發。
 開源的代碼能自己改嗎？ 可以。內核和技能機制在 GitHub 公開；企業的定製掛在擴展點上，內核隨社區升級時定製原樣保留。
 數據從不說謊。
 現在，它可以 開口 了。
@@ -2271,162 +2227,139 @@ Book an FDE visit → Call 400 029 3718
 https://czon.cn/en/product/
 
 Home / Product
-czon agent: brief it in one sentence; it looks up the data, judges and acts
-czon agent is Zhiyuan Yusheng’s open-source enterprise AI agent. Staff hand over a task as they would to a colleague; the agent uses skills to read company systems, answers with sources and arranges the next steps, all inside the company’s own environment.
+czon agent: state the result, AI does the work, you decide
+czon agent is Zhiyuan Yusheng’s open-source enterprise AI agent. Staff state the result they want; skills bring decisions to them on schedule, and the AI looks up, calculates and drafts as that person, asks before writing back to business systems and records every step, all inside the company’s own environment.
 Book an on-site diagnosis → Call 400 029 3718
-East plant · Planning Private deployment 2 of 3 sessions
-＋ New task Next week’s shortages
-G7 housing delivery
-October low-margin review
-East region receipts
-Daily 07:30 kitting check
-Planning · Supervisor Li Which of next week’s 48 work orders are short? Chase purchasing for anything not in transit.
-Skill · kitting check v2.1 ERP BOM WMS stock In transit
-12 of 48 work orders are short, blocked by 3 materials; 2 have nothing in transit, so expediting is arranged.
-Aluminium 6061 −1.2 t
-M6 screws −20k
-Box B3 −600
-Stock In transit Gap · Source: 48 ERP orders · WMS snapshot 12-02 07:30
-DingTalk task · buyer Liu Yang 20k M6 screws and 600 B3 boxes, due Dec 5
-Sent
-Two draft requisitions Written to ERP after approval
-Awaiting
-This run Understand task 0.8s
-Read 48 BOMs 2.1s
-Compare stock & transit 1.4s
-Send DingTalk task 0.6s
-Requisitions await approval —
-Sources Kingdee ERP read
-WMS read
-DingTalk tasks
-Permissions & quota Planning lead · writes need approval Monthly quota 38%
-1 Skills at work Which skill ran and which systems it read are always visible.
-2 Answers with sources Every number traces back to ERP and WMS documents.
-3 Measured actions Internal tasks go straight out; ERP documents wait for approval.
-4 Auditable runs Steps, data sources, role permissions and quota are logged in the side panel.
-Illustrative data.
-Architecture
-Designed like an operating system
-An OS keeps a small kernel while drivers, processes and apps can be swapped and extended. czon agent is organised the same way, so it can evolve for years and stay auditable.
-An operating-system structure A small kernel; everything else can be swapped or extended
-Company data & workspace ≈ File system
-Business skills ≈ Apps
-Sessions · tasks ≈ Processes
-Model gateway · connections ≈ Drivers
-Kernel Permissions · audit
-Economics Models plug in through the gateway; pick large, small or in-house models per task. e.g. small models for lookups, large ones for business reviews
-Security A small, stable, public kernel checks permissions, quotas and logging for every skill call. e.g. an out-of-scope query is blocked and logged
-Evolution New business means new skills; the kernel upgrades with the community and your customisation stays. e.g. adding quoting is one new skill file
-One job per layer, clear data boundaries
-Entry points, core, skills and connections all run in the company’s environment. The model gateway is the only exit: with in-house models, data never leaves the intranet; with external models, requests go through the gateway with restricted, masked fields.
-Company environment · private deployment · fully logged
-Entry points Web workspace Mobile DingTalk · WeCom Voice devices Wall displays
-Staff brief the agent where they already work
-czon core Sessions Task execution Skill scheduling Tool policy Quotas Model gateway
-Scheduling, checks and logging
-Skills Delivery Kitting Margin Vouchers Quoting Your own …
-SOPs written as executable rules
-Knowledge & definitions Metric cards Knowledge cards Glossary Past exceptions
-Defined by you, kept in one place
-Company systems ERP MES WMS CRM OA · approvals Databases · files
-No migration, nothing replaced
-In-house models Local GPU inference · data stays inside
-External model APIs Optional; leaves only via the gateway, fields limited and masked
-Identity & permissions Users · org · roles
-The agent goes where the data is
-No data migration, no system replacement. Through connection skills the agent reads and writes in existing systems, and results flow back into existing processes.
-czon One conversation Query · summarise · create documents · sync
-Management ERP (SAP, Oracle, Yonyou, Kingdee…) · finance Read/write
-Production MES · QMS · EAM Read only
-Supply chain WMS · SRM · TMS Read/write
-Customers & sales CRM · e-commerce · quoting Needs approval
-Collaboration DingTalk · WeCom · OA approvals Read/write
-Data & documents Databases · warehouse · shared files Read only
-Read only reads, never changes Read/write writes back by permission Needs approval external actions need a person
-Access via open APIs, read-only database accounts, file folders and MCP. Brands don’t imply every version is supported; objects, fields and actions are confirmed during the readiness assessment.
+Enterprise foundation for the vibe-coding era Anyone can write code with AI now; someone still has to own the foundation
+AI can write a report tool or a form; it can’t reliably write login, permissions, approvals or key storage, where one slip is a security incident. czon builds, tests and keeps upgrading them, so AI writes only the business layer, and testing and review focus there.
+Everyone hand-rolls Each tool builds its own foundation
+Price comparison tool
+Login Hand-rolled
+Permissions Hard-coded
+Keys Plain text in code
+Audit None
+Receivables report helper
+Login One shared account
+Permissions Sees everything
+Keys In a config file
+Audit None
+Leave approval mini-app
+Login Hand-rolled
+Approval Its own logic
+Notify Chat bot
+Leavers Script keeps running
+More tools, more holes, and nobody can say who sees what.
+VS
+Built on czon One foundation, already built and tested
+AI writes Price comparison tool
+Receivables report helper
+Leave approval mini-app
+Review covers only this layer
+czon platform Login & org Permissions Credential vault Connectors Approvals Scheduling Notifications Knowledge base Isolated runs Audit Offline install & upgrade
+Maintained and upgraded; AI never rewrites it
+Illustrative.
+Skill and app publishing review AI reads the rules before it writes; every submission is checked
+Whether a key user describes it, an on-site engineer builds it or an external coding agent submits it, every skill and mini-app takes the same path.
+Who writes Key users Say it in a sentence; the platform’s builder agent writes it
+On-site engineers Write skill cards with the business
+External coding agents Claude Code, Codex and others follow the spec and submit by CLI
+Read first Platform dev skills Each platform capability ships usage notes for AI, so any person or model produces the same structure.
+Identity: use the platform’s, never your own
+Reading Kingdee: via connectors, with the user’s rights
+Notify, request approval: platform APIs
+Keys: none allowed in the package
+1 Auto checks Format, dangerous content, leaked keys; sample questions test it gets picked correctly
+2 Try it yourself After checks, only the submitter can use it
+3 Review One screen: which connectors, what data, who gets it
+4 Publish Choose departments or people
+5 Versions New versions re-run checks; old ones kept for rollback
+Illustrative. The build-and-publish flow is in development in czon agent 2.0.
+Open standards Built on industry standards, no lock-in
+Models, skills, connections and identity use common interfaces and formats; switching models or adding systems never means starting over.
+Models OpenAI-compatible API Private, domestic or cloud models, chosen per task
+Skills Agent Skills open format One folder, one SKILL.md; skills written with Claude Code or Codex just work
+Connections MCP Plus HTTP and database connectors, with templates for Kingdee and others In development
+czon agent Open protocols, replaceable runner
+Identity Enterprise identity DingTalk and local accounts today; OIDC, LDAP and more as needed
+Deployment Private deployment Single-server install, offline packages, backup and restore, fully offline
+Domestic stack Domestic databases Connectors for Dameng, Kingbase and others In development
+Items marked “In development” are being built in czon agent 2.0.
+Agentic workflow How one item runs through czon
+A Kingdee payment approval: AI does the looking up, calculating and drafting; people make the call.
+Skill Wakes on schedule Checks Kingdee for payments awaiting you at 08:00
+AI Reads as you With your credentials; it sees only what you can
+AI Works in isolation One container per task, no internet by default
+AI Brings it to you What to decide, its view, and the evidence
+You Decide Approve, return or adjust: people decide
+System Writes back, logs it Writes to Kingdee only after you confirm; every step replayable
+Illustrative. The colour band marks AI at work; dark marks the human decision.
+AI-native workspace Work comes to you: open it and see what to decide today
+Every line on the home screen comes from a skill and says which one.
+Home
+Decide 3
+Delegated
 Skills
-Written-down experience becomes an organisational asset
-On-site engineers and key users turn veterans’ judgement into skill cards: when to use them, what data to read, which rules apply, what to deliver and where the limits are. People move on; the capability stays.
-Interview Capture veterans’ judgement
-Draft in chat Described by the business
-Review & release Granted by department
-Logged use Every call recorded
-Improve Driven by rewrite rate
-Skill · delivery promise v1.3 Live
-Created by Sales manager Wang in chat · reviewed 2026-11-28 · granted to Sales and Planning
-When to use
-A customer asks whether N units can ship by a date
-Data read
-ERP orders · BOM · routing; MES schedule; WMS stock and transit
-Rules
-Align capacity, materials and routing; take the latest date; outsourcing uses the last 3 average
-Output
-Earliest date + blockers + draft customer reply
-Limits
-Sales must approve before replying; rush priorities never change automatically
-Missing data
-Flag it and say what is missing
-214 calls in 30 days Rewrite rate 6% Test set 12 / 12 passed
-Version history Every change has an approver
-v1.3 Outsourcing time uses last-3 average 2026-11-28 · planning
-v1.2 Added missing-data handling 2026-11-10 · sales
-v1.1 First release, granted to sales 2026-10-22 · admin review
-Human rewrite rate illustrative
-18% M1
-14% M2
-11% M3
-8% M4
-6% M5
-Same model, different harness, different results and cost
-With the same model, how retrieval, memory and context are organised decides accuracy and cost. czon agent splits this harness into five parts, each owned by the company.
-Change the harness, not the model Same model, vs the best prior context method
-+7.7 pts accuracy gain
-1/4 of the context tokens
-Best prior method 100%
-New harness 25%
-With the model unchanged, how context is organised moves both accuracy and cost.
-Data: Meta-Harness study, 2026
-The five parts of the harness in czon agent The layer around the model belongs to you
-Prompts & rules → Skill cards Triggers, rules, limits
-Context → Knowledge & metric cards Valid versions, definitions
-Tools → Tool policy What may be called, when to wait
-Memory → Skill iteration Call logs, rewrite rate
-Task allocation → Core scheduling Parallel, interruptible sessions
-Every company is different; the core keeps upgrading anyway
-Skills, connections, definitions and models attach to extension points outside the core. The more customers, the more mature the shared core, while each customer’s customisation stays intact.
-Two ways to customise, two upgrade-cost curves illustrative
-A fork per customer Customisation on extension points
-Core upgrade Merge each fork Upgrade directly; skills unchanged
-Regression scope The whole system Only your skills
-Community fixes Hard to merge Arrive with the core
-czon agent’s five extension points The core stays put; customisation lives outside it
-czon core Upgrades with the community
-Skills Granted by department
-Connections ERP · MES …
-Definitions Managed by you
-Models Can be private
-Entry points Web · IM · voice
-Publish notes API changes and deprecations
-Regression test Each skill runs its test set
-Switch after sign-off Rollback kept, one click
-The agent shows up where people work
-Web, mobile, DingTalk, voice devices and wall displays share one set of accounts and permissions; staff brief the agent wherever they work.
-Web workspace WEB
-Turn October’s low-margin orders into a meeting pack
-9 order details and a 3-page summary are ready.
-Oct-low-margin-review.xlsx
-Mobile MOBILE
-Delivery reply · running Capacity and materials checked, reading routing…
-3 awaiting me: 2 draft requisitions
-DingTalk · WeCom IM
-@czon How much did East region collect this week?
-12.86M yuan this week, +8% week on week; details sent.
-Voice devices VOICE
-Q How many items are in ERP now?
-A 326 items in stock; 12 below safety level.
-Wall display DISPLAY
-126 orders shipped yesterday, 96% on time; 2 stuck at an outsourcer.
-All channels share one set of accounts and permissions; sessions and results stay in sync.
+Apps
+Results
+Right now 23 days to month-end and collections are only half in: time to warm up the reminder letters. 08:15 Payables due updated ¥386k payable this week; 2 suppliers have already called. Payables due
+East region collections at 52%, 23 days to month-end. Collections
+3 of next week’s 14 orders short of material; purchasing is on it. Material check
+3 things need your decision; 5 processes involve you, 1 is stuck.
+Needs your decision 3
+Kingdee approvals FK-1203
+Decide Payment FK-1203: pay Huaxin ¥184k on time?
+AI view Pay on time: late interest applies, cash is sufficient, goods accepted.
+Evidence Contract: pay by 30 Nov; 0.05% daily late interest Contract HT-0921 §6
+All 3 receipts passed inspection Kingdee · receipts
+Approve Return Ask
+Delegated Delivery check for +3,000 units AI working
+Supplier B reconciliation gap Waiting on purchasing
+October margin review Done, awaiting your check
+czon agent 2.0 workspace, illustrative data.
+Human-in-the-loop · decision card AI lays it out; people only decide
+Every card has four parts: what to decide, the AI’s view, evidence and options. Each piece of evidence is sourced and risks are flagged; when unsure, the AI says “can’t tell” and why.
+Approvals, write confirmations, data conflicts, AI questions and draft reviews all use this one card.
+Kingdee approvals FK-1203
+Decide Payment FK-1203: pay Huaxin ¥184k on time?
+AI view Pay on time: late interest applies, cash is sufficient, goods accepted.
+Evidence Contract: pay by 30 Nov; 0.05% daily late interest Contract HT-0921 §6
+All 3 receipts passed inspection Kingdee · receipts
+Balance covers it; ¥1.26M left after paying Kingdee · cash report
+We paid this supplier 9 days late on average last year Kingdee · payment history
+Approve Return Ask
+Illustrative data.
+Least privilege AI works as you, never with more rights than you
+The same skill reads with the credentials of whoever is using it. AI sees exactly what you can see in the system.
+Buyer · Zhang East purchasing
+Finance · Li Finance, all payables
+One skill Payables lookup
+Kingdee · payables
+Zhang sees 12 : his department’s Li sees 86 : company-wide
+Illustrative. When someone leaves and the account is disabled, their running tasks stop at once.
+Sandboxed execution Every task gets its own sealed room
+Code the AI writes runs in a container with no internet by default, no access to keys and no view of other tasks.
+Company network
+czon platform
+Material check Zhang’s task
+Margin review Li’s task
+Payables Scheduled task
+Credential vault Encrypted, used by reference, never enters containers
+Audit log Who, when, with what permission, did what
+Write confirmation Ask a person before writing to business systems
+Kingdee · DingTalk · databases Via connectors, with your permissions
+Privately deployed model Models can stay inside too
+Internet Containers blocked by default
+Illustrative. Models can be deployed privately so data stays inside.
+End-to-end audit Every step the AI took can be replayed second by second
+Who, when, with whose permission, what was read and written, how people decided: all recorded. When something goes wrong, the record shows which step.
+FK-1203 Full record of one item
+08:00:02 Skill “Kingdee approvals” ran on schedule
+08:00:05 AI Read FK-1203 as Li Read
+08:00:09 AI Checked contract, receipts, cash; raised a decision card
+09:12:40 Li Chose “Approve” Confirmed
+09:12:41 System Submitted approval in Kingdee Write
+09:12:43 Kingdee Success; status: approved
+Illustrative data.
 Trust and governance
 Definitions, permissions, action boundaries and audit decide whether an agent can enter production systems.
 Definitions · The same question always yields the same number
@@ -2437,6 +2370,7 @@ FAQ
 Does data leave the company? No. Entry points, core, skills and connections run in your own environment; the model gateway is the only exit. With your own models nothing leaves the network; external calls are limited to agreed, masked fields.
 Do we have to replace ERP or MES? No. The agent connects through open APIs, read-only database accounts, file folders or MCP tools, reads and writes in your existing systems and returns results to the same processes.
 Which models does it use? The gateway is OpenAI-compatible and can use your own models, domestic models or external ones, chosen per task.
+Can tools we write ourselves with AI run on czon? Yes. Skills in the Agent Skills format and light apps are submitted, checked automatically and reviewed before publishing; they use the platform’s login, permissions and credentials instead of their own. The build-and-publish flow is in development in czon agent 2.0.
 Can we modify the open-source code? Yes. The core and skill mechanism are public on GitHub; your customisations attach to extension points and survive core upgrades.
 Data never lies.
 Now it can speak .

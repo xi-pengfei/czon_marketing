@@ -279,3 +279,4 @@ main > section.sec:nth-of-type(odd) .ns-arrow span{ background:#fff; }
   .nj-row{ grid-template-columns:1fr; gap:2px; }
 }
 @media (prefers-reduced-motion:reduce){ .nfig *{ animation:none!important; transition:none!important; } }
+html[lang=zh-Hant] .nj-row li.risk span::after{ content:"  風險"; }

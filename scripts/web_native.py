@@ -1,4 +1,4 @@
-"""czon agent 页「AI Native 的工作方式」：用原生网页图示讲平台怎么守规矩（预览，确认后并入 czon agent 页）。
+"""czon agent 页正文：用原生网页图示讲 AI Native 的工作方式和企业级底座（行业通行说法、开放标准）。
 叙事来自 czon_agent2 的设计共识：说结果、AI 去办、人来拍板；技能是信息的唯一来源；AI 用你的身份办事。
 由 build_web.py 调用：bind() 注入多语言函数。示例数据均标「示意」。"""
 
@@ -68,7 +68,7 @@ def forge():
            ("spark", x("驻场工程师", "On-site engineers"), x("和业务一起写技能卡", "Write skill cards with the business")),
            ("box", x("外部编码智能体", "External coding agents"), x("Claude Code、Codex 等按规范写，命令行提交", "Claude Code, Codex and others follow the spec and submit by CLI"))]
     ww = "".join(f'<div>{ic(i)}<b>{a}</b><span>{b}</span></div>' for i, a, b in who)
-    rules = [x("登录和身份：调平台的，不自己写", "Identity: call the platform’s"), x("读金蝶：走连接器，用使用者的权限", "Reading Kingdee: via connectors, with the user’s rights"),
+    rules = [x("登录和身份：调平台的，不自己写", "Identity: use the platform’s, never your own"), x("读金蝶：走连接器，用使用者的权限", "Reading Kingdee: via connectors, with the user’s rights"),
              x("发通知、发起审批：调平台接口", "Notify, request approval: platform APIs"), x("密钥：一个都不许放进包里", "Keys: none allowed in the package")]
     rr = "".join(f"<li>{t}</li>" for t in rules)
     steps = [(x("自动检查", "Auto checks"), x("格式、危险内容、包里有没有密钥；用示例问题测它能不能被正确选中", "Format, dangerous content, leaked keys; sample questions test it gets picked correctly")),
@@ -225,17 +225,15 @@ def stack():
 </div>'''
 
 
-def page(cur, phead, close_band):
-    return phead(cur, x("czon agent：说出结果，AI 去办，你来拍板", "czon agent: state the result, AI does the work, you decide"),
-                 x("员工不用再一个个打开系统找事做。技能按时把要你定的事、与你有关的进展带到面前，AI 用你的身份去查、去算、去起草，写回业务系统之前先问你，每一步都留下记录。",
-                   "Staff no longer open system after system looking for work. Skills bring decisions and progress to you on schedule; AI looks up, calculates and drafts as you, asks before writing back, and records every step.")) + f'''
+def body(cur):
+    return f'''
 <section class="sec"><div class="wrap">{head(x("人人都能用 AI 写代码了，底座还得有人负责", "Anyone can write code with AI now; someone still has to own the foundation"), x("AI 写得出一个报表工具、一张填报单，写不稳登录、权限、审批和密钥保管，这些一出错就是安全事故。czon 把它们做好、测好、持续升级，AI 只写业务这一层，测试和审查也集中在这一层。", "AI can write a report tool or a form; it can’t reliably write login, permissions, approvals or key storage, where one slip is a security incident. czon builds, tests and keeps upgrading them, so AI writes only the business layer, and testing and review focus there."), x("Vibe Coding 时代的企业级底座", "Enterprise foundation for the vibe-coding era"))}
 {fig(vibe(), x("示意。", "Illustrative."))}
 </div></section>
 <section class="sec"><div class="wrap">{head(x("AI 写之前先读规矩，交上来先过检查", "AI reads the rules before it writes; every submission is checked"), x("业务骨干说一句话、驻场工程师动手、外部编码智能体提交，写出的技能和小应用都走同一条路。", "Whether a key user describes it, an on-site engineer builds it or an external coding agent submits it, every skill and mini-app takes the same path."), x("技能与应用的上架审核", "Skill and app publishing review"))}
 {fig(forge(), x("示意。创造与发布流程在 czon agent 2.0 中开发。", "Illustrative. The build-and-publish flow is in development in czon agent 2.0."))}
 </div></section>
-<section class="sec"><div class="wrap">{head(x("跟着行业通行的标准走，不被锁定", "Built on industry standards, no lock-in"), x("模型、技能、连接、登录都用通行的接口和格式，换模型、接新系统都不用推倒重来。", "Models, skills, connections and identity all use common interfaces and formats. Switch models, add systems or write skills with other tools without starting over."), x("开放标准", "Open standards"))}
+<section class="sec"><div class="wrap">{head(x("跟着行业通行的标准走，不被锁定", "Built on industry standards, no lock-in"), x("模型、技能、连接、登录都用通行的接口和格式，换模型、接新系统都不用推倒重来。", "Models, skills, connections and identity use common interfaces and formats; switching models or adding systems never means starting over."), x("开放标准", "Open standards"))}
 {fig(standards(), x("标「开发中」的在 czon agent 2.0 中开发。", "Items marked “In development” are being built in czon agent 2.0."))}
 </div></section>
 <section class="sec"><div class="wrap">{head(x("一件事，在 czon 里这样走完", "How one item runs through czon"), x("以金蝶付款审批为例：AI 做查、算、写的活，决定留给人。", "A Kingdee payment approval: AI does the looking up, calculating and drafting; people make the call."), x("智能体工作流", "Agentic workflow"))}
@@ -261,4 +259,4 @@ def page(cur, phead, close_band):
     <p class="sub">{x("谁在什么时候、用谁的权限、读了什么、写了什么、人怎么定的，全部记下。出了问题，顺着记录就能查到哪一步。", "Who, when, with whose permission, what was read and written, how people decided: all recorded. When something goes wrong, the record shows which step.")}</p></div>
   {fig(replay(), x("示意数据。", "Illustrative data."))}
 </div></section>
-{close_band(cur)}'''
+'''

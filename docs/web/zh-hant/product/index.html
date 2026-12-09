@@ -10,6 +10,7 @@
 <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/vis.css">
+<link rel="stylesheet" href="../../assets/native.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://czon.cn/#org","name":"知遠馭盛","alternateName":["Zhiyuan Yusheng","czon"],"slogan":"AI Native 先行一步","url":"https://czon.cn/","logo":"https://czon.cn/assets/mark.svg","telephone":"+86-400-029-3718","contactPoint":{"@type":"ContactPoint","telephone":"+86-400-029-3718","contactType":"sales","areaServed":"CN","availableLanguage":["zh-CN","zh-Hant","en"]},"sameAs":["https://github.com/xi-pengfei/czon_agent"]},{"@type":"WebSite","@id":"https://czon.cn/#site","url":"https://czon.cn/","name":"czon agent","publisher":{"@id":"https://czon.cn/#org"},"inLanguage":["zh-CN","zh-Hant","en"]},{"@type":"WebPage","@id":"https://czon.cn/zh-hant/product/#page","url":"https://czon.cn/zh-hant/product/","name":"產品","description":"czon agent 的工作方式與架構：操作系統式內核、模型網關唯一出口、連接原有系統、技能卡沉澱經驗、擴展點支持定製與持續升級，網頁、手機、釘釘與語音多入口。","inLanguage":"zh-Hant","isPartOf":{"@id":"https://czon.cn/#site"},"dateModified":"2026-12-07","about":{"@id":"https://czon.cn/#czon-agent"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://czon.cn/zh-hant/"},{"@type":"ListItem","position":2,"name":"產品","item":"https://czon.cn/zh-hant/product/"}]}},{"@type":"SoftwareApplication","@id":"https://czon.cn/#czon-agent","name":"czon agent","applicationCategory":"BusinessApplication","operatingSystem":"Ubuntu, Windows, macOS","description":"czon agent 是知遠馭盛推出的開源企業級智能體，面向製造與流通企業：一句話交代任務，讀取 ERP、MES、WMS 數據，給出帶來源的結論並安排後續動作。","url":"https://czon.cn/zh-hant/product/","publisher":{"@id":"https://czon.cn/#org"},"isAccessibleForFree":true,"softwareHelp":"https://czon.cn/zh-hant/glossary/"},{"@type":"SoftwareSourceCode","@id":"https://czon.cn/#source","name":"czon_agent","codeRepository":"https://github.com/xi-pengfei/czon_agent","programmingLanguage":["Python","TypeScript"],"targetProduct":{"@id":"https://czon.cn/#czon-agent"}}]}</script>
 </head>
 <body>
@@ -24,60 +25,106 @@
 <main id="main">
 <header class="phead"><div class="wrap">
   <nav class="crumb" aria-label="麪包屑"><a href="../../zh-hant/">首頁</a> / <span aria-current="page">產品</span></nav>
-  <h1>czon agent：一句話交代任務，智能體查數、判斷並執行</h1><p class="lead">czon agent 是知遠馭盛推出的開源企業級智能體。員工像交代同事一樣提出任務，智能體調用技能讀取企業系統，給出帶來源的結論，再把後續動作安排好；全部部署在企業自己的環境裏。</p>
+  <h1>czon agent：說出結果，AI 去辦，你來拍板</h1><p class="lead">czon agent 是知遠馭盛推出的開源企業級智能體。員工說出要的結果，技能按時把要定的事帶到面前，AI 用員工的身份去查、去算、去起草，寫回業務系統之前先問人，每一步都留下記錄；全部部署在企業自己的環境裏。</p>
   <div class="cta"><a class="btn book" href="../../zh-hant/book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>預約現場診斷</span><i class="go">→</i></a><a class="btn line" href="tel:4000293718">致電 400 029 3718</a></div>
 </div></header>
-<section class="sec" style="padding-top:24px"><div class="wrap"><figure class="vfig" aria-label="czon agent 工作臺：技能在工作、結論帶來源、動作有分寸、運行可審計"><div class="vprod"><div class="vapp">
-  <div class="vapp-top"><span class="dots"><i></i><i></i><i></i></span><b>華東工廠 · 計劃部</b><span class="sp"></span><span class="pill">企業私有部署</span><span class="pill">會話 2 / 3 並行</span></div>
-  <div class="vapp-body">
-    <aside class="vapp-side"><span class="new">＋ 新任務</span><ul><li class="on">下週工單缺料排查</li><li class="">G7 殼體交期答覆</li><li class="">10 月低毛利訂單覆盤</li><li class="">華東區回款週報</li><li class="">每日 07:30 齊套檢查</li></ul></aside>
-    <div class="vapp-main">
-      <div class="msg u in"><span class="who">計劃部 · 李主管</span>下週要開的 48 張工單，哪些缺料？沒在途的直接催採購。</div>
-      <div class="msg a in"><img class="av" src="../../assets/avatar.png" alt="" width="30" height="30"><div><div class="calls"><span class="sk">技能 · 齊套檢查 v2.1</span><span>ERP BOM</span><span>WMS 庫存</span><span>採購在途</span></div>
-        <p>48 張工單中 <b>12 張缺料</b>，卡在 3 個物料上；其中 2 個沒有在途，已安排催貨。</p>
-        <div class="kbars"><div class="kb"><span>鋁材 6061</span><i><em style="--w:55%"></em><em class="t" style="--w:18%"></em></i><b>缺 1.2 t</b></div><div class="kb"><span>M6 螺絲</span><i><em style="--w:62%"></em><em class="t" style="--w:0%"></em></i><b>缺 2 萬顆</b></div><div class="kb"><span>包裝箱 B3</span><i><em style="--w:70%"></em><em class="t" style="--w:0%"></em></i><b>缺 600 個</b></div><p class="lg"><i class="s"></i>庫存<i class="t"></i>在途<i class="g"></i>缺口 · 來源：ERP 工單 48 張 · WMS 12-02 07:30 快照</p></div>
-        <div class="card-act"><div class="t"><b>釘釘待辦 · 採購專員 劉洋</b><span>M6 螺絲 2 萬顆、包裝箱 B3 600 個，12/5 前到貨</span></div><span class="st ok">已派發</span></div>
-        <div class="card-act"><div class="t"><b>請購單草稿 × 2</b><span>採購確認後寫入 ERP</span></div><span class="st wait">等確認</span></div>
-      </div></div>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">Vibe Coding 時代的企業級底座</span><h2>人人都能用 AI 寫代碼了，底座還得有人負責</h2><p>AI 寫得出一個報表工具、一張填報單，寫不穩登錄、權限、審批和密鑰保管，這些一出錯就是安全事故。czon 把它們做好、測好、持續升級，AI 只寫業務這一層，測試和審查也集中在這一層。</p></div>
+<figure class="vfig nfig"><div class="nvibe">
+  <div class="vb-side vb-hand"><div class="vb-h"><b>各自手搓</b><span>每個工具底下各寫一套</span></div>
+    <div class="vb-cols"><div class="vb-col"><div class="vb-app">採購比價工具</div><ul><li class="h-"><b>登錄</b><span>自己寫</span></li><li class="h-warn"><b>權限</b><span>寫死在代碼裏</span></li><li class="h-bad"><b>密鑰</b><span>明文放在代碼裏</span></li><li class="h-none"><b>審計</b><span>沒有</span></li></ul></div><div class="vb-col"><div class="vb-app">應收報表助手</div><ul><li class="h-bad"><b>登錄</b><span>共用一個賬號</span></li><li class="h-bad"><b>權限</b><span>看得到全公司</span></li><li class="h-warn"><b>密鑰</b><span>寫在配置文件裏</span></li><li class="h-none"><b>審計</b><span>沒有</span></li></ul></div><div class="vb-col"><div class="vb-app">請假審批小程序</div><ul><li class="h-"><b>登錄</b><span>自己寫</span></li><li class="h-warn"><b>審批</b><span>自己寫了一套</span></li><li class="h-"><b>通知</b><span>羣機器人</span></li><li class="h-bad"><b>人離職</b><span>腳本照樣跑</span></li></ul></div></div>
+    <p class="vb-note">工具越多，漏洞越多，沒人說得清誰能看到什麼。</p></div>
+  <div class="vb-vs">VS</div>
+  <div class="vb-side vb-czon"><div class="vb-h"><b>在 czon 上寫</b><span>底座只有一套，已經做好、測好</span></div>
+    <div class="vb-layer"><em>AI 寫</em><div class="vb-apps"><div class="vb-app ai">採購比價工具</div><div class="vb-app ai">應收報表助手</div><div class="vb-app ai">請假審批小程序</div></div><i>審查只看這一層</i></div>
+    <div class="vb-base"><em>czon 平臺</em><div><span>登錄與組織</span><span>權限</span><span>憑據保管</span><span>連接器</span><span>審批</span><span>定時</span><span>通知</span><span>知識庫</span><span>隔離運行</span><span>審計</span><span>離線安裝與升級</span></div><i>持續維護和升級，AI 不重寫</i></div></div>
+</div><figcaption>示意。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">技能與應用的上架審覈</span><h2>AI 寫之前先讀規矩，交上來先過檢查</h2><p>業務骨幹說一句話、駐場工程師動手、外部編碼智能體提交，寫出的技能和小應用都走同一條路。</p></div>
+<figure class="vfig nfig"><div class="nforge">
+  <div class="nfg-who"><em>誰來寫</em><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>業務骨幹</b><span>說一句話，平臺的創造智能體來寫</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><b>駐場工程師</b><span>和業務一起寫技能卡</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><b>外部編碼智能體</b><span>Claude Code、Codex 等按規範寫，命令行提交</span></div></div>
+  <div class="nfg-book"><em>寫之前先讀</em><b>平臺開發技能</b><p>每個平臺能力都附一份給 AI 看的用法說明，換人、換模型寫出來都是同一種結構。</p><ul><li>登錄和身份：調平臺的，不自己寫</li><li>讀金蝶：走連接器，用使用者的權限</li><li>發通知、發起審批：調平臺接口</li><li>密鑰：一個都不許放進包裏</li></ul></div>
+  <ol class="nfg-steps"><li style="--i:0"><i>1</i><b>自動檢查</b><span>格式、危險內容、包裏有沒有密鑰；用示例問題測它能不能被正確選中</span></li><li style="--i:1"><i>2</i><b>自己先試</b><span>通過檢查後只對提交人生效</span></li><li style="--i:2"><i>3</i><b>審覈</b><span>一屏看清要用哪些連接器、讀寫哪些數據、發佈給誰</span></li><li style="--i:3"><i>4</i><b>發佈</b><span>按部門或個人定誰能用</span></li><li style="--i:4"><i>5</i><b>改版與回退</b><span>新版本重走檢查，舊版保留，一鍵回退或下架</span></li></ol>
+</div><figcaption>示意。創造與發佈流程在 czon agent 2.0 中開發。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">開放標準</span><h2>跟着行業通行的標準走，不被鎖定</h2><p>模型、技能、連接、登錄都用通行的接口和格式，換模型、接新系統都不用推倒重來。</p></div>
+<figure class="vfig nfig"><div class="nstd"><div class="nst-side l"><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><em>模型</em><b>OpenAI 兼容接口</b><span>私有部署模型、國產大模型、雲端模型，按任務選用</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg><em>技能</em><b>Agent Skills 開放格式</b><span>一個文件夾一個 SKILL.md，Claude Code、Codex 寫的技能直接能用</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H20M17 12v3M20 12v2"/></svg><em>連接</em><b>MCP 協議</b><span>另有 HTTP 接口和數據庫連接器，金蝶等業務系統有現成模板</span><small>開發中</small></div></div>
+  <div class="nst-core"><span class="nlogo"></span><b>czon agent</b><span>協議開放，運行器可以替換</span></div>
+  <div class="nst-side r"><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><em>登錄</em><b>企業統一身份</b><span>釘釘、本地賬號已支持；OIDC、LDAP 等按需接入</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><em>部署</em><b>私有化部署</b><span>單機部署、離線安裝包、備份與恢復，純內網可用</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><em>信創</em><b>國產數據庫</b><span>連接器支持達夢、人大金倉等</span><small>開發中</small></div></div></div><figcaption>標「開發中」的在 czon agent 2.0 中開發。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">智能體工作流</span><h2>一件事，在 czon 裏這樣走完</h2><p>以金蝶付款審批爲例：AI 做查、算、寫的活，決定留給人。</p></div>
+<figure class="vfig nfig"><div class="nflow"><div class="nf-line"><s></s></div><ol><li class="n-skill" style="--i:0"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></i><em>技能</em><b>按時醒來</b><span>每天 08:00 查一遍金蝶裏待你審批的付款單</span></li><li class="n-ai" style="--i:1"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H20M17 12v3M20 12v2"/></svg></i><em>AI</em><b>用你的身份去讀</b><span>帶着你的憑據，你看得到的，它纔看得到</span></li><li class="n-ai" style="--i:2"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></i><em>AI</em><b>在隔離容器裏算</b><span>一個任務一個容器，默認不通外網</span></li><li class="n-ai" style="--i:3"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg></i><em>AI</em><b>把事放到你面前</b><span>寫清要你定什麼、它怎麼看、依據在哪</span></li><li class="n-me" style="--i:4"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10V5.5a1.5 1.5 0 013 0V11M14 10.5V7a1.5 1.5 0 013 0v6c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3L4 13.5a1.5 1.5 0 012.4-1.8L8 13.5"/></svg></i><em>你</em><b>拍板</b><span>同意、退回或改一改，決定權在人</span></li><li class="n-sys" style="--i:5"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg></i><em>系統</em><b>寫回並留痕</b><span>確認後才寫回金蝶，每一步可回放</span></li></ol></div><figcaption>示意。色帶標出 AI 在工作的環節，深色是人拍板的環節。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">AI 原生工作臺</span><h2>事情找上門，打開就知道今天該定什麼</h2><p>首頁上的每一條，都來自某個技能的輸出，並標明來自哪個技能。</p></div>
+<figure class="vfig nfig"><div class="ndesk">
+  <aside><span class="nlogo"></span><ul><li class="on">首頁</li><li class="">判斷<sup>3</sup></li><li class="">交辦</li><li class="">技能</li><li class="">應用</li><li class="">成果</li></ul></aside>
+  <div class="nd-main">
+    <section class="nd-now"><h4>此刻<small>離月底還有 23 天，回款才過半，催款函可以先熱熱身了。</small><time>08:15 應付到期 剛更新</time></h4><p class="new">本週到期應付 38.6 萬，其中 2 筆供應商已來電催款。<span class="nsrc">應付到期</span></p><p class="">華東區回款完成 52%，離月底還有 23 天。<span class="nsrc">回款進度</span></p><p class="">下週 14 張工單裏有 3 張缺料，採購已在跟。<span class="nsrc">物料齊套</span></p>
+      <p class="nd-sum">下面有 <b>3</b> 件事需要你判斷，與你有關的 <b>5</b> 個流程在進行，其中 <b>1</b> 個卡住了。</p></section>
+    <section class="nd-cols">
+      <div class="nd-judge"><h5>需要你判斷<sup>3</sup></h5><div class="njudge mini">
+  <div class="nj-top"><span class="nj-tag">金蝶待我審批</span><span>FK-1203</span></div>
+  <div class="nj-row"><em>要你定什麼</em><b>付款單 FK-1203：付華信精密 18.4 萬，是否按時付？</b></div>
+  <div class="nj-row"><em>AI 看法</em><p>建議按時付。逾期有利息，餘額夠，貨已驗收。</p></div>
+  <div class="nj-row"><em>依據</em><ul><li class="">合同約定 11 月 30 日前付款，逾期按日計息 0.05%<span>採購合同 HT-0921 第 6 條</span></li><li class="">入庫 3 批全部質檢合格<span>金蝶 · 入庫單</span></li></ul></div>
+  <div class="nj-act"><button type="button" class="on">同意付款</button><button type="button">退回</button><button type="button">問一句</button></div>
+</div></div>
+      <div class="nd-track"><h5>交辦中</h5><ul><li class="t-run"><b>客戶 A 追加 3,000 件交期評估</b><span>AI 在執行</span></li><li class="t-wait"><b>供應商 B 對賬差異</b><span>在等別人 · 採購</span></li><li class="t-done"><b>十月毛利覆盤報告</b><span>已完成，等你驗收</span></li></ul></div>
+    </section>
+  </div>
+</div><figcaption>czon agent 2.0 工作臺，示意數據。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap split nsplit">
+  <div><span class="eyebrow">人在迴路 · 判斷卡</span><h2>AI 把話說清楚，人只做決定</h2>
+    <p class="sub">每張卡片四欄：要你定什麼、AI 看法、依據、選項。依據逐條標出處，有風險的單獨標出；AI 拿不準時直接寫「無法判斷」和原因。</p>
+    <p class="sub">審批、寫入確認、數據衝突、AI 問你、審閱草稿，都用這一張卡。</p></div>
+  <figure class="vfig nfig"><div class="njudge">
+  <div class="nj-top"><span class="nj-tag">金蝶待我審批</span><span>FK-1203</span></div>
+  <div class="nj-row"><em>要你定什麼</em><b>付款單 FK-1203：付華信精密 18.4 萬，是否按時付？</b></div>
+  <div class="nj-row"><em>AI 看法</em><p>建議按時付。逾期有利息，餘額夠，貨已驗收。</p></div>
+  <div class="nj-row"><em>依據</em><ul><li class="">合同約定 11 月 30 日前付款，逾期按日計息 0.05%<span>採購合同 HT-0921 第 6 條</span></li><li class="">入庫 3 批全部質檢合格<span>金蝶 · 入庫單</span></li><li class="">本賬戶本週餘額夠付，付後餘額 126 萬<span>金蝶 · 資金日報</span></li><li class="risk">過去一年對這家平均晚付 9 天<span>金蝶 · 付款記錄</span></li></ul></div>
+  <div class="nj-act"><button type="button" class="on">同意付款</button><button type="button">退回</button><button type="button">問一句</button></div>
+</div><figcaption>示意數據。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">最小權限</span><h2>AI 用你的身份辦事，權限不會比你大</h2><p>同一個技能，誰在用，就帶着誰的憑據去讀。系統裏你看得到什麼，AI 就只看得到什麼。</p></div>
+<figure class="vfig nfig"><div class="nscope">
+  <div class="ns-who">
+    <div class="p1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>採購 · 張工</b><span>華東採購部</span></div>
+    <div class="p2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>財務 · 李經理</b><span>財務部，全公司應付</span></div>
+  </div>
+  <div class="ns-mid"><svg viewBox="0 0 120 200" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M0 50 C60 50 60 100 120 100"/><path class="l2" d="M0 150 C60 150 60 100 120 100"/></svg></div>
+  <div class="ns-skill"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><b>同一個技能</b><span>應付查詢</span></div>
+  <div class="ns-mid"><svg viewBox="0 0 120 200" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M0 100 C60 100 60 50 120 50"/><path class="l2" d="M0 100 C60 100 60 150 120 150"/></svg></div>
+  <div class="ns-sys">
+    <div class="ns-erp"><b>金蝶 · 應付單</b><div class="grid"><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i></div></div>
+    <div class="ns-res"><span class="r1">張工看到 <b>12</b> 張：本部門的</span><span class="r2">李經理看到 <b>86</b> 張：全公司的</span></div>
+  </div>
+</div><figcaption>示意。人員離職、賬號停用時，他名下運行中的任務立即停止。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">沙箱隔離</span><h2>每個任務一間隔離的屋子</h2><p>AI 寫的代碼在容器裏跑，容器默認不通外網、讀不到密鑰、看不到別人的任務。</p></div>
+<figure class="vfig nfig"><div class="nfence">
+  <div class="nf-lan"><span class="lbl">企業內網</span>
+    <div class="nf-plat"><span class="lbl">czon 平臺</span>
+      <div class="nf-tasks"><div class="nbox t0"><b>物料齊套</b><span>張工的任務</span><em></em></div><div class="nbox t1"><b>毛利覆盤</b><span>李經理的任務</span><em></em></div><div class="nbox t2"><b>應付審批</b><span>定時任務</span><em></em></div></div>
+      <div class="nf-core">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b>憑據保管</b><span>加密保存，只按引用使用，不進容器</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg><b>審計記錄</b><span>誰、何時、用什麼權限、調了什麼</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10V5.5a1.5 1.5 0 013 0V11M14 10.5V7a1.5 1.5 0 013 0v6c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3L4 13.5a1.5 1.5 0 012.4-1.8L8 13.5"/></svg><b>寫操作確認</b><span>寫回業務系統之前先問人</span></div>
+      </div>
     </div>
-    <aside class="vapp-run"><b>本次運行</b><ul><li><i class="ok"></i>理解任務<span>0.8s</span></li><li><i class="ok"></i>讀取 48 張工單 BOM<span>2.1s</span></li><li><i class="ok"></i>比對庫存與在途<span>1.4s</span></li><li><i class="ok"></i>派發釘釘待辦<span>0.6s</span></li><li><i class="wait"></i>請購單等待確認<span>—</span></li></ul>
-      <b>數據源</b><ul class="src"><li><i class="ok"></i>金蝶 ERP<span>只讀</span></li><li><i class="ok"></i>WMS 庫存<span>只讀</span></li><li><i class="wait"></i>釘釘<span>待辦</span></li></ul>
-      <b>權限與額度</b><div class="quota"><span>計劃主管 · 寫入需確認</span><i><em style="--w:38%"></em></i><span>本月額度 38%</span></div>
-    </aside>
-  </div></div><div class="vnotes"><div><i>1</i><b>技能在工作</b><span>每次調用了哪個技能、讀了哪些系統，清晰可查。</span></div><div><i>2</i><b>結論帶來源</b><span>每個數字都能追到 ERP、WMS 的具體單據。</span></div><div><i>3</i><b>動作有分寸</b><span>內部待辦直接派發；寫入 ERP 的單據，等採購確認。</span></div><div><i>4</i><b>運行可審計</b><span>執行步驟、數據源狀態、角色權限與用量額度，都記錄在側欄。</span></div></div></div><figcaption>示例數據。</figcaption></figure></div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><p class="eyebrow">架構</p><h2>把智能體當作一臺操作系統來設計</h2></div><p class="sub">操作系統的內核很小，驅動、進程和應用都能替換和擴展。czon agent 用同樣的結構組織智能體，能長期演進，也便於審計。</p></div>
-  <figure class="vfig" aria-label="示意圖：把智能體當作一臺操作系統來設計"><div class="vg two"><div class="v "><div class="vh"><b>操作系統的結構</b><span>內核小而穩定，其餘都可替換和擴展</span></div><div class="osk"><ol><li style="--i:0"><b>企業數據與工作區</b><em>≈ 文件系統</em></li><li style="--i:1"><b>業務技能</b><em>≈ 應用</em></li><li style="--i:2"><b>會話 · 任務</b><em>≈ 進程</em></li><li style="--i:3"><b>模型網關 · 系統連接</b><em>≈ 驅動</em></li></ol><div class="core"><b>內核</b><span>權限 · 審計</span></div></div></div><div class="v plain"><div class="fd"><b>經濟</b><span>模型從網關接入，可以按任務選用大小模型或企業自有模型，算力花在需要的地方。</span><em>例：查詢類任務用小模型，經營覆盤用大模型</em></div><div class="fd"><b>安全</b><span>內核小而穩定，代碼公開可審計；權限、額度和留痕都在內核統一校驗，所有技能調用均須經過。</span><em>例：越權查詢在內核被攔截，並寫入審計日誌</em></div><div class="fd"><b>演進</b><span>新業務只增加技能，內核跟隨開源社區升級，企業的定製原樣保留。</span><em>例：新增「報價測算」，只需增加一個技能文件</em></div></div></div></figure>
+    <div class="nf-out">
+      <div class="ok">金蝶 · 釘釘 · 數據庫<small>經連接器，按你的權限</small></div>
+      <div class="ok">私有部署的大模型<small>模型也可以在內網</small></div>
+    </div>
+  </div>
+  <div class="nf-net"><s>互聯網</s><small>容器默認不通</small></div>
+</div><figcaption>示意。模型可以私有部署，數據不出內網。</figcaption></figure>
 </div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>一層管一件事，數據邊界清楚可控</h2></div><p class="sub">從入口、內核、技能到企業系統，全部部署在企業自己的環境裏。模型網關是唯一的出口：只接企業自有模型時，數據不出內網；調用外部模型時，請求經網關發出，按約定限定字段並脫敏。</p></div>
-  <figure class="vfig" aria-label="示意圖：一層管一件事，數據邊界清楚可控"><div class="v varch"><div class="envtag">企業環境 · 私有部署 · 全程留痕</div><div class="agrid"><div class="alayers"><div class="al " style="--i:0"><b>入口</b><div class="vchips "><span>網頁工作臺</span><span>手機</span><span>釘釘 · 企業微信</span><span>語音設備</span><span>大屏</span></div><span>員工在熟悉的地方提出任務</span></div><div class="al core" style="--i:1"><b>czon 內核</b><div class="vchips "><span>會話</span><span>任務執行</span><span>技能調度</span><span>工具策略</span><span>用量額度</span><span>模型網關</span></div><span>調度、校驗與留痕</span></div><div class="al " style="--i:2"><b>技能</b><div class="vchips "><span>交期答覆</span><span>齊套檢查</span><span>毛利覆盤</span><span>憑證生成</span><span>報價</span><span>企業自建 …</span></div><span>SOP 寫成可執行的規則</span></div><div class="al " style="--i:3"><b>知識與口徑</b><div class="vchips "><span>指標卡</span><span>知識卡</span><span>術語表</span><span>歷史異常</span></div><span>企業定義，一處維護</span></div><div class="al " style="--i:4"><b>企業系統</b><div class="vchips "><span>主流 ERP</span><span>MES</span><span>WMS</span><span>CRM</span><span>OA · 審批</span><span>數據庫 · 文件</span></div><span>原系統不遷移、不推翻</span></div></div><div class="aside"><div class="am"><b>企業自有模型</b><span>GPU 本地推理 · 數據不出內網</span></div>
-      <div class="am ext"><b>外部模型 API</b><span>可選；經網關出網，限定字段並脫敏</span></div>
-      <div class="am id"><b>身份與權限</b><span>用戶 · 組織 · 角色</span></div></div></div></div></figure>
+<section class="sec"><div class="wrap split nsplit">
+  <div><span class="eyebrow">全鏈路審計</span><h2>AI 做過的每一步，都能一秒一秒回放</h2>
+    <p class="sub">誰在什麼時候、用誰的權限、讀了什麼、寫了什麼、人怎麼定的，全部記下。出了問題，順着記錄就能查到哪一步。</p></div>
+  <figure class="vfig nfig"><div class="nreplay"><div class="nr-head"><b>FK-1203</b><span>一件事的完整記錄</span></div><ol><li class="r-sk" style="--i:0"><time>08:00:02</time><em>技能</em><b>「金蝶待我審批」按時運行</b></li><li class="r-ai" style="--i:1"><time>08:00:05</time><em>AI</em><b>以 李經理 的身份讀取付款單 FK-1203</b><span>只讀</span></li><li class="r-ai" style="--i:2"><time>08:00:09</time><em>AI</em><b>對照合同、入庫單、資金日報，生成判斷卡</b></li><li class="r-me" style="--i:3"><time>09:12:40</time><em>李經理</em><b>選擇「同意付款」</b><span>人確認</span></li><li class="r-sys" style="--i:4"><time>09:12:41</time><em>系統</em><b>在金蝶提交付款單審批</b><span>寫入</span></li><li class="r-ok" style="--i:5"><time>09:12:43</time><em>金蝶</em><b>返回成功，單據狀態：已審覈</b></li></ol></div><figcaption>示意數據。</figcaption></figure>
 </div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>數據在哪裏，智能體就在哪裏</h2></div><p class="sub">數據不遷移，系統不推翻。智能體通過連接技能，在原有系統裏讀、在原有系統裏寫，結果回到原來的流程。</p></div>
-  <figure class="vfig" aria-label="示意圖：數據在哪裏，智能體就在哪裏"><div class="v vconn"><div class="cgrid"><div class="hub"><span class="pulse"></span><b>czon</b><span>一次對話</span><em>查詢 · 彙總 · 生成單據 · 跨系統同步</em></div><div class="cn" style="--i:0"><b>經營管理</b><span>主流 ERP（SAP、Oracle、用友、金蝶等）· 財務</span><em class="t-rw">讀寫</em></div><div class="cn" style="--i:1"><b>生產製造</b><span>MES · QMS · EAM</span><em class="t-ro">只讀</em></div><div class="cn" style="--i:2"><b>供應鏈</b><span>WMS · SRM · TMS</span><em class="t-rw">讀寫</em></div><div class="cn" style="--i:3"><b>客戶與銷售</b><span>CRM · 電商平臺 · 報價</span><em class="t-ck">需確認</em></div><div class="cn" style="--i:4"><b>協同辦公</b><span>釘釘 · 企業微信 · OA 審批</span><em class="t-rw">讀寫</em></div><div class="cn" style="--i:5"><b>數據與文檔</b><span>數據庫 · 數據倉庫 · 共享文件</span><em class="t-ro">只讀</em></div></div><div class="leg"><span><em class="t-ro">只讀</em>只取數，不改動</span><span><em class="t-rw">讀寫</em>按權限寫回原系統</span><span><em class="t-ck">需確認</em>對外動作先由人確認</span></div><p class="vnote">接入方式：開放接口 · 數據庫只讀賬號 · 文件目錄 · MCP 工具協議。品牌不代表全版本兼容；具體對象、字段與讀寫動作，在就緒度評估中逐項確認。</p></div></figure>
-</div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><p class="eyebrow">技能</p><h2>經驗一旦寫下來，就成了組織的資產</h2></div><p class="sub">駐場工程師和業務骨幹一起，把老師傅腦子裏的判斷寫成技能卡：什麼時候用、讀哪些數據、按什麼規則、交付什麼、邊界在哪。人員變動，能力留下。</p></div>
-  <figure class="vfig" aria-label="示意圖：經驗一旦寫下來，就成了組織的資產"><ol class="vchev"><li class="" style="--i:0"><b>駐場訪談</b><span>把老師傅的判斷問清楚</span></li><li class="" style="--i:1"><b>對話生成</b><span>業務人員描述</span></li><li class="hi" style="--i:2"><b>審覈上線</b><span>驗證後按部門授權</span></li><li class="hi" style="--i:3"><b>調用留痕</b><span>每次調用有記錄</span></li><li class="hi" style="--i:4"><b>迭代改進</b><span>按改寫率完善</span></li></ol><div class="vg two r" style="margin-top:18px"><div class="v plain"><div class="skc"><div class="skh"><b>技能 · 交期答覆</b><em>v1.3</em><span class="st ok">已上線</span></div>
-  <p class="skm">銷售部 · 王經理 通過對話創建 · 管理員 2026-11-28 審覈 · 授權：銷售部、計劃部</p>
-  <dl><div><dt>什麼時候用</dt><dd>客戶詢問某型號 N 件、某日前能否交付</dd></div><div><dt>讀哪些數據</dt><dd>ERP 銷售訂單 · BOM · 工藝路線；MES 排產；WMS 庫存與在途</dd></div><div><dt>按什麼規則</dt><dd>對齊產能、物料、工藝三組數據；取三者中最晚的日期；外協按近 3 次平均週期</dd></div><div><dt>交付什麼</dt><dd>最早交期 + 卡點清單 + 給客戶的回覆草稿</dd></div><div><dt>邊界</dt><dd>回覆客戶前<b>必須由銷售確認</b>；插單優先級不自動改</dd></div><div><dt>缺數據時</dt><dd>標註待補充，說明缺少的數據</dd></div></dl>
-  <div class="skf"><span>近 30 天調用 214 次</span><span>人工改寫率 6%</span><span>業務測試集 12 / 12 通過</span></div></div></div><div class="v "><div class="vh"><b>版本記錄</b><span>每次修改都有確認人</span></div><ol class="vtl2"><li><b>v1.3</b><span>外協週期改爲近 3 次平均</span><em>2026-11-28 · 計劃部確認</em></li><li><b>v1.2</b><span>增加缺數據時的處理方式</span><em>2026-11-10 · 銷售部確認</em></li><li><b>v1.1</b><span>首次上線，授權銷售部</span><em>2026-10-22 · 管理員審覈</em></li></ol><div class="vh sm"><b>人工改寫率</b><span>示例</span></div><div class="cols"><div style="--h:100%;--i:0"><b>18%</b><i></i><span>首月</span></div><div style="--h:78%;--i:1"><b>14%</b><i></i><span>2 月</span></div><div style="--h:61%;--i:2"><b>11%</b><i></i><span>3 月</span></div><div style="--h:44%;--i:3"><b>8%</b><i></i><span>4 月</span></div><div style="--h:33%;--i:4"><b>6%</b><i></i><span>5 月</span></div></div></div></div></figure>
-</div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>同一個模型，換一層外殼，效果和成本都不一樣</h2></div><p class="sub">模型相同，檢索、記憶和上下文怎麼組織，決定了答得準不準、花多少錢。czon agent 把這層外殼拆成五個部分，每一部分都由企業自己掌握。</p></div>
-  <figure class="vfig" aria-label="示意圖：同一個模型，換一層外殼，效果和成本都不一樣"><div class="vg two"><div class="v "><div class="vh"><b>只改外殼，不改模型</b><span>同一模型，對比此前最好的上下文方法</span></div><div class="vkpi big"><div><b>+7.7<small>分</small></b><span>準確率提升</span></div><div><b>1/4<small></small></b><span>所用上下文 token</span></div></div><div class="hbars"><div class="hb"><span>此前最好方法</span><i><em style="--w:100%" class="g"></em></i><b>100%</b></div><div class="hb"><span>新外殼</span><i><em style="--w:25%"></em></i><b>25%</b></div></div><p class="vnote">在模型不變的前提下，上下文的組織方式同時影響準確率與調用成本。</p><p class="vsrc">數據：Meta-Harness 公開研究，2026</p></div><div class="v "><div class="vh"><b>外殼在 czon agent 中的五個部分</b><span>模型之外的運行層，屬於企業自己的資產</span></div><ol class="map"><li><span>提示與規則</span><i>→</i><b>技能卡</b><em>觸發條件、規則、邊界</em></li><li><span>上下文</span><i>→</i><b>知識卡 · 指標卡</b><em>有效版本、計算口徑</em></li><li><span>工具</span><i>→</i><b>工具策略</b><em>能調什麼、何時等人確認</em></li><li><span>記憶與經驗</span><i>→</i><b>技能迭代</b><em>調用記錄、人工改寫率</em></li><li><span>任務分配</span><i>→</i><b>內核調度</b><em>多會話並行、可中斷</em></li></ol></div></div></figure>
-</div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>每家企業都不一樣，定製再多，內核也能持續升級</h2></div><p class="sub">企業的技能、系統連接、口徑和模型都掛在內核之外的擴展點上。客戶越多，共享的內核越成熟，每家的定製都原樣保留。</p></div>
-  <figure class="vfig" aria-label="示意圖：每家企業都不一樣，定製再多，內核也能持續升級"><div class="vg two"><div class="v "><div class="vh"><b>兩種定製方式，升級成本的走向</b><span>示意</span></div><div class="vtbl "><table><thead><tr><th></th><th>每家拉一個分支</th><th>定製掛在擴展點上</th></tr></thead><tbody><tr><td>內核升級</td><td>逐家合併代碼</td><td><b>直接升級，技能不改</b></td></tr><tr><td>迴歸範圍</td><td>整套系統</td><td><b>企業自己的技能</b></td></tr><tr><td>社區改進</td><td>難以合入</td><td><b>隨內核獲得</b></td></tr></tbody></table></div></div><div class="v "><div class="vh"><b>czon agent 的五個擴展點</b><span>核心不動，定製都在覈心之外</span></div><div class="ext"><div class="ecore"><b>czon 內核</b><span>跟隨社區升級</span></div><div class="epts"><div style="--i:0"><b>業務技能</b><span>按部門授權</span></div><div style="--i:1"><b>系統連接</b><span>ERP · MES …</span></div><div style="--i:2"><b>口徑與知識</b><span>企業自管</span></div><div style="--i:3"><b>模型</b><span>可私有部署</span></div><div style="--i:4"><b>入口</b><span>網頁 · IM · 語音</span></div></div></div><ol class="vchev"><li class="" style="--i:0"><b>發佈兼容說明</b><span>列出接口變化與棄用項</span></li><li class="" style="--i:1"><b>測試環境迴歸</b><span>企業技能逐一跑業務測試集</span></li><li class="hi" style="--i:2"><b>業務確認後切換</b><span>保留回退版本，一鍵還原</span></li></ol></div></div></figure>
-</div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>智能體應該出現在員工工作的地方</h2></div><p class="sub">網頁、手機、釘釘、語音設備和大屏共用一套賬號和權限，員工在哪裏工作，就在哪裏交代任務。</p></div>
-  <figure class="vfig" aria-label="示意圖：智能體應該出現在員工工作的地方"><div class="vent"><div class="ch" style="--i:0"><div class="chh"><b>網頁工作臺</b><em>WEB</em></div><div class="msg u in">把 10 月低毛利訂單整理成經營會材料</div><p class="e">已生成 9 單明細和 3 頁結論摘要。</p><span class="file">10 月低毛利訂單覆盤.xlsx</span></div><div class="ch" style="--i:1"><div class="chh"><b>手機</b><em>MOBILE</em></div><p class="e"><b>交期答覆 · 進行中</b>已覈對產能與物料，正在查工藝路線……</p><p class="e"><b>3</b>待我確認：請購單草稿 × 2</p></div><div class="ch" style="--i:2"><div class="chh"><b>釘釘 · 企業微信</b><em>IM</em></div><p class="e"><b>@czon</b>華東區本週回款多少？</p><p class="e">本週回款 1,286 萬元，較上週 +8%，明細已發送。</p></div><div class="ch" style="--i:3"><div class="chh"><b>語音設備</b><em>VOICE</em></div><p class="e"><b>問</b>ERP 裏現在有多少個商品？</p><p class="e"><b>答</b>庫存 326 個品項，其中 12 個低於安全庫存。</p></div><div class="ch" style="--i:4"><div class="chh"><b>大屏</b><em>DISPLAY</em></div><p class="e big">昨日交付 126 單，準時率 96%，2 單卡在外協環節。</p></div></div><p class="vnote c">各渠道共用一套賬號和權限，會話和結果同步。</p></figure>
-</div></section>
+
 <section class="sec"><div class="wrap split">
   <div><h2>可信與治理</h2><p class="sub">口徑、權限、動作邊界和審計，決定了智能體能不能進生產系統。</p></div>
   <div class="roles">
@@ -87,7 +134,7 @@
     <p><a class="btn line sm" href="../../zh-hant/product/governance/">查看可信與治理 →</a></p>
   </div>
 </div></section>
-<section class="sec"><div class="wrap"><div class="khead"><h2>常見問題</h2></div><div class="kfaqs"><details class="kfaq"><summary>數據會離開企業嗎？</summary><p>不會。入口、內核、技能和連接都部署在企業自己的環境裏；模型網關是唯一出口，只接企業自有模型時數據不出內網，調用外部模型時按約定限定字段並脫敏。</p></details><details class="kfaq"><summary>需要替換現有的 ERP、MES 嗎？</summary><p>不需要。智能體通過開放接口、數據庫只讀賬號、文件目錄或 MCP 工具協議連接原有系統，在原系統裏讀寫，結果回到原來的流程。</p></details><details class="kfaq"><summary>用什麼大模型？</summary><p>模型網關兼容 OpenAI 接口，可以接企業自有模型、國產大模型或外部模型，按任務選用。</p></details><details class="kfaq"><summary>開源的代碼能自己改嗎？</summary><p>可以。內核和技能機制在 GitHub 公開；企業的定製掛在擴展點上，內核隨社區升級時定製原樣保留。</p></details></div></div></section>
+<section class="sec"><div class="wrap"><div class="khead"><h2>常見問題</h2></div><div class="kfaqs"><details class="kfaq"><summary>數據會離開企業嗎？</summary><p>不會。入口、內核、技能和連接都部署在企業自己的環境裏；模型網關是唯一出口，只接企業自有模型時數據不出內網，調用外部模型時按約定限定字段並脫敏。</p></details><details class="kfaq"><summary>需要替換現有的 ERP、MES 嗎？</summary><p>不需要。智能體通過開放接口、數據庫只讀賬號、文件目錄或 MCP 工具協議連接原有系統，在原系統裏讀寫，結果回到原來的流程。</p></details><details class="kfaq"><summary>用什麼大模型？</summary><p>模型網關兼容 OpenAI 接口，可以接企業自有模型、國產大模型或外部模型，按任務選用。</p></details><details class="kfaq"><summary>企業自己用 AI 寫的工具，能放到 czon 上嗎？</summary><p>能。按 Agent Skills 格式寫的技能和輕量小應用，提交後經過自動檢查和審覈再發布；登錄、權限、憑據都用平臺現成的，不用自己寫。創造與發佈流程在 czon agent 2.0 中開發。</p></details><details class="kfaq"><summary>開源的代碼能自己改嗎？</summary><p>可以。內核和技能機制在 GitHub 公開；企業的定製掛在擴展點上，內核隨社區升級時定製原樣保留。</p></details></div></div></section>
 <section class="close"><div class="wrap">
   <h2>數據從不說謊。<br>現在，它可以<em>開口</em>了。</h2>
   <p>從一個崗位、一件事開始，用企業自己的數據驗證。</p>

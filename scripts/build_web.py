@@ -267,24 +267,12 @@ def p_home(cur):
 
 
 def p_product(cur):
-    return phead(cur, x("czon agent：一句话交代任务，智能体查数、判断并执行", "czon agent: brief it in one sentence; it looks up the data, judges and acts"),
-                 x("czon agent 是知远驭盛推出的开源企业级智能体。员工像交代同事一样提出任务，智能体调用技能读取企业系统，给出带来源的结论，再把后续动作安排好；全部部署在企业自己的环境里。",
-                   "czon agent is Zhiyuan Yusheng’s open-source enterprise AI agent. Staff hand over a task as they would to a colleague; the agent uses skills to read company systems, answers with sources and arranges the next steps, all inside the company’s own environment.")) + f"""
-<section class="sec" style="padding-top:24px"><div class="wrap">{fig(cur, 'product-ui', x('czon agent 工作台：技能在工作、结论带来源、动作有分寸、运行可审计', 'czon agent workspace: skills at work, sourced answers, bounded actions, auditable runs'), x('示例数据。', 'Illustrative data.'), eager=True)}</div></section>
-{story(cur, 'os', x('把智能体当作一台操作系统来设计', 'Designed like an operating system'),
-       x('操作系统的内核很小，驱动、进程和应用都能替换和扩展。czon agent 用同样的结构组织智能体，能长期演进，也便于审计。', 'An OS keeps a small kernel while drivers, processes and apps can be swapped and extended. czon agent is organised the same way, so it can evolve for years and stay auditable.'), eyebrow=x('架构', 'Architecture'))}
-{story(cur, 'arch', x('一层管一件事，数据边界清楚可控', 'One job per layer, clear data boundaries'),
-       x('从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口：只接企业自有模型时，数据不出内网；调用外部模型时，请求经网关发出，按约定限定字段并脱敏。', 'Entry points, core, skills and connections all run in the company’s environment. The model gateway is the only exit: with in-house models, data never leaves the intranet; with external models, requests go through the gateway with restricted, masked fields.'))}
-{story(cur, 'connect', x('数据在哪里，智能体就在哪里', 'The agent goes where the data is'),
-       x('数据不迁移，系统不推翻。智能体通过连接技能，在原有系统里读、在原有系统里写，结果回到原来的流程。', 'No data migration, no system replacement. Through connection skills the agent reads and writes in existing systems, and results flow back into existing processes.'))}
-{story(cur, 'skills', x('经验一旦写下来，就成了组织的资产', 'Written-down experience becomes an organisational asset'),
-       x('驻场工程师和业务骨干一起，把老师傅脑子里的判断写成技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。人员变动，能力留下。', 'On-site engineers and key users turn veterans’ judgement into skill cards: when to use them, what data to read, which rules apply, what to deliver and where the limits are. People move on; the capability stays.'), eyebrow=x('技能', 'Skills'))}
-{story(cur, 'harness', x('同一个模型，换一层外壳，效果和成本都不一样', 'Same model, different harness, different results and cost'),
-       x('模型相同，检索、记忆和上下文怎么组织，决定了答得准不准、花多少钱。czon agent 把这层外壳拆成五个部分，每一部分都由企业自己掌握。', 'With the same model, how retrieval, memory and context are organised decides accuracy and cost. czon agent splits this harness into five parts, each owned by the company.'))}
-{story(cur, 'extend', x('每家企业都不一样，定制再多，内核也能持续升级', 'Every company is different; the core keeps upgrading anyway'),
-       x('企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。客户越多，共享的内核越成熟，每家的定制都原样保留。', 'Skills, connections, definitions and models attach to extension points outside the core. The more customers, the more mature the shared core, while each customer’s customisation stays intact.'))}
-{story(cur, 'entry', x('智能体应该出现在员工工作的地方', 'The agent shows up where people work'),
-       x('网页、手机、钉钉、语音设备和大屏共用一套账号和权限，员工在哪里工作，就在哪里交代任务。', 'Web, mobile, DingTalk, voice devices and wall displays share one set of accounts and permissions; staff brief the agent wherever they work.'))}
+    """czon agent 页：AI Native 的工作方式，正文图示在 scripts/web_native.py。"""
+    import web_native
+    web_native.bind(x)
+    return phead(cur, x("czon agent：说出结果，AI 去办，你来拍板", "czon agent: state the result, AI does the work, you decide"),
+                 x("czon agent 是知远驭盛推出的开源企业级智能体。员工说出要的结果，技能按时把要定的事带到面前，AI 用员工的身份去查、去算、去起草，写回业务系统之前先问人，每一步都留下记录；全部部署在企业自己的环境里。",
+                   "czon agent is Zhiyuan Yusheng’s open-source enterprise AI agent. Staff state the result they want; skills bring decisions to them on schedule, and the AI looks up, calculates and drafts as that person, asks before writing back to business systems and records every step, all inside the company’s own environment.")) + web_native.body(cur) + f"""
 <section class="sec"><div class="wrap split">
   <div><h2>{x('可信与治理', 'Trust and governance')}</h2><p class="sub">{x('口径、权限、动作边界和审计，决定了智能体能不能进生产系统。', 'Definitions, permissions, action boundaries and audit decide whether an agent can enter production systems.')}</p></div>
   <div class="roles">
@@ -298,6 +286,7 @@ def p_product(cur):
     (x('数据会离开企业吗？', 'Does data leave the company?'), x('不会。入口、内核、技能和连接都部署在企业自己的环境里；模型网关是唯一出口，只接企业自有模型时数据不出内网，调用外部模型时按约定限定字段并脱敏。', 'No. Entry points, core, skills and connections run in your own environment; the model gateway is the only exit. With your own models nothing leaves the network; external calls are limited to agreed, masked fields.')),
     (x('需要替换现有的 ERP、MES 吗？', 'Do we have to replace ERP or MES?'), x('不需要。智能体通过开放接口、数据库只读账号、文件目录或 MCP 工具协议连接原有系统，在原系统里读写，结果回到原来的流程。', 'No. The agent connects through open APIs, read-only database accounts, file folders or MCP tools, reads and writes in your existing systems and returns results to the same processes.')),
     (x('用什么大模型？', 'Which models does it use?'), x('模型网关兼容 OpenAI 接口，可以接企业自有模型、国产大模型或外部模型，按任务选用。', 'The gateway is OpenAI-compatible and can use your own models, domestic models or external ones, chosen per task.')),
+    (x('企业自己用 AI 写的工具，能放到 czon 上吗？', 'Can tools we write ourselves with AI run on czon?'), x('能。按 Agent Skills 格式写的技能和轻量小应用，提交后经过自动检查和审核再发布；登录、权限、凭据都用平台现成的，不用自己写。创造与发布流程在 czon agent 2.0 中开发。', 'Yes. Skills in the Agent Skills format and light apps are submitted, checked automatically and reviewed before publishing; they use the platform’s login, permissions and credentials instead of their own. The build-and-publish flow is in development in czon agent 2.0.')),
     (x('开源的代码能自己改吗？', 'Can we modify the open-source code?'), x('可以。内核和技能机制在 GitHub 公开；企业的定制挂在扩展点上，内核随社区升级时定制原样保留。', 'Yes. The core and skill mechanism are public on GitHub; your customisations attach to extension points and survive core upgrades.')),
 ])}
 {close_band(cur)}"""
@@ -836,7 +825,7 @@ def meta():
 # ---------------------------------------------------------------- 外壳
 def nav(cur):
     items = [("home", x("首页", "Home")), ("fde", x("驻场交付 FDE", "FDE delivery")), ("scenarios", x("落地场景", "Scenarios")), ("product", "czon agent"), ("opensource", x("开源与信创", "Open source"))]
-    sec = {k: n for k, _, n, _ in PAGES}.get("product" if cur == "pv" else cur, "home")
+    sec = {k: n for k, _, n, _ in PAGES}.get(cur, "home")
     links = "".join(f'<a href="{href(cur, k)}"{" aria-current=page" if sec == k else ""}>{n}</a>' for k, n in items)
     opts = "".join(f'<li><a href="{href(cur, cur, l)}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}"{" aria-current=true" if l == LANG else ""}>{flag(l)}@@N_{l}@@</a></li>' for l in LANGS)
     return f"""<a class="skip" href="#main">{x('跳到正文', 'Skip to content')}</a>
@@ -914,6 +903,7 @@ def render(cur):
 <link rel="icon" href="{asset(cur, 'mark.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="{asset(cur, 'site.css')}">
 <link rel="stylesheet" href="{asset(cur, 'vis.css')}">
+<link rel="stylesheet" href="{asset(cur, 'native.css')}">
 <script type="application/ld+json">{jsonld(cur)}</script>
 </head>
 <body>
@@ -1022,18 +1012,6 @@ Allow: /
 
 Sitemap: {SITE}/sitemap.xml
 """, encoding="utf-8")
-    # 预览：czon agent 页「AI Native 的工作方式」，只出简体中文，不进站点地图，noindex；确认后并入 czon agent 页
-    import web_native
-    LANG = "zh"
-    TITLES, DESC = meta()
-    web_native.bind(x)
-    PATH["pv"], TITLES["pv"], DESC["pv"], PAGE_PARENT["pv"], BODY["pv"] = "preview/native/", "czon agent（预览）", DESC["product"], "home", lambda c: web_native.page(c, phead, close_band)
-    page = render("pv").replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
-    page = page.replace('vis.css">', 'vis.css">\n<link rel="stylesheet" href="../../assets/native.css">', 1)
-    for l, n in LANG_NAME.items():
-        page = page.replace(f"@@N_{l}@@", n).replace(f"@@S_{l}@@", LANG_SHORT[l])
-    (OUT / "preview" / "native").mkdir(parents=True, exist_ok=True)
-    (OUT / "preview" / "native" / "index.html").write_text(page, encoding="utf-8")
     print(f"已生成 {OUT}：{len(PAGES) * len(LANGS)} 个页面 + llms.txt + llms-full.txt + sitemap.xml + robots.txt")
 
 

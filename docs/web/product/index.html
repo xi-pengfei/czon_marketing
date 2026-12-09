@@ -10,6 +10,7 @@
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/vis.css">
+<link rel="stylesheet" href="../assets/native.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://czon.cn/#org","name":"知远驭盛","alternateName":["Zhiyuan Yusheng","czon"],"slogan":"AI Native 先行一步","url":"https://czon.cn/","logo":"https://czon.cn/assets/mark.svg","telephone":"+86-400-029-3718","contactPoint":{"@type":"ContactPoint","telephone":"+86-400-029-3718","contactType":"sales","areaServed":"CN","availableLanguage":["zh-CN","zh-Hant","en"]},"sameAs":["https://github.com/xi-pengfei/czon_agent"]},{"@type":"WebSite","@id":"https://czon.cn/#site","url":"https://czon.cn/","name":"czon agent","publisher":{"@id":"https://czon.cn/#org"},"inLanguage":["zh-CN","zh-Hant","en"]},{"@type":"WebPage","@id":"https://czon.cn/product/#page","url":"https://czon.cn/product/","name":"产品","description":"czon agent 的工作方式与架构：操作系统式内核、模型网关唯一出口、连接原有系统、技能卡沉淀经验、扩展点支持定制与持续升级，网页、手机、钉钉与语音多入口。","inLanguage":"zh-CN","isPartOf":{"@id":"https://czon.cn/#site"},"dateModified":"2026-12-07","about":{"@id":"https://czon.cn/#czon-agent"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://czon.cn/"},{"@type":"ListItem","position":2,"name":"产品","item":"https://czon.cn/product/"}]}},{"@type":"SoftwareApplication","@id":"https://czon.cn/#czon-agent","name":"czon agent","applicationCategory":"BusinessApplication","operatingSystem":"Ubuntu, Windows, macOS","description":"czon agent 是知远驭盛推出的开源企业级智能体，面向制造与流通企业：一句话交代任务，读取 ERP、MES、WMS 数据，给出带来源的结论并安排后续动作。","url":"https://czon.cn/product/","publisher":{"@id":"https://czon.cn/#org"},"isAccessibleForFree":true,"softwareHelp":"https://czon.cn/glossary/"},{"@type":"SoftwareSourceCode","@id":"https://czon.cn/#source","name":"czon_agent","codeRepository":"https://github.com/xi-pengfei/czon_agent","programmingLanguage":["Python","TypeScript"],"targetProduct":{"@id":"https://czon.cn/#czon-agent"}}]}</script>
 </head>
 <body>
@@ -24,60 +25,106 @@
 <main id="main">
 <header class="phead"><div class="wrap">
   <nav class="crumb" aria-label="面包屑"><a href="../">首页</a> / <span aria-current="page">产品</span></nav>
-  <h1>czon agent：一句话交代任务，智能体查数、判断并执行</h1><p class="lead">czon agent 是知远驭盛推出的开源企业级智能体。员工像交代同事一样提出任务，智能体调用技能读取企业系统，给出带来源的结论，再把后续动作安排好；全部部署在企业自己的环境里。</p>
+  <h1>czon agent：说出结果，AI 去办，你来拍板</h1><p class="lead">czon agent 是知远驭盛推出的开源企业级智能体。员工说出要的结果，技能按时把要定的事带到面前，AI 用员工的身份去查、去算、去起草，写回业务系统之前先问人，每一步都留下记录；全部部署在企业自己的环境里。</p>
   <div class="cta"><a class="btn book" href="../book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>预约现场诊断</span><i class="go">→</i></a><a class="btn line" href="tel:4000293718">致电 400 029 3718</a></div>
 </div></header>
-<section class="sec" style="padding-top:24px"><div class="wrap"><figure class="vfig" aria-label="czon agent 工作台：技能在工作、结论带来源、动作有分寸、运行可审计"><div class="vprod"><div class="vapp">
-  <div class="vapp-top"><span class="dots"><i></i><i></i><i></i></span><b>华东工厂 · 计划部</b><span class="sp"></span><span class="pill">企业私有部署</span><span class="pill">会话 2 / 3 并行</span></div>
-  <div class="vapp-body">
-    <aside class="vapp-side"><span class="new">＋ 新任务</span><ul><li class="on">下周工单缺料排查</li><li class="">G7 壳体交期答复</li><li class="">10 月低毛利订单复盘</li><li class="">华东区回款周报</li><li class="">每日 07:30 齐套检查</li></ul></aside>
-    <div class="vapp-main">
-      <div class="msg u in"><span class="who">计划部 · 李主管</span>下周要开的 48 张工单，哪些缺料？没在途的直接催采购。</div>
-      <div class="msg a in"><img class="av" src="../assets/avatar.png" alt="" width="30" height="30"><div><div class="calls"><span class="sk">技能 · 齐套检查 v2.1</span><span>ERP BOM</span><span>WMS 库存</span><span>采购在途</span></div>
-        <p>48 张工单中 <b>12 张缺料</b>，卡在 3 个物料上；其中 2 个没有在途，已安排催货。</p>
-        <div class="kbars"><div class="kb"><span>铝材 6061</span><i><em style="--w:55%"></em><em class="t" style="--w:18%"></em></i><b>缺 1.2 t</b></div><div class="kb"><span>M6 螺丝</span><i><em style="--w:62%"></em><em class="t" style="--w:0%"></em></i><b>缺 2 万颗</b></div><div class="kb"><span>包装箱 B3</span><i><em style="--w:70%"></em><em class="t" style="--w:0%"></em></i><b>缺 600 个</b></div><p class="lg"><i class="s"></i>库存<i class="t"></i>在途<i class="g"></i>缺口 · 来源：ERP 工单 48 张 · WMS 12-02 07:30 快照</p></div>
-        <div class="card-act"><div class="t"><b>钉钉待办 · 采购专员 刘洋</b><span>M6 螺丝 2 万颗、包装箱 B3 600 个，12/5 前到货</span></div><span class="st ok">已派发</span></div>
-        <div class="card-act"><div class="t"><b>请购单草稿 × 2</b><span>采购确认后写入 ERP</span></div><span class="st wait">等确认</span></div>
-      </div></div>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">Vibe Coding 时代的企业级底座</span><h2>人人都能用 AI 写代码了，底座还得有人负责</h2><p>AI 写得出一个报表工具、一张填报单，写不稳登录、权限、审批和密钥保管，这些一出错就是安全事故。czon 把它们做好、测好、持续升级，AI 只写业务这一层，测试和审查也集中在这一层。</p></div>
+<figure class="vfig nfig"><div class="nvibe">
+  <div class="vb-side vb-hand"><div class="vb-h"><b>各自手搓</b><span>每个工具底下各写一套</span></div>
+    <div class="vb-cols"><div class="vb-col"><div class="vb-app">采购比价工具</div><ul><li class="h-"><b>登录</b><span>自己写</span></li><li class="h-warn"><b>权限</b><span>写死在代码里</span></li><li class="h-bad"><b>密钥</b><span>明文放在代码里</span></li><li class="h-none"><b>审计</b><span>没有</span></li></ul></div><div class="vb-col"><div class="vb-app">应收报表助手</div><ul><li class="h-bad"><b>登录</b><span>共用一个账号</span></li><li class="h-bad"><b>权限</b><span>看得到全公司</span></li><li class="h-warn"><b>密钥</b><span>写在配置文件里</span></li><li class="h-none"><b>审计</b><span>没有</span></li></ul></div><div class="vb-col"><div class="vb-app">请假审批小程序</div><ul><li class="h-"><b>登录</b><span>自己写</span></li><li class="h-warn"><b>审批</b><span>自己写了一套</span></li><li class="h-"><b>通知</b><span>群机器人</span></li><li class="h-bad"><b>人离职</b><span>脚本照样跑</span></li></ul></div></div>
+    <p class="vb-note">工具越多，漏洞越多，没人说得清谁能看到什么。</p></div>
+  <div class="vb-vs">VS</div>
+  <div class="vb-side vb-czon"><div class="vb-h"><b>在 czon 上写</b><span>底座只有一套，已经做好、测好</span></div>
+    <div class="vb-layer"><em>AI 写</em><div class="vb-apps"><div class="vb-app ai">采购比价工具</div><div class="vb-app ai">应收报表助手</div><div class="vb-app ai">请假审批小程序</div></div><i>审查只看这一层</i></div>
+    <div class="vb-base"><em>czon 平台</em><div><span>登录与组织</span><span>权限</span><span>凭据保管</span><span>连接器</span><span>审批</span><span>定时</span><span>通知</span><span>知识库</span><span>隔离运行</span><span>审计</span><span>离线安装与升级</span></div><i>持续维护和升级，AI 不重写</i></div></div>
+</div><figcaption>示意。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">技能与应用的上架审核</span><h2>AI 写之前先读规矩，交上来先过检查</h2><p>业务骨干说一句话、驻场工程师动手、外部编码智能体提交，写出的技能和小应用都走同一条路。</p></div>
+<figure class="vfig nfig"><div class="nforge">
+  <div class="nfg-who"><em>谁来写</em><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>业务骨干</b><span>说一句话，平台的创造智能体来写</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><b>驻场工程师</b><span>和业务一起写技能卡</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><b>外部编码智能体</b><span>Claude Code、Codex 等按规范写，命令行提交</span></div></div>
+  <div class="nfg-book"><em>写之前先读</em><b>平台开发技能</b><p>每个平台能力都附一份给 AI 看的用法说明，换人、换模型写出来都是同一种结构。</p><ul><li>登录和身份：调平台的，不自己写</li><li>读金蝶：走连接器，用使用者的权限</li><li>发通知、发起审批：调平台接口</li><li>密钥：一个都不许放进包里</li></ul></div>
+  <ol class="nfg-steps"><li style="--i:0"><i>1</i><b>自动检查</b><span>格式、危险内容、包里有没有密钥；用示例问题测它能不能被正确选中</span></li><li style="--i:1"><i>2</i><b>自己先试</b><span>通过检查后只对提交人生效</span></li><li style="--i:2"><i>3</i><b>审核</b><span>一屏看清要用哪些连接器、读写哪些数据、发布给谁</span></li><li style="--i:3"><i>4</i><b>发布</b><span>按部门或个人定谁能用</span></li><li style="--i:4"><i>5</i><b>改版与回退</b><span>新版本重走检查，旧版保留，一键回退或下架</span></li></ol>
+</div><figcaption>示意。创造与发布流程在 czon agent 2.0 中开发。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">开放标准</span><h2>跟着行业通行的标准走，不被锁定</h2><p>模型、技能、连接、登录都用通行的接口和格式，换模型、接新系统都不用推倒重来。</p></div>
+<figure class="vfig nfig"><div class="nstd"><div class="nst-side l"><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><em>模型</em><b>OpenAI 兼容接口</b><span>私有部署模型、国产大模型、云端模型，按任务选用</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg><em>技能</em><b>Agent Skills 开放格式</b><span>一个文件夹一个 SKILL.md，Claude Code、Codex 写的技能直接能用</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H20M17 12v3M20 12v2"/></svg><em>连接</em><b>MCP 协议</b><span>另有 HTTP 接口和数据库连接器，金蝶等业务系统有现成模板</span><small>开发中</small></div></div>
+  <div class="nst-core"><span class="nlogo"></span><b>czon agent</b><span>协议开放，运行器可以替换</span></div>
+  <div class="nst-side r"><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><em>登录</em><b>企业统一身份</b><span>钉钉、本地账号已支持；OIDC、LDAP 等按需接入</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><em>部署</em><b>私有化部署</b><span>单机部署、离线安装包、备份与恢复，纯内网可用</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><em>信创</em><b>国产数据库</b><span>连接器支持达梦、人大金仓等</span><small>开发中</small></div></div></div><figcaption>标「开发中」的在 czon agent 2.0 中开发。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">智能体工作流</span><h2>一件事，在 czon 里这样走完</h2><p>以金蝶付款审批为例：AI 做查、算、写的活，决定留给人。</p></div>
+<figure class="vfig nfig"><div class="nflow"><div class="nf-line"><s></s></div><ol><li class="n-skill" style="--i:0"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></i><em>技能</em><b>按时醒来</b><span>每天 08:00 查一遍金蝶里待你审批的付款单</span></li><li class="n-ai" style="--i:1"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H20M17 12v3M20 12v2"/></svg></i><em>AI</em><b>用你的身份去读</b><span>带着你的凭据，你看得到的，它才看得到</span></li><li class="n-ai" style="--i:2"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></i><em>AI</em><b>在隔离容器里算</b><span>一个任务一个容器，默认不通外网</span></li><li class="n-ai" style="--i:3"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg></i><em>AI</em><b>把事放到你面前</b><span>写清要你定什么、它怎么看、依据在哪</span></li><li class="n-me" style="--i:4"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10V5.5a1.5 1.5 0 013 0V11M14 10.5V7a1.5 1.5 0 013 0v6c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3L4 13.5a1.5 1.5 0 012.4-1.8L8 13.5"/></svg></i><em>你</em><b>拍板</b><span>同意、退回或改一改，决定权在人</span></li><li class="n-sys" style="--i:5"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg></i><em>系统</em><b>写回并留痕</b><span>确认后才写回金蝶，每一步可回放</span></li></ol></div><figcaption>示意。色带标出 AI 在工作的环节，深色是人拍板的环节。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">AI 原生工作台</span><h2>事情找上门，打开就知道今天该定什么</h2><p>首页上的每一条，都来自某个技能的输出，并标明来自哪个技能。</p></div>
+<figure class="vfig nfig"><div class="ndesk">
+  <aside><span class="nlogo"></span><ul><li class="on">首页</li><li class="">判断<sup>3</sup></li><li class="">交办</li><li class="">技能</li><li class="">应用</li><li class="">成果</li></ul></aside>
+  <div class="nd-main">
+    <section class="nd-now"><h4>此刻<small>离月底还有 23 天，回款才过半，催款函可以先热热身了。</small><time>08:15 应付到期 刚更新</time></h4><p class="new">本周到期应付 38.6 万，其中 2 笔供应商已来电催款。<span class="nsrc">应付到期</span></p><p class="">华东区回款完成 52%，离月底还有 23 天。<span class="nsrc">回款进度</span></p><p class="">下周 14 张工单里有 3 张缺料，采购已在跟。<span class="nsrc">物料齐套</span></p>
+      <p class="nd-sum">下面有 <b>3</b> 件事需要你判断，与你有关的 <b>5</b> 个流程在进行，其中 <b>1</b> 个卡住了。</p></section>
+    <section class="nd-cols">
+      <div class="nd-judge"><h5>需要你判断<sup>3</sup></h5><div class="njudge mini">
+  <div class="nj-top"><span class="nj-tag">金蝶待我审批</span><span>FK-1203</span></div>
+  <div class="nj-row"><em>要你定什么</em><b>付款单 FK-1203：付华信精密 18.4 万，是否按时付？</b></div>
+  <div class="nj-row"><em>AI 看法</em><p>建议按时付。逾期有利息，余额够，货已验收。</p></div>
+  <div class="nj-row"><em>依据</em><ul><li class="">合同约定 11 月 30 日前付款，逾期按日计息 0.05%<span>采购合同 HT-0921 第 6 条</span></li><li class="">入库 3 批全部质检合格<span>金蝶 · 入库单</span></li></ul></div>
+  <div class="nj-act"><button type="button" class="on">同意付款</button><button type="button">退回</button><button type="button">问一句</button></div>
+</div></div>
+      <div class="nd-track"><h5>交办中</h5><ul><li class="t-run"><b>客户 A 追加 3,000 件交期评估</b><span>AI 在执行</span></li><li class="t-wait"><b>供应商 B 对账差异</b><span>在等别人 · 采购</span></li><li class="t-done"><b>十月毛利复盘报告</b><span>已完成，等你验收</span></li></ul></div>
+    </section>
+  </div>
+</div><figcaption>czon agent 2.0 工作台，示意数据。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap split nsplit">
+  <div><span class="eyebrow">人在回路 · 判断卡</span><h2>AI 把话说清楚，人只做决定</h2>
+    <p class="sub">每张卡片四栏：要你定什么、AI 看法、依据、选项。依据逐条标出处，有风险的单独标出；AI 拿不准时直接写「无法判断」和原因。</p>
+    <p class="sub">审批、写入确认、数据冲突、AI 问你、审阅草稿，都用这一张卡。</p></div>
+  <figure class="vfig nfig"><div class="njudge">
+  <div class="nj-top"><span class="nj-tag">金蝶待我审批</span><span>FK-1203</span></div>
+  <div class="nj-row"><em>要你定什么</em><b>付款单 FK-1203：付华信精密 18.4 万，是否按时付？</b></div>
+  <div class="nj-row"><em>AI 看法</em><p>建议按时付。逾期有利息，余额够，货已验收。</p></div>
+  <div class="nj-row"><em>依据</em><ul><li class="">合同约定 11 月 30 日前付款，逾期按日计息 0.05%<span>采购合同 HT-0921 第 6 条</span></li><li class="">入库 3 批全部质检合格<span>金蝶 · 入库单</span></li><li class="">本账户本周余额够付，付后余额 126 万<span>金蝶 · 资金日报</span></li><li class="risk">过去一年对这家平均晚付 9 天<span>金蝶 · 付款记录</span></li></ul></div>
+  <div class="nj-act"><button type="button" class="on">同意付款</button><button type="button">退回</button><button type="button">问一句</button></div>
+</div><figcaption>示意数据。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">最小权限</span><h2>AI 用你的身份办事，权限不会比你大</h2><p>同一个技能，谁在用，就带着谁的凭据去读。系统里你看得到什么，AI 就只看得到什么。</p></div>
+<figure class="vfig nfig"><div class="nscope">
+  <div class="ns-who">
+    <div class="p1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>采购 · 张工</b><span>华东采购部</span></div>
+    <div class="p2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>财务 · 李经理</b><span>财务部，全公司应付</span></div>
+  </div>
+  <div class="ns-mid"><svg viewBox="0 0 120 200" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M0 50 C60 50 60 100 120 100"/><path class="l2" d="M0 150 C60 150 60 100 120 100"/></svg></div>
+  <div class="ns-skill"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><b>同一个技能</b><span>应付查询</span></div>
+  <div class="ns-mid"><svg viewBox="0 0 120 200" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M0 100 C60 100 60 50 120 50"/><path class="l2" d="M0 100 C60 100 60 150 120 150"/></svg></div>
+  <div class="ns-sys">
+    <div class="ns-erp"><b>金蝶 · 应付单</b><div class="grid"><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i></div></div>
+    <div class="ns-res"><span class="r1">张工看到 <b>12</b> 张：本部门的</span><span class="r2">李经理看到 <b>86</b> 张：全公司的</span></div>
+  </div>
+</div><figcaption>示意。人员离职、账号停用时，他名下运行中的任务立即停止。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><span class="eyebrow">沙箱隔离</span><h2>每个任务一间隔离的屋子</h2><p>AI 写的代码在容器里跑，容器默认不通外网、读不到密钥、看不到别人的任务。</p></div>
+<figure class="vfig nfig"><div class="nfence">
+  <div class="nf-lan"><span class="lbl">企业内网</span>
+    <div class="nf-plat"><span class="lbl">czon 平台</span>
+      <div class="nf-tasks"><div class="nbox t0"><b>物料齐套</b><span>张工的任务</span><em></em></div><div class="nbox t1"><b>毛利复盘</b><span>李经理的任务</span><em></em></div><div class="nbox t2"><b>应付审批</b><span>定时任务</span><em></em></div></div>
+      <div class="nf-core">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b>凭据保管</b><span>加密保存，只按引用使用，不进容器</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg><b>审计记录</b><span>谁、何时、用什么权限、调了什么</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10V5.5a1.5 1.5 0 013 0V11M14 10.5V7a1.5 1.5 0 013 0v6c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3L4 13.5a1.5 1.5 0 012.4-1.8L8 13.5"/></svg><b>写操作确认</b><span>写回业务系统之前先问人</span></div>
+      </div>
     </div>
-    <aside class="vapp-run"><b>本次运行</b><ul><li><i class="ok"></i>理解任务<span>0.8s</span></li><li><i class="ok"></i>读取 48 张工单 BOM<span>2.1s</span></li><li><i class="ok"></i>比对库存与在途<span>1.4s</span></li><li><i class="ok"></i>派发钉钉待办<span>0.6s</span></li><li><i class="wait"></i>请购单等待确认<span>—</span></li></ul>
-      <b>数据源</b><ul class="src"><li><i class="ok"></i>金蝶 ERP<span>只读</span></li><li><i class="ok"></i>WMS 库存<span>只读</span></li><li><i class="wait"></i>钉钉<span>待办</span></li></ul>
-      <b>权限与额度</b><div class="quota"><span>计划主管 · 写入需确认</span><i><em style="--w:38%"></em></i><span>本月额度 38%</span></div>
-    </aside>
-  </div></div><div class="vnotes"><div><i>1</i><b>技能在工作</b><span>每次调用了哪个技能、读了哪些系统，清晰可查。</span></div><div><i>2</i><b>结论带来源</b><span>每个数字都能追到 ERP、WMS 的具体单据。</span></div><div><i>3</i><b>动作有分寸</b><span>内部待办直接派发；写入 ERP 的单据，等采购确认。</span></div><div><i>4</i><b>运行可审计</b><span>执行步骤、数据源状态、角色权限与用量额度，都记录在侧栏。</span></div></div></div><figcaption>示例数据。</figcaption></figure></div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><p class="eyebrow">架构</p><h2>把智能体当作一台操作系统来设计</h2></div><p class="sub">操作系统的内核很小，驱动、进程和应用都能替换和扩展。czon agent 用同样的结构组织智能体，能长期演进，也便于审计。</p></div>
-  <figure class="vfig" aria-label="示意图：把智能体当作一台操作系统来设计"><div class="vg two"><div class="v "><div class="vh"><b>操作系统的结构</b><span>内核小而稳定，其余都可替换和扩展</span></div><div class="osk"><ol><li style="--i:0"><b>企业数据与工作区</b><em>≈ 文件系统</em></li><li style="--i:1"><b>业务技能</b><em>≈ 应用</em></li><li style="--i:2"><b>会话 · 任务</b><em>≈ 进程</em></li><li style="--i:3"><b>模型网关 · 系统连接</b><em>≈ 驱动</em></li></ol><div class="core"><b>内核</b><span>权限 · 审计</span></div></div></div><div class="v plain"><div class="fd"><b>经济</b><span>模型从网关接入，可以按任务选用大小模型或企业自有模型，算力花在需要的地方。</span><em>例：查询类任务用小模型，经营复盘用大模型</em></div><div class="fd"><b>安全</b><span>内核小而稳定，代码公开可审计；权限、额度和留痕都在内核统一校验，所有技能调用均须经过。</span><em>例：越权查询在内核被拦截，并写入审计日志</em></div><div class="fd"><b>演进</b><span>新业务只增加技能，内核跟随开源社区升级，企业的定制原样保留。</span><em>例：新增「报价测算」，只需增加一个技能文件</em></div></div></div></figure>
+    <div class="nf-out">
+      <div class="ok">金蝶 · 钉钉 · 数据库<small>经连接器，按你的权限</small></div>
+      <div class="ok">私有部署的大模型<small>模型也可以在内网</small></div>
+    </div>
+  </div>
+  <div class="nf-net"><s>互联网</s><small>容器默认不通</small></div>
+</div><figcaption>示意。模型可以私有部署，数据不出内网。</figcaption></figure>
 </div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>一层管一件事，数据边界清楚可控</h2></div><p class="sub">从入口、内核、技能到企业系统，全部部署在企业自己的环境里。模型网关是唯一的出口：只接企业自有模型时，数据不出内网；调用外部模型时，请求经网关发出，按约定限定字段并脱敏。</p></div>
-  <figure class="vfig" aria-label="示意图：一层管一件事，数据边界清楚可控"><div class="v varch"><div class="envtag">企业环境 · 私有部署 · 全程留痕</div><div class="agrid"><div class="alayers"><div class="al " style="--i:0"><b>入口</b><div class="vchips "><span>网页工作台</span><span>手机</span><span>钉钉 · 企业微信</span><span>语音设备</span><span>大屏</span></div><span>员工在熟悉的地方提出任务</span></div><div class="al core" style="--i:1"><b>czon 内核</b><div class="vchips "><span>会话</span><span>任务执行</span><span>技能调度</span><span>工具策略</span><span>用量额度</span><span>模型网关</span></div><span>调度、校验与留痕</span></div><div class="al " style="--i:2"><b>技能</b><div class="vchips "><span>交期答复</span><span>齐套检查</span><span>毛利复盘</span><span>凭证生成</span><span>报价</span><span>企业自建 …</span></div><span>SOP 写成可执行的规则</span></div><div class="al " style="--i:3"><b>知识与口径</b><div class="vchips "><span>指标卡</span><span>知识卡</span><span>术语表</span><span>历史异常</span></div><span>企业定义，一处维护</span></div><div class="al " style="--i:4"><b>企业系统</b><div class="vchips "><span>主流 ERP</span><span>MES</span><span>WMS</span><span>CRM</span><span>OA · 审批</span><span>数据库 · 文件</span></div><span>原系统不迁移、不推翻</span></div></div><div class="aside"><div class="am"><b>企业自有模型</b><span>GPU 本地推理 · 数据不出内网</span></div>
-      <div class="am ext"><b>外部模型 API</b><span>可选；经网关出网，限定字段并脱敏</span></div>
-      <div class="am id"><b>身份与权限</b><span>用户 · 组织 · 角色</span></div></div></div></div></figure>
+<section class="sec"><div class="wrap split nsplit">
+  <div><span class="eyebrow">全链路审计</span><h2>AI 做过的每一步，都能一秒一秒回放</h2>
+    <p class="sub">谁在什么时候、用谁的权限、读了什么、写了什么、人怎么定的，全部记下。出了问题，顺着记录就能查到哪一步。</p></div>
+  <figure class="vfig nfig"><div class="nreplay"><div class="nr-head"><b>FK-1203</b><span>一件事的完整记录</span></div><ol><li class="r-sk" style="--i:0"><time>08:00:02</time><em>技能</em><b>「金蝶待我审批」按时运行</b></li><li class="r-ai" style="--i:1"><time>08:00:05</time><em>AI</em><b>以 李经理 的身份读取付款单 FK-1203</b><span>只读</span></li><li class="r-ai" style="--i:2"><time>08:00:09</time><em>AI</em><b>对照合同、入库单、资金日报，生成判断卡</b></li><li class="r-me" style="--i:3"><time>09:12:40</time><em>李经理</em><b>选择「同意付款」</b><span>人确认</span></li><li class="r-sys" style="--i:4"><time>09:12:41</time><em>系统</em><b>在金蝶提交付款单审批</b><span>写入</span></li><li class="r-ok" style="--i:5"><time>09:12:43</time><em>金蝶</em><b>返回成功，单据状态：已审核</b></li></ol></div><figcaption>示意数据。</figcaption></figure>
 </div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>数据在哪里，智能体就在哪里</h2></div><p class="sub">数据不迁移，系统不推翻。智能体通过连接技能，在原有系统里读、在原有系统里写，结果回到原来的流程。</p></div>
-  <figure class="vfig" aria-label="示意图：数据在哪里，智能体就在哪里"><div class="v vconn"><div class="cgrid"><div class="hub"><span class="pulse"></span><b>czon</b><span>一次对话</span><em>查询 · 汇总 · 生成单据 · 跨系统同步</em></div><div class="cn" style="--i:0"><b>经营管理</b><span>主流 ERP（SAP、Oracle、用友、金蝶等）· 财务</span><em class="t-rw">读写</em></div><div class="cn" style="--i:1"><b>生产制造</b><span>MES · QMS · EAM</span><em class="t-ro">只读</em></div><div class="cn" style="--i:2"><b>供应链</b><span>WMS · SRM · TMS</span><em class="t-rw">读写</em></div><div class="cn" style="--i:3"><b>客户与销售</b><span>CRM · 电商平台 · 报价</span><em class="t-ck">需确认</em></div><div class="cn" style="--i:4"><b>协同办公</b><span>钉钉 · 企业微信 · OA 审批</span><em class="t-rw">读写</em></div><div class="cn" style="--i:5"><b>数据与文档</b><span>数据库 · 数据仓库 · 共享文件</span><em class="t-ro">只读</em></div></div><div class="leg"><span><em class="t-ro">只读</em>只取数，不改动</span><span><em class="t-rw">读写</em>按权限写回原系统</span><span><em class="t-ck">需确认</em>对外动作先由人确认</span></div><p class="vnote">接入方式：开放接口 · 数据库只读账号 · 文件目录 · MCP 工具协议。品牌不代表全版本兼容；具体对象、字段与读写动作，在就绪度评估中逐项确认。</p></div></figure>
-</div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><p class="eyebrow">技能</p><h2>经验一旦写下来，就成了组织的资产</h2></div><p class="sub">驻场工程师和业务骨干一起，把老师傅脑子里的判断写成技能卡：什么时候用、读哪些数据、按什么规则、交付什么、边界在哪。人员变动，能力留下。</p></div>
-  <figure class="vfig" aria-label="示意图：经验一旦写下来，就成了组织的资产"><ol class="vchev"><li class="" style="--i:0"><b>驻场访谈</b><span>把老师傅的判断问清楚</span></li><li class="" style="--i:1"><b>对话生成</b><span>业务人员描述</span></li><li class="hi" style="--i:2"><b>审核上线</b><span>验证后按部门授权</span></li><li class="hi" style="--i:3"><b>调用留痕</b><span>每次调用有记录</span></li><li class="hi" style="--i:4"><b>迭代改进</b><span>按改写率完善</span></li></ol><div class="vg two r" style="margin-top:18px"><div class="v plain"><div class="skc"><div class="skh"><b>技能 · 交期答复</b><em>v1.3</em><span class="st ok">已上线</span></div>
-  <p class="skm">销售部 · 王经理 通过对话创建 · 管理员 2026-11-28 审核 · 授权：销售部、计划部</p>
-  <dl><div><dt>什么时候用</dt><dd>客户询问某型号 N 件、某日前能否交付</dd></div><div><dt>读哪些数据</dt><dd>ERP 销售订单 · BOM · 工艺路线；MES 排产；WMS 库存与在途</dd></div><div><dt>按什么规则</dt><dd>对齐产能、物料、工艺三组数据；取三者中最晚的日期；外协按近 3 次平均周期</dd></div><div><dt>交付什么</dt><dd>最早交期 + 卡点清单 + 给客户的回复草稿</dd></div><div><dt>边界</dt><dd>回复客户前<b>必须由销售确认</b>；插单优先级不自动改</dd></div><div><dt>缺数据时</dt><dd>标注待补充，说明缺少的数据</dd></div></dl>
-  <div class="skf"><span>近 30 天调用 214 次</span><span>人工改写率 6%</span><span>业务测试集 12 / 12 通过</span></div></div></div><div class="v "><div class="vh"><b>版本记录</b><span>每次修改都有确认人</span></div><ol class="vtl2"><li><b>v1.3</b><span>外协周期改为近 3 次平均</span><em>2026-11-28 · 计划部确认</em></li><li><b>v1.2</b><span>增加缺数据时的处理方式</span><em>2026-11-10 · 销售部确认</em></li><li><b>v1.1</b><span>首次上线，授权销售部</span><em>2026-10-22 · 管理员审核</em></li></ol><div class="vh sm"><b>人工改写率</b><span>示例</span></div><div class="cols"><div style="--h:100%;--i:0"><b>18%</b><i></i><span>首月</span></div><div style="--h:78%;--i:1"><b>14%</b><i></i><span>2 月</span></div><div style="--h:61%;--i:2"><b>11%</b><i></i><span>3 月</span></div><div style="--h:44%;--i:3"><b>8%</b><i></i><span>4 月</span></div><div style="--h:33%;--i:4"><b>6%</b><i></i><span>5 月</span></div></div></div></div></figure>
-</div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>同一个模型，换一层外壳，效果和成本都不一样</h2></div><p class="sub">模型相同，检索、记忆和上下文怎么组织，决定了答得准不准、花多少钱。czon agent 把这层外壳拆成五个部分，每一部分都由企业自己掌握。</p></div>
-  <figure class="vfig" aria-label="示意图：同一个模型，换一层外壳，效果和成本都不一样"><div class="vg two"><div class="v "><div class="vh"><b>只改外壳，不改模型</b><span>同一模型，对比此前最好的上下文方法</span></div><div class="vkpi big"><div><b>+7.7<small>分</small></b><span>准确率提升</span></div><div><b>1/4<small></small></b><span>所用上下文 token</span></div></div><div class="hbars"><div class="hb"><span>此前最好方法</span><i><em style="--w:100%" class="g"></em></i><b>100%</b></div><div class="hb"><span>新外壳</span><i><em style="--w:25%"></em></i><b>25%</b></div></div><p class="vnote">在模型不变的前提下，上下文的组织方式同时影响准确率与调用成本。</p><p class="vsrc">数据：Meta-Harness 公开研究，2026</p></div><div class="v "><div class="vh"><b>外壳在 czon agent 中的五个部分</b><span>模型之外的运行层，属于企业自己的资产</span></div><ol class="map"><li><span>提示与规则</span><i>→</i><b>技能卡</b><em>触发条件、规则、边界</em></li><li><span>上下文</span><i>→</i><b>知识卡 · 指标卡</b><em>有效版本、计算口径</em></li><li><span>工具</span><i>→</i><b>工具策略</b><em>能调什么、何时等人确认</em></li><li><span>记忆与经验</span><i>→</i><b>技能迭代</b><em>调用记录、人工改写率</em></li><li><span>任务分配</span><i>→</i><b>内核调度</b><em>多会话并行、可中断</em></li></ol></div></div></figure>
-</div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>每家企业都不一样，定制再多，内核也能持续升级</h2></div><p class="sub">企业的技能、系统连接、口径和模型都挂在内核之外的扩展点上。客户越多，共享的内核越成熟，每家的定制都原样保留。</p></div>
-  <figure class="vfig" aria-label="示意图：每家企业都不一样，定制再多，内核也能持续升级"><div class="vg two"><div class="v "><div class="vh"><b>两种定制方式，升级成本的走向</b><span>示意</span></div><div class="vtbl "><table><thead><tr><th></th><th>每家拉一个分支</th><th>定制挂在扩展点上</th></tr></thead><tbody><tr><td>内核升级</td><td>逐家合并代码</td><td><b>直接升级，技能不改</b></td></tr><tr><td>回归范围</td><td>整套系统</td><td><b>企业自己的技能</b></td></tr><tr><td>社区改进</td><td>难以合入</td><td><b>随内核获得</b></td></tr></tbody></table></div></div><div class="v "><div class="vh"><b>czon agent 的五个扩展点</b><span>核心不动，定制都在核心之外</span></div><div class="ext"><div class="ecore"><b>czon 内核</b><span>跟随社区升级</span></div><div class="epts"><div style="--i:0"><b>业务技能</b><span>按部门授权</span></div><div style="--i:1"><b>系统连接</b><span>ERP · MES …</span></div><div style="--i:2"><b>口径与知识</b><span>企业自管</span></div><div style="--i:3"><b>模型</b><span>可私有部署</span></div><div style="--i:4"><b>入口</b><span>网页 · IM · 语音</span></div></div></div><ol class="vchev"><li class="" style="--i:0"><b>发布兼容说明</b><span>列出接口变化与弃用项</span></li><li class="" style="--i:1"><b>测试环境回归</b><span>企业技能逐一跑业务测试集</span></li><li class="hi" style="--i:2"><b>业务确认后切换</b><span>保留回退版本，一键还原</span></li></ol></div></div></figure>
-</div></section>
-<section class="sec story"><div class="wrap">
-  <div class="st-head"><div><h2>智能体应该出现在员工工作的地方</h2></div><p class="sub">网页、手机、钉钉、语音设备和大屏共用一套账号和权限，员工在哪里工作，就在哪里交代任务。</p></div>
-  <figure class="vfig" aria-label="示意图：智能体应该出现在员工工作的地方"><div class="vent"><div class="ch" style="--i:0"><div class="chh"><b>网页工作台</b><em>WEB</em></div><div class="msg u in">把 10 月低毛利订单整理成经营会材料</div><p class="e">已生成 9 单明细和 3 页结论摘要。</p><span class="file">10 月低毛利订单复盘.xlsx</span></div><div class="ch" style="--i:1"><div class="chh"><b>手机</b><em>MOBILE</em></div><p class="e"><b>交期答复 · 进行中</b>已核对产能与物料，正在查工艺路线……</p><p class="e"><b>3</b>待我确认：请购单草稿 × 2</p></div><div class="ch" style="--i:2"><div class="chh"><b>钉钉 · 企业微信</b><em>IM</em></div><p class="e"><b>@czon</b>华东区本周回款多少？</p><p class="e">本周回款 1,286 万元，较上周 +8%，明细已发送。</p></div><div class="ch" style="--i:3"><div class="chh"><b>语音设备</b><em>VOICE</em></div><p class="e"><b>问</b>ERP 里现在有多少个商品？</p><p class="e"><b>答</b>库存 326 个品项，其中 12 个低于安全库存。</p></div><div class="ch" style="--i:4"><div class="chh"><b>大屏</b><em>DISPLAY</em></div><p class="e big">昨日交付 126 单，准时率 96%，2 单卡在外协环节。</p></div></div><p class="vnote c">各渠道共用一套账号和权限，会话和结果同步。</p></figure>
-</div></section>
+
 <section class="sec"><div class="wrap split">
   <div><h2>可信与治理</h2><p class="sub">口径、权限、动作边界和审计，决定了智能体能不能进生产系统。</p></div>
   <div class="roles">
@@ -87,7 +134,7 @@
     <p><a class="btn line sm" href="../product/governance/">查看可信与治理 →</a></p>
   </div>
 </div></section>
-<section class="sec"><div class="wrap"><div class="khead"><h2>常见问题</h2></div><div class="kfaqs"><details class="kfaq"><summary>数据会离开企业吗？</summary><p>不会。入口、内核、技能和连接都部署在企业自己的环境里；模型网关是唯一出口，只接企业自有模型时数据不出内网，调用外部模型时按约定限定字段并脱敏。</p></details><details class="kfaq"><summary>需要替换现有的 ERP、MES 吗？</summary><p>不需要。智能体通过开放接口、数据库只读账号、文件目录或 MCP 工具协议连接原有系统，在原系统里读写，结果回到原来的流程。</p></details><details class="kfaq"><summary>用什么大模型？</summary><p>模型网关兼容 OpenAI 接口，可以接企业自有模型、国产大模型或外部模型，按任务选用。</p></details><details class="kfaq"><summary>开源的代码能自己改吗？</summary><p>可以。内核和技能机制在 GitHub 公开；企业的定制挂在扩展点上，内核随社区升级时定制原样保留。</p></details></div></div></section>
+<section class="sec"><div class="wrap"><div class="khead"><h2>常见问题</h2></div><div class="kfaqs"><details class="kfaq"><summary>数据会离开企业吗？</summary><p>不会。入口、内核、技能和连接都部署在企业自己的环境里；模型网关是唯一出口，只接企业自有模型时数据不出内网，调用外部模型时按约定限定字段并脱敏。</p></details><details class="kfaq"><summary>需要替换现有的 ERP、MES 吗？</summary><p>不需要。智能体通过开放接口、数据库只读账号、文件目录或 MCP 工具协议连接原有系统，在原系统里读写，结果回到原来的流程。</p></details><details class="kfaq"><summary>用什么大模型？</summary><p>模型网关兼容 OpenAI 接口，可以接企业自有模型、国产大模型或外部模型，按任务选用。</p></details><details class="kfaq"><summary>企业自己用 AI 写的工具，能放到 czon 上吗？</summary><p>能。按 Agent Skills 格式写的技能和轻量小应用，提交后经过自动检查和审核再发布；登录、权限、凭据都用平台现成的，不用自己写。创造与发布流程在 czon agent 2.0 中开发。</p></details><details class="kfaq"><summary>开源的代码能自己改吗？</summary><p>可以。内核和技能机制在 GitHub 公开；企业的定制挂在扩展点上，内核随社区升级时定制原样保留。</p></details></div></div></section>
 <section class="close"><div class="wrap">
   <h2>数据从不说谎。<br>现在，它可以<em>开口</em>了。</h2>
   <p>从一个岗位、一件事开始，用企业自己的数据验证。</p>
