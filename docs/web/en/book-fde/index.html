@@ -30,13 +30,13 @@
 </div></header>
 <section class="sec"><div class="wrap form-wrap">
   <div>
-    <form class="book" novalidate data-endpoint=""
+    <form class="book" novalidate method="post" action="/api/bookings" data-endpoint="/api/bookings"
       data-err-company="Please enter your company name" data-err-contact="Please enter a phone number or email" data-err-need="Choose at least one need, or describe what you would hand to an agent">
-      <div class="field"><label for="company">Company name</label><input type="text" id="company" name="company" autocomplete="organization" placeholder="Full company name"></div>
-      <div class="field"><label for="contact">Contact<small>Phone or email</small></label><input type="text" id="contact" name="contact" autocomplete="tel" placeholder="e.g. +86 138 0000 0000"></div>
+      <div class="field"><label for="company">Company name</label><input type="text" id="company" name="company" required maxlength="120" aria-describedby="booking-error" autocomplete="organization" placeholder="Full company name"></div>
+      <div class="field"><label for="contact">Contact<small>Phone or email</small></label><input type="text" id="contact" name="contact" required maxlength="160" aria-describedby="booking-error" autocapitalize="none" spellcheck="false" autocomplete="tel" placeholder="e.g. +86 138 0000 0000"></div>
       <div class="field"><label for="q">What would you hand to an agent?<small>Optional, one sentence is enough</small></label><textarea id="q" name="q" rows="3" maxlength="300" placeholder="e.g. Which of next week’s orders are short of material?"></textarea></div>
       <fieldset class="field"><legend>Needs<small>Choose any</small></legend><div class="chips"><label><input type="checkbox" name="need" value="kitting"><span>Material kitting</span></label><label><input type="checkbox" name="need" value="delivery"><span>Order delivery</span></label><label><input type="checkbox" name="need" value="margin"><span>Margin review</span></label><label><input type="checkbox" name="need" value="planning"><span>Production planning</span></label><label><input type="checkbox" name="need" value="sourcing"><span>Sourcing</span></label><label><input type="checkbox" name="need" value="quality"><span>Quality</span></label><label><input type="checkbox" name="need" value="equipment"><span>Equipment</span></label><label><input type="checkbox" name="need" value="inventory"><span>Inventory</span></label><label><input type="checkbox" name="need" value="drawings"><span>Drawing AI</span></label><label><input type="checkbox" name="need" value="deploy"><span>Private deployment & open source</span></label><label><input type="checkbox" name="need" value="other"><span>Other</span></label></div></fieldset>
-      <p class="err" role="alert"></p>
+      <label class="booking-consent"><input type="checkbox" name="consent" required aria-describedby="booking-error"> I agree that Zhiyuan Yusheng may store these details and share them with its internal DingTalk group to contact me about this request, not unrelated marketing.</label><div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><noscript><p><a href="/api/booking-form">Open the basic booking form</a></p></noscript><p class="err" id="booking-error" role="alert" tabindex="-1"></p>
       <button class="btn solid" type="submit">Submit</button>
     </form>
     <div class="done" role="status">

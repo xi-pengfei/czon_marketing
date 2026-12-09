@@ -30,13 +30,13 @@
 </div></header>
 <section class="sec"><div class="wrap form-wrap">
   <div>
-    <form class="book" novalidate data-endpoint=""
+    <form class="book" novalidate method="post" action="/api/bookings" data-endpoint="/api/bookings"
       data-err-company="请填写客户名称" data-err-contact="请填写手机、座机或邮箱" data-err-need="请至少选择一项需求，或写下想交给智能体的事">
-      <div class="field"><label for="company">客户名称</label><input type="text" id="company" name="company" autocomplete="organization" placeholder="企业全称"></div>
-      <div class="field"><label for="contact">联系方式<small>手机、座机或邮箱</small></label><input type="text" id="contact" name="contact" autocomplete="tel" placeholder="例如 138 0000 0000"></div>
+      <div class="field"><label for="company">客户名称</label><input type="text" id="company" name="company" required maxlength="120" aria-describedby="booking-error" autocomplete="organization" placeholder="企业全称"></div>
+      <div class="field"><label for="contact">联系方式<small>手机、座机或邮箱</small></label><input type="text" id="contact" name="contact" required maxlength="160" aria-describedby="booking-error" autocapitalize="none" spellcheck="false" autocomplete="tel" placeholder="例如 138 0000 0000"></div>
       <div class="field"><label for="q">想交给智能体的事<small>选填，一句话即可</small></label><textarea id="q" name="q" rows="3" maxlength="300" placeholder="例如：下周要开的工单，哪些缺料？"></textarea></div>
       <fieldset class="field"><legend>需求<small>可多选</small></legend><div class="chips"><label><input type="checkbox" name="need" value="kitting"><span>物料齐套</span></label><label><input type="checkbox" name="need" value="delivery"><span>订单交期</span></label><label><input type="checkbox" name="need" value="margin"><span>经营分析 · 毛利</span></label><label><input type="checkbox" name="need" value="planning"><span>生产计划</span></label><label><input type="checkbox" name="need" value="sourcing"><span>采购供应</span></label><label><input type="checkbox" name="need" value="quality"><span>质量管理</span></label><label><input type="checkbox" name="need" value="equipment"><span>设备管理</span></label><label><input type="checkbox" name="need" value="inventory"><span>仓储库存</span></label><label><input type="checkbox" name="need" value="drawings"><span>图纸 AI 化</span></label><label><input type="checkbox" name="need" value="deploy"><span>私有部署与开源</span></label><label><input type="checkbox" name="need" value="other"><span>其他</span></label></div></fieldset>
-      <p class="err" role="alert"></p>
+      <label class="booking-consent"><input type="checkbox" name="consent" required aria-describedby="booking-error"> 我同意知远驭盛使用以上资料联系本次预约；资料会保存并发送至公司内部钉钉群，不用于无关营销。</label><div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><noscript><p><a href="/api/booking-form">打开无脚本预约表单</a></p></noscript><p class="err" id="booking-error" role="alert" tabindex="-1"></p>
       <button class="btn solid" type="submit">提交预约</button>
     </form>
     <div class="done" role="status">

@@ -1,0 +1,19 @@
+[Unit]
+Description=czon booking intake API
+After=network.target
+[Service]
+User=czonbooking
+Group=czonbooking
+WorkingDirectory=/opt/czon-booking
+EnvironmentFile=/etc/czon-booking.env
+Environment=BOOKING_DB=/var/lib/czon-booking/bookings.sqlite3
+ExecStart=/usr/bin/gunicorn --workers 2 --bind 127.0.0.1:8091 --timeout 30 booking:app
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/czon-booking
+[Install]
+WantedBy=multi-user.target

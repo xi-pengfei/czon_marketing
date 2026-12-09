@@ -1,0 +1,7 @@
+[Unit]
+Description=Retry czon booking notifications every minute
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=60
+[Install]
+WantedBy=timers.target

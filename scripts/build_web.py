@@ -646,13 +646,16 @@ def p_book(cur):
                    f"Leave your company name, contact details and the scenarios you care about, and the FDE team will arrange an on-site diagnosis. In a hurry? Call {TEL}.")) + f"""
 <section class="sec"><div class="wrap form-wrap">
   <div>
-    <form class="book" novalidate data-endpoint=""
+    <form class="book" novalidate method="post" action="/api/bookings" data-endpoint="/api/bookings"
       data-err-company="{x('请填写客户名称', 'Please enter your company name')}" data-err-contact="{x('请填写手机、座机或邮箱', 'Please enter a phone number or email')}" data-err-need="{x('请至少选择一项需求，或写下想交给智能体的事', 'Choose at least one need, or describe what you would hand to an agent')}">
-      <div class="field"><label for="company">{x('客户名称', 'Company name')}</label><input type="text" id="company" name="company" autocomplete="organization" placeholder="{x('企业全称', 'Full company name')}"></div>
-      <div class="field"><label for="contact">{x('联系方式', 'Contact')}<small>{x('手机、座机或邮箱', 'Phone or email')}</small></label><input type="text" id="contact" name="contact" autocomplete="tel" placeholder="{x('例如 138 0000 0000', 'e.g. +86 138 0000 0000')}"></div>
+      <div class="field"><label for="company">{x('客户名称', 'Company name')}</label><input type="text" id="company" name="company" required maxlength="120" aria-describedby="booking-error" autocomplete="organization" placeholder="{x('企业全称', 'Full company name')}"></div>
+      <div class="field"><label for="contact">{x('联系方式', 'Contact')}<small>{x('手机、座机或邮箱', 'Phone or email')}</small></label><input type="text" id="contact" name="contact" required maxlength="160" aria-describedby="booking-error" autocapitalize="none" spellcheck="false" autocomplete="tel" placeholder="{x('例如 138 0000 0000', 'e.g. +86 138 0000 0000')}"></div>
       <div class="field"><label for="q">{x('想交给智能体的事', 'What would you hand to an agent?')}<small>{x('选填，一句话即可', 'Optional, one sentence is enough')}</small></label><textarea id="q" name="q" rows="3" maxlength="300" placeholder="{x('例如：下周要开的工单，哪些缺料？', 'e.g. Which of next week’s orders are short of material?')}"></textarea></div>
       <fieldset class="field"><legend>{x('需求', 'Needs')}<small>{x('可多选', 'Choose any')}</small></legend><div class="chips">{chips}</div></fieldset>
-      <p class="err" role="alert"></p>
+      <label class="booking-consent"><input type="checkbox" name="consent" required aria-describedby="booking-error"> {x('我同意知远驭盛使用以上资料联系本次预约；资料会保存并发送至公司内部钉钉群，不用于无关营销。', 'I agree that Zhiyuan Yusheng may store these details and share them with its internal DingTalk group to contact me about this request, not unrelated marketing.')}</label>
+      <div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <noscript><p><a href="/api/booking-form">{x('打开无脚本预约表单', 'Open the basic booking form')}</a></p></noscript>
+      <p class="err" id="booking-error" role="alert" tabindex="-1"></p>
       <button class="btn solid" type="submit">{x('提交预约', 'Submit')}</button>
     </form>
     <div class="done" role="status">
@@ -1018,3 +1021,4 @@ Sitemap: {SITE}/sitemap.xml
 TITLES, DESC = meta()
 if __name__ == "__main__":
     main()
+
