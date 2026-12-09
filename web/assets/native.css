@@ -27,7 +27,7 @@
 /* 2. 工作台 */
 .ndesk{ display:grid; grid-template-columns:150px 1fr; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 12px 36px rgba(33,16,88,.07); text-align:left; }
 .ndesk aside{ background:#FAF9FD; border-right:1px solid var(--line); padding:20px 12px; }
-.nlogo{ display:block; width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg,#5B2BC9,#7232DF); margin:0 0 20px 8px; }
+.nlogo{ display:block; width:32px; height:32px; border-radius:9px; background:url(badge.svg) center/contain no-repeat; margin:0 0 20px 8px; }
 .ndesk aside ul{ list-style:none; }
 .ndesk aside li{ font-size:14px; padding:8px 12px; border-radius:8px; color:var(--grey); display:flex; justify-content:space-between; align-items:center; }
 .ndesk aside li.on{ background:#EFEAFD; color:var(--violet); font-weight:700; }
@@ -218,6 +218,26 @@ main > section.sec:nth-of-type(odd) .ns-arrow span{ background:#fff; }
 .nfg-steps li:nth-child(3) i{ background:var(--ink); border-color:var(--ink); color:#fff; }
 .nfg-steps b{ display:block; text-align:center; font-size:16px; }
 .nfg-steps span{ display:block; text-align:center; font-size:14px; color:var(--grey); line-height:1.6; margin-top:4px; }
+
+/* 0c. 开放标准 */
+.nstd{ display:grid; grid-template-columns:1fr 240px 1fr; gap:0; align-items:center; text-align:left; }
+.nst-side{ display:grid; gap:14px; }
+.nst-side > div{ position:relative; display:grid; grid-template-columns:40px 1fr; column-gap:12px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:0 8px 28px rgba(33,16,88,.05); }
+.nst-side svg{ grid-row:span 3; width:40px; height:40px; padding:9px; border-radius:12px; background:#EFEAFD; color:var(--violet); }
+.nst-side em{ font-style:normal; font-size:12px; color:#9C97AE; }
+.nst-side b{ font-size:16px; } .nst-side span{ font-size:14px; color:var(--grey); line-height:1.6; }
+.nst-side small{ position:absolute; top:14px; right:14px; font-size:12px; line-height:20px; padding:0 8px; border-radius:10px; background:#F1EFF7; color:var(--grey); }
+.nst-side > div::after{ content:""; position:absolute; top:50%; width:36px; height:2px; background:linear-gradient(90deg,#C9C2E8,#7232DF); }
+.nst-side > div::after{ width:37px; } .nst-side.l > div::after{ right:-38px; } .nst-side.r > div::after{ left:-38px; transform:scaleX(-1); }
+.nst-core{ margin:0 auto; width:168px; height:168px; border-radius:50%; display:grid; place-content:center; justify-items:center; text-align:center; gap:6px; padding:20px;
+  border:2px solid transparent; background:linear-gradient(#fff,#fff) padding-box, var(--vi) border-box; box-shadow:0 0 0 10px rgba(114,50,223,.05), 0 16px 40px rgba(33,16,88,.10); }
+.nst-core .nlogo{ margin:0; width:40px; height:40px; }
+.nst-core b{ font-size:18px; } .nst-core span{ font-size:12px; color:var(--grey); }
+@media (max-width:960px){
+  .nstd{ grid-template-columns:1fr; gap:16px; }
+  .nst-core{ order:-1; width:180px; justify-self:center; margin:0; }
+  .nst-side > div::after{ display:none; }
+}
 
 @media (max-width:960px){
   .nvibe{ grid-template-columns:1fr; gap:12px; } .vb-vs{ margin:0 auto; }

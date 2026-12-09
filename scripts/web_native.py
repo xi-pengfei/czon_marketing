@@ -14,8 +14,9 @@ def fig(body, cap):
     return f'<figure class="vfig nfig">{body}<figcaption>{cap}</figcaption></figure>'
 
 
-def head(h2, sub):
-    return f'<div class="khead"><h2>{h2}</h2><p>{sub}</p></div>'
+def head(h2, sub, eb=""):
+    e = f'<span class="eyebrow">{eb}</span>' if eb else ""
+    return f'<div class="khead">{e}<h2>{h2}</h2><p>{sub}</p></div>'
 
 
 ICON = {
@@ -81,6 +82,21 @@ def forge():
   <div class="nfg-book"><em>{x("写之前先读", "Read first")}</em><b>{x("平台开发技能", "Platform dev skills")}</b><p>{x("每个平台能力都附一份给 AI 看的用法说明，换人、换模型写出来都是同一种结构。", "Each platform capability ships usage notes for AI, so any person or model produces the same structure.")}</p><ul>{rr}</ul></div>
   <ol class="nfg-steps">{ss}</ol>
 </div>'''
+
+
+# ---------------------------------------------------------------- 0c. 开放标准
+def standards():
+    L = [("spark", x("模型", "Models"), x("OpenAI 兼容接口", "OpenAI-compatible API"), x("私有部署模型、国产大模型、云端模型，按任务选用", "Private, domestic or cloud models, chosen per task"), ""),
+         ("card", x("技能", "Skills"), x("Agent Skills 开放格式", "Agent Skills open format"), x("一个文件夹一个 SKILL.md，Claude Code、Codex 写的技能直接能用", "One folder, one SKILL.md; skills written with Claude Code or Codex just work"), ""),
+         ("key", x("连接", "Connections"), x("MCP 协议", "MCP"), x("另有 HTTP 接口和数据库连接器，金蝶等业务系统有现成模板", "Plus HTTP and database connectors, with templates for Kingdee and others"), x("开发中", "In development"))]
+    R = [("user", x("登录", "Identity"), x("企业统一身份", "Enterprise identity"), x("钉钉、本地账号已支持；OIDC、LDAP 等按需接入", "DingTalk and local accounts today; OIDC, LDAP and more as needed"), ""),
+         ("box", x("部署", "Deployment"), x("私有化部署", "Private deployment"), x("单机部署、离线安装包、备份与恢复，纯内网可用", "Single-server install, offline packages, backup and restore, fully offline"), ""),
+         ("lock", x("信创", "Domestic stack"), x("国产数据库", "Domestic databases"), x("连接器支持达梦、人大金仓等", "Connectors for Dameng, Kingbase and others"), x("开发中", "In development"))]
+    def side(items, cls):
+        return f'<div class="nst-side {cls}">' + "".join(f'<div>{ic(i)}<em>{k}</em><b>{t}</b><span>{d}</span>{f"<small>{st}</small>" if st else ""}</div>' for i, k, t, d, st in items) + '</div>'
+    return f'''<div class="nstd">{side(L, "l")}
+  <div class="nst-core"><span class="nlogo"></span><b>czon agent</b><span>{x("协议开放，运行器可以替换", "Open protocols, replaceable runner")}</span></div>
+  {side(R, "r")}</div>'''
 
 
 # ---------------------------------------------------------------- 1. 一件事怎么走完
@@ -213,32 +229,35 @@ def page(cur, phead, close_band):
     return phead(cur, x("czon agent：说出结果，AI 去办，你来拍板", "czon agent: state the result, AI does the work, you decide"),
                  x("员工不用再一个个打开系统找事做。技能按时把要你定的事、与你有关的进展带到面前，AI 用你的身份去查、去算、去起草，写回业务系统之前先问你，每一步都留下记录。",
                    "Staff no longer open system after system looking for work. Skills bring decisions and progress to you on schedule; AI looks up, calculates and drafts as you, asks before writing back, and records every step.")) + f'''
-<section class="sec"><div class="wrap">{head(x("人人都能用 AI 写代码了，底座还得有人负责", "Anyone can write code with AI now; someone still has to own the foundation"), x("AI 写得出一个报表工具、一张填报单，写不稳登录、权限、审批和密钥保管，这些一出错就是安全事故。czon 把它们做好、测好、持续升级，AI 只写业务这一层，测试和审查也集中在这一层。", "AI can write a report tool or a form; it can’t reliably write login, permissions, approvals or key storage, where one slip is a security incident. czon builds, tests and keeps upgrading them, so AI writes only the business layer, and testing and review focus there."))}
+<section class="sec"><div class="wrap">{head(x("人人都能用 AI 写代码了，底座还得有人负责", "Anyone can write code with AI now; someone still has to own the foundation"), x("AI 写得出一个报表工具、一张填报单，写不稳登录、权限、审批和密钥保管，这些一出错就是安全事故。czon 把它们做好、测好、持续升级，AI 只写业务这一层，测试和审查也集中在这一层。", "AI can write a report tool or a form; it can’t reliably write login, permissions, approvals or key storage, where one slip is a security incident. czon builds, tests and keeps upgrading them, so AI writes only the business layer, and testing and review focus there."), x("Vibe Coding 时代的企业级底座", "Enterprise foundation for the vibe-coding era"))}
 {fig(vibe(), x("示意。", "Illustrative."))}
 </div></section>
-<section class="sec"><div class="wrap">{head(x("AI 写之前先读规矩，交上来先过检查", "AI reads the rules before it writes; every submission is checked"), x("业务骨干说一句话、驻场工程师动手、外部编码智能体提交，写出的技能和小应用都走同一条路。", "Whether a key user describes it, an on-site engineer builds it or an external coding agent submits it, every skill and mini-app takes the same path."))}
+<section class="sec"><div class="wrap">{head(x("AI 写之前先读规矩，交上来先过检查", "AI reads the rules before it writes; every submission is checked"), x("业务骨干说一句话、驻场工程师动手、外部编码智能体提交，写出的技能和小应用都走同一条路。", "Whether a key user describes it, an on-site engineer builds it or an external coding agent submits it, every skill and mini-app takes the same path."), x("技能与应用的上架审核", "Skill and app publishing review"))}
 {fig(forge(), x("示意。创造与发布流程在 czon agent 2.0 中开发。", "Illustrative. The build-and-publish flow is in development in czon agent 2.0."))}
 </div></section>
-<section class="sec"><div class="wrap">{head(x("一件事，在 czon 里这样走完", "How one item runs through czon"), x("以金蝶付款审批为例：AI 做查、算、写的活，决定留给人。", "A Kingdee payment approval: AI does the looking up, calculating and drafting; people make the call."))}
+<section class="sec"><div class="wrap">{head(x("跟着行业通行的标准走，不被锁定", "Built on industry standards, no lock-in"), x("模型、技能、连接、登录都用通行的接口和格式，换模型、接新系统都不用推倒重来。", "Models, skills, connections and identity all use common interfaces and formats. Switch models, add systems or write skills with other tools without starting over."), x("开放标准", "Open standards"))}
+{fig(standards(), x("标「开发中」的在 czon agent 2.0 中开发。", "Items marked “In development” are being built in czon agent 2.0."))}
+</div></section>
+<section class="sec"><div class="wrap">{head(x("一件事，在 czon 里这样走完", "How one item runs through czon"), x("以金蝶付款审批为例：AI 做查、算、写的活，决定留给人。", "A Kingdee payment approval: AI does the looking up, calculating and drafting; people make the call."), x("智能体工作流", "Agentic workflow"))}
 {fig(flow(), x("示意。色带标出 AI 在工作的环节，深色是人拍板的环节。", "Illustrative. The colour band marks AI at work; dark marks the human decision."))}
 </div></section>
-<section class="sec"><div class="wrap">{head(x("事情找上门，打开就知道今天该定什么", "Work comes to you: open it and see what to decide today"), x("首页上的每一条，都来自某个技能的输出，并标明来自哪个技能。", "Every line on the home screen comes from a skill and says which one."))}
+<section class="sec"><div class="wrap">{head(x("事情找上门，打开就知道今天该定什么", "Work comes to you: open it and see what to decide today"), x("首页上的每一条，都来自某个技能的输出，并标明来自哪个技能。", "Every line on the home screen comes from a skill and says which one."), x("AI 原生工作台", "AI-native workspace"))}
 {fig(desk(), x("czon agent 2.0 工作台，示意数据。", "czon agent 2.0 workspace, illustrative data."))}
 </div></section>
 <section class="sec"><div class="wrap split nsplit">
-  <div><span class="eyebrow">{x("判断卡", "Decision card")}</span><h2>{x("AI 把话说清楚，人只做决定", "AI lays it out; people only decide")}</h2>
+  <div><span class="eyebrow">{x("人在回路 · 判断卡", "Human-in-the-loop · decision card")}</span><h2>{x("AI 把话说清楚，人只做决定", "AI lays it out; people only decide")}</h2>
     <p class="sub">{x("每张卡片四栏：要你定什么、AI 看法、依据、选项。依据逐条标出处，有风险的单独标出；AI 拿不准时直接写「无法判断」和原因。", "Every card has four parts: what to decide, the AI’s view, evidence and options. Each piece of evidence is sourced and risks are flagged; when unsure, the AI says “can’t tell” and why.")}</p>
     <p class="sub">{x("审批、写入确认、数据冲突、AI 问你、审阅草稿，都用这一张卡。", "Approvals, write confirmations, data conflicts, AI questions and draft reviews all use this one card.")}</p></div>
   {fig(judge(), x("示意数据。", "Illustrative data."))}
 </div></section>
-<section class="sec"><div class="wrap">{head(x("AI 用你的身份办事，权限不会比你大", "AI works as you, never with more rights than you"), x("同一个技能，谁在用，就带着谁的凭据去读。系统里你看得到什么，AI 就只看得到什么。", "The same skill reads with the credentials of whoever is using it. AI sees exactly what you can see in the system."))}
+<section class="sec"><div class="wrap">{head(x("AI 用你的身份办事，权限不会比你大", "AI works as you, never with more rights than you"), x("同一个技能，谁在用，就带着谁的凭据去读。系统里你看得到什么，AI 就只看得到什么。", "The same skill reads with the credentials of whoever is using it. AI sees exactly what you can see in the system."), x("最小权限", "Least privilege"))}
 {fig(scope(), x("示意。人员离职、账号停用时，他名下运行中的任务立即停止。", "Illustrative. When someone leaves and the account is disabled, their running tasks stop at once."))}
 </div></section>
-<section class="sec"><div class="wrap">{head(x("每个任务一间隔离的屋子", "Every task gets its own sealed room"), x("AI 写的代码在容器里跑，容器默认不通外网、读不到密钥、看不到别人的任务。", "Code the AI writes runs in a container with no internet by default, no access to keys and no view of other tasks."))}
+<section class="sec"><div class="wrap">{head(x("每个任务一间隔离的屋子", "Every task gets its own sealed room"), x("AI 写的代码在容器里跑，容器默认不通外网、读不到密钥、看不到别人的任务。", "Code the AI writes runs in a container with no internet by default, no access to keys and no view of other tasks."), x("沙箱隔离", "Sandboxed execution"))}
 {fig(fence(), x("示意。模型可以私有部署，数据不出内网。", "Illustrative. Models can be deployed privately so data stays inside."))}
 </div></section>
 <section class="sec"><div class="wrap split nsplit">
-  <div><span class="eyebrow">{x("回放", "Replay")}</span><h2>{x("AI 做过的每一步，都能一秒一秒回放", "Every step the AI took can be replayed second by second")}</h2>
+  <div><span class="eyebrow">{x("全链路审计", "End-to-end audit")}</span><h2>{x("AI 做过的每一步，都能一秒一秒回放", "Every step the AI took can be replayed second by second")}</h2>
     <p class="sub">{x("谁在什么时候、用谁的权限、读了什么、写了什么、人怎么定的，全部记下。出了问题，顺着记录就能查到哪一步。", "Who, when, with whose permission, what was read and written, how people decided: all recorded. When something goes wrong, the record shows which step.")}</p></div>
   {fig(replay(), x("示意数据。", "Illustrative data."))}
 </div></section>
