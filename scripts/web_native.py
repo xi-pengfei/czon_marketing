@@ -35,6 +35,54 @@ def ic(k):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
 
 
+# ---------------------------------------------------------------- 0. 手搓时代：AI 写业务，底座要现成
+def vibe():
+    apps = [x("采购比价工具", "Price comparison tool"), x("应收报表助手", "Receivables report helper"), x("请假审批小程序", "Leave approval mini-app")]
+    hand = [  # 每个手搓工具底下各自写的一套，问题各不相同
+        [(x("登录", "Login"), x("自己写", "Hand-rolled"), ""), (x("权限", "Permissions"), x("写死在代码里", "Hard-coded"), "warn"), (x("密钥", "Keys"), x("明文放在代码里", "Plain text in code"), "bad"), (x("审计", "Audit"), x("没有", "None"), "none")],
+        [(x("登录", "Login"), x("共用一个账号", "One shared account"), "bad"), (x("权限", "Permissions"), x("看得到全公司", "Sees everything"), "bad"), (x("密钥", "Keys"), x("写在配置文件里", "In a config file"), "warn"), (x("审计", "Audit"), x("没有", "None"), "none")],
+        [(x("登录", "Login"), x("自己写", "Hand-rolled"), ""), (x("审批", "Approval"), x("自己写了一套", "Its own logic"), "warn"), (x("通知", "Notify"), x("群机器人", "Chat bot"), ""), (x("人离职", "Leavers"), x("脚本照样跑", "Script keeps running"), "bad")]]
+    def col(a, rows):
+        rr = "".join(f'<li class="h-{c}"><b>{k}</b><span>{v}</span></li>' for k, v, c in rows)
+        return f'<div class="vb-col"><div class="vb-app">{a}</div><ul>{rr}</ul></div>'
+    left = "".join(col(a, h) for a, h in zip(apps, hand))
+    right = "".join(f'<div class="vb-app ai">{a}</div>' for a in apps)
+    base = [x("登录与组织", "Login & org"), x("权限", "Permissions"), x("凭据保管", "Credential vault"), x("连接器", "Connectors"), x("审批", "Approvals"), x("定时", "Scheduling"),
+            x("通知", "Notifications"), x("知识库", "Knowledge base"), x("隔离运行", "Isolated runs"), x("审计", "Audit"), x("离线安装与升级", "Offline install & upgrade")]
+    bb = "".join(f"<span>{b}</span>" for b in base)
+    return f'''<div class="nvibe">
+  <div class="vb-side vb-hand"><div class="vb-h"><b>{x("各自手搓", "Everyone hand-rolls")}</b><span>{x("每个工具底下各写一套", "Each tool builds its own foundation")}</span></div>
+    <div class="vb-cols">{left}</div>
+    <p class="vb-note">{x("工具越多，漏洞越多，没人说得清谁能看到什么。", "More tools, more holes, and nobody can say who sees what.")}</p></div>
+  <div class="vb-vs">VS</div>
+  <div class="vb-side vb-czon"><div class="vb-h"><b>{x("在 czon 上写", "Built on czon")}</b><span>{x("底座只有一套，已经做好、测好", "One foundation, already built and tested")}</span></div>
+    <div class="vb-layer"><em>{x("AI 写", "AI writes")}</em><div class="vb-apps">{right}</div><i>{x("审查只看这一层", "Review covers only this layer")}</i></div>
+    <div class="vb-base"><em>{x("czon 平台", "czon platform")}</em><div>{bb}</div><i>{x("持续维护和升级，AI 不重写", "Maintained and upgraded; AI never rewrites it")}</i></div></div>
+</div>'''
+
+
+# ---------------------------------------------------------------- 0b. AI 写之前先读规矩，交上来先过检查
+def forge():
+    who = [("user", x("业务骨干", "Key users"), x("说一句话，平台的创造智能体来写", "Say it in a sentence; the platform’s builder agent writes it")),
+           ("spark", x("驻场工程师", "On-site engineers"), x("和业务一起写技能卡", "Write skill cards with the business")),
+           ("box", x("外部编码智能体", "External coding agents"), x("Claude Code、Codex 等按规范写，命令行提交", "Claude Code, Codex and others follow the spec and submit by CLI"))]
+    ww = "".join(f'<div>{ic(i)}<b>{a}</b><span>{b}</span></div>' for i, a, b in who)
+    rules = [x("登录和身份：调平台的，不自己写", "Identity: call the platform’s"), x("读金蝶：走连接器，用使用者的权限", "Reading Kingdee: via connectors, with the user’s rights"),
+             x("发通知、发起审批：调平台接口", "Notify, request approval: platform APIs"), x("密钥：一个都不许放进包里", "Keys: none allowed in the package")]
+    rr = "".join(f"<li>{t}</li>" for t in rules)
+    steps = [(x("自动检查", "Auto checks"), x("格式、危险内容、包里有没有密钥；用示例问题测它能不能被正确选中", "Format, dangerous content, leaked keys; sample questions test it gets picked correctly")),
+             (x("自己先试", "Try it yourself"), x("通过检查后只对提交人生效", "After checks, only the submitter can use it")),
+             (x("审核", "Review"), x("一屏看清要用哪些连接器、读写哪些数据、发布给谁", "One screen: which connectors, what data, who gets it")),
+             (x("发布", "Publish"), x("按部门或个人定谁能用", "Choose departments or people")),
+             (x("改版与回退", "Versions"), x("新版本重走检查，旧版保留，一键回退或下架", "New versions re-run checks; old ones kept for rollback"))]
+    ss = "".join(f'<li style="--i:{i}"><i>{i + 1}</i><b>{a}</b><span>{b}</span></li>' for i, (a, b) in enumerate(steps))
+    return f'''<div class="nforge">
+  <div class="nfg-who"><em>{x("谁来写", "Who writes")}</em>{ww}</div>
+  <div class="nfg-book"><em>{x("写之前先读", "Read first")}</em><b>{x("平台开发技能", "Platform dev skills")}</b><p>{x("每个平台能力都附一份给 AI 看的用法说明，换人、换模型写出来都是同一种结构。", "Each platform capability ships usage notes for AI, so any person or model produces the same structure.")}</p><ul>{rr}</ul></div>
+  <ol class="nfg-steps">{ss}</ol>
+</div>'''
+
+
 # ---------------------------------------------------------------- 1. 一件事怎么走完
 def flow():
     steps = [("clock", "skill", x("技能", "Skill"), x("按时醒来", "Wakes on schedule"), x("每天 08:00 查一遍金蝶里待你审批的付款单", "Checks Kingdee for payments awaiting you at 08:00")),
@@ -165,6 +213,12 @@ def page(cur, phead, close_band):
     return phead(cur, x("czon agent：说出结果，AI 去办，你来拍板", "czon agent: state the result, AI does the work, you decide"),
                  x("员工不用再一个个打开系统找事做。技能按时把要你定的事、与你有关的进展带到面前，AI 用你的身份去查、去算、去起草，写回业务系统之前先问你，每一步都留下记录。",
                    "Staff no longer open system after system looking for work. Skills bring decisions and progress to you on schedule; AI looks up, calculates and drafts as you, asks before writing back, and records every step.")) + f'''
+<section class="sec"><div class="wrap">{head(x("人人都能用 AI 写代码了，底座还得有人负责", "Anyone can write code with AI now; someone still has to own the foundation"), x("AI 写得出一个报表工具、一张填报单，写不稳登录、权限、审批和密钥保管，这些一出错就是安全事故。czon 把它们做好、测好、持续升级，AI 只写业务这一层，测试和审查也集中在这一层。", "AI can write a report tool or a form; it can’t reliably write login, permissions, approvals or key storage, where one slip is a security incident. czon builds, tests and keeps upgrading them, so AI writes only the business layer, and testing and review focus there."))}
+{fig(vibe(), x("示意。", "Illustrative."))}
+</div></section>
+<section class="sec"><div class="wrap">{head(x("AI 写之前先读规矩，交上来先过检查", "AI reads the rules before it writes; every submission is checked"), x("业务骨干说一句话、驻场工程师动手、外部编码智能体提交，写出的技能和小应用都走同一条路。", "Whether a key user describes it, an on-site engineer builds it or an external coding agent submits it, every skill and mini-app takes the same path."))}
+{fig(forge(), x("示意。创造与发布流程在 czon agent 2.0 中开发。", "Illustrative. The build-and-publish flow is in development in czon agent 2.0."))}
+</div></section>
 <section class="sec"><div class="wrap">{head(x("一件事，在 czon 里这样走完", "How one item runs through czon"), x("以金蝶付款审批为例：AI 做查、算、写的活，决定留给人。", "A Kingdee payment approval: AI does the looking up, calculating and drafting; people make the call."))}
 {fig(flow(), x("示意。色带标出 AI 在工作的环节，深色是人拍板的环节。", "Illustrative. The colour band marks AI at work; dark marks the human decision."))}
 </div></section>
@@ -187,8 +241,5 @@ def page(cur, phead, close_band):
   <div><span class="eyebrow">{x("回放", "Replay")}</span><h2>{x("AI 做过的每一步，都能一秒一秒回放", "Every step the AI took can be replayed second by second")}</h2>
     <p class="sub">{x("谁在什么时候、用谁的权限、读了什么、写了什么、人怎么定的，全部记下。出了问题，顺着记录就能查到哪一步。", "Who, when, with whose permission, what was read and written, how people decided: all recorded. When something goes wrong, the record shows which step.")}</p></div>
   {fig(replay(), x("示意数据。", "Illustrative data."))}
-</div></section>
-<section class="sec"><div class="wrap">{head(x("驻场团队写技能，规矩由平台守", "The on-site team writes skills; the platform keeps the rules"), x("驻场的时间花在企业的业务上。身份、权限、隔离、确认、留痕这些底线，平台已经做好、测好。", "On-site time goes into the company’s business. Identity, permissions, isolation, confirmation and logging are already built and tested in the platform."))}
-{fig(stack(), x("技能举例来自落地场景。", "Skill examples are from the scenarios."))}
 </div></section>
 {close_band(cur)}'''

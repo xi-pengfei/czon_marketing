@@ -162,6 +162,77 @@ main > section.sec:nth-of-type(odd) .ns-arrow span{ background:#fff; }
 .ns-base svg{ grid-row:span 2; width:26px; height:26px; color:#58C1CB; }
 .ns-base b{ font-size:16px; } .ns-base span{ font-size:14px; color:#C9C2E8; }
 
+/* 0. 手搓 vs czon */
+.nvibe{ display:grid; grid-template-columns:1fr 56px 1fr; align-items:stretch; text-align:left; }
+.vb-side{ border-radius:16px; padding:24px; }
+.vb-hand{ background:#F4F3F7; border:1px dashed #CFCBDB; }
+.vb-czon{ background:#fff; border:1px solid var(--line); box-shadow:0 12px 36px rgba(33,16,88,.07); display:flex; flex-direction:column; gap:12px; }
+.vb-h{ margin-bottom:16px; } .vb-czon .vb-h{ margin-bottom:4px; }
+.vb-h b{ display:block; font-size:18px; } .vb-h span{ font-size:14px; color:var(--grey); }
+.vb-vs{ align-self:center; justify-self:center; width:40px; height:40px; line-height:40px; text-align:center; border-radius:50%; background:#fff; border:1px solid var(--line); font-size:12px; font-weight:700; color:#9C97AE; }
+.vb-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.vb-app{ font-size:14px; font-weight:700; text-align:center; padding:12px 8px; border-radius:10px; background:#fff; border:1px solid #DCD8E6; line-height:1.4; }
+.vb-col ul{ list-style:none; display:grid; gap:6px; margin-top:6px; }
+.vb-col li{ background:#fff; border:1px solid #E4E1EC; border-radius:8px; padding:6px 8px; font-size:12px; line-height:1.5; transform:rotate(var(--r,0deg)); }
+.vb-col li:nth-child(2){ --r:-.8deg; margin-left:4px; } .vb-col li:nth-child(3){ --r:.6deg; margin-right:5px; } .vb-col li:nth-child(4){ --r:-.4deg; margin-left:2px; }
+.vb-col li b{ display:block; color:var(--ink); }
+.vb-col li span{ color:var(--grey); }
+.vb-col li.h-warn{ border-color:#D9D2F2; background:#FAF8FF; }
+.vb-col li.h-bad{ border-color:#F2C4C6; background:#FFF6F6; } .vb-col li.h-bad span{ color:#C9363B; }
+.vb-col li.h-bad b::after{ content:" !"; color:#E5484D; }
+.vb-col li.h-none{ background:transparent; border-style:dashed; } .vb-col li.h-none span{ color:#9C97AE; }
+.vb-note{ margin-top:14px; font-size:14px; color:var(--grey); }
+.vb-layer, .vb-base{ position:relative; border-radius:14px; padding:16px; }
+.vb-layer{ border:2px solid transparent; background:linear-gradient(#fff,#fff) padding-box, var(--vi) border-box; }
+.vb-layer em, .vb-base em{ display:block; font-style:normal; font-size:12px; margin-bottom:8px; color:var(--violet); font-weight:700; }
+.vb-apps{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.vb-app.ai{ border-color:#E2DDF1; background:#F7F5FC; color:var(--violet); }
+.vb-layer i, .vb-base i{ display:block; font-style:normal; font-size:12px; margin-top:10px; color:var(--grey); }
+.vb-layer i::before{ content:"↑ "; color:var(--violet); }
+.vb-base{ background:#211058; color:#fff; flex:1; }
+.vb-base em{ color:#C9C2E8; }
+.vb-base > div{ display:flex; flex-wrap:wrap; gap:8px; }
+.vb-base span{ font-size:14px; padding:6px 12px; border-radius:8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); }
+.vb-base i{ color:#C9C2E8; }
+.vb-base i::before{ content:"✓ "; color:#58C1CB; }
+
+/* 0b. 写之前先读规矩 */
+.nforge{ display:grid; grid-template-columns:1fr 1.1fr; gap:20px; text-align:left; }
+.nforge em{ display:block; font-style:normal; font-size:12px; color:var(--grey); margin-bottom:10px; }
+.nfg-who{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 8px 28px rgba(33,16,88,.05); }
+.nfg-who > div{ display:grid; grid-template-columns:36px 1fr; column-gap:12px; padding:10px 0; border-top:1px solid #F1EFF7; }
+.nfg-who > div:first-of-type{ border-top:0; }
+.nfg-who svg{ grid-row:span 2; width:36px; height:36px; padding:7px; border-radius:50%; background:#EFEAFD; color:var(--violet); }
+.nfg-who b{ font-size:16px; } .nfg-who span{ font-size:14px; color:var(--grey); }
+.nfg-book{ border:2px solid transparent; background:linear-gradient(#fff,#fff) padding-box, var(--vi) border-box; border-radius:16px; padding:20px; position:relative; }
+.nfg-book b{ font-size:18px; } .nfg-book p{ font-size:14px; color:var(--grey); margin:6px 0 12px; }
+.nfg-book ul{ list-style:none; display:grid; gap:8px; }
+.nfg-book li{ font-size:14px; padding:8px 12px 8px 32px; border-radius:10px; background:#F7F5FC; position:relative; }
+.nfg-book li::before{ content:"✓"; position:absolute; left:12px; color:var(--violet); font-weight:700; }
+.nfg-steps{ grid-column:1 / -1; list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:0; position:relative; margin-top:8px; }
+.nfg-steps li{ position:relative; padding:0 12px; opacity:0; transform:translateY(8px); transition:opacity .45s, transform .45s; transition-delay:calc(var(--i) * .15s); }
+.nfig.in .nfg-steps li{ opacity:1; transform:none; }
+.nfg-steps li::before{ content:""; position:absolute; top:17px; left:0; right:0; height:2px; background:#ECE8F6; z-index:0; }
+.nfg-steps li:first-child::before{ left:50%; } .nfg-steps li:last-child::before{ right:50%; }
+.nfg-steps i{ position:relative; z-index:1; display:grid; place-items:center; width:36px; height:36px; margin:0 auto 12px; border-radius:50%; background:#fff; border:2px solid var(--violet); color:var(--violet); font-style:normal; font-weight:700; font-size:14px; }
+.nfg-steps li:nth-child(3) i{ background:var(--ink); border-color:var(--ink); color:#fff; }
+.nfg-steps b{ display:block; text-align:center; font-size:16px; }
+.nfg-steps span{ display:block; text-align:center; font-size:14px; color:var(--grey); line-height:1.6; margin-top:4px; }
+
+@media (max-width:960px){
+  .nvibe{ grid-template-columns:1fr; gap:12px; } .vb-vs{ margin:0 auto; }
+  .nforge{ grid-template-columns:1fr; }
+  .nfg-steps{ grid-template-columns:1fr; gap:12px; }
+  .nfg-steps li{ display:grid; grid-template-columns:36px 1fr; column-gap:14px; padding:0; }
+  .nfg-steps li::before{ display:none; }
+  .nfg-steps i{ grid-row:span 2; margin:0; }
+  .nfg-steps b, .nfg-steps span{ text-align:left; }
+}
+@media (max-width:600px){
+  .vb-cols{ grid-template-columns:1fr; } .vb-apps{ grid-template-columns:1fr; }
+  .vb-col ul{ grid-template-columns:1fr 1fr; }
+}
+
 @media (max-width:960px){
   .nflow{ padding:28px 20px; }
   .nflow ol{ grid-template-columns:1fr; gap:0; }
