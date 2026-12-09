@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>czon agent（预览） · czon agent · 知远驭盛</title>
+<meta name="description" content="czon agent 的工作方式与架构：操作系统式内核、模型网关唯一出口、连接原有系统、技能卡沉淀经验、扩展点支持定制与持续升级，网页、手机、钉钉与语音多入口。">
+<link rel="canonical" href="https://czon.cn/preview/native/"><link rel="alternate" hreflang="zh-CN" href="https://czon.cn/preview/native/"><link rel="alternate" hreflang="zh-Hant" href="https://czon.cn/zh-hant/preview/native/"><link rel="alternate" hreflang="en" href="https://czon.cn/en/preview/native/"><link rel="alternate" hreflang="x-default" href="https://czon.cn/preview/native/">
+<meta property="og:type" content="website"><meta property="og:title" content="czon agent（预览） · czon agent · 知远驭盛"><meta property="og:description" content="czon agent 的工作方式与架构：操作系统式内核、模型网关唯一出口、连接原有系统、技能卡沉淀经验、扩展点支持定制与持续升级，网页、手机、钉钉与语音多入口。"><meta property="og:url" content="https://czon.cn/preview/native/"><meta property="og:site_name" content="czon agent">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/vis.css">
+<link rel="stylesheet" href="../../assets/native.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://czon.cn/#org","name":"知远驭盛","alternateName":["Zhiyuan Yusheng","czon"],"slogan":"AI Native 先行一步","url":"https://czon.cn/","logo":"https://czon.cn/assets/mark.svg","telephone":"+86-400-029-3718","contactPoint":{"@type":"ContactPoint","telephone":"+86-400-029-3718","contactType":"sales","areaServed":"CN","availableLanguage":["zh-CN","zh-Hant","en"]},"sameAs":["https://github.com/xi-pengfei/czon_agent"]},{"@type":"WebSite","@id":"https://czon.cn/#site","url":"https://czon.cn/","name":"czon agent","publisher":{"@id":"https://czon.cn/#org"},"inLanguage":["zh-CN","zh-Hant","en"]},{"@type":"WebPage","@id":"https://czon.cn/preview/native/#page","url":"https://czon.cn/preview/native/","name":"czon agent（预览）","description":"czon agent 的工作方式与架构：操作系统式内核、模型网关唯一出口、连接原有系统、技能卡沉淀经验、扩展点支持定制与持续升级，网页、手机、钉钉与语音多入口。","inLanguage":"zh-CN","isPartOf":{"@id":"https://czon.cn/#site"},"dateModified":"2026-12-07","about":{"@id":"https://czon.cn/#czon-agent"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://czon.cn/"},{"@type":"ListItem","position":2,"name":"czon agent（预览）","item":"https://czon.cn/preview/native/"}]}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../" aria-label="czon agent 首页"><img src="../../assets/badge.svg" alt="czon agent" width="40" height="40"></a>
+  <nav class="links" aria-label="主导航"><a href="../../">首页</a><a href="../../fde/">驻场交付 FDE</a><a href="../../scenarios/">落地场景</a><a href="../../product/" aria-current=page>czon agent</a><a href="../../open-source/">开源与信创</a></nav>
+  <div class="right"><a class="tel" href="tel:4000293718"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>400 029 3718</a>
+  <details class="langsel"><summary aria-label="切换语言"><svg class="globe" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg><span>简</span><svg class="caret" viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary><ul><li><a href="../../preview/native/" hreflang="zh-CN" lang="zh-CN" aria-current=true><svg class="flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true"><rect width="30" height="20" fill="#DE2910"/><g fill="#FFDE00"><polygon points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07"/><polygon points="9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.80 11.00,2.09 10.29,2.25 10.22,2.97 9.85,2.35"/><polygon points="11.01,4.14 11.66,3.82 11.56,3.10 12.07,3.62 12.72,3.30 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27"/><polygon points="11.04,6.73 11.76,6.70 11.96,6.00 12.21,6.68 12.94,6.66 12.37,7.10 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13"/><polygon points="9.22,8.38 9.90,8.63 10.35,8.06 10.32,8.79 11.00,9.05 10.30,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98"/></g></svg>简体中文</a></li><li><a href="../../zh-hant/preview/native/" hreflang="zh-Hant" lang="zh-Hant"><svg class="flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="10" fill="#EF3340"/><circle cx="6.4" cy="5.2" r="3.7" fill="#fff"/><circle cx="7.8" cy="5.2" r="3.5" fill="#EF3340"/><g fill="#fff"><polygon points="9.60,2.88 9.74,3.31 10.19,3.31 9.83,3.57 9.96,4.00 9.60,3.74 9.24,4.00 9.37,3.57 9.01,3.31 9.46,3.31"/><polygon points="11.22,4.05 11.36,4.48 11.81,4.48 11.44,4.75 11.58,5.18 11.22,4.91 10.85,5.18 10.99,4.75 10.63,4.48 11.08,4.48"/><polygon points="10.60,5.96 10.74,6.38 11.19,6.38 10.82,6.65 10.96,7.08 10.60,6.81 10.23,7.08 10.37,6.65 10.01,6.38 10.46,6.38"/><polygon points="8.60,5.96 8.74,6.38 9.19,6.38 8.83,6.65 8.97,7.08 8.60,6.81 8.24,7.08 8.38,6.65 8.01,6.38 8.46,6.38"/><polygon points="7.98,4.05 8.12,4.48 8.57,4.48 8.21,4.75 8.35,5.18 7.98,4.91 7.62,5.18 7.76,4.75 7.39,4.48 7.84,4.48"/></g></svg>繁體中文</a></li><li><a href="../../en/preview/native/" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 30 20" width="21" height="14" aria-hidden="true"><clipPath id="uk111"><path d="M15,10h15v10zv10h-15zh-15v-10zv-10h15z"/></clipPath><rect width="30" height="20" fill="#012169"/><path d="M0,0L30,20M30,0L0,20" stroke="#fff" stroke-width="4"/><path d="M0,0L30,20M30,0L0,20" clip-path="url(#uk111)" stroke="#C8102E" stroke-width="2.4"/><path d="M15,0v20M0,10h30" stroke="#fff" stroke-width="6.5"/><path d="M15,0v20M0,10h30" stroke="#C8102E" stroke-width="4"/></svg>English</a></li></ul></details>
+  <a class="btn book sm" href="../../book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>预约 FDE</span></a></div>
+</div></header>
+<main id="main">
+<header class="phead"><div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="../../">首页</a> / <span aria-current="page">czon agent（预览）</span></nav>
+  <h1>czon agent：说出结果，AI 去办，你来拍板</h1><p class="lead">员工不用再一个个打开系统找事做。技能按时把要你定的事、与你有关的进展带到面前，AI 用你的身份去查、去算、去起草，写回业务系统之前先问你，每一步都留下记录。</p>
+  <div class="cta"><a class="btn book" href="../../book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>预约现场诊断</span><i class="go">→</i></a><a class="btn line" href="tel:4000293718">致电 400 029 3718</a></div>
+</div></header>
+<section class="sec"><div class="wrap"><div class="khead"><h2>一件事，在 czon 里这样走完</h2><p>以金蝶付款审批为例：AI 做查、算、写的活，决定留给人。</p></div>
+<figure class="vfig nfig"><div class="nflow"><div class="nf-line"><s></s></div><ol><li class="n-skill" style="--i:0"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></i><em>技能</em><b>按时醒来</b><span>每天 08:00 查一遍金蝶里待你审批的付款单</span></li><li class="n-ai" style="--i:1"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H20M17 12v3M20 12v2"/></svg></i><em>AI</em><b>用你的身份去读</b><span>带着你的凭据，你看得到的，它才看得到</span></li><li class="n-ai" style="--i:2"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></i><em>AI</em><b>在隔离容器里算</b><span>一个任务一个容器，默认不通外网</span></li><li class="n-ai" style="--i:3"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg></i><em>AI</em><b>把事放到你面前</b><span>写清要你定什么、它怎么看、依据在哪</span></li><li class="n-me" style="--i:4"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10V5.5a1.5 1.5 0 013 0V11M14 10.5V7a1.5 1.5 0 013 0v6c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3L4 13.5a1.5 1.5 0 012.4-1.8L8 13.5"/></svg></i><em>你</em><b>拍板</b><span>同意、退回或改一改，决定权在人</span></li><li class="n-sys" style="--i:5"><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg></i><em>系统</em><b>写回并留痕</b><span>确认后才写回金蝶，每一步可回放</span></li></ol></div><figcaption>示意。色带标出 AI 在工作的环节，深色是人拍板的环节。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><h2>事情找上门，打开就知道今天该定什么</h2><p>首页上的每一条，都来自某个技能的输出，并标明来自哪个技能。</p></div>
+<figure class="vfig nfig"><div class="ndesk">
+  <aside><span class="nlogo"></span><ul><li class="on">首页</li><li class="">判断<sup>3</sup></li><li class="">交办</li><li class="">技能</li><li class="">应用</li><li class="">成果</li></ul></aside>
+  <div class="nd-main">
+    <section class="nd-now"><h4>此刻<small>离月底还有 23 天，回款才过半，催款函可以先热热身了。</small><time>08:15 应付到期 刚更新</time></h4><p class="new">本周到期应付 38.6 万，其中 2 笔供应商已来电催款。<span class="nsrc">应付到期</span></p><p class="">华东区回款完成 52%，离月底还有 23 天。<span class="nsrc">回款进度</span></p><p class="">下周 14 张工单里有 3 张缺料，采购已在跟。<span class="nsrc">物料齐套</span></p>
+      <p class="nd-sum">下面有 <b>3</b> 件事需要你判断，与你有关的 <b>5</b> 个流程在进行，其中 <b>1</b> 个卡住了。</p></section>
+    <section class="nd-cols">
+      <div class="nd-judge"><h5>需要你判断<sup>3</sup></h5><div class="njudge mini">
+  <div class="nj-top"><span class="nj-tag">金蝶待我审批</span><span>FK-1203</span></div>
+  <div class="nj-row"><em>要你定什么</em><b>付款单 FK-1203：付华信精密 18.4 万，是否按时付？</b></div>
+  <div class="nj-row"><em>AI 看法</em><p>建议按时付。逾期有利息，余额够，货已验收。</p></div>
+  <div class="nj-row"><em>依据</em><ul><li class="">合同约定 11 月 30 日前付款，逾期按日计息 0.05%<span>采购合同 HT-0921 第 6 条</span></li><li class="">入库 3 批全部质检合格<span>金蝶 · 入库单</span></li></ul></div>
+  <div class="nj-act"><button type="button" class="on">同意付款</button><button type="button">退回</button><button type="button">问一句</button></div>
+</div></div>
+      <div class="nd-track"><h5>交办中</h5><ul><li class="t-run"><b>客户 A 追加 3,000 件交期评估</b><span>AI 在执行</span></li><li class="t-wait"><b>供应商 B 对账差异</b><span>在等别人 · 采购</span></li><li class="t-done"><b>十月毛利复盘报告</b><span>已完成，等你验收</span></li></ul></div>
+    </section>
+  </div>
+</div><figcaption>czon agent 2.0 工作台，示意数据。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap split nsplit">
+  <div><span class="eyebrow">判断卡</span><h2>AI 把话说清楚，人只做决定</h2>
+    <p class="sub">每张卡片四栏：要你定什么、AI 看法、依据、选项。依据逐条标出处，有风险的单独标出；AI 拿不准时直接写「无法判断」和原因。</p>
+    <p class="sub">审批、写入确认、数据冲突、AI 问你、审阅草稿，都用这一张卡。</p></div>
+  <figure class="vfig nfig"><div class="njudge">
+  <div class="nj-top"><span class="nj-tag">金蝶待我审批</span><span>FK-1203</span></div>
+  <div class="nj-row"><em>要你定什么</em><b>付款单 FK-1203：付华信精密 18.4 万，是否按时付？</b></div>
+  <div class="nj-row"><em>AI 看法</em><p>建议按时付。逾期有利息，余额够，货已验收。</p></div>
+  <div class="nj-row"><em>依据</em><ul><li class="">合同约定 11 月 30 日前付款，逾期按日计息 0.05%<span>采购合同 HT-0921 第 6 条</span></li><li class="">入库 3 批全部质检合格<span>金蝶 · 入库单</span></li><li class="">本账户本周余额够付，付后余额 126 万<span>金蝶 · 资金日报</span></li><li class="risk">过去一年对这家平均晚付 9 天<span>金蝶 · 付款记录</span></li></ul></div>
+  <div class="nj-act"><button type="button" class="on">同意付款</button><button type="button">退回</button><button type="button">问一句</button></div>
+</div><figcaption>示意数据。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><h2>AI 用你的身份办事，权限不会比你大</h2><p>同一个技能，谁在用，就带着谁的凭据去读。系统里你看得到什么，AI 就只看得到什么。</p></div>
+<figure class="vfig nfig"><div class="nscope">
+  <div class="ns-who">
+    <div class="p1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>采购 · 张工</b><span>华东采购部</span></div>
+    <div class="p2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>财务 · 李经理</b><span>财务部，全公司应付</span></div>
+  </div>
+  <div class="ns-mid"><svg viewBox="0 0 120 200" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M0 50 C60 50 60 100 120 100"/><path class="l2" d="M0 150 C60 150 60 100 120 100"/></svg></div>
+  <div class="ns-skill"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><b>同一个技能</b><span>应付查询</span></div>
+  <div class="ns-mid"><svg viewBox="0 0 120 200" preserveAspectRatio="none" aria-hidden="true"><path class="l1" d="M0 100 C60 100 60 50 120 50"/><path class="l2" d="M0 100 C60 100 60 150 120 150"/></svg></div>
+  <div class="ns-sys">
+    <div class="ns-erp"><b>金蝶 · 应付单</b><div class="grid"><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d1"></i><i class="d1"></i><i class="d1"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i><i class="d2"></i></div></div>
+    <div class="ns-res"><span class="r1">张工看到 <b>12</b> 张：本部门的</span><span class="r2">李经理看到 <b>86</b> 张：全公司的</span></div>
+  </div>
+</div><figcaption>示意。人员离职、账号停用时，他名下运行中的任务立即停止。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><h2>每个任务一间隔离的屋子</h2><p>AI 写的代码在容器里跑，容器默认不通外网、读不到密钥、看不到别人的任务。</p></div>
+<figure class="vfig nfig"><div class="nfence">
+  <div class="nf-lan"><span class="lbl">企业内网</span>
+    <div class="nf-plat"><span class="lbl">czon 平台</span>
+      <div class="nf-tasks"><div class="nbox t0"><b>物料齐套</b><span>张工的任务</span><em></em></div><div class="nbox t1"><b>毛利复盘</b><span>李经理的任务</span><em></em></div><div class="nbox t2"><b>应付审批</b><span>定时任务</span><em></em></div></div>
+      <div class="nf-core">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><b>凭据保管</b><span>加密保存，只按引用使用，不进容器</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg><b>审计记录</b><span>谁、何时、用什么权限、调了什么</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10V5.5a1.5 1.5 0 013 0V11M14 10.5V7a1.5 1.5 0 013 0v6c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3L4 13.5a1.5 1.5 0 012.4-1.8L8 13.5"/></svg><b>写操作确认</b><span>写回业务系统之前先问人</span></div>
+      </div>
+    </div>
+    <div class="nf-out">
+      <div class="ok">金蝶 · 钉钉 · 数据库<small>经连接器，按你的权限</small></div>
+      <div class="ok">私有部署的大模型<small>模型也可以在内网</small></div>
+    </div>
+  </div>
+  <div class="nf-net"><s>互联网</s><small>容器默认不通</small></div>
+</div><figcaption>示意。模型可以私有部署，数据不出内网。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap split nsplit">
+  <div><span class="eyebrow">回放</span><h2>AI 做过的每一步，都能一秒一秒回放</h2>
+    <p class="sub">谁在什么时候、用谁的权限、读了什么、写了什么、人怎么定的，全部记下。出了问题，顺着记录就能查到哪一步。</p></div>
+  <figure class="vfig nfig"><div class="nreplay"><div class="nr-head"><b>FK-1203</b><span>一件事的完整记录</span></div><ol><li class="r-sk" style="--i:0"><time>08:00:02</time><em>技能</em><b>「金蝶待我审批」按时运行</b></li><li class="r-ai" style="--i:1"><time>08:00:05</time><em>AI</em><b>以 李经理 的身份读取付款单 FK-1203</b><span>只读</span></li><li class="r-ai" style="--i:2"><time>08:00:09</time><em>AI</em><b>对照合同、入库单、资金日报，生成判断卡</b></li><li class="r-me" style="--i:3"><time>09:12:40</time><em>李经理</em><b>选择「同意付款」</b><span>人确认</span></li><li class="r-sys" style="--i:4"><time>09:12:41</time><em>系统</em><b>在金蝶提交付款单审批</b><span>写入</span></li><li class="r-ok" style="--i:5"><time>09:12:43</time><em>金蝶</em><b>返回成功，单据状态：已审核</b></li></ol></div><figcaption>示意数据。</figcaption></figure>
+</div></section>
+<section class="sec"><div class="wrap"><div class="khead"><h2>驻场团队写技能，规矩由平台守</h2><p>驻场的时间花在企业的业务上。身份、权限、隔离、确认、留痕这些底线，平台已经做好、测好。</p></div>
+<figure class="vfig nfig"><div class="nstack">
+  <div class="ns-top"><em>驻场工程师和业务骨干写</em><h4>技能：企业自己的经验</h4><div class="sk"><span>物料齐套</span><span>毛利复盘</span><span>应付审批</span><span>商机雷达</span><span>交期评估</span><span>图纸 AI 化</span><span class="more">按企业需要增加</span></div></div>
+  <div class="ns-arrow"><span>技能只调用平台，不自己写登录、权限和凭据</span></div>
+  <div class="ns-base"><em>czon 平台守</em><h4>规矩：AI 在企业里办事的六条底线</h4><div class="rules"><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>代表谁</b><span>用人的身份，权限不比人大</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><b>在哪里算</b><span>一任务一容器，默认不通外网</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6.5a1.5 1.5 0 013 0V11M11 10V5.5a1.5 1.5 0 013 0V11M14 10.5V7a1.5 1.5 0 013 0v6c0 4-2.5 6.5-6 6.5-2.5 0-4-1.2-5.2-3L4 13.5a1.5 1.5 0 012.4-1.8L8 13.5"/></svg><b>谁来拍板</b><span>写回之前，先问人</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z"/><path d="M9 11h6M9 15h6"/></svg><b>留下什么</b><span>每一步都能回放</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg><b>话从哪来</b><span>每句话都标出处</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg><b>人走了怎么办</b><span>账号停用，任务立即停</span></div></div></div>
+</div><figcaption>技能举例来自落地场景。</figcaption></figure>
+</div></section>
+<section class="close"><div class="wrap">
+  <h2>数据从不说谎。<br>现在，它可以<em>开口</em>了。</h2>
+  <p>从一个岗位、一件事开始，用企业自己的数据验证。</p>
+  <div class="cta"><a class="btn book" href="../../book-fde/"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M3.5 10h17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>预约 FDE</span><i class="go">→</i></a><a class="btn ghost" href="tel:4000293718">致电 400 029 3718</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="top">
+    <a class="lockup" href="../../"><img src="../../assets/lockup-wall-dark.svg" alt="czon · AI Native 先行一步" width="300" height="69"></a>
+    <nav class="flinks" aria-label="页脚导航"><a href="../../fde/">驻场交付 FDE</a><a href="../../scenarios/">落地场景</a><a href="../../product/">czon agent</a><a href="../../open-source/">开源与信创</a><a href="../../glossary/">术语</a><a href="../../book-fde/">预约 FDE</a></nav>
+    <a class="ftel" href="tel:4000293718">400 029 3718</a>
+  </div>
+  <div class="legal"><span>© 2026 知远驭盛 版权所有 · 最后更新 <time datetime="2026-12-07">2026-12-07</time></span>
+    <span><a href="https://beian.miit.gov.cn/" rel="noopener">陕ICP备14003332号-1</a> · czon.cn</span></div>
+</div></footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

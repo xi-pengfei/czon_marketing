@@ -836,7 +836,7 @@ def meta():
 # ---------------------------------------------------------------- 外壳
 def nav(cur):
     items = [("home", x("首页", "Home")), ("fde", x("驻场交付 FDE", "FDE delivery")), ("scenarios", x("落地场景", "Scenarios")), ("product", "czon agent"), ("opensource", x("开源与信创", "Open source"))]
-    sec = {k: n for k, _, n, _ in PAGES}.get(cur, "home")
+    sec = {k: n for k, _, n, _ in PAGES}.get("product" if cur == "pv" else cur, "home")
     links = "".join(f'<a href="{href(cur, k)}"{" aria-current=page" if sec == k else ""}>{n}</a>' for k, n in items)
     opts = "".join(f'<li><a href="{href(cur, cur, l)}" hreflang="{HREFLANG[l]}" lang="{HREFLANG[l]}"{" aria-current=true" if l == LANG else ""}>{flag(l)}@@N_{l}@@</a></li>' for l in LANGS)
     return f"""<a class="skip" href="#main">{x('跳到正文', 'Skip to content')}</a>
@@ -941,12 +941,12 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "assets" / "clients").mkdir(parents=True)
-    for f in ("site.css", "vis.css", "site.js", "twin.js"):
+    for f in ("site.css", "vis.css", "native.css", "site.js", "twin.js"):
         shutil.copy(SRC / "assets" / f, OUT / "assets" / f)
     shutil.copytree(SRC / "assets" / "twin", OUT / "assets" / "twin")                                                # 场景页实景照片（Pexels 许可）
     shutil.copy(SRC / "assets" / "avatar.png", OUT / "assets" / "avatar.png")
-    shutil.copy(ROOT / "素材" / "logo" / "定稿" / "标志" / "徽章-圆角方-浅底用.svg", OUT / "assets" / "badge.svg")       # 导航：渐变紫徽章
-    wall = (ROOT / "素材" / "logo" / "墙面横排" / "横排logo-矢量.svg").read_text(encoding="utf-8")                     # 页脚：墙面横排标志，深底反白
+    shutil.copy(ROOT / "vi" / "assets" / "badge-square.svg", OUT / "assets" / "badge.svg")       # 导航：渐变紫徽章
+    wall = (ROOT / "vi" / "assets" / "wall-master.svg").read_text(encoding="utf-8")                     # 页脚：墙面横排标志，深底反白
     wall = re.sub(r'(<g transform="translate\(46 46\) scale\(0.187\)">)\s*<defs>.*?</defs>', r'\1', wall, count=1, flags=re.S)
     (OUT / "assets" / "lockup-wall-dark.svg").write_text(wall.replace('fill="#1B1630"', 'fill="#FFFFFF"').replace('fill="#8A84A8"', 'fill="#FFFFFF" fill-opacity=".35"'), encoding="utf-8")
                                        # czon agent 助手头像（来自 czon_agent 仓库）
@@ -1022,6 +1022,18 @@ Allow: /
 
 Sitemap: {SITE}/sitemap.xml
 """, encoding="utf-8")
+    # 预览：czon agent 页「AI Native 的工作方式」，只出简体中文，不进站点地图，noindex；确认后并入 czon agent 页
+    import web_native
+    LANG = "zh"
+    TITLES, DESC = meta()
+    web_native.bind(x)
+    PATH["pv"], TITLES["pv"], DESC["pv"], PAGE_PARENT["pv"], BODY["pv"] = "preview/native/", "czon agent（预览）", DESC["product"], "home", lambda c: web_native.page(c, phead, close_band)
+    page = render("pv").replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+    page = page.replace('vis.css">', 'vis.css">\n<link rel="stylesheet" href="../../assets/native.css">', 1)
+    for l, n in LANG_NAME.items():
+        page = page.replace(f"@@N_{l}@@", n).replace(f"@@S_{l}@@", LANG_SHORT[l])
+    (OUT / "preview" / "native").mkdir(parents=True, exist_ok=True)
+    (OUT / "preview" / "native" / "index.html").write_text(page, encoding="utf-8")
     print(f"已生成 {OUT}：{len(PAGES) * len(LANGS)} 个页面 + llms.txt + llms-full.txt + sitemap.xml + robots.txt")
 
 
