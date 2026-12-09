@@ -16,7 +16,7 @@ from deckkit import render  # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "vi" / "index.html"
 deck = json.loads((ROOT / "deck" / "deck.json").read_text(encoding="utf-8"))
-css = (ROOT / "deck" / "deck.css").read_text(encoding="utf-8") + (ROOT / "vi" / "vi.css").read_text(encoding="utf-8")
+css = (ROOT / "deck" / "deck.css").read_text(encoding="utf-8") + (ROOT / "vi" / "vi.css").read_text(encoding="utf-8") + "\n.logo-tile.dk{background:#211058;box-shadow:none}.logo-tile.lt,.logo-tile.wt{background:#FFFFFF;box-shadow:none}"
 
 GOLD, SKY, TEAL, VIOLET, GRAY = "#5B2BC9", "#4A89D1", "#58C1CB", "#A066CB", "#C9C4D8"  # GOLD = 图表重点色（czon 紫）
 S = []
@@ -106,7 +106,7 @@ page("base", head("01 · 基本规范 · 标志", "标志：位置与禁用") + 
 <div class="col" style="flex:1.1;">
 <p class="label">固定位置</p>
 <div class="rule"><b>封面</b>标志放左上角，播放“从空白开始绘制”的动效；下方放品牌名和标题。</div>
-<div class="rule"><b>内页</b>右上角，标语组合：标志在上，下方一行 AI Native  先行一步，二者居中；整块高 96 px（标志约 70 px，文字约 12 px，转曲组合），距上 28 px、距右 120 px。标语大小写按原文，不改全大写，两段之间只留空隙、不加圆点。渐变页用深底版，白页用浅底版。</div>
+<div class="rule"><b>内页</b>右上角，标语组合：标志在上，下方一行 AI Native  先行一步，二者居中；整块高 96 px（标志约 70 px，文字约 12 px，Manrope ExtraBold / 中文 W6 转曲组合），距上 28 px、距右 120 px。标语大小写按原文，不改全大写，两段之间只留空隙、不加圆点。渐变页用深底版，白页用浅底版。</div>
 <div class="rule"><b>结尾页</b>左下角，完整横排组合：标志 + AI Native  先行一步。<br><b>页面内容中</b>需要放大品牌时（封面、章节页、海报中部），用一行组合：标志 ｜ AI Native  先行一步。</div>
 <div class="rule"><b>合作页</b>与客户、伙伴标志并排时，高度一致，用细竖线分隔。</div>
 </div>
