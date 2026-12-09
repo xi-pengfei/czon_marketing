@@ -72,13 +72,13 @@ chapter("01", "基本规范", "FOUNDATIONS", "标志　色彩　字体　背景�
 
 # --- 标志 ---
 page("base", head("01 · 基本规范 · 标志", "标志：数据点亮的那一刻",
-                  "七个节点连成一个 C，代表互联的企业数据；末端的金色节点代表被点亮的智能。金色节点是整个品牌唯一的金色。") + """
+                  "节点连成一个 C，代表互联的企业数据；末端的金色节点代表被点亮的智能。金色节点是整个品牌唯一的金色。") + """
 <div class="spacer"></div>
 <div class="row" style="gap:22px;">
 <div class="col"><div class="logo-tile dk"><img src="assets/mark.svg" style="height:220px;"><span class="cap">反色版 · 深底</span></div></div>
 <div class="col"><div class="logo-tile lt"><img src="assets/mark-light.svg" style="height:220px;"><span class="cap">反色版 · 浅底</span></div></div>
 <div class="col"><div class="logo-tile wt"><img src="assets/badge.svg" style="height:170px;"><span class="cap">徽章版 · 图标 / 头像</span></div></div>
-<div class="col" style="flex:1.6;"><div class="logo-tile dk" style="flex-direction:column;gap:26px;"><img src="assets/lockup.svg" style="height:96px;"><img src="assets/dot.svg" style="height:70px;"><span class="cap">字标 · 全小写 czon agent / 点阵 CZON AGENT</span></div></div>
+<div class="col" style="flex:1.6;"><div class="logo-tile dk" style="flex-direction:column;gap:26px;"><img src="assets/lockup.svg" style="height:96px;"><span class="cap">品牌组合 · AI Native 先行一步</span></div></div>
 </div>
 <div class="row" style="gap:22px;margin-top:22px;">
 <div class="col"><div class="logo-tile dk" style="height:150px;"><img src="assets/slogan-stack.svg" style="height:84px;"><span class="cap">标语组合（标志在上 + 一行）· 深底 —— 页面右上角</span></div></div>
@@ -88,17 +88,26 @@ page("base", head("01 · 基本规范 · 标志", "标志：数据点亮的那�
 <div class="row" style="margin-top:22px;gap:60px;">
 <div class="col"><div class="rule"><b>安全距离</b>四周至少留出一个金色节点直径的空白。</div></div>
 <div class="col"><div class="rule"><b>最小尺寸</b>屏幕上标志高度不小于 24 px；印刷不小于 8 mm。</div></div>
-<div class="col"><div class="rule"><b>文件</b>素材/logo/定稿/，文字已转路径，可直接使用。</div></div>
+<div class="col"><div class="rule"><b>文件</b>vi/README.md 统一下载，文字已转路径。</div></div>
 </div>""")
 
+
+# 统一资产入口：只列保留版本。
+for layout, label in [("stack", "上下组合 · 图标在上，标语在下"),("row", "横排组合 · 图标与中文标语")]:
+    for dark, bgname in [(False,"白纸 / 珍珠白 / 浅灰"),(True,"黑色 / 深紫 / 深灰")]:
+        tiles=""
+        for style,title in [("plain","透明图标"),("square","圆角方徽章"),("circle","圆形徽章")]:
+            filename=f"{layout}-{style}-{'dark' if dark else 'light'}.svg"
+            tiles+=f'<div class="col"><div class="logo-tile {"dk" if dark else "lt"}" style="height:440px;flex-direction:column"><img src="assets/{filename}" style="width:90%;height:330px;object-fit:contain"><span class="cap">{title}</span></div></div>'
+        page("base",head("品牌资产 · AI Native 先行一步",label,bgname)+f'<div class="spacer"></div><div class="row" style="gap:24px">{tiles}</div><p class="note">组合不含 czon agent；字形已转曲。通过底部“规范与下载”打开统一文档下载 SVG。</p><div class="spacer"></div>')
 page("base", head("01 · 基本规范 · 标志", "标志：位置与禁用") + """
 <div class="spacer"></div>
 <div class="row" style="gap:40px;">
 <div class="col" style="flex:1.1;">
 <p class="label">固定位置</p>
 <div class="rule"><b>封面</b>标志放左上角，播放“从空白开始绘制”的动效；下方放品牌名和标题。</div>
-<div class="rule"><b>内页</b>右上角，标语组合：标志在上，下方一行 AI Native  Data to Done，二者居中；整块高 96 px（标志约 70 px，文字约 12 px，Manrope 常规体），距上 28 px、距右 120 px。标语大小写按原文，不改全大写，两段之间只留空隙、不加圆点。渐变页用深底版，白页用浅底版。</div>
-<div class="rule"><b>结尾页</b>左下角，完整横排组合：标志 + czon agent + AI Native  Data to Done。<br><b>页面内容中</b>需要放大品牌时（封面、章节页、海报中部），用一行组合：标志 ｜ AI Native  Data to Done。</div>
+<div class="rule"><b>内页</b>右上角，标语组合：标志在上，下方一行 AI Native  先行一步，二者居中；整块高 96 px（标志约 70 px，文字约 12 px，转曲组合），距上 28 px、距右 120 px。标语大小写按原文，不改全大写，两段之间只留空隙、不加圆点。渐变页用深底版，白页用浅底版。</div>
+<div class="rule"><b>结尾页</b>左下角，完整横排组合：标志 + AI Native  先行一步。<br><b>页面内容中</b>需要放大品牌时（封面、章节页、海报中部），用一行组合：标志 ｜ AI Native  先行一步。</div>
 <div class="rule"><b>合作页</b>与客户、伙伴标志并排时，高度一致，用细竖线分隔。</div>
 </div>
 <div class="col" style="flex:1.4;">
@@ -176,7 +185,7 @@ page("base", head("01 · 基本规范 · 字体", "字体：只用电脑自带�
 <div class="spacer"></div>
 <table class="ty">{rows}</table>
 <div class="spacer"></div>
-<p class="note">中文：微软雅黑（Windows 自带；Mac 装了 Office 也有；网页上 Mac 显示为苹方），兜底黑体。英文与数字：Arial。不需要安装任何字体，发给谁打开都一样。
+<p class="note">中文：微软雅黑（Windows 自带；Mac 装了 Office 也有；网页上 Mac 显示为苹方），兜底黑体。英文与数字：Arial。正文使用系统字体，跨平台字形可能略有不同；Logo 请使用转曲文件。
 标志与带字组合中的 czon agent 已转为图形，不受字体影响。PPT 尺寸 16:9，1 pt ≈ 2 px（按 1920 宽计）。</p>""")
 
 # --- 背景 ---
@@ -195,7 +204,7 @@ page("base", head("01 · 基本规范 · 背景", "背景：两种，只有两�
 {thumb("light", "内容页", "其余所有页面 · 珍珠白 + 淡淡的品牌色光 + 顶部渐变色带 + 右下角标志水印", STRIP + WM_V)}
 </div>
 <div class="row" style="margin-top:30px;gap:48px;">
-<div class="col"><div class="rule"><b>渐变页</b>色带四色满版渐变（28°）：青 #58C1CB → 蓝紫 #5B6BE0 → 紫 #7232DF → 深紫 #3A1D96 → #211058，从左下到右上，对应 Data to Done；叠细颗粒。</div></div>
+<div class="col"><div class="rule"><b>渐变页</b>色带四色满版渐变（28°）：青 #58C1CB → 蓝紫 #5B6BE0 → 紫 #7232DF → 深紫 #3A1D96 → #211058，从左下到右上，对应 先行一步；叠细颗粒。</div></div>
 <div class="col"><div class="rule"><b>内容页</b>底色 #F7F6FB，铺三团很淡的青、紫、蓝光，让玻璃有颜色可透；顶部 10 px 渐变色带；紫色线稿水印 5%。</div></div>
 <div class="col"><div class="rule"><b>毛玻璃</b>卡片、窗口、封面文字区、尾页底栏：白 42%（渐变页 7%）、背景模糊 28 px、1 px 白色亮边、圆角 26 px。导出 PPT 时退化为半透明白块。</div></div>
 </div>""")
@@ -546,6 +555,9 @@ background-image:linear-gradient(rgba(91,43,201,.08) 1px,transparent 1px),linear
 </div>
 <div class="spacer"></div>""")
 
+# 底色适配展示
+page("base", head("品牌应用 · 背景", "同一标志，适配六种背景") + '<div class="spacer"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">' + ''.join(f'<div style="background:{bg};padding:24px;border:1px solid #ddd;border-radius:12px"><img src="assets/stack-plain-{tone}.svg" style="width:100%;height:240px;object-fit:contain;aspect-ratio:5/4"><p style="text-align:center;font-size:22px;color:{fg}">{name}</p></div>' for name,bg,tone,fg in [("白色","#FFFFFF","light","#1B1630"),("珍珠白","#F7F6FB","light","#1B1630"),("浅灰","#EEEEEE","light","#1B1630"),("黑色","#000000","dark","#FFFFFF"),("深灰","#303038","dark","#FFFFFF"),("深紫","#211058","dark","#FFFFFF")]) + '</div><div class="spacer"></div>')
+
 # ================= 结尾 =================
 page("grad nochrome", """
 <div class="spacer"></div>
@@ -554,4 +566,15 @@ page("grad nochrome", """
 <div class="end-row"><img class="end-lock" src="assets/lockup-full.svg" alt=""><p class="contact">czon 视觉规范 v3 · 2026</p></div>""")
 
 n = render("czon 视觉规范", S, css, deck.get("faces", {}), OUT, [ROOT / "deck" / "assets"])
+# Asset aliases keep existing guide examples consistent with the current slogan.
+import shutil
+for f in (ROOT / "vi" / "assets").glob("*.svg"):
+    shutil.copy2(f, OUT.parent / "assets" / f.name)
+for alias, target in {"slogan-stack.svg":"stack-plain-dark.svg","slogan-stack-light.svg":"stack-plain-light.svg","slogan.svg":"row-plain-dark.svg","lockup-full.svg":"row-plain-dark.svg","lockup-full-light.svg":"row-plain-light.svg","lockup.svg":"row-plain-dark.svg","lockup-light.svg":"row-plain-light.svg"}.items():
+    shutil.copy2(ROOT / "vi" / "assets" / target, OUT.parent / "assets" / alias)
+html = OUT.read_text()
+html = html.replace("</body>", '<a href="https://github.com/xi-pengfei/czon_marketing/blob/main/vi/README.md" style="position:fixed;right:16px;top:16px;z-index:30;background:#fff;color:#1B1630;padding:12px 18px;border-radius:8px;font:16px Arial">规范与下载 ↗</a></body>')
+html = html.replace("</head>", '<link rel="icon" href="data:,"></head>')
+OUT.write_text(html)
+(OUT.parent / "assets" / "dot.svg").unlink(missing_ok=True)
 print(f"已生成 {OUT.relative_to(ROOT)}，共 {n} 页")

@@ -1,20 +1,20 @@
+# 品牌与 VI 统一入口
+
+[查看当前品牌规范与全部 Logo 文件](vi/README.md) · [打开 VI 展示页](https://xi-pengfei.github.io/czon_marketing/vi/#1)
+
 # czon 市场物料
 
 czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和展示都通过这个仓库进行。
 
 **在线展示**：https://xi-pengfei.github.io/czon_marketing/
 
-- logo 评审：https://xi-pengfei.github.io/czon_marketing/logo/
+- 品牌规范入口：https://xi-pengfei.github.io/czon_marketing/logo/
 - 网页版演示：https://xi-pengfei.github.io/czon_marketing/deck/
 - 视觉规范：https://xi-pengfei.github.io/czon_marketing/vi/
 
-## 视觉规范要点（v3 · 深紫）
+## 品牌规范
 
-- 渐变页（封面、开篇、章节、结尾）：色带四色满版渐变 + 细颗粒 + 白色标志线稿水印；内容页：珍珠白 #F7F6FB + 淡淡的品牌色光 + 顶部青→紫渐变色带 + 右下角紫色标志水印；卡片、窗口、封面文字区、尾页底栏为毛玻璃。
-- 每页右上角：标志在上 + 一行「AI Native 先行一步」（居中，微软雅黑 Bold，导出 PPT 时为可编辑文字）；结尾页用完整横排组合；页面内容中放大品牌时用一行组合（标志 ｜ 标语）。标语大小写按原文。
-- 强调色 czon 紫 #5B2BC9；金色 #E9A92E 只属于标志节点。
-- 字体只用系统自带：中文微软雅黑，英文数字 Arial，兜底黑体。不用 3D、纯色平铺、衬线字体。
-- 标志文件与配色说明：[素材/logo/定稿/README.md](素材/logo/定稿/README.md)
+标语统一为 **AI Native 先行一步**。图标、徽章、上下／横排组合、不同背景与字体色彩规则见 [统一文档](vi/README.md)，不再维护多轮评审入口。
 
 ## 目录
 
@@ -24,7 +24,7 @@ czon 公司及产品介绍演示、官网改版的工作仓库。文件交换和
 | `docs/deck/` | 网页版演示（正式版，由 `deck-v2/` 生成） |
 | `docs/deck-v1/` | 旧版演示存档 |
 | `docs/vi/` | 视觉规范手册（由 `scripts/build_vi.py` 生成，样式在 `vi/vi.css`） |
-| `docs/logo/` | logo 评审页（由 `scripts/build_site.py` 生成） |
+| `docs/logo/` | 品牌规范入口页（由 `scripts/build_site.py` 生成） |
 | `deck-v2/` | 正式版演示源文件：`deck.json` 是页序，`extra.css` 叠加在 `deck/deck.css` 之上，`slides/` 每页一个文件 |
 | `deck/` | 共用样式与素材，以及旧版演示源文件 |
 | `文案/` | 逐页文案 |
@@ -42,8 +42,8 @@ python3 scripts/gen_cad.py             # 图纸 AI 化处理
 python3 scripts/build_deck_v2.py       # 打包成 docs/deck/
 python3 scripts/build_vi.py   # 视觉规范手册
 # 标志文件（需要 Manrope、Noto Sans SC 字体，仅生成时用，不提交）
-FONT_DIR=<字体目录> python3 scripts/build_logo_final.py
-python3 scripts/build_logo_anim.py
+python3 scripts/build_vi.py  # 资产在 vi/assets/ 维护
+# 标志动效保留在 vi/assets/animation/
 ```
 
 它会重新生成 `docs/deck/index.html`，提交推送后在线页面随之更新。
