@@ -2308,6 +2308,11 @@ section.p4m.dk{ justify-content:flex-start; padding:62px 110px 96px; }
 .p4m.dk .ans{ position:static; margin:14px 0 0 26px; padding:0; border:none; font-size:25px; }
 .p4m .stage{ margin-top:34px; }
 
+section#cover{ background:var(--page-dark) !important; }
+section#cover::after{ display:block !important; }
+#cover .n-ph{ -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 20%,#000 48%); mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 20%,#000 48%); }
+#cover .n-ov{ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 40%); mask-image:linear-gradient(90deg,transparent 0%,#000 40%); background:linear-gradient(0deg,rgba(25,10,70,.88) 0%,rgba(25,10,70,.45) 24%,rgba(25,10,70,0) 44%) !important; }
+
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
