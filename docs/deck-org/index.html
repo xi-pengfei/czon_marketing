@@ -2263,6 +2263,51 @@ section.active#cover .n-t > :nth-child(4){ animation-delay:.7s }
 #market .src-note .lg2 .hb{ width:14px; height:14px; }
 #market .src-note b{ font-weight:700; color:var(--sub); margin-right:8px; }
 
+
+
+.p4{ display:grid; grid-template-columns:.84fr 1.16fr; column-gap:0; }
+.p4 .h0{ grid-column:1/-1; font-size:17px; padding-bottom:12px; border-bottom:2px solid var(--p4tx); color:var(--p4sub); display:flex; gap:14px; }
+.p4 .h0 .ex{ font-weight:700; color:var(--p4tx); }
+.p4 .col{ padding:16px 26px 8px; }
+.p4 .col.old{ padding-left:0; border-right:1px solid var(--p4rule); }
+.p4 .ch{ display:flex; align-items:flex-end; gap:20px; padding:12px 18px; margin:0 0 8px; }
+.p4 .col.old .ch{ padding-left:0; border-bottom:1px solid var(--p4rule); }
+.p4 .col.new .ch{ background:var(--p4hd); color:var(--p4hdtx); }
+.p4 .ch .tt{ display:flex; flex-direction:column; gap:2px; } .p4 .ch .tt b{ font-size:28px; white-space:nowrap; } .p4 .ch .tt span{ font-size:15.5px; opacity:.75; white-space:nowrap; }
+.p4 .tm{ margin-left:auto; display:flex; align-items:center; gap:12px; flex:1; justify-content:flex-end; }
+.p4 .tm .bar{ display:block; height:10px; width:0; max-width:150px; flex:1; background:currentColor; opacity:.35; }
+.p4 .col.old .tm .bar{ background:var(--p4tx); }
+.p4 .tm em{ font-style:normal; font:700 28px var(--en); white-space:nowrap; }
+.p4 .col.old .tm em{ color:var(--p4sub); text-decoration:line-through; text-decoration-thickness:2px; }
+section.active .p4 .tm .bar{ animation:p4bar 1s var(--dd) cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes p4bar{ to{ width:var(--w); } }
+.p4 .col.old .tm{ flex:none; } .p4 .col.old .tm .bar{ width:0; flex:none; } section.active .p4 .col.old .tm .bar{ animation-name:p4barA; } @keyframes p4barA{ to{ width:120px; } }
+.p4 .col.new .tm{ flex:none; } .p4 .col.new .tm .bar{ flex:none; } section.active .p4 .col.new .tm .bar{ animation-name:p4barB; } @keyframes p4barB{ to{ width:6px; } }
+.p4 svg{ width:100%; height:auto; display:block; }
+.p4 .nw2{ display:grid; grid-template-columns:.78fr 1fr; gap:10px; align-items:stretch; }
+.p4 .nw2 svg{ align-self:center; }
+.p4 .dz-card{ position:relative; left:auto; right:auto; top:auto; bottom:auto; height:392px; box-sizing:border-box; margin-top:0; border-radius:6px; }
+.p4m.lt .p4 .dz-card{ border:1px solid #DDD6F0; box-shadow:0 10px 30px rgba(40,20,90,.10); }
+.p4 .kp{ grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--p4tx); margin-top:16px; }
+.p4 .kp > div{ padding:14px 28px 4px 0; display:flex; flex-direction:column; gap:4px; }
+.p4 .kp > div + div{ padding-left:28px; border-left:1px solid var(--p4rule); }
+.p4 .kp small{ font-size:15px; color:var(--p4sub); }
+.p4 .kp b{ font:700 44px var(--en); color:var(--p4tx); display:flex; align-items:baseline; gap:12px; line-height:1.15; }
+.p4 .kp b s{ font-size:30px; color:var(--p4sub); text-decoration-thickness:2px; } .p4 .kp b .ar{ font-size:28px; color:var(--p4sub); }
+.p4 .kp b em{ font-style:normal; color:var(--p4ac); }
+.p4 .kp > div > span{ font-size:15.5px; color:var(--p4sub); line-height:1.5; }
+.p4 .nt{ grid-column:1/-1; margin:10px 0 0; font-size:13.5px; color:var(--p4mute); }
+section.active .dz-card .bx{ animation-name:p4bx; } section.active .dz-card .bx.r{ animation-name:bxr; }
+@keyframes p4bx{ to{ border-color:#5B2BC9; background:rgba(91,43,201,.08); } }
+.p4m.lt{ --p4tx:#1B1630; --p4sub:#5D5873; --p4mute:#9C97AE; --p4rule:#D9D3E8; --p4hd:#5B2BC9; --p4hdtx:#fff; --p4ac:#5B2BC9; }
+.p4m.dk{ --p4tx:#fff; --p4sub:rgba(255,255,255,.72); --p4mute:rgba(255,255,255,.55); --p4rule:rgba(255,255,255,.28); --p4hd:#fff; --p4hdtx:#4A1FB8; --p4ac:#CDB8FF; }
+.p4m.dk .ans{ color:rgba(255,255,255,.82); }
+section.p4m.dk{ justify-content:flex-start; padding:62px 110px 96px; }
+.p4m.dk .epi{ position:relative; font-size:46px; line-height:1.3; margin:0; padding-left:26px; max-width:1480px; animation:none; }
+.p4m.dk .epi::before{ content:""; position:absolute; left:0; top:8px; bottom:8px; width:7px; border-radius:4px; background:linear-gradient(180deg,#fff,#CDB8FF); }
+.p4m.dk .ans{ position:static; margin:14px 0 0 26px; padding:0; border:none; font-size:25px; }
+.p4m .stage{ margin-top:34px; }
+
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
@@ -2366,70 +2411,44 @@ body.shownotes #notes{display:block;}
 </div>
 
 </section>
-<section id="define" class="grad" data-notes="这一页是整套体系的定义，用同一项付款审批来对比。传统模式下，管理者亲自打开钉钉看申请、翻合同、查 ERP 入库、查资金日报，再与采购沟通，往返 5 次才作出决策，大约 40 分钟。AI Native 模式下，中间的 AI 中台去读这 4 个系统，生成一张判断卡：依据逐条写出来，关键条款框出来，最后给出建议，管理者只做最后一步：判断，大约 2 分钟。下面三个数：管理者亲自执行的环节从 6 步变成 1 步；需要登录的系统从 4 个变成 0 个；每条依据都能回溯原文。钉钉、ERP 都还是原来的，AI 中台只是替人去读。时间为示意。" data-title="同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策"><div class="dots"></div><div class="brand dk"><img src="assets/mark.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">04 / 17</div>
-<h2 class="epi" style="font-size:52px;max-width:1620px">同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策</h2>
-<div class="stage o" style="margin-top:34px">
-<div class="dz">
-  <div class="dz-p old fx" style="--d:.1s"><div class="hd"><b>传统模式</b><span>跨 4 个系统核查，另需 1 次沟通</span><em>约 40 分钟</em></div>
-    <svg viewBox="0 0 760 400" font-family="Arial,PingFang SC,Microsoft YaHei">
-      <g font-size="19" fill="#fff">
-        <rect x="20" y="20" width="230" height="56" rx="14" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="40" y="55">钉钉 · 付款申请</text>
-        <rect x="20" y="96" width="230" height="56" rx="14" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="40" y="131">合同库 · HT-0921</text>
-        <rect x="20" y="172" width="230" height="56" rx="14" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="40" y="207">ERP · 入库单</text>
-        <rect x="20" y="248" width="230" height="56" rx="14" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="40" y="283">ERP · 资金日报</text>
-        <rect x="20" y="324" width="230" height="56" rx="14" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="40" y="359">打电话问采购</text>
-      </g>
-      <g class="dl2" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5">
-        <path style="--d:.6s" d="M546 200 C 420 200, 370 48, 250 48"/><path style="--d:1.1s" d="M546 200 C 420 200, 370 124, 250 124"/><path style="--d:1.6s" d="M546 200 L250 200"/>
-        <path style="--d:2.1s" d="M546 200 C 420 200, 370 276, 250 276"/><path style="--d:2.6s" d="M546 200 C 420 200, 370 352, 250 352"/>
-      </g>
-      <g class="dn2" font-size="15" font-weight="bold" fill="#1B1630" text-anchor="middle">
-        <g style="--d:.9s"><circle cx="286" cy="48" r="14" fill="#F4C46B"/><text x="286" y="53">1</text></g>
-        <g style="--d:1.4s"><circle cx="286" cy="124" r="14" fill="#F4C46B"/><text x="286" y="129">2</text></g>
-        <g style="--d:1.9s"><circle cx="286" cy="200" r="14" fill="#F4C46B"/><text x="286" y="205">3</text></g>
-        <g style="--d:2.4s"><circle cx="286" cy="276" r="14" fill="#F4C46B"/><text x="286" y="281">4</text></g>
-        <g style="--d:2.9s"><circle cx="286" cy="352" r="14" fill="#F4C46B"/><text x="286" y="357">5</text></g>
-      </g>
-      <circle cx="600" cy="200" r="56" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.6)" stroke-width="2"/>
-      <circle cx="600" cy="184" r="15" fill="#fff"/><path d="M572 226 a28 24 0 0 1 56 0 z" fill="#fff"/>
-      <text x="600" y="290" text-anchor="middle" font-size="21" font-weight="bold" fill="#fff">管理者</text>
-      <text x="600" y="326" text-anchor="middle" font-size="17" fill="#F4C46B">往返 5 次，最后决策</text>
-    </svg></div>
-  <div class="dz-p new fx" style="--d:.5s"><div class="hd"><b>AI Native 模式</b><span>AI 中台完成预读，输出判断卡</span><em>约 2 分钟</em></div>
-    <div class="nw2"><svg viewBox="0 0 404 400" font-family="Arial,PingFang SC,Microsoft YaHei">
-      <g font-size="16" fill="#fff">
-        <rect x="10" y="40" width="186" height="50" rx="13" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="26" y="71">钉钉 · 付款申请</text>
-        <rect x="10" y="130" width="186" height="50" rx="13" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="26" y="161">合同库 · HT-0921</text>
-        <rect x="10" y="220" width="186" height="50" rx="13" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="26" y="251">ERP · 入库单</text>
-        <rect x="10" y="310" width="186" height="50" rx="13" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.4)"/><text x="26" y="341">ERP · 资金日报</text>
-      </g>
-      <g class="dl2" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.5">
-        <path style="--d:1.2s" d="M196 65 C 236 65, 230 190, 262 196"/><path style="--d:1.3s" d="M196 155 C 230 155, 236 196, 262 198"/>
-        <path style="--d:1.4s" d="M196 245 C 230 245, 236 204, 262 202"/><path style="--d:1.5s" d="M196 335 C 236 335, 230 210, 262 204"/>
-        <path style="--d:2.6s" d="M366 200 L398 200"/>
-      </g>
-      <g fill="#F4C46B">
-        <circle r="5"><animateMotion dur="1.6s" begin="1.8s" repeatCount="indefinite" path="M196 65 C 236 65, 230 190, 262 196"/></circle>
-        <circle r="5"><animateMotion dur="1.6s" begin="2.1s" repeatCount="indefinite" path="M196 155 C 230 155, 236 196, 262 198"/></circle>
-        <circle r="5"><animateMotion dur="1.6s" begin="2.4s" repeatCount="indefinite" path="M196 245 C 230 245, 236 204, 262 202"/></circle>
-        <circle r="5"><animateMotion dur="1.6s" begin="2.7s" repeatCount="indefinite" path="M196 335 C 236 335, 230 210, 262 204"/></circle>
-      </g>
-      <circle cx="314" cy="200" r="52" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"><animate attributeName="r" values="52;80" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/></circle>
-      <circle cx="314" cy="200" r="52" fill="#fff"/>
-      <image href="assets/mark-light.svg" x="278" y="156" width="72" height="72"/>
-      <text x="314" y="238" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B2BC9">AI 中台</text>
-    </svg>
-    <div class="dz-card"><div class="hd2"><span>判断卡 · FK-1203</span><em>AI 中台生成</em></div>
+<section id="define" class="grad p4m dk" data-notes="这一页是整套体系的定义，用同一项付款审批来对比。传统模式下，管理者亲自打开钉钉看申请、翻合同、查 ERP 入库、查资金日报，再与采购沟通，往返 5 次才作出决策，大约 40 分钟。AI Native 模式下，中间的 AI 中台去读这 4 个系统，生成一张判断卡：依据逐条写出来，关键条款框出来，最后给出建议，管理者只做最后一步：判断，大约 2 分钟。下面三个数：管理者亲自执行的环节从 6 步变成 1 步；需要登录的系统从 4 个变成 0 个；每条依据都能回溯原文。钉钉、ERP 都还是原来的，AI 中台只是替人去读。时间为示意。" data-title="同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策"><div class="dots"></div><div class="brand dk"><img src="assets/mark.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">04 / 17</div>
+<h2 class="epi">同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策</h2>
+<p class="ans">以一笔 18.4 万元的付款审批为例，对比两种处理方式。</p>
+<div class="stage o"><div class="p4">
+<div class="h0"><span class="ex">图表 3</span>同一项付款审批的两种处理方式</div>
+<div class="col old fx" style="--d:.1s">
+ <div class="ch"><div class="tt"><b>传统模式</b><span>跨 4 个系统核查，另需 1 次沟通</span></div>
+  <div class="tm"><i class="bar" style="--w:100%;--dd:.4s"></i><em class="cnt" data-from="0" data-to="40" data-pre="约 " data-suf=" 分钟" style="--dd:.4s">约 40 分钟</em></div></div>
+ <svg viewBox="0 0 760 400" font-family="Arial,PingFang SC,Microsoft YaHei"><g font-size="19" fill="#fff"><rect x="20" y="20" width="230" height="56" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><text x="36" y="54.0">钉钉 · 付款申请</text><rect x="20" y="96" width="230" height="56" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><text x="36" y="130.0">合同库 · HT-0921</text><rect x="20" y="172" width="230" height="56" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><text x="36" y="206.0">ERP · 入库单</text><rect x="20" y="248" width="230" height="56" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><text x="36" y="282.0">ERP · 资金日报</text><rect x="20" y="324" width="230" height="56" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><text x="36" y="358.0">打电话问采购</text></g><g class="dl2" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.6"><path style="--d:0.6s" d="M546 200 C 420 200, 370 48, 250 48"/><path style="--d:1.1s" d="M546 200 C 420 200, 370 124, 250 124"/><path style="--d:1.6s" d="M546 200 L250 200"/><path style="--d:2.1s" d="M546 200 C 420 200, 370 276, 250 276"/><path style="--d:2.6s" d="M546 200 C 420 200, 370 352, 250 352"/></g><g class="dn2" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle"><g style="--d:0.9s"><circle cx="286" cy="48" r="14" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="1.4"/><text x="286" y="53">1</text></g><g style="--d:1.4s"><circle cx="286" cy="124" r="14" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="1.4"/><text x="286" y="129">2</text></g><g style="--d:1.9s"><circle cx="286" cy="200" r="14" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="1.4"/><text x="286" y="205">3</text></g><g style="--d:2.4s"><circle cx="286" cy="276" r="14" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="1.4"/><text x="286" y="281">4</text></g><g style="--d:2.9s"><circle cx="286" cy="352" r="14" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="1.4"/><text x="286" y="357">5</text></g></g><circle cx="600" cy="200" r="56" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="600" cy="184" r="15" fill="#fff"/><path d="M572 226 a28 24 0 0 1 56 0 z" fill="#fff"/><text x="600" y="290" text-anchor="middle" font-size="21" font-weight="bold" fill="#fff">管理者</text><text x="600" y="324" text-anchor="middle" font-size="17" fill="rgba(255,255,255,.72)">往返 5 次，最后决策</text></svg>
+</div>
+<div class="col new fx" style="--d:.5s">
+ <div class="ch"><div class="tt"><b>AI Native 模式</b><span>AI 中台完成预读，输出判断卡</span></div>
+  <div class="tm"><i class="bar" style="--w:5%;--dd:1.6s"></i><em class="cnt" data-from="40" data-to="2" data-pre="约 " data-suf=" 分钟" style="--dd:1.6s">约 2 分钟</em></div></div>
+ <div class="nw2"><svg viewBox="0 0 404 400" font-family="Arial,PingFang SC,Microsoft YaHei"><g font-size="16" fill="#fff"><rect x="10" y="40" width="186" height="50" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><text x="26" y="71.0">钉钉 · 付款申请</text><rect x="10" y="130" width="186" height="50" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><text x="26" y="161.0">合同库 · HT-0921</text><rect x="10" y="220" width="186" height="50" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><text x="26" y="251.0">ERP · 入库单</text><rect x="10" y="310" width="186" height="50" rx="3" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><text x="26" y="341.0">ERP · 资金日报</text></g><g class="dl2" fill="none" stroke="#CDB8FF" stroke-width="1.8"><path style="--d:1.2s" d="M196 65 C 236 65, 230 190, 262 196"/><path style="--d:1.3s" d="M196 155 C 230 155, 236 196, 262 198"/><path style="--d:1.4s" d="M196 245 C 230 245, 236 204, 262 202"/><path style="--d:1.5s" d="M196 335 C 236 335, 230 210, 262 204"/><path style="--d:2.6s" d="M366 200 L398 200"/></g><g fill="#CDB8FF"><circle r="4.5"><animateMotion dur="1.6s" begin="1.8s" repeatCount="indefinite" path="M196 65 C 236 65, 230 190, 262 196"/></circle><circle r="4.5"><animateMotion dur="1.6s" begin="2.1s" repeatCount="indefinite" path="M196 155 C 230 155, 236 196, 262 198"/></circle><circle r="4.5"><animateMotion dur="1.6s" begin="2.4s" repeatCount="indefinite" path="M196 245 C 230 245, 236 204, 262 202"/></circle><circle r="4.5"><animateMotion dur="1.6s" begin="2.7s" repeatCount="indefinite" path="M196 335 C 236 335, 230 210, 262 204"/></circle></g><circle cx="314" cy="200" r="52" fill="none" stroke="rgba(205,184,255,.7)" stroke-width="1.6"><animate attributeName="r" values="52;80" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/></circle><circle cx="314" cy="200" r="52" fill="#fff" stroke="none" stroke-width="1.6"/><image href="assets/mark-light.svg" x="278" y="156" width="72" height="72"/><text x="314" y="238" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B2BC9">AI 中台</text></svg>
+ <div class="dz-card"><div class="hd2"><span>判断卡 · FK-1203</span><em>AI 中台生成</em></div>
       <b class="q">付华信精密 18.4 万，是否按时付？</b>
       <div class="scr"><p class="l " style="--d:3.00s"><i style="--d:3.00s">依</i><i style="--d:3.03s">据</i><i style="--d:3.07s"> </i><i style="--d:3.10s">①</i><i style="--d:3.14s"> </i><i style="--d:3.17s">采</i><i style="--d:3.20s">购</i><i style="--d:3.24s">合</i><i style="--d:3.27s">同</i><i style="--d:3.31s"> </i><i style="--d:3.34s">H</i><i style="--d:3.37s">T</i><i style="--d:3.41s">-</i><i style="--d:3.44s">0</i><i style="--d:3.48s">9</i><i style="--d:3.51s">2</i><i style="--d:3.54s">1</i><i style="--d:3.58s"> </i><i style="--d:3.61s">第</i><i style="--d:3.65s"> </i><i style="--d:3.68s">6</i><i style="--d:3.71s"> </i><i style="--d:3.75s">条</i><i style="--d:3.78s">：</i><span class="bx" style="--e:4.22s"><i style="--d:3.82s">1</i><i style="--d:3.85s">1</i><i style="--d:3.88s"> </i><i style="--d:3.92s">月</i><i style="--d:3.95s"> </i><i style="--d:3.99s">3</i><i style="--d:4.02s">0</i><i style="--d:4.05s"> </i><i style="--d:4.09s">日</i><i style="--d:4.12s">前</i><i style="--d:4.16s">付</i><i style="--d:4.19s">清</i></span><i style="--d:4.22s">，</i><i style="--d:4.26s">逾</i><i style="--d:4.29s">期</i><i style="--d:4.33s">按</i><i style="--d:4.36s">日</i><i style="--d:4.39s"> </i><i style="--d:4.43s">0</i><i style="--d:4.46s">.</i><i style="--d:4.50s">0</i><i style="--d:4.53s">5</i><i style="--d:4.56s">%</i><i style="--d:4.60s"> </i><i style="--d:4.63s">计</i><i style="--d:4.67s">违</i><i style="--d:4.70s">约</i><i style="--d:4.73s">金</i><i style="--d:4.77s">。</i></p><p class="l " style="--d:5.05s"><i style="--d:5.05s">依</i><i style="--d:5.09s">据</i><i style="--d:5.12s"> </i><i style="--d:5.15s">②</i><i style="--d:5.19s"> </i><i style="--d:5.22s">E</i><i style="--d:5.26s">R</i><i style="--d:5.29s">P</i><i style="--d:5.32s"> </i><i style="--d:5.36s">入</i><i style="--d:5.39s">库</i><i style="--d:5.43s">单</i><i style="--d:5.46s">：</i><i style="--d:5.49s">R</i><i style="--d:5.53s">K</i><i style="--d:5.56s">-</i><i style="--d:5.60s">1</i><i style="--d:5.63s">1</i><i style="--d:5.66s">0</i><i style="--d:5.70s">2</i><i style="--d:5.73s"> </i><i style="--d:5.77s">/</i><i style="--d:5.80s"> </i><i style="--d:5.83s">1</i><i style="--d:5.87s">1</i><i style="--d:5.90s">0</i><i style="--d:5.94s">9</i><i style="--d:5.97s"> </i><i style="--d:6.00s">/</i><i style="--d:6.04s"> </i><i style="--d:6.07s">1</i><i style="--d:6.11s">1</i><i style="--d:6.14s">1</i><i style="--d:6.17s">6</i><i style="--d:6.21s">，</i><span class="bx" style="--e:6.55s"><i style="--d:6.24s">3</i><i style="--d:6.28s"> </i><i style="--d:6.31s">批</i><i style="--d:6.34s">全</i><i style="--d:6.38s">部</i><i style="--d:6.41s">质</i><i style="--d:6.45s">检</i><i style="--d:6.48s">合</i><i style="--d:6.51s">格</i></span><i style="--d:6.55s">。</i></p><p class="l " style="--d:6.83s"><i style="--d:6.83s">依</i><i style="--d:6.87s">据</i><i style="--d:6.90s"> </i><i style="--d:6.93s">③</i><i style="--d:6.97s"> </i><i style="--d:7.00s">E</i><i style="--d:7.04s">R</i><i style="--d:7.07s">P</i><i style="--d:7.10s"> </i><i style="--d:7.14s">资</i><i style="--d:7.17s">金</i><i style="--d:7.21s">日</i><i style="--d:7.24s">报</i><i style="--d:7.27s">：</i><i style="--d:7.31s">付</i><i style="--d:7.34s">款</i><i style="--d:7.38s">后</i><i style="--d:7.41s">账</i><i style="--d:7.44s">户</i><i style="--d:7.48s">余</i><i style="--d:7.51s">额</i><i style="--d:7.55s"> </i><span class="bx" style="--e:7.75s"><i style="--d:7.58s">1</i><i style="--d:7.61s">2</i><i style="--d:7.65s">6</i><i style="--d:7.68s"> </i><i style="--d:7.72s">万</i></span><i style="--d:7.75s">，</i><i style="--d:7.78s">不</i><i style="--d:7.82s">影</i><i style="--d:7.85s">响</i><i style="--d:7.89s">月</i><i style="--d:7.92s">底</i><i style="--d:7.95s">工</i><i style="--d:7.99s">资</i><i style="--d:8.02s">与</i><i style="--d:8.06s">税</i><i style="--d:8.09s">款</i><i style="--d:8.12s">。</i></p><p class="l r" style="--d:8.41s"><i style="--d:8.41s">风</i><i style="--d:8.44s">险</i><i style="--d:8.48s"> </i><i style="--d:8.51s">④</i><i style="--d:8.54s"> </i><i style="--d:8.58s">近</i><i style="--d:8.61s"> </i><i style="--d:8.65s">1</i><i style="--d:8.68s">2</i><i style="--d:8.71s"> </i><i style="--d:8.75s">个</i><i style="--d:8.78s">月</i><i style="--d:8.82s">对</i><i style="--d:8.85s">该</i><i style="--d:8.88s">供</i><i style="--d:8.92s">应</i><i style="--d:8.95s">商</i><span class="bx r" style="--e:9.26s"><i style="--d:8.99s">平</i><i style="--d:9.02s">均</i><i style="--d:9.05s">晚</i><i style="--d:9.09s">付</i><i style="--d:9.12s"> </i><i style="--d:9.16s">9</i><i style="--d:9.19s"> </i><i style="--d:9.22s">天</i></span><i style="--d:9.26s">，</i><i style="--d:9.29s">供</i><i style="--d:9.33s">应</i><i style="--d:9.36s">关</i><i style="--d:9.39s">系</i><i style="--d:9.43s">已</i><i style="--d:9.46s">有</i><i style="--d:9.50s">压</i><i style="--d:9.53s">力</i><i style="--d:9.56s">。</i></p><p class="l sg" style="--d:9.85s"><i style="--d:9.85s">建</i><i style="--d:9.88s">议</i><i style="--d:9.92s">：</i><i style="--d:9.95s">按</i><i style="--d:9.98s">时</i><i style="--d:10.02s">付</i><i style="--d:10.05s">款</i><i style="--d:10.09s">，</i><span class="bx" style="--e:10.46s"><i style="--d:10.12s">避</i><i style="--d:10.15s">免</i><i style="--d:10.19s">违</i><i style="--d:10.22s">约</i><i style="--d:10.26s">金</i><i style="--d:10.29s">并</i><i style="--d:10.32s">稳</i><i style="--d:10.36s">定</i><i style="--d:10.39s">供</i><i style="--d:10.43s">应</i></span><i style="--d:10.46s">。</i></p></div>
-      <div class="act" style="--d:10.74s"><span class="on">同意付款</span><span>退回</span><span>追问</span><i class="who">管理者判断</i></div></div></div></div>
+      <div class="act" style="--d:10.74s"><span class="on">同意付款</span><span>退回</span><span>追问</span><i class="who">管理者判断</i></div></div></div>
 </div>
-<div class="dz-k fx" style="--d:11.3s">
-  <div><b>6 步 → 1 步</b><span>管理者亲自执行的环节，仅保留最终决策</span></div>
-  <div><b>4 个 → 0 个</b><span>需登录的系统：钉钉、合同库、ERP 入库、资金日报，均由 AI 中台读取</span></div>
-  <div><b>100% 可追溯</b><span>每条依据均可回溯原文，全程留痕，事后可审</span></div>
+<div class="kp fx" style="--d:11.3s">
+ <div><small>管理者亲自执行的环节</small><b><s>6 步</s><span class="ar">→</span><em class="cnt" data-from="6" data-to="1" data-suf=" 步" style="--dd:11.5s">1 步</em></b><span>仅保留最终决策</span></div>
+ <div><small>需登录的系统</small><b><s>4 个</s><span class="ar">→</span><em class="cnt" data-from="4" data-to="0" data-suf=" 个" style="--dd:11.7s">0 个</em></b><span>钉钉、合同库、ERP 入库、资金日报，均由 AI 中台读取</span></div>
+ <div><small>依据可追溯</small><b><em class="cnt" data-from="0" data-to="100" data-suf="%" style="--dd:11.9s">100%</em></b><span>每条依据均可回溯原文，全程留痕，事后可审</span></div>
 </div>
-</div>
+<p class="nt">注：示意场景，判断卡为界面示意，用时与数据为模拟。</p>
+</div></div>
+<script>
+(function(){
+ function run(sec){ sec.querySelectorAll('.cnt').forEach(function(el){
+  var a=+el.dataset.from,b=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  var d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=pre+a+suf;
+  setTimeout(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1000); p=1-Math.pow(1-p,3);
+   el.textContent=pre+Math.round(a+(b-a)*p)+suf; if(p<1)requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); }); }
+ var s=document.getElementById('define'); if(!s||document.getElementById('__hide')) return;
+ new MutationObserver(function(){ if(s.classList.contains('active')) run(s); }).observe(s,{attributes:true,attributeFilter:['class']});
+ if(s.classList.contains('active')) run(s);
+})();
+</script>
 
 </section>
 <section id="attention" data-notes="管理者的工作台，遵循例外管理的原则，只呈现三类信息。AI 夜里处理了 27 件：发票验真、供应商对账、日报汇总、到期提醒，这 22 件自己办完了；需要他看的只有 5 件，其中 2 件和客户有关。此刻栏里，“供应商 B 交期推迟 5 天，影响下周 3 张工单”，点开就是依据：钉钉供应商群里的一句话、ERP 采购订单的到货日、ERP 生产工单、CRM 里客户 A 的交期，客户 A 的余量从 5 天变成了 0 天。需要判断的事，AI 建议也能展开：王工的采购申请报价比近 3 次高了 8%，另有 2 家合格供应商，所以建议先比价。右边四点：跨系统汇聚，结论可追溯，权责聚焦，例外管理，像工厂中控室，正常的淡化，异常才亮灯。示例数据为虚构。" data-title="管理者工作台：以例外管理聚焦变化、决策与进展"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">05 / 17</div>
