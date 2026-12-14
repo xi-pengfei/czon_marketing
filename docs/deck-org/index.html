@@ -2100,6 +2100,78 @@ section.active em.tg.lp{ animation:tgl 8s var(--d,0s) infinite both; } section.a
 .at-app{ gap:11px; padding-top:20px; padding-bottom:18px; }
 .at-cols .it{ padding-top:9px; padding-bottom:9px; }
 
+
+:root{ --rule:#1B1630; --hair:#D6D1E4; --hair2:#E8E5F0; }
+
+
+.bb{ background:#fff !important; border:none !important; border-left:4px solid var(--violet) !important; border-radius:2px !important; box-shadow:0 1px 0 var(--hair) !important; }
+.mz-foot, .cz-foot{ border-radius:2px !important; }
+
+
+.a3-bar.bb{ border-left:none !important; border-top:3px solid var(--rule) !important; border-bottom:1px solid var(--hair) !important; background:transparent !important; box-shadow:none !important; border-radius:0 !important; }
+.a3-bar > div + div{ border-left:1px solid var(--hair) !important; }
+.a3-bar b{ color:var(--ink) !important; }
+.ch-more .bb, .cn-more .bb{ border-left:none !important; border-top:3px solid var(--rule) !important; border-radius:0 !important; background:rgba(255,255,255,.6) !important; box-shadow:none !important; }
+.ch-more .bb b, .cn-more .bb b{ color:var(--ink) !important; }
+
+
+.at-val.av2{ gap:0; border-top:3px solid var(--rule); }
+.at-val.av2 .o-card{ background:transparent !important; border:none !important; border-bottom:1px solid var(--hair) !important; border-radius:0 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; padding:18px 6px 16px; }
+.at-val.av2 .o-card.bb{ border-left:none !important; }
+.at-val.av2 .no{ font-family:Georgia,"Times New Roman",serif; font-weight:400; color:var(--violet); opacity:1 !important; font-size:30px; }
+.at-val.av2 em{ border-top:none !important; padding-top:2px; }
+.is-v{ gap:0; border-top:3px solid var(--rule); counter-reset:isv; }
+.is-v .o-card{ background:transparent !important; border:none !important; border-bottom:1px solid var(--hair) !important; border-radius:0 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; padding:20px 6px 18px 62px !important; position:relative; flex:1; }
+.is-v .o-card::before{ counter-increment:isv; content:"0" counter(isv); position:absolute; left:6px; top:18px; font-family:Georgia,"Times New Roman",serif; font-size:30px; color:var(--violet); }
+.is-v .o-card b{ color:var(--ink) !important; }
+
+
+.d3c, .d3c.way{ border-radius:0 !important; box-shadow:none !important; background:rgba(255,255,255,.72) !important; border:none !important; border-top:4px solid #C2272D !important; }
+.d3c.ban{ border-top-color:#B7791F !important; }
+.d3c.way{ border-top-color:var(--violet) !important; background:#fff !important; outline:1px solid #E3DAFA; }
+
+
+.sza{ display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:auto 1fr 1fr; border-top:3px solid var(--rule); min-height:640px; }
+.sza .key{ grid-column:1/-1; padding:18px 0; border-bottom:1px solid var(--hair); font-size:22px; color:var(--ink); display:flex; gap:28px; align-items:center; }
+.sza .key b{ color:var(--violet); white-space:nowrap; font-size:22px; }
+.sza .c{ display:grid; grid-template-columns:62px 1fr; grid-template-rows:auto auto 1fr auto; padding:24px 28px 20px 0; border-bottom:1px solid var(--hair); }
+.sza .c:not(:nth-child(3n+2)){ padding-left:28px; border-left:1px solid var(--hair2); }
+.sza .n{ grid-row:span 4; font-family:Georgia,"Times New Roman",serif; font-size:40px; color:var(--violet); line-height:1; }
+.sza .pb{ font-size:16.5px; color:var(--mute); }
+.sza b{ font-size:26px; color:var(--ink); margin:8px 0 6px; }
+.sza .tx{ font-size:17.5px; color:var(--sub); line-height:1.6; }
+.sza em{ font-style:normal; font-size:14px; letter-spacing:.06em; color:var(--violet); font-weight:700; padding-top:12px; }
+
+
+.mg-k.mgb{ gap:20px; }
+.mgb .kc{ background:#fff; border:1px solid #E1DEEA; border-radius:10px; box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(40,20,90,.05); display:flex; flex-direction:column; overflow:hidden; }
+.mgb .hd{ display:flex; align-items:center; gap:12px; padding:12px 18px; border-bottom:1px solid #EFEDF5; }
+.mgb .ic{ width:32px; height:32px; border-radius:8px; color:#fff; font-size:13px; font-weight:700; display:grid; place-items:center; flex:none; }
+.mgb .hd .t{ font-size:18px; color:var(--ink); }
+.mgb .st{ margin-left:auto; font-size:12.5px; font-weight:700; padding:3px 9px; border-radius:4px; }
+.mgb .st.o{ background:#FFF4E0; color:#B25E09; } .mgb .st.ok{ background:#E7F6EC; color:#1E7A3C; } .mgb .st.r{ background:#FDECEC; color:#B42318; }
+.mgb .bd{ padding:14px 18px 16px; display:flex; flex-direction:column; gap:8px; }
+.mgb .kpi{ display:flex; align-items:baseline; gap:6px; } .mgb .kpi strong{ font-family:var(--en); font-size:46px; font-weight:600; color:var(--v2,#5B2BC9); line-height:1; } .mgb .kpi i{ font-style:normal; font-size:18px; color:var(--sub); }
+.mgb .bar{ height:6px; border-radius:3px; background:#EFEDF5; overflow:hidden; } .mgb .bar i{ display:block; height:100%; background:#5B2BC9; }
+.mgb .bd > span{ font-size:15px; color:var(--sub); line-height:1.5; }
+
+.o-mgr > div{ border-radius:10px !important; border:1px solid #E1DEEA !important; box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(40,20,90,.05) !important; background:#fff !important; padding:0 !important; }
+.o-mgr h4{ padding:16px 24px; border-bottom:1px solid #EFEDF5; font-size:22px !important; }
+.o-mgr .u{ padding:0 24px; margin-top:14px !important; } .o-mgr .o-q, .o-mgr .o-flow, .o-mgr .o-aud{ margin:0 24px; } .o-mgr .ft{ padding:12px 24px !important; border-top:1px solid #EFEDF5; color:var(--violet) !important; font-size:14.5px !important; }
+
+.dy-sum.bb{ border-left:none !important; border:1px solid #E1DEEA !important; border-radius:10px !important; box-shadow:0 8px 20px rgba(40,20,90,.05) !important; }
+
+
+.dz-k{ grid-template-columns:1.35fr 1fr 1fr; gap:18px; }
+.dz-k > div{ border-radius:28px !important; padding:22px 30px !important; }
+.dz-k > div:first-child{ background:rgba(255,255,255,.95) !important; border:none !important; }
+.dz-k > div:first-child b{ font-size:54px; background:var(--vi); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
+.dz-k > div:first-child span{ color:var(--sub); }
+.end2 .e3{ grid-template-columns:1.4fr 1fr 1fr !important; }
+.end2 .e3 > div{ border-radius:26px !important; }
+.end2 .e3 > div:first-child{ background:rgba(255,255,255,.92) !important; }
+.end2 .e3 > div:first-child b{ color:var(--violet) !important; } .end2 .e3 > div:first-child span{ color:var(--sub) !important; }
+
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
@@ -2655,12 +2727,7 @@ body.shownotes #notes{display:block;}
 <h2 class="epi">管理者视角：AI 的工作量、准确度与合规性，一屏可见</h2>
 <p class="ans">无需逐一监督个体的 AI 使用：处理量、建议采纳率、人工改判情况，以及额度、审批与审计，均在统一视图中呈现。</p>
 <div class="stage o">
-<div class="mg-k">
-  <div class="fx" style="--d:.2s"><b>1,284<small>件</small></b><span>本月 AI 预处理事项：材料读取、对账、汇总、提醒</span></div>
-  <div class="fx" style="--d:.5s"><b>312<small>件</small></b><span>其中提交人工决策的事项：付款、采购、合同等</span></div>
-  <div class="fx" style="--d:.8s"><b>86<small>%</small></b><span>人工决策中，AI 建议的采纳率</span></div>
-  <div class="fx" style="--d:1.1s"><b>44<small>次</small></b><span>人工改判 AI 结论的次数，原因均可回溯</span></div>
-</div>
+<div class="mg-k mgb"><div class="kc fx" style="--d:0.2s"><div class="hd"><span class="ic" style="background:#5B2BC9">01</span><b class="t">AI 预处理事项</b><span class="st o">组织级</span></div><div class="bd"><div class="kpi"><strong>1,284</strong><i>件</i></div><span>本月 · 材料读取、对账、汇总、提醒</span></div></div><div class="kc fx" style="--d:0.5s"><div class="hd"><span class="ic" style="background:#4A89D1">02</span><b class="t">提交人工决策</b><span class="st o">需决策</span></div><div class="bd"><div class="kpi"><strong>312</strong><i>件</i></div><div class="bar"><i style="width:24%"></i></div><span>付款、采购、合同等</span></div></div><div class="kc fx" style="--d:0.8s"><div class="hd"><span class="ic" style="background:#58C1CB">03</span><b class="t">AI 建议采纳率</b><span class="st ok">稳定</span></div><div class="bd"><div class="kpi"><strong>86</strong><i>%</i></div><div class="bar"><i style="width:86%"></i></div><span>人工决策中采纳 AI 建议的比例</span></div></div><div class="kc fx" style="--d:1.1s"><div class="hd"><span class="ic" style="background:#E5484D">04</span><b class="t">人工改判</b><span class="st r">待复盘</span></div><div class="bd"><div class="kpi"><strong>44</strong><i>次</i></div><span>原因均可回溯，用于完善规则</span></div></div></div>
 <div class="o-mgr">
   <div class="o-card"><h4>额度：按人员与部门分配</h4><p class="u">直接改每人的月额度，可按部门批量设置；按实际调用汇总部门用量。</p>
     <div class="o-q">
@@ -2716,13 +2783,9 @@ body.shownotes #notes{display:block;}
 <h2 class="epi">管理者面临的六项挑战与应对路径</h2>
 <p class="ans">每项挑战，均对应一项可在系统中验证的机制。</p>
 <div class="stage o">
-<div class="sz">
-  <div class="o-card fx" style="--d:.2s"><p class="pb">AI 仅提升个体效率，组织层面未见成效</p><b>AI 承接组织级事务</b><span>审批、会议、回款、报销由 AI 预处理，人员专注决策</span><em>判断卡 · 会议闭环</em></div>
-  <div class="o-card fx" style="--d:.4s"><p class="pb">信息过载，重点难以聚焦</p><b>例外管理，聚焦三类事项</b><span>关键变化、待决事项与任务进展，均附来源依据</span><em>管理者工作台</em></div>
-  <div class="o-card fx" style="--d:.6s"><p class="pb">引入 AI 是否需要重建信息系统</p><b>保留现有系统，AI 中台统一贯通</b><span>钉钉、飞书、企业微信、ERP、OA 照常使用，自动任务编排技能形成闭环</span><em>自动任务 · 会议闭环</em></div>
-  <div class="o-card fx" style="--d:.8s"><p class="pb">数据泄露与越权风险</p><b>沿用个体原有授权</b><span>AI 权限不超过使用者本人，凭证不出平台，全程留痕</span><em>同一句话三个答案</em></div>
-  <div class="o-card fx" style="--d:1.0s"><p class="pb">自建工具分散，随人员流动失效</p><b>统一纳入企业平台</b><span>导入或自然语言生成，自动部署，按权限开放，持续留存</span><em>应用中心 · 一句话做应用</em></div>
-  <div class="o-card fx" style="--d:1.2s"><p class="pb">AI 应用成效难以衡量</p><b>用量、采纳率、改判全面可视</b><span>个体另有周度工作洞察</span><em>管理者视角 · 工作洞察</em></div>
+<div class="sza">
+  <div class="key fx" style="--d:.1s"><b>核心结论</b>保留现有系统，由 AI 中台承接组织级事务；人员专注决策，权限、资产与成效全程可控。</div>
+  <div class="c fx" style="--d:0.5s"><span class="n">01</span><span class="pb">AI 仅提升个体效率，组织层面未见成效</span><b>AI 承接组织级事务</b><span class="tx">审批、会议、回款、报销由 AI 预处理，人员专注决策</span><em>判断卡 · 会议闭环</em></div><div class="c fx" style="--d:0.7s"><span class="n">02</span><span class="pb">信息过载，重点难以聚焦</span><b>例外管理，聚焦三类事项</b><span class="tx">关键变化、待决事项与任务进展，均附来源依据</span><em>管理者工作台</em></div><div class="c fx" style="--d:0.9s"><span class="n">03</span><span class="pb">引入 AI 是否需要重建信息系统</span><b>保留现有系统，AI 中台统一贯通</b><span class="tx">钉钉、飞书、企业微信、ERP、OA 照常使用，自动任务编排技能形成闭环</span><em>自动任务 · 会议闭环</em></div><div class="c fx" style="--d:1.1s"><span class="n">04</span><span class="pb">数据泄露与越权风险</span><b>沿用个体原有授权</b><span class="tx">AI 权限不超过使用者本人，凭证不出平台，全程留痕</span><em>同一句话三个答案</em></div><div class="c fx" style="--d:1.3s"><span class="n">05</span><span class="pb">自建工具分散，随人员流动失效</span><b>统一纳入企业平台</b><span class="tx">导入或自然语言生成，自动部署，按权限开放，持续留存</span><em>应用中心 · 一句话做应用</em></div><div class="c fx" style="--d:1.5s"><span class="n">06</span><span class="pb">AI 应用成效难以衡量</span><b>用量、采纳率、改判全面可视</b><span class="tx">个体另有周度工作洞察</span><em>管理者视角 · 工作洞察</em></div>
 </div>
 </div>
 
