@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卡片样式样张</title>
+<style>
+:root{ --ink:#1B1630; --sub:#5D5873; --mute:#9C97AE; --v:#7232DF; --v2:#5B2BC9; --t:#58C1CB; --b:#4A89D1; --g:#E9A92E; --vg:linear-gradient(135deg,#58C1CB 0%,#5B53D9 55%,#7232DF 100%); }
+*{ box-sizing:border-box; } body{ margin:0; background:#ECEAF3; font-family:-apple-system,"PingFang SC","Microsoft YaHei",Arial,sans-serif; color:var(--ink); }
+.wrap{ max-width:1500px; margin:0 auto; padding:40px 30px 80px; }
+.intro h1{ font-size:30px; margin:0 0 8px; } .intro p{ color:var(--sub); font-size:17px; margin:0 0 30px; line-height:1.7; }
+.opt{ margin-bottom:56px; } .opt > h2{ font-size:24px; margin:0 0 4px; } .opt > p{ margin:0 0 16px; color:var(--sub); font-size:16px; }
+.frame{ aspect-ratio:16/9; background:linear-gradient(160deg,#fff 0%,#F6F3FC 60%,#EAF6F8 100%); border-radius:10px; box-shadow:0 20px 50px rgba(40,20,90,.15); padding:4.2% 5.5%; display:flex; flex-direction:column; overflow:hidden; }
+.frame h3{ margin:0; font-size:clamp(18px,2.4vw,34px); } .frame .sub{ color:var(--sub); font-size:clamp(12px,1.1vw,17px); margin:.6em 0 1.6em; }
+.g{ flex:1; display:grid; gap:14px; min-height:0; }
+.frame .pb{ font-size:clamp(10px,.82vw,13.5px); color:var(--mute); } 
+/* A 麦肯锡 */
+.A .g{ grid-template-columns:repeat(3,1fr); grid-template-rows:auto 1fr 1fr; gap:0; border-top:3px solid var(--ink); }
+.A .key{ grid-column:1/-1; display:flex; align-items:center; gap:24px; padding:14px 0; border-bottom:1px solid #CFCBDD; font-size:clamp(12px,1.15vw,18px); }
+.A .key b{ color:var(--v2); white-space:nowrap; }
+.A .c{ padding:16px 22px 14px 0; border-bottom:1px solid #CFCBDD; display:grid; grid-template-columns:48px 1fr; grid-template-rows:auto auto 1fr auto; column-gap:10px; }
+.A .c + .c{ } .A .c:not(:nth-child(3n+2)){ padding-left:22px; border-left:1px solid #E3E0EC; }
+.A .n{ grid-row:span 4; font-family:Georgia,"Times New Roman",serif; font-size:clamp(20px,2vw,32px); color:var(--v2); line-height:1; }
+.A .c b{ font-size:clamp(13px,1.2vw,19px); margin:.35em 0 .3em; } .A .c span{ font-size:clamp(10px,.85vw,14px); color:var(--sub); line-height:1.55; }
+.A .c em{ font-style:normal; font-size:clamp(9px,.72vw,12px); letter-spacing:.08em; color:var(--v2); align-self:end; padding-top:8px; }
+.A .src{ grid-column:1/-1; font-size:clamp(9px,.7vw,12px); color:var(--mute); padding-top:8px; }
+/* B SAP Fiori */
+.B .g{ grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; }
+.B .c{ background:#fff; border:1px solid #E1DEEA; border-radius:10px; box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px rgba(40,20,90,.05); display:flex; flex-direction:column; overflow:hidden; }
+.B .hd{ display:flex; gap:12px; align-items:center; padding:12px 16px; border-bottom:1px solid #EFEDF5; }
+.B .ic{ width:clamp(24px,2.2vw,36px); height:clamp(24px,2.2vw,36px); border-radius:8px; display:grid; place-items:center; color:#fff; font-weight:700; font-size:clamp(11px,.9vw,15px); flex:none; }
+.B .hd b{ display:block; font-size:clamp(12px,1.05vw,17px); } .B .hd small{ display:block; font-size:clamp(9px,.72vw,12px); color:var(--mute); margin-top:2px; }
+.B .st{ margin-left:auto; font-size:clamp(9px,.7vw,11.5px); font-weight:700; padding:3px 8px; border-radius:4px; white-space:nowrap; }
+.B .st.r{ background:#FDECEC; color:#B42318; } .B .st.o{ background:#FFF4E0; color:#B25E09; } .B .st.ok{ background:#E7F6EC; color:#1E7A3C; }
+.B .bd{ flex:1; padding:12px 16px; display:flex; flex-direction:column; gap:8px; }
+.B .kpi{ display:flex; align-items:baseline; gap:8px; } .B .kpi strong{ font-size:clamp(20px,2.2vw,36px); color:var(--v2); font-weight:600; } .B .kpi i{ font-style:normal; font-size:clamp(10px,.8vw,13px); color:var(--sub); }
+.B .bd span{ font-size:clamp(10px,.82vw,13.5px); color:var(--sub); line-height:1.5; }
+.B .bar{ height:6px; background:#EFEDF5; border-radius:3px; overflow:hidden; } .B .bar i{ display:block; height:100%; background:var(--v2); }
+.B .ft{ border-top:1px solid #EFEDF5; padding:8px 16px; font-size:clamp(9px,.72vw,12px); color:var(--v2); font-weight:600; }
+/* C Apple bento */
+.C .g{ grid-template-columns:1.3fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:16px; }
+.C .c{ border-radius:28px; background:rgba(255,255,255,.78); box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 20px 40px rgba(40,20,90,.08); padding:clamp(14px,1.6vw,28px); display:flex; flex-direction:column; position:relative; overflow:hidden; }
+.C .big{ grid-row:span 2; background:var(--vg); color:#fff; }
+.C .big .pb{ color:rgba(255,255,255,.75); }
+.C .big strong{ font-size:clamp(40px,5.4vw,92px); font-weight:700; letter-spacing:-.02em; line-height:1; margin-top:auto; }
+.C .big b{ font-size:clamp(16px,1.7vw,28px); margin-top:.4em; } .C .big span{ color:rgba(255,255,255,.85); }
+.C .c b{ font-size:clamp(13px,1.25vw,20px); margin:.4em 0 .25em; } .C .c span{ font-size:clamp(10px,.84vw,14px); color:var(--sub); line-height:1.5; }
+.C .c strong.n{ font-size:clamp(22px,2.4vw,40px); color:var(--v2); margin-top:auto; font-weight:700; letter-spacing:-.01em; }
+.C .wide{ grid-column:span 2; flex-direction:row; align-items:center; gap:28px; }
+.C .wide > div{ flex:1; display:flex; flex-direction:column; } .C .wide > div.chips{ flex-direction:row; flex-wrap:wrap; align-content:center; } .C .c.big span{ color:rgba(255,255,255,.85); } .C .c.big .pb{ color:rgba(255,255,255,.75); }
+.C .chips{ display:flex; flex-wrap:wrap; gap:8px; } .C .chips i{ font-style:normal; font-size:clamp(9px,.75vw,12.5px); padding:5px 12px; border-radius:20px; background:#F1EDFB; color:var(--v2); font-weight:600; }
+.C .t{ background:linear-gradient(160deg,#fff,#EAF7F8); }
+.mix{ font-size:15px; color:var(--sub); line-height:1.7; background:#fff; border-radius:10px; padding:18px 22px; margin-top:14px; }
+.mix b{ color:var(--ink); }
+</style></head><body><div class="wrap">
+<div class="intro"><h1>卡片样式样张：选一个方向，再整体套用</h1>
+<p>同一页内容（六项挑战与应对路径），分别用三种风格呈现。选定后，工作台右栏、工作洞察、管理者视角、应用中心等所有卡片页都按该风格统一改，并按内容类型变换卡片形态（关键结论卡、指标卡、列表卡、流程卡），不再是同一种圆角卡反复出现。也可以组合，例如“A 的排版 + B 的指标卡”。</p></div>
+
+<div class="opt A"><h2>A · 麦肯锡式：结构化、无浮卡</h2><p>细线分隔代替阴影卡片，顶部粗线 + 编号 + 结论先行，像咨询报告的版面，最规范、最有分量。</p>
+<div class="frame"><h3>管理者面临的六项挑战与应对路径</h3><p class="sub">每项挑战，均对应一项可在系统中验证的机制。</p>
+<div class="g">
+  <div class="key"><b>核心结论</b>保留现有系统，由 AI 中台承接组织级事务；人员专注决策，权限、资产与成效全程可控。</div>
+  <div class="c"><span class="n">01</span><span class="pb">AI 仅提升个体效率，组织层面未见成效</span><b>AI 承接组织级事务</b><span>审批、会议、回款、报销由 AI 预处理，人员专注决策</span><em>判断卡 · 会议闭环</em></div>
+  <div class="c"><span class="n">02</span><span class="pb">信息过载，重点难以聚焦</span><b>例外管理，聚焦三类事项</b><span>关键变化、待决事项与任务进展，均附来源依据</span><em>管理者工作台</em></div>
+  <div class="c"><span class="n">03</span><span class="pb">引入 AI 是否需要重建信息系统</span><b>保留现有系统，统一贯通</b><span>钉钉、飞书、企业微信、ERP、OA 照常使用</span><em>自动任务 · 会议闭环</em></div>
+  <div class="c"><span class="n">04</span><span class="pb">数据泄露与越权风险</span><b>沿用个体原有授权</b><span>AI 权限不超过使用者本人，凭证不出平台</span><em>权限与审计</em></div>
+  <div class="c"><span class="n">05</span><span class="pb">自建工具分散，随人员流动失效</span><b>统一纳入企业平台</b><span>导入或自然语言生成，自动部署，持续留存</span><em>应用中心</em></div>
+  <div class="c"><span class="n">06</span><span class="pb">AI 应用成效难以衡量</span><b>用量、采纳率、改判全面可视</b><span>个体另有周度工作洞察</span><em>管理者视角</em></div>
+  <div class="src">注：示例数据为虚构</div>
+</div></div></div>
+
+<div class="opt B"><h2>B · SAP Fiori 式：企业软件卡片</h2><p>每张卡有标准的“图标 + 标题 + 状态标签 / 指标 / 底部链接”结构，带风险等级颜色，像企业系统里的仪表卡，严谨、可信。</p>
+<div class="frame"><h3>管理者面临的六项挑战与应对路径</h3><p class="sub">每项挑战，均对应一项可在系统中验证的机制。</p>
+<div class="g">
+  <div class="c"><div class="hd"><span class="ic" style="background:#5B2BC9">01</span><div><b>AI 承接组织级事务</b><small>挑战：AI 仅提升个体效率</small></div><span class="st o">组织级</span></div><div class="bd"><div class="kpi"><strong>1,284</strong><i>件 / 月 AI 预处理</i></div><span>审批、会议、回款、报销由 AI 预处理，人员专注决策</span></div><div class="ft">判断卡 · 会议闭环 ›</div></div>
+  <div class="c"><div class="hd"><span class="ic" style="background:#4A89D1">02</span><div><b>例外管理，聚焦三类事项</b><small>挑战：信息过载</small></div><span class="st ok">已聚焦</span></div><div class="bd"><div class="kpi"><strong>27 → 5</strong><i>项需本人关注</i></div><div class="bar"><i style="width:18%"></i></div><span>关键变化、待决事项与任务进展，均附来源依据</span></div><div class="ft">管理者工作台 ›</div></div>
+  <div class="c"><div class="hd"><span class="ic" style="background:#58C1CB">03</span><div><b>保留现有系统，统一贯通</b><small>挑战：是否需重建系统</small></div><span class="st ok">零迁移</span></div><div class="bd"><div class="kpi"><strong>7</strong><i>个现有系统接入</i></div><span>钉钉、飞书、企业微信、ERP、OA 照常使用</span></div><div class="ft">自动任务 · 会议闭环 ›</div></div>
+  <div class="c"><div class="hd"><span class="ic" style="background:#E5484D">04</span><div><b>沿用个体原有授权</b><small>挑战：数据泄露与越权</small></div><span class="st r">高风险项</span></div><div class="bd"><div class="kpi"><strong>0</strong><i>次越权访问</i></div><span>AI 权限不超过使用者本人，凭证不出平台</span></div><div class="ft">权限与审计 ›</div></div>
+  <div class="c"><div class="hd"><span class="ic" style="background:#E9A92E">05</span><div><b>统一纳入企业平台</b><small>挑战：自建工具分散</small></div><span class="st o">资产化</span></div><div class="bd"><div class="kpi"><strong>4</strong><i>项个人工具已纳入</i></div><span>导入或自然语言生成，自动部署，持续留存</span></div><div class="ft">应用中心 ›</div></div>
+  <div class="c"><div class="hd"><span class="ic" style="background:#7232DF">06</span><div><b>用量、采纳率、改判可视</b><small>挑战：成效难以衡量</small></div><span class="st ok">可衡量</span></div><div class="bd"><div class="kpi"><strong>86%</strong><i>AI 建议采纳率</i></div><div class="bar"><i style="width:86%"></i></div><span>个体另有周度工作洞察</span></div><div class="ft">管理者视角 ›</div></div>
+</div></div></div>
+
+<div class="opt C"><h2>C · 苹果式 Bento：大小不一的模块</h2><p>大圆角、留白多、字少数字大；卡片大小按重要程度变化（一张主卡 + 宽卡 + 小卡），视觉节奏最好，最“好看”。</p>
+<div class="frame"><h3>管理者面临的六项挑战与应对路径</h3><p class="sub">每项挑战，均对应一项可在系统中验证的机制。</p>
+<div class="g">
+  <div class="c big"><span class="pb">AI 仅提升个体效率，组织层面未见成效</span><strong>1,284</strong><b>AI 承接组织级事务</b><span>本月 AI 预处理事项；人员专注决策</span></div>
+  <div class="c"><span class="pb">信息过载</span><b>例外管理</b><span>仅呈现需关注的事项</span><strong class="n">27 → 5</strong></div>
+  <div class="c t"><span class="pb">是否需重建系统</span><b>原系统不动</b><span>AI 中台统一贯通</span><strong class="n">7 个系统</strong></div>
+  <div class="c wide"><div><span class="pb">数据泄露与越权风险 · 自建工具分散</span><b>沿用原有授权，统一纳入企业平台</b><span>AI 权限不超过本人；智能体、技能与应用持续留存于组织</span></div><div class="chips"><i>权限不扩大</i><i>凭证不外泄</i><i>过程可审计</i><i>人员变动不失效</i></div></div>
+</div></div></div>
+<p class="mix"><b>建议：</b>以 <b>A（麦肯锡式）</b>为主体版式，保证规范和分量；数字型内容（管理者视角、工作台指标）用 <b>B 的指标卡</b>；封面后的定义页、结尾等少数页用 <b>C 的大小模块</b>增加节奏。三者都只用品牌色。</p>
+</div></body></html>
