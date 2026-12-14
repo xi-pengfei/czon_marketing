@@ -1406,6 +1406,58 @@ section .stage.o{ justify-content:center !important; flex:1 1 auto !important; }
 #end .contact b{ border-right:none !important; padding-right:0 !important; }
 .o-day .ui{ min-height:120px; font-size:17px; } .o-day h4{ font-size:28px; } .o-day p{ font-size:18.5px; }
 
+
+.jx{ display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center; }
+.jx-src{ display:flex; flex-direction:column; gap:16px; }
+.jx-st{ display:flex; align-items:center; gap:12px; font-size:18px; color:var(--violet); font-weight:700; height:30px; position:relative; }
+.jx-st i{ width:18px; height:18px; border-radius:50%; border:3px solid #DCD6EE; border-top-color:#7232DF; animation:jspin 1s linear infinite; }
+.jx-st .b{ position:absolute; left:30px; opacity:0; color:#23808A; }
+.jx-doc{ position:relative; overflow:hidden; background:#fff; border:1px solid #E6E1F2; border-radius:18px; padding:18px 24px; box-shadow:0 12px 30px rgba(60,40,140,.07); font-size:19px; line-height:1.7; }
+.jx-doc .hd{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
+.jx-doc .hd b{ font-size:17px; color:var(--sub); } .jx-doc .hd em{ font-style:normal; font-size:14px; color:var(--mute); }
+.jx-doc p{ margin:0; } .jx-doc table{ width:100%; border-collapse:collapse; font-size:18px; } .jx-doc td{ padding:5px 0; border-top:1px solid #F0EDF7; } .jx-doc td + td{ text-align:right; }
+.jx-doc mark{ background:linear-gradient(transparent 52%, rgba(88,193,203,.5) 52%) no-repeat; background-size:0 100%; color:inherit; padding:0 2px; font-weight:700; }
+.jx-doc mark.m4{ background-image:linear-gradient(transparent 52%, rgba(229,72,77,.3) 52%); color:#B3262B; }
+.jx-doc .scan{ position:absolute; left:0; right:0; top:-30%; height:30%; background:linear-gradient(180deg,transparent,rgba(114,50,223,.10),rgba(88,193,203,.18)); border-bottom:2px solid rgba(114,50,223,.45); opacity:0; pointer-events:none; }
+.jx-card{ padding:28px 32px; }
+.jx-card .top{ display:flex; justify-content:space-between; font-size:15px; color:var(--mute); }
+.jx-card .q{ font-size:28px; font-weight:700; margin:12px 0 16px; }
+.jx-card .jev{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.jx-card .jev li{ padding:10px 14px; border-radius:12px; background:#F7F5FC; }
+.jx-card .jev li b{ display:block; font-size:18.5px; } .jx-card .jev li span{ font-size:14.5px; color:var(--mute); }
+.jx-card .jev li.r{ background:#FDF0F0; } .jx-card .jev li.r span{ color:#C9363B; }
+.jx-card .view{ display:grid; grid-template-columns:90px 1fr; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid #EEEAF7; align-items:baseline; }
+.jx-card .view em{ font-style:normal; font-size:16px; color:var(--violet); font-weight:700; }
+.jx-card .view p{ margin:0; font-size:20px; line-height:1.55; min-height:62px; }
+.jx-card .ty{ display:inline; }
+.jx-card .act{ display:flex; gap:12px; margin-top:16px; }
+.jx-card .act span{ font-size:18px; padding:10px 22px; border-radius:22px; border:1px solid #DDD8EA; background:#fff; }
+.jx-card .act span.on{ background:var(--ink2); border-color:var(--ink2); color:#fff; }
+
+.jx-doc, .jx-card .jev li, .jx-card .view p, .jx-card .act{ opacity:0; }
+section.active .jx-doc{ animation:jin .5s ease-out both; }
+section.active .jx-doc.d1{ animation-delay:.3s; } section.active .jx-doc.d2{ animation-delay:1.7s; } section.active .jx-doc.d3{ animation-delay:3.1s; }
+section.active .d1 .scan{ animation:jscan 1.1s .6s ease-in-out both; } section.active .d2 .scan{ animation:jscan 1.1s 2s ease-in-out both; } section.active .d3 .scan{ animation:jscan 1.3s 3.4s ease-in-out both; }
+section.active .jx-doc mark.m1{ animation:jmark .5s 1.2s ease-out forwards; }
+section.active .jx-doc mark.m2{ animation:jmark .5s 2.6s ease-out forwards; }
+section.active .jx-doc mark.m3{ animation:jmark .5s 4.1s ease-out forwards; }
+section.active .jx-doc mark.m4{ animation:jmark .5s 4.6s ease-out forwards; }
+section.active .jx-card .jev li{ animation:jfly .6s ease-out both; }
+section.active .jev .e1{ animation-delay:3.0s; } section.active .jev .e2{ animation-delay:4.4s; } section.active .jev .e3{ animation-delay:4.7s; } section.active .jev .e4{ animation-delay:5.1s; }
+section.active .jx-st .a{ animation:jout .3s 5.4s forwards; } section.active .jx-st .b{ animation:jin .4s 5.5s forwards; } section.active .jx-st i{ animation:jspin 1s linear infinite, jout .3s 5.4s forwards; }
+section.active .jx-card .view p{ animation:jin .3s 5.8s forwards; }
+section.active .jx-card .ty{ clip-path:inset(0 100% 0 0); animation:jtype 1.6s 5.9s steps(28) forwards; }
+section.active .jx-card .act{ animation:jin .5s 7.6s forwards; }
+section.active .jx-card .act .on{ animation:jpulse 1.6s 8.2s 2; }
+@keyframes jin{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+@keyframes jout{ to{ opacity:0; } }
+@keyframes jfly{ from{ opacity:0; transform:translateX(-60px); } to{ opacity:1; transform:none; } }
+@keyframes jscan{ 0%{ top:-30%; opacity:1; } 90%{ opacity:1; } 100%{ top:100%; opacity:0; } }
+@keyframes jmark{ to{ background-size:100% 100%; } }
+@keyframes jtype{ to{ clip-path:inset(0 0 0 0); } }
+@keyframes jspin{ to{ transform:rotate(360deg); } }
+@keyframes jpulse{ 50%{ box-shadow:0 0 0 10px rgba(27,22,48,.12); } }
+
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
@@ -1640,27 +1692,35 @@ body.shownotes #notes{display:block;}
 </div>
 
 </section>
-<section id="judge" data-notes="第二个设计：待办变成判断题。每张卡片四栏：要你定什么、AI 看法、依据、选项。依据逐条带出处，有风险的单独标出来。AI 拿不准时直接写无法判断，不编。人对 AI 会过度信任，所以卡片给的是依据，不只是结论，人随时可以追问。示例数据为虚构。" data-title="待办变成判断题：AI 把话说清楚，人只做决定"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">09 / 18</div>
-<h2 class="epi">待办变成判断题：AI 把话说清楚，人只做决定</h2>
-<p class="ans">传统待办只给一张单据，让人自己去查。现在每件事先由 AI 读完材料，写清要定什么、怎么看、依据在哪。</p>
+<section id="judge" data-notes="第二个设计：待办变成判断题。看这张付款审批：AI 先去读钉钉里的申请单、合同第 6 条、ERP 的入库和付款记录，把关键的几句标出来，再整理成一张判断卡：要定什么、依据在哪、AI 怎么看，风险单独标红。负责人不用再一个个系统去翻，只做判断。示例数据为虚构。" data-title="待办变成判断题：AI 先把材料读完，人只做判断"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">09 / 18</div>
+<h2 class="epi">待办变成判断题：AI 先把材料读完，人只做判断</h2>
+<p class="ans">一张付款审批进来，AI 同时去读审批单、合同和 ERP，把关键的几句标出来，再交给负责人判断。</p>
 <div class="stage o">
-<div class="o-split">
-  <div class="o-card o-ai o-judge">
-    <div class="top"><span>需要我做 · 付款审批 · 来自 ERP</span><span>FK-1203</span></div>
-    <div class="rw"><em>要你定什么</em><b>付华信精密 18.4 万，是否按时付？</b></div>
-    <div class="rw"><em>AI 看法</em><p>建议按时付。逾期按日计息，余额足够，货已验收。</p></div>
-    <div class="rw"><em>依据</em><ul>
-      <li>合同约定 11 月 30 日前付款，逾期日息 0.05%<span>采购合同 HT-0921 第 6 条</span></li>
-      <li>入库 3 批全部质检合格<span>ERP · 入库单</span></li>
-      <li>付后账户余额 126 万<span>ERP · 资金日报</span></li>
-      <li class="r">过去一年对这家平均晚付 9 天<span>ERP · 付款记录</span></li></ul></div>
-    <div class="act"><span class="on">同意付款</span><span>退回</span><span>追问</span><span class="lk">写回前再确认一次</span></div>
+<div class="jx">
+  <div class="jx-src">
+    <div class="jx-st"><i></i><span class="a">AI 正在读取 3 个来源…</span><span class="b">已读完 3 个来源，找到 4 条依据</span></div>
+    <div class="jx-doc d1"><div class="hd"><b>钉钉 · 付款申请</b><em>FK-1203</em></div>
+      <p>收款单位：<mark class="m1">华信精密</mark>　申请金额：<mark class="m1">18.4 万元</mark></p>
+      <p>事由：10 月精密轴承 3 批货款　申请人：采购部 王工</p><i class="scan"></i></div>
+    <div class="jx-doc d2"><div class="hd"><b>采购合同 HT-0921.pdf</b><em>第 6 条</em></div>
+      <p>6.1 甲方应于验收合格后、<mark class="m2">11 月 30 日前付清货款</mark>；</p>
+      <p>6.2 逾期付款的，<mark class="m2">按日支付未付金额 0.05% 的违约金</mark>。</p><i class="scan"></i></div>
+    <div class="jx-doc d3"><div class="hd"><b>ERP · 入库与付款记录</b><em>华信精密</em></div>
+      <table><tr><td>入库 RK-1102 / 1109 / 1116</td><td><mark class="m3">质检合格 3/3</mark></td></tr>
+      <tr><td>资金日报 12-14</td><td><mark class="m3">付后余额 126 万</mark></td></tr>
+      <tr><td>近 12 个月付款记录</td><td><mark class="m4">平均晚付 9 天</mark></td></tr></table><i class="scan"></i></div>
   </div>
-  <div class="o-why">
-    <div class="o-card"><b>依据逐条带出处</b><span>每一条都能点回原文；没有出处的话，不说。</span></div>
-    <div class="o-card"><b>拿不准就写“无法判断”</b><span>AI 写明缺什么、为什么判断不了，由人来补。</span></div>
-    <div class="o-card"><b>写回之前先确认</b><span>内部审批直接办；要写回业务系统的，先说清对象和动作，确认后用本人授权执行。</span></div>
-    <div class="o-card ref"><b>参照：自动驾驶的接管难题</b><span>人长期不参与，突然接管时判断不了。所以每张卡都自带上下文和依据，人随时可以追问。</span></div>
+  <div class="o-card o-ai jx-card">
+    <div class="top"><span>需要我做 · 付款审批 · 来自钉钉</span><span>FK-1203</span></div>
+    <div class="q">付华信精密 18.4 万，是否按时付？</div>
+    <ul class="jev">
+      <li class="e1"><b>合同约定 11 月 30 日前付清，逾期日息 0.05%</b><span>采购合同 HT-0921 · 第 6 条</span></li>
+      <li class="e2"><b>入库 3 批全部质检合格</b><span>ERP · 入库单</span></li>
+      <li class="e3"><b>付后账户余额 126 万</b><span>ERP · 资金日报</span></li>
+      <li class="e4 r"><b>过去一年对这家平均晚付 9 天</b><span>ERP · 付款记录 · 关系风险</span></li>
+    </ul>
+    <div class="view"><em>AI 看法</em><p><span class="ty">建议按时付：条件已满足，余额够，再拖会损伤供应关系。</span></p></div>
+    <div class="act"><span class="on">同意付款</span><span>退回</span><span>追问</span></div>
   </div>
 </div>
 </div>
