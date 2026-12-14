@@ -2225,12 +2225,15 @@ section#cover .dots{ display:none; }
 #cover .n-ph{ position:absolute !important; left:auto !important; margin:0 !important; z-index:0; right:0; top:0; bottom:0; width:47%; background-size:cover; filter:grayscale(1) contrast(1.08) brightness(.92); opacity:0; }
 #cover .n-ov{ position:absolute !important; left:auto !important; right:0; top:0; bottom:0; width:47%; height:auto !important; margin:0 !important; z-index:1; pointer-events:none; content:""; position:absolute; inset:0; background:linear-gradient(90deg,#1F0F57 0%,rgba(31,15,87,.55) 18%,rgba(31,15,87,0) 46%), linear-gradient(0deg,rgba(20,8,60,.85) 0%,rgba(20,8,60,0) 34%); }
 section.active#cover .n-ph{ animation:fo 1.4s .1s both; }
-#cover .n-cap{ position:absolute; right:64px; bottom:56px; z-index:2; font-size:15px; color:rgba(255,255,255,.62); opacity:0; }
+#cover .n-cap{ position:absolute; right:96px; bottom:84px; width:520px; display:flex; flex-direction:column; gap:6px; color:rgba(255,255,255,.72); font-size:17px; line-height:1.6; z-index:2; opacity:0; }
+#cover .n-cap b{ font:700 40px var(--en); color:#fff; letter-spacing:.04em; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,.4); margin-bottom:6px; align-self:flex-start; }
+#cover .n-cap .n-to{ color:#fff; font-weight:600; }
 section.active#cover .n-cap{ animation:fo .8s 1.4s both; }
 #cover .cv-brand{ top:84px; left:150px; } #cover .cv-brand img{ width:54px; height:54px; } #cover .cv-brand span{ font-size:24px; }
 #cover .n-t{ position:absolute; left:150px; top:50%; transform:translateY(-54%); z-index:2; color:#fff; max-width:980px; }
 #cover .n-k{ margin:0 0 40px; font-size:24px; font-weight:600; letter-spacing:.04em; color:rgba(255,255,255,.78); }
 #cover .n-h{ margin:0; font-size:120px; line-height:1.12; font-weight:700; letter-spacing:0; color:#fff; }
+#cover .n-h em{ font-style:normal; font-family:var(--en); background:linear-gradient(90deg,#fff,#CDB8FF); -webkit-background-clip:text; background-clip:text; color:transparent; }
 #cover .n-s{ margin:48px 0 14px; font-size:40px; font-weight:600; color:#fff; }
 #cover .n-q{ margin:0; font-size:28px; color:rgba(255,255,255,.7); }
 #cover .n-ft{ position:absolute; left:150px; bottom:92px; width:640px; z-index:2; display:flex; gap:56px; padding-top:22px; border-top:1px solid rgba(255,255,255,.28); font-size:22px; color:#fff; opacity:0; }
@@ -2246,11 +2249,11 @@ section.active#cover .n-t > :nth-child(4){ animation-delay:.7s }
 <div id="stage">
 <section id="cover" class="grad nochrome" data-notes="封面。今天讲的是一套组织的管理体系：AI 进入企业以后，工作如何发起、由谁执行、谁来负责、如何管理。右边这张图是整套体系的样子：钉钉、飞书、企业微信、ERP、OA、腾讯会议、企业知识库，都是企业现有的系统，信息沿着箭头汇入中间的 AI 中台，由 AI 先把事情做在前面。一句话：AI 做事，人判断。" data-title="AI Native组织的管理体系"><div class="dots"></div>
 <div class="n-ph" style="background-image:url(assets/photo-line.jpg);background-position:center;background-size:cover"></div><div class="n-ov"></div>
-<div class="n-cap"><span>1913 年，汽车装配流水线</span></div>
+<div class="n-cap"><b>1913</b><span>汽车装配流水线。工作被拆解为标准动作，人随流水线运转。</span><span class="n-to">今天，AI 承担执行，人专注判断。</span></div>
 <div class="cv-brand"><img src="assets/mark-anim.svg" alt=""><span>AI Native 先行一步</span></div>
 <div class="n-t">
 <p class="n-k">陕西知远驭盛科技有限公司</p>
-<h1 class="n-h">下一个路口<br>AI Native</h1>
+<h1 class="n-h">下一个路口<br><em>AI Native</em></h1>
 <p class="n-s">从科学管理到 AI Native</p>
 <p class="n-q">AI 做事，人判断</p>
 </div>
