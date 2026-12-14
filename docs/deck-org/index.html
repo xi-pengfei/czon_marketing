@@ -1443,7 +1443,7 @@ section.active .jx-doc mark.m2{ animation:jmark .5s 2.6s ease-out forwards; }
 section.active .jx-doc mark.m3{ animation:jmark .5s 4.1s ease-out forwards; }
 section.active .jx-doc mark.m4{ animation:jmark .5s 4.6s ease-out forwards; }
 section.active .jx-card .jev li{ animation:jfly .6s ease-out both; }
-section.active .jev .e1{ animation-delay:3.0s; } section.active .jev .e2{ animation-delay:4.4s; } section.active .jev .e3{ animation-delay:4.7s; } section.active .jev .e4{ animation-delay:5.1s; }
+section.active .jx-card .jev li.e1{ animation-delay:3.0s; } section.active .jx-card .jev li.e2{ animation-delay:4.4s; } section.active .jx-card .jev li.e3{ animation-delay:4.7s; } section.active .jx-card .jev li.e4{ animation-delay:5.1s; }
 section.active .jx-st .a{ animation:jout .3s 5.4s forwards; } section.active .jx-st .b{ animation:jin .4s 5.5s forwards; } section.active .jx-st i{ animation:jspin 1s linear infinite, jout .3s 5.4s forwards; }
 section.active .jx-card .view p{ animation:jin .3s 5.8s forwards; }
 section.active .jx-card .ty{ clip-path:inset(0 100% 0 0); animation:jtype 1.6s 5.9s steps(28) forwards; }
@@ -1457,6 +1457,226 @@ section.active .jx-card .act .on{ animation:jpulse 1.6s 8.2s 2; }
 @keyframes jtype{ to{ clip-path:inset(0 0 0 0); } }
 @keyframes jspin{ to{ transform:rotate(360deg); } }
 @keyframes jpulse{ 50%{ box-shadow:0 0 0 10px rgba(27,22,48,.12); } }
+
+
+.fx{ opacity:0; }
+section.active .fx{ animation:fxin .55s ease-out var(--d,0s) both; }
+section.active .fx.l{ animation-name:fxl; }
+@keyframes fxin{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+@keyframes fxl{ from{ opacity:0; transform:translateX(-40px); } to{ opacity:1; transform:none; } }
+@keyframes fxmark{ to{ background-size:100% 100%; } }
+mark.m1, mark.m2, mark.m3{ background:linear-gradient(transparent 52%, rgba(88,193,203,.5) 52%) no-repeat; background-size:0 100%; color:inherit; font-weight:700; padding:0 2px; }
+mark.m3.warn, .mt mark.m3{ background-image:linear-gradient(transparent 52%, rgba(229,72,77,.28) 52%); color:#B3262B; }
+
+
+.dlm{ display:grid; grid-template-columns:1fr 560px; gap:40px; align-items:center; }
+.dl-map svg{ width:100%; height:auto; display:block; }
+.dl-leak{ animation:dash 1.2s linear infinite; } @keyframes dash{ to{ stroke-dashoffset:-28; } }
+.dl-two{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.dl-two .o-card{ padding:24px 26px; } .dl-two b{ font-size:25px; display:block; margin-bottom:10px; }
+.dl-two ul{ margin:0; padding:0; list-style:none; } .dl-two li{ font-size:18px; line-height:1.6; color:var(--sub); padding:6px 0 6px 20px; position:relative; }
+.dl-two li::before{ content:""; position:absolute; left:0; top:16px; width:8px; height:8px; border-radius:50%; background:#E5484D; }
+.dl-way{ grid-column:1 / -1; padding:24px 28px; border-radius:20px; background:#1B1630; color:#fff; font-size:25px; line-height:1.5; }
+.dl-way b{ color:#9FE3E8; display:inline !important; font-size:inherit !important; margin:0 !important; }
+
+
+.mk{ display:grid; grid-template-columns:170px repeat(3,1fr) 1.15fr; border-radius:22px; overflow:hidden; background:rgba(255,255,255,.75); border:1px solid #EAE6F4; box-shadow:0 18px 44px rgba(60,40,140,.08); }
+.mk > div{ padding:15px 18px; font-size:17px; line-height:1.5; border-top:1px solid #F0EDF7; color:var(--sub); }
+.mk .mk-h{ border-top:none; font-size:20px; font-weight:700; color:var(--ink); padding:20px 18px 16px; }
+.mk .mk-h small{ display:block; font-size:14px; font-weight:400; color:var(--mute); margin-top:4px; }
+.mk .mk-r{ font-weight:700; color:var(--ink); font-size:17.5px; }
+.mk .me{ background:#1B1630; color:#fff; font-weight:700; border-top-color:rgba(255,255,255,.1); }
+.mk .mk-h.me{ color:#fff; } .mk .mk-h.me small{ color:#9FE3E8; }
+.src-note{ margin-top:16px; }
+
+
+.df{ display:flex; flex-direction:column; gap:34px; }
+.df-row{ display:grid; grid-template-columns:170px 1fr 250px; gap:24px; align-items:center; }
+.df-lb{ font-size:28px; font-weight:700; color:#fff; } .df-lb small{ display:block; font-size:16px; font-weight:400; color:rgba(255,255,255,.65); margin-top:4px; }
+.df-steps{ display:grid; grid-template-columns:repeat(6,1fr); gap:10px; }
+.df-steps span{ border-radius:16px; padding:26px 6px; text-align:center; font-size:22px; font-weight:700; position:relative; }
+.df-row.old .p{ background:rgba(27,22,48,.55); color:#fff; border:1px solid rgba(255,255,255,.18); }
+.df-row.old .p::before{ content:"人"; position:absolute; top:-12px; left:50%; transform:translateX(-50%); width:26px; height:26px; border-radius:50%; background:#1B1630; border:2px solid rgba(255,255,255,.5); font-size:13px; line-height:24px; }
+.df-row.new .a{ background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.3); overflow:hidden; }
+.df-row.new .a::after{ content:""; position:absolute; left:0; bottom:0; height:5px; width:0; background:linear-gradient(90deg,#58C1CB,#fff); }
+section.active .df-row.new .a{ animation:dfa .5s var(--d) both; } section.active .df-row.new .a::after{ animation:dfb .5s var(--d) forwards; }
+.df-row.new .a::before{ content:"AI"; position:absolute; top:6px; right:8px; font-size:12px; font-family:var(--en); color:#9FE3E8; }
+.df-row.new .h{ background:#fff; color:#1B1630; box-shadow:0 0 0 6px rgba(255,255,255,.25); }
+section.active .df-row.new .h{ animation:dfh .6s var(--d) both; }
+@keyframes dfa{ from{ background:rgba(255,255,255,.04); color:rgba(255,255,255,.35); } to{ background:rgba(255,255,255,.95); color:#5B2BC9; } }
+@keyframes dfb{ to{ width:100%; } }
+@keyframes dfh{ 0%{ opacity:0; transform:scale(.6); } 70%{ opacity:1; transform:scale(1.08); } 100%{ transform:none; } }
+.df-t b{ display:block; font-family:var(--en); font-size:44px; color:#fff; line-height:1.1; } .df-t span{ font-size:17px; color:rgba(255,255,255,.7); }
+.df-row.old .df-t b{ color:rgba(255,255,255,.6); text-decoration:line-through; text-decoration-color:rgba(255,255,255,.35); }
+.df-big{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:16px; }
+.df-big > div{ padding:24px 30px; border-radius:22px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); }
+.df-big b{ display:block; font-family:var(--en); font-size:46px; color:#fff; } .df-big span{ font-size:18px; color:rgba(255,255,255,.75); }
+
+
+.at{ display:grid; grid-template-columns:1.45fr 1fr; gap:34px; align-items:stretch; }
+.at-app{ padding:26px 30px; display:flex; flex-direction:column; gap:18px; }
+.at-top{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; } .at-top b{ font-size:26px; } .at-top span{ font-size:16px; color:var(--mute); }
+.at-top em{ font-style:normal; width:100%; font-size:17px; color:var(--violet); font-weight:700; padding:10px 16px; border-radius:12px; background:#F3F0FC; }
+.at-now h5{ margin:0 0 6px; font-size:22px; }
+.at-now p{ position:relative; margin:0; padding:9px 0 9px 22px; font-size:19px; border-top:1px solid #F0EDF7; }
+.at-now p span{ font-size:14px; color:var(--mute); margin-left:10px; }
+.at-now p i{ position:absolute; left:0; top:18px; width:10px; height:10px; border-radius:50%; background:#E5484D; box-shadow:0 0 0 5px rgba(229,72,77,.15); } .at-now p i.g{ background:#58C1CB; box-shadow:0 0 0 5px rgba(88,193,203,.18); }
+.at-now p.old{ color:var(--mute); }
+section.active .at-now p.old{ animation:atold 1s .6s forwards; } @keyframes atold{ 60%{ opacity:.4; text-decoration:line-through; } 100%{ opacity:0; height:0; padding:0; border:0; } }
+.at-cols{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.at-cols h6{ margin:0 0 10px; font-size:19px; display:flex; align-items:center; gap:8px; }
+.at-cols .cnt{ position:relative; display:inline-block; width:24px; height:22px; overflow:hidden; border-radius:11px; background:var(--violet); color:#fff; font-size:13px; line-height:22px; text-align:center; }
+.at-cols .cnt span{ display:block; } section.active .at-cols .cnt span{ animation:cnt .4s 2.4s forwards; } @keyframes cnt{ to{ transform:translateY(-22px); } }
+.at-cols .it{ border:1px solid #ECE8F6; border-radius:14px; padding:11px 14px; margin-bottom:10px; background:#fff; position:relative; overflow:hidden; }
+.at-cols .it b{ display:block; font-size:17px; } .at-cols .it p{ margin:3px 0 0; font-size:14.5px; color:var(--sub); } .at-cols .it p i{ font-style:normal; color:var(--violet); font-weight:700; margin-right:6px; }
+.at-cols .it.nw{ border-color:#C9BDF3; box-shadow:0 0 0 3px rgba(114,50,223,.1); }
+.at-cols .it.tkk span{ font-size:14.5px; color:var(--sub); }
+.at-cols .bar{ position:absolute; left:0; bottom:0; height:4px; width:0; background:var(--vi); } .at-cols .bar.d{ background:#58C1CB; }
+section.active .at-cols .bar{ animation:barw 2.4s .8s ease-out forwards; } @keyframes barw{ to{ width:var(--w); } }
+.at-val{ display:flex; flex-direction:column; gap:16px; } .at-val .o-card{ padding:22px 26px; }
+.at-val b{ display:block; font-size:23px; margin-bottom:6px; } .at-val span{ font-size:17px; color:var(--sub); line-height:1.6; }
+.at-val .dk, .is-v .dk{ background:#1B1630 !important; border-color:#1B1630 !important; color:#fff; } .at-val .dk span, .is-v .dk span{ color:rgba(255,255,255,.72); }
+
+
+.mt{ position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:20px; }
+.mt-rail{ position:absolute; left:0; right:0; top:22px; height:4px; border-radius:2px; background:#E6E1F2; overflow:hidden; }
+.mt-rail .run{ position:absolute; left:0; top:0; bottom:0; width:0; background:var(--vi); }
+section.active .mt-rail .run{ animation:rail 5.2s .2s linear forwards; } @keyframes rail{ to{ width:100%; } }
+.mt-c time{ position:relative; z-index:1; display:inline-block; font-family:var(--en); font-weight:700; font-size:20px; padding:10px 16px; border-radius:14px; background:#fff; border:1px solid #E6E1F2; }
+.mt-c h4{ margin:18px 0 12px; font-size:24px; }
+.mt-ui{ padding:18px 20px; font-size:16.5px; line-height:1.6; min-height:250px; position:relative; }
+.mt-ui .k{ display:block; font-size:13.5px; color:var(--mute); margin-bottom:6px; } .mt-ui b{ display:block; font-size:19px; margin-bottom:4px; } .mt-ui p{ margin:0 0 6px; color:var(--sub); }
+.mt-ui.doc p{ color:var(--ink); }
+.mt-ui .cnx{ position:absolute; left:20px; bottom:14px; font-style:normal; font-size:13px; padding:3px 10px; border-radius:10px; background:#E3F5F6; color:#23808A; font-weight:700; }
+section.active .mt mark.m1{ animation:fxmark .5s 1.7s forwards; } section.active .mt mark.m2{ animation:fxmark .5s 2.0s forwards; } section.active .mt mark.m3{ animation:fxmark .5s 2.3s forwards; }
+.mt-ui.tl div{ padding:10px 12px; border-radius:12px; background:#F7F5FC; margin-bottom:8px; } .mt-ui.tl div b{ font-size:17px; margin:0; } .mt-ui.tl div span{ font-size:14px; color:var(--sub); }
+.mt-ui.tl div.q{ background:#FDF0F0; } .mt-ui.tl div.q span{ color:#C9363B; font-weight:700; }
+.mt-ui.cal .cg{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; font-size:13px; } .mt-ui.cal .cg i{ font-style:normal; text-align:center; color:var(--mute); }
+.mt-ui.cal .cg.ev i{ height:84px; border-radius:10px; background:#F7F5FC; margin-top:6px; display:flex; align-items:flex-end; justify-content:center; padding:6px 4px; color:#fff; font-size:12.5px; font-weight:700; }
+.mt-ui.cal .cg.ev i.w{ background:linear-gradient(180deg,#F7F5FC 30%,#5B53D9 30%); } .mt-ui.cal .cg.ev i.w.s{ background:linear-gradient(180deg,#F7F5FC 20%,#7232DF 20%); }
+.mt-ui.done{ background:linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,#58C1CB,#7232DF) border-box !important; border:2px solid transparent !important; }
+.mt-ui.done b{ color:#23808A; font-size:22px; }
+.mt-foot{ margin-top:30px; padding:20px 28px; border-radius:18px; background:#1B1630; color:#fff; font-size:23px; } .mt-foot b{ color:#9FE3E8; }
+
+
+.a3{ display:flex; flex-direction:column; gap:20px; }
+.a3-q{ align-self:center; padding:16px 30px; border-radius:24px 24px 6px 24px; background:linear-gradient(135deg,#5B53D9,#7232DF); color:#fff; font-size:26px; font-weight:700; }
+.a3-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.a3-cols .o-card{ padding:22px 26px; }
+.a3 .who{ display:grid; grid-template-columns:48px 1fr; column-gap:14px; align-items:center; margin-bottom:12px; }
+.a3 .who i{ grid-row:span 2; font-style:normal; width:48px; height:48px; border-radius:50%; background:#1B1630; color:#fff; display:grid; place-items:center; font-size:20px; font-weight:700; }
+.a3 .who b{ font-size:21px; } .a3 .who span{ font-size:15px; color:var(--mute); }
+.a3 .ans3{ font-size:19px; line-height:1.6; padding:12px 16px; border-radius:14px; background:#F7F5FC; } .a3 .ans3 b{ color:var(--violet); margin-right:6px; }
+.a3 .sc{ height:10px; border-radius:5px; background:#EEEAF7; margin:14px 0 6px; overflow:hidden; } .a3 .sc i{ display:block; height:100%; width:0; background:var(--vi); border-radius:5px; }
+section.active .a3 .sc i{ animation:barw 1.2s 1.4s ease-out forwards; }
+.a3 small{ font-size:14px; color:var(--mute); }
+.a3-try{ display:grid; grid-template-columns:1fr 1.3fr; gap:18px; align-items:center; padding:18px 24px; border-radius:18px; border:2px dashed #F3C5C7; background:#FFF8F8; }
+.a3-try .u{ font-size:19px; color:#B3262B; font-weight:700; } .a3-try .r{ font-size:18px; line-height:1.6; } .a3-try .r b{ color:var(--violet); }
+.a3-bar{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-radius:18px; overflow:hidden; background:#1B1630; color:#fff; }
+.a3-bar > div{ padding:18px 26px; } .a3-bar > div + div{ border-left:1px solid rgba(255,255,255,.12); }
+.a3-bar b{ display:block; font-size:22px; color:#9FE3E8; margin-bottom:4px; } .a3-bar span{ font-size:16.5px; color:rgba(255,255,255,.78); }
+
+
+.cl{ display:grid; grid-template-columns:400px 1fr 470px; gap:28px; align-items:center; }
+.cl h5{ margin:0 0 12px; font-size:20px; color:var(--sub); }
+.cl-src{ display:flex; flex-direction:column; gap:12px; } .cl-src .o-card{ padding:14px 18px; display:grid; grid-template-columns:1fr auto; column-gap:10px; }
+.cl-src b{ font-size:19px; } .cl-src span{ grid-column:1; font-size:14.5px; color:var(--mute); }
+.cl-src em{ grid-row:1 / span 2; grid-column:2; align-self:center; font-style:normal; font-size:13.5px; padding:4px 10px; border-radius:10px; background:#FDECEC; color:#C9363B; font-weight:700; }
+.cl-pipe{ position:relative; display:flex; flex-direction:column; gap:16px; }
+.cl-in{ font-size:17px; color:var(--sub); padding:12px 16px; border-radius:14px; border:1.5px dashed #C9C2E8; text-align:center; }
+.cl-steps{ display:flex; flex-direction:column; gap:10px; }
+.cl-steps span{ position:relative; padding:14px 18px 14px 52px; border-radius:14px; background:#fff; border:1px solid #E6E1F2; font-size:19px; font-weight:700; }
+.cl-steps span::before{ content:"✓"; position:absolute; left:16px; top:50%; transform:translateY(-50%); width:24px; height:24px; border-radius:50%; background:#E3F5F6; color:#23808A; font-size:14px; line-height:24px; text-align:center; }
+.cl-steps span.me{ background:#1B1630; color:#fff; border-color:#1B1630; } .cl-steps span.me::before{ content:"人"; background:#fff; color:#1B1630; }
+.cl-dst{ display:flex; flex-direction:column; }
+.cl-app{ padding:24px 28px; } .cl-app b{ font-size:26px; display:block; } .cl-app > span{ font-size:15px; color:var(--mute); }
+.cl-app ul{ margin:14px 0 0; padding:0; list-style:none; } .cl-app li{ font-size:17.5px; padding:8px 0 8px 26px; position:relative; border-top:1px solid #F0EDF7; }
+.cl-app li::before{ content:"✓"; position:absolute; left:0; color:#23808A; font-weight:700; }
+.cl-more{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; } .cl-more span{ font-size:15px; padding:8px 14px; border-radius:12px; background:#EFEAFD; color:var(--violet); font-weight:700; }
+.cl + .o-bottom{ margin-top:30px; }
+
+
+.cn{ display:grid; grid-template-columns:420px 240px 1fr; grid-template-rows:auto auto; gap:18px 0; align-items:center; }
+.cn-app{ grid-row:1 / span 2; padding:22px 26px; align-self:stretch; }
+.cn-app .hd{ display:flex; justify-content:space-between; align-items:baseline; } .cn-app .hd b{ font-size:24px; } .cn-app .hd span{ font-size:13px; padding:2px 10px; border-radius:10px; background:#EFEAFD; color:var(--violet); font-weight:700; }
+.cn-app .inv{ display:flex; gap:14px; align-items:center; margin-top:16px; padding:14px; border-radius:14px; border:1.5px dashed #C9C2E8; }
+.cn-app .inv i{ font-style:normal; width:56px; height:70px; border-radius:8px; background:#F3F0FC; display:grid; place-items:center; font-size:14px; color:var(--violet); font-weight:700; }
+.cn-app .inv b{ display:block; font-size:19px; } .cn-app .inv span{ font-size:15px; color:var(--sub); }
+.cn-app .res{ margin-top:16px; } .cn-app .res p{ margin:0 0 8px; padding:10px 14px; border-radius:12px; font-size:16.5px; }
+.cn-app .res p.w{ background:#FDF0F0; color:#B3262B; font-weight:700; } .cn-app .res p.w span{ display:block; font-size:13.5px; font-weight:400; color:#C9363B; }
+.cn-app .res p.ok{ background:#E9F6F7; color:#1F6E76; }
+.cn-app .btn2{ display:inline-block; margin-top:6px; padding:9px 22px; border-radius:20px; background:#1B1630; color:#fff; font-size:16px; }
+.cn-mid{ position:relative; height:420px; display:flex; align-items:flex-start; justify-content:center; }
+.cn-mid .sk{ position:absolute; top:0; left:50%; transform:translateX(-50%); z-index:2; padding:12px 18px; border-radius:16px; background:#1B1630; color:#fff; text-align:center; white-space:nowrap; }
+.cn-mid .sk b{ display:block; font-size:19px; } .cn-mid .sk span{ font-size:13px; color:#9FE3E8; }
+.cn-lines{ position:absolute; inset:0; width:100%; height:100%; }
+.cn-lines .ln{ stroke:url(#none); stroke:#7232DF; stroke-dasharray:420; stroke-dashoffset:420; opacity:.7; }
+section.active .cn-lines .l1{ animation:lnd .8s 1.1s forwards; } section.active .cn-lines .l2{ animation:lnd .8s 1.9s forwards; } section.active .cn-lines .l3{ animation:lnd .8s 2.7s forwards; } section.active .cn-lines .l4{ animation:lnd .8s 3.6s forwards; stroke:#58C1CB; }
+@keyframes lnd{ to{ stroke-dashoffset:0; } }
+.cn-src{ display:flex; flex-direction:column; gap:14px; } .cn-src .o-card{ padding:14px 20px; } .cn-src .k{ display:block; font-size:14px; color:var(--mute); margin-bottom:4px; } .cn-src p{ margin:0; font-size:18px; line-height:1.6; }
+section.active .cn mark.m1{ animation:fxmark .5s 1.8s forwards; } section.active .cn mark.m2{ animation:fxmark .5s 2.6s forwards; } section.active .cn mark.m3{ animation:fxmark .5s 3.4s forwards; }
+.cn-judge{ grid-column:2 / span 2; padding:16px 22px; margin-left:40px; } .cn-judge .k{ font-size:13.5px; color:var(--mute); } .cn-judge b{ display:block; font-size:21px; margin:2px 0; } .cn-judge p{ margin:0; font-size:17px; } .cn-judge p i{ font-style:normal; color:var(--violet); font-weight:700; margin-right:8px; }
+.cn-more{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+.cn-more span{ padding:16px 20px; border-radius:16px; background:#1B1630; color:rgba(255,255,255,.75); font-size:16px; line-height:1.55; } .cn-more b{ display:block; color:#9FE3E8; font-size:19px; margin-bottom:2px; }
+
+
+.is{ display:grid; grid-template-columns:1.5fr 1fr; gap:30px; align-items:stretch; }
+.is-a{ padding:24px 28px; display:flex; flex-direction:column; gap:14px; }
+.is-hd b{ font-size:23px; } .is-hd span{ font-size:15px; color:var(--mute); margin-left:12px; }
+.is-one{ padding:14px 18px; border-radius:14px; background:#F7F5FC; font-size:20px; line-height:1.6; } .is-one b{ color:var(--violet); }
+.is-g{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.is-g .pane{ border:1px solid #EEEAF7; border-radius:14px; padding:12px 16px; background:#fff; } .is-g h6{ margin:0 0 6px; font-size:16px; } .is-g svg{ width:100%; height:auto; display:block; }
+.is-g .lnd{ stroke-dasharray:400; stroke-dashoffset:400; } section.active .is-g .lnd{ animation:lnd 1.4s 1.4s forwards; }
+.pml{ margin:0; padding:0; list-style:none; } .pml li{ font-size:16px; padding:6px 0 6px 24px; position:relative; border-top:1px solid #F3F0F9; } .pml li span{ display:block; font-size:13.5px; color:var(--mute); }
+.pml li.y::before{ content:"✓"; position:absolute; left:0; color:#23808A; font-weight:700; } .pml li.n::before{ content:"!"; position:absolute; left:4px; color:#E5484D; font-weight:700; } .pml li.n{ color:#B3262B; font-weight:700; }
+.is-g .nx{ background:#1B1630; border-color:#1B1630; color:#fff; } .is-g .nx h6{ color:#9FE3E8; }
+.is-g ol{ margin:0; padding-left:20px; } .is-g ol li{ font-size:15px; color:rgba(255,255,255,.7); margin-bottom:8px; line-height:1.5; } .is-g ol b{ display:block; color:#fff; font-size:16.5px; }
+.is-v{ display:flex; flex-direction:column; gap:16px; } .is-v .o-card{ padding:22px 26px; } .is-v b{ display:block; font-size:23px; margin-bottom:6px; } .is-v span{ font-size:17px; color:var(--sub); line-height:1.6; }
+
+
+.mg-k{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-bottom:22px; }
+.mg-k > div{ padding:20px 26px; border-radius:20px; background:#1B1630; color:#fff; }
+.mg-k b{ display:block; font-family:var(--en); font-size:44px; line-height:1.1; color:#fff; } .mg-k span{ font-size:16.5px; color:rgba(255,255,255,.7); }
+.mg-k > div:nth-child(3) b{ color:#9FE3E8; }
+.o-mgr > div{ min-height:0 !important; padding:26px 30px !important; }
+
+
+.dy{ position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:20px; }
+.dy-rail{ position:absolute; left:0; right:0; top:22px; height:4px; background:#E6E1F2; border-radius:2px; }
+.dy-rail .dot{ position:absolute; top:-8px; left:0; width:20px; height:20px; border-radius:50%; background:#7232DF; box-shadow:0 0 0 8px rgba(114,50,223,.18); }
+section.active .dy-rail .dot{ animation:dyd 7.2s .2s linear forwards; } @keyframes dyd{ to{ left:calc(100% - 20px); } }
+.dy-c{ opacity:.25; } section.active .dy-c{ animation:dyc .6s var(--d) forwards; } @keyframes dyc{ to{ opacity:1; } }
+.dy-c time{ position:relative; z-index:1; display:inline-block; font-family:var(--en); font-weight:700; font-size:22px; padding:10px 18px; border-radius:14px; background:#fff; border:1px solid #E6E1F2; }
+.dy-c h4{ margin:20px 0 12px; font-size:26px; }
+.dy-c .ui{ padding:18px 20px; min-height:210px; font-size:16px; position:relative; overflow:hidden; }
+.dy-c .ui .k{ display:block; font-size:13.5px; color:var(--mute); margin-bottom:8px; }
+.dy-c .pp{ margin:0 0 4px; font-size:18px; font-weight:700; } .dy-c .pp.s{ font-size:15.5px; font-weight:400; color:var(--sub); }
+.dy-c .bt{ display:flex; gap:8px; margin-top:12px; } .dy-c .bt span{ font-size:14px; padding:6px 14px; border-radius:14px; border:1px solid #DDD8EA; }
+.dy-c .bt .press{ background:#1B1630; color:#fff; border-color:#1B1630; }
+section.active .dy-c .bt .press{ animation:press .5s 2.6s both; } @keyframes press{ 50%{ transform:scale(.9); box-shadow:0 0 0 8px rgba(27,22,48,.15); } }
+.dy-c .ok{ margin:10px 0 0; font-size:14px; color:#23808A; font-weight:700; opacity:0; } section.active .dy-c .ok{ animation:fxin .4s 3.0s forwards; }
+.dy-c .msg2{ padding:10px 14px; border-radius:14px 14px 4px 14px; background:linear-gradient(135deg,#5B53D9,#7232DF); color:#fff; font-size:15.5px; margin-bottom:10px; }
+.dy-c .ty{ display:inline-block; clip-path:inset(0 100% 0 0); } section.active .dy-c .ty{ animation:jtype 1.2s 3.5s steps(20) forwards; }
+.dy-c .ui .bar{ position:absolute; left:0; bottom:0; height:5px; width:0; background:var(--vi); } section.active .dy-c .ui .bar{ animation:barw 2s 4.4s forwards; --w:100%; }
+.dy-sum{ grid-column:1 / -1; margin-top:24px; padding:20px 28px; border-radius:18px; background:#1B1630; color:#fff; font-size:22px; display:flex; gap:44px; align-items:center; opacity:0; }
+section.active .dy-sum{ animation:fxin .6s var(--d) forwards; }
+.dy-sum b{ font-family:var(--en); font-size:36px; color:#9FE3E8; margin-right:10px; } .dy-sum .sy{ margin-left:auto; font-size:15px; color:rgba(255,255,255,.5); }
+
+
+.sv{ display:flex; flex-direction:column; gap:12px; }
+.sv-h{ display:grid; grid-template-columns:1fr 1.5fr 260px; gap:16px; font-size:16px; color:var(--mute); padding:0 24px; }
+.sv-r{ display:grid; grid-template-columns:1fr 1.5fr 260px; gap:16px; align-items:stretch; }
+.sv-r > div{ padding:14px 22px; border-radius:16px; font-size:15.5px; line-height:1.5; }
+.sv-r b{ display:block; font-size:20px; margin-bottom:2px; }
+.sv-r .p{ background:#fff; border:1px solid #EEE9F6; color:var(--sub); } .sv-r .p b{ color:var(--ink); }
+.sv-r .s{ background:#1B1630; color:rgba(255,255,255,.72); } .sv-r .s b{ color:#fff; }
+.sv-r .e{ display:flex; align-items:center; background:#EFEAFD; color:var(--violet); font-weight:700; font-size:17px; }
+
+.at-cols .it.tkk b{ display:block; }
+
+.o-hero mark.hm{ background:linear-gradient(transparent 52%, rgba(88,193,203,.5) 52%) no-repeat; background-size:0 100%; color:inherit; font-weight:700; }
+section.active .o-hero mark.hm{ animation:fxmark .6s 1.8s forwards; }
+section.active .o-hero .w3::after{ animation:barw 3s 2.2s ease-out both; --w:62%; }
 
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
@@ -1514,185 +1734,142 @@ body.shownotes #notes{display:block;}
 <div class="cover-text" style="max-width:860px">
 <p class="cover-kicker">AI Native 先行一步</p>
 <h1 class="mark-word" style="font-size:92px;line-height:1.22;letter-spacing:.02em">AI Native 组织<br>的管理体系</h1>
-<p class="cover-sub">让 AI 做事，让人负责</p>
+<p class="cover-sub">让 AI 做事，让人判断</p>
 <p class="cover-line">AI Native 企业管理中台 · 设计理念</p>
 </div>
 <div class="o-hero">
-  <div class="w w1"><h5><i></i>此刻</h5><small>离月底还有 9 天，回款过了七成，可以先松口气。</small>
+  <div class="w w1 fx" style="--d:.3s"><h5><i></i>此刻</h5><small>离月底还有 9 天，回款过了七成，可以先松口气。</small>
     <p>供应商 B 交期推迟 5 天，影响下周 3 张工单。<span>交期跟踪 · 08:10</span></p>
     <p>华东区回款完成 72%，比上月同期快 6 个点。<span>回款进度</span></p></div>
-  <div class="w w2"><div class="k"><span>需要我做 · 付款审批</span><span>FK-1203</span></div>
+  <div class="w w2 fx" style="--d:1.0s"><div class="k"><span>需要我做 · 付款审批</span><span>FK-1203</span></div>
     <b>付华信精密 18.4 万，按时付吗？</b>
-    <p>AI 看法：建议按时付。合同月底到期，货已验收，余额足够。依据 4 条。</p>
+    <p>AI 看法：建议按时付。<mark class="hm">合同月底到期，货已验收，余额足够</mark>。依据 4 条。</p>
     <div class="bt"><span>同意付款</span><span>退回</span><span>追问</span></div></div>
-  <div class="w w3"><b>客户 A 追加 3,000 件，交期评估</b><span>AI 在执行</span></div>
+  <div class="w w3 fx" style="--d:1.8s"><b>客户 A 追加 3,000 件，交期评估</b><span>AI 在执行</span></div>
 </div>
 <div class="spacer"></div>
 
 </section>
-<section id="opening" class="grad" data-notes="开场。几乎每个员工都在用 AI，可公司的工作方式没有变：任务还是口头布置，流程还是一步步点，汇报还是人写。AI 停在每个人的电脑里，没有进入组织。这份材料讨论的，就是怎么让 AI 真正进入组织。" data-title=""><div class="dots"></div><div class="brand dk"><img src="assets/mark.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">02 / 18</div>
-<div class="open2">
-<p class="pre">AI 已经能查数、核对、起草、汇报。<br>可走进一家公司看看，</p>
-<div class="rule"></div>
-<p class="main">组织仍在按<em>上一代</em>的方式运转。</p>
-<p class="by">工具换了一代，分工、流转和问责还停在原地。</p>
-</div>
-
-</section>
-<section id="ways" data-notes="先看今天的组织怎么做事。口头布置靠默契，系统靠流程，现在流行的智能体靠员工自己问。三者背后让事情落地的都是责任，而智能体问答恰恰缺这一样，所以它停在个人效率。" data-title="今天的组织，靠三种方式把事做成"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">03 / 18</div>
-<h2 class="epi">今天的组织，靠三种方式把事做成</h2>
-<p class="ans">口头布置、业务系统、智能体问答，各管一段。第三种来得最快，也最难进入组织。</p>
+<section id="dilemma" data-notes="先说老板今天的真实处境。员工已经在用各种 AI：桌面智能体、零代码智能体、AI 办公助手、网页对话，还有自己手搓的小工具。放任不管，合同和报价被上传到外部，账号密钥存在个人电脑，经验跟着人走；一律禁止，员工换个设备照样用，公司反而落后。第三条路，是把 AI 收进组织，让它在公司的规矩里做事。这份材料讲的就是这条路。" data-title="员工已经在用 AI，公司却拿不到、也管不住"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">02 / 15</div>
+<h2 class="epi">员工已经在用 AI，公司却拿不到、也管不住</h2>
+<p class="ans">桌面智能体、零代码智能体、AI 办公助手，每个人都在用。效率留在个人手里，数据和风险却落在公司身上。</p>
 <div class="stage o">
-<div class="o-ways">
-  <div class="o-card o-way"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v10H9l-4 4z"/></svg></div>
-    <h3>口头布置</h3><p class="sl">靠人和人之间的默契</p>
-    <dl><dt>谁发起</dt><dd>领导、同事</dd><dt>说清楚</dt><dd>看关系和默契</dd><dt>怎么闭环</dt><dd>靠人汇报</dd></dl>
-    <p class="bad">说不清、跟不住，结果看人</p></div>
-  <div class="o-card o-way"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v3h12V9M12 12v3"/></svg></div>
-    <h3>业务系统</h3><p class="sl">流程定在系统里</p>
-    <dl><dt>谁发起</dt><dd>人在系统里发起</dd><dt>说清楚</dt><dd>表单和流程定死</dd><dt>怎么闭环</dt><dd>审批、报表</dd></dl>
-    <p class="bad">流程之外的事管不到，每一步都要人点</p></div>
-  <div class="o-card o-way ai"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div>
-    <h3>智能体问答</h3><p class="sl">员工自己去问</p>
-    <dl><dt>谁发起</dt><dd>员工自己</dd><dt>说清楚</dt><dd>自己说</dd><dt>怎么闭环</dt><dd>没有，别人不知道</dd></dl>
-    <p class="bad">停在个人效率，进不了组织</p></div>
-</div>
-<div class="o-bottom">三种方式背后，让事情落地的是同一样东西：<em class="k">责任</em>。口头靠关系担责，系统靠流程担责，智能体问答没有人担责。</div>
-</div>
-
-</section>
-<section id="gates" data-notes="为什么智能体进不了组织？可以归纳为六个原因。第一，问完就散；第二，没有责任人；第三，人人用 AI 手搓工具，底层的登录、权限、密钥各写一套；第四，说不清依据；第五，权限和数据边界混乱；第六，推送越来越多，人越来越麻木。后面的设计，就是逐一解决这六个问题。" data-title="当下的 AI 智能体，进不了组织有六个原因"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">04 / 18</div>
-<h2 class="epi">当下的 AI 智能体，进不了组织有六个原因</h2>
-<p class="ans">个人用得顺手，放进组织就处处碰壁：组织需要的责任、边界和秩序，它都没有。</p>
-<div class="stage o">
-<div class="o-gate">
-<svg viewBox="0 0 720 640" font-family="Arial,PingFang SC,Microsoft YaHei">
-  <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset=".6" stop-color="#5B53D9"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs>
-  <circle cx="360" cy="320" r="275" fill="rgba(91,83,217,.04)" stroke="#C9C2E8" stroke-width="2.5" stroke-dasharray="10 10"/>
-  <text x="360" y="30" text-anchor="middle" font-size="22" fill="#9C97AE" letter-spacing="6">组 织</text>
-  <circle cx="360" cy="320" r="118" fill="#fff" stroke="url(#g4)" stroke-width="4"/>
-  <text x="360" y="312" text-anchor="middle" font-size="30" font-weight="bold" fill="#1B1630">个人效率</text>
-  <text x="360" y="346" text-anchor="middle" font-size="18" fill="#5D5873">问得快，答得顺</text>
-  <g stroke="#B9B2D6" stroke-width="2" stroke-dasharray="4 7" fill="none">
-    <path d="M360 200 V 88"/><path d="M462 262 L 552 210"/><path d="M462 378 L 552 430"/><path d="M360 440 V 552"/><path d="M258 378 L 168 430"/><path d="M258 262 L 168 210"/></g>
-  <g font-size="19" font-weight="bold" text-anchor="middle">
-    <circle cx="360" cy="45" r="0" />
-    <g transform="translate(360 64)"><circle r="30" fill="#fff" stroke="#E5484D" stroke-width="3"/><text y="7" fill="#C9363B">1</text></g>
-    <g transform="translate(578 195)"><circle r="30" fill="#fff" stroke="#E5484D" stroke-width="3"/><text y="7" fill="#C9363B">2</text></g>
-    <g transform="translate(578 445)"><circle r="30" fill="#fff" stroke="#E5484D" stroke-width="3"/><text y="7" fill="#C9363B">3</text></g>
-    <g transform="translate(360 576)"><circle r="30" fill="#fff" stroke="#E5484D" stroke-width="3"/><text y="7" fill="#C9363B">4</text></g>
-    <g transform="translate(142 445)"><circle r="30" fill="#fff" stroke="#E5484D" stroke-width="3"/><text y="7" fill="#C9363B">5</text></g>
-    <g transform="translate(142 195)"><circle r="30" fill="#fff" stroke="#E5484D" stroke-width="3"/><text y="7" fill="#C9363B">6</text></g>
-  </g>
-</svg>
-<div class="o-gl">
-  <div class="o-card"><b><i>1</i>问完就散</b><span>结果留在个人对话里，别人不知道，也接不上手。</span></div>
-  <div class="o-card"><b><i>2</i>没有责任人</b><span>AI 给的建议出了错，说不清该由谁负责。</span></div>
-  <div class="o-card"><b><i>3</i>各自手搓</b><span>人人能用 AI 写工具，登录、权限、密钥各写一套。</span></div>
-  <div class="o-card"><b><i>4</i>说不清依据</b><span>回答流畅，出处缺失，拿不准时也会编。</span></div>
-  <div class="o-card"><b><i>5</i>边界混乱</b><span>拿公共账号查全公司，看到不该看的数据。</span></div>
-  <div class="o-card"><b><i>6</i>越推越多</b><span>提醒和摘要不断增加，要紧的事被淹没。</span></div>
-</div>
-</div>
-</div>
-
-</section>
-<section id="source" data-notes="从第一性原理看：工作的来源只有三种。人的意图，业务事件，时间节奏。口头、系统、智能体只是承载方式不同。所以每一件工作，不管从哪里来，都落成同一种“事”：有负责人、有期望结果、有依据、有去向。这一步统一了，AI 才接得住，组织才管得住。" data-title="回到原点：工作只有三种来源"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">05 / 18</div>
-<h2 class="epi">回到原点：工作只有三种来源</h2>
-<p class="ans">不管组织形态怎么变，工作都来自人的意图、业务事件和时间节奏。把每一件都落成同一种“事”，AI 才接得住，组织才管得住。</p>
-<div class="stage o">
-<div class="o-src">
-  <div class="ins">
-    <div class="o-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg><b>人的意图</b><span>领导布置、自己想做、客户提要求</span></div>
-    <div class="o-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><b>业务事件</b><span>订单到了、款到账、有人发起了审批</span></div>
-    <div class="o-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><b>时间节奏</b><span>日报、每周对账、月底结账</span></div>
+<div class="dlm">
+  <div class="dl-map">
+    <svg viewBox="0 0 900 560" font-family="Arial,PingFang SC,Microsoft YaHei">
+      <defs><linearGradient id="gdl" x1="0" x2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs>
+      <rect x="20" y="40" width="560" height="480" rx="34" fill="rgba(91,83,217,.05)" stroke="#C9C2E8" stroke-width="2.5" stroke-dasharray="10 9"/>
+      <text x="52" y="84" font-size="22" font-weight="bold" fill="#5D5873">公司</text>
+      <g class="dl-p">
+        <g transform="translate(130 190)"><circle r="40" fill="#fff" stroke="#E2DDF1" stroke-width="2"/><text y="7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1B1630">销售</text></g>
+        <g transform="translate(300 150)"><circle r="40" fill="#fff" stroke="#E2DDF1" stroke-width="2"/><text y="7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1B1630">财务</text></g>
+        <g transform="translate(450 260)"><circle r="40" fill="#fff" stroke="#E2DDF1" stroke-width="2"/><text y="7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1B1630">采购</text></g>
+        <g transform="translate(210 370)"><circle r="40" fill="#fff" stroke="#E2DDF1" stroke-width="2"/><text y="7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1B1630">项目</text></g>
+        <g transform="translate(400 430)"><circle r="40" fill="#fff" stroke="#E2DDF1" stroke-width="2"/><text y="7" text-anchor="middle" font-size="19" font-weight="bold" fill="#1B1630">人事</text></g>
+      </g>
+      <g font-size="15" fill="#5B2BC9" font-weight="bold">
+        <rect x="70" y="236" width="120" height="30" rx="15" fill="#EFEAFD"/><text x="130" y="257" text-anchor="middle">桌面智能体</text>
+        <rect x="240" y="196" width="120" height="30" rx="15" fill="#EFEAFD"/><text x="300" y="217" text-anchor="middle">AI 办公助手</text>
+        <rect x="390" y="306" width="120" height="30" rx="15" fill="#EFEAFD"/><text x="450" y="327" text-anchor="middle">零代码智能体</text>
+        <rect x="150" y="416" width="120" height="30" rx="15" fill="#EFEAFD"/><text x="210" y="437" text-anchor="middle">网页对话</text>
+        <rect x="340" y="476" width="120" height="30" rx="15" fill="#EFEAFD"/><text x="400" y="497" text-anchor="middle">手搓小工具</text>
+      </g>
+      <g fill="none" stroke="#E5484D" stroke-width="2.5" stroke-dasharray="6 8" class="dl-leak">
+        <path d="M170 190 C 380 120, 520 110, 660 124"/><path d="M340 150 C 480 110, 580 115, 660 124"/>
+        <path d="M490 260 C 560 255, 610 250, 660 250"/><path d="M250 370 C 420 380, 560 376, 660 376"/><path d="M440 430 C 540 420, 600 390, 660 376"/>
+      </g>
+      <g class="dl-dots" fill="#E5484D"><circle r="6"><animateMotion dur="3s" repeatCount="indefinite" path="M170 190 C 380 120, 520 110, 660 124"/></circle>
+        <circle r="6"><animateMotion dur="3.4s" begin=".6s" repeatCount="indefinite" path="M490 260 C 560 255, 610 250, 660 250"/></circle>
+        <circle r="6"><animateMotion dur="3.8s" begin="1.2s" repeatCount="indefinite" path="M250 370 C 420 380, 560 376, 660 376"/></circle></g>
+      <g font-size="17" fill="#1B1630">
+        <rect x="660" y="96" width="230" height="56" rx="14" fill="#fff" stroke="#F3C5C7"/><text x="680" y="130">合同、报价上传到外部</text>
+        <rect x="660" y="222" width="230" height="56" rx="14" fill="#fff" stroke="#F3C5C7"/><text x="680" y="256">账号密钥存在个人电脑</text>
+        <rect x="660" y="348" width="230" height="56" rx="14" fill="#fff" stroke="#F3C5C7"/><text x="680" y="382">经验跟着人一起离职</text>
+      </g>
+    </svg>
   </div>
-  <div class="arr"><svg viewBox="0 0 300 520" preserveAspectRatio="none"><defs><linearGradient id="g5" x1="0" x2="1"><stop offset="0" stop-color="#C9C2E8"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs>
-    <g fill="none" stroke="url(#g5)" stroke-width="4" stroke-linecap="round"><path d="M10 88 C 160 88, 150 260, 286 260"/><path d="M10 260 H 286"/><path d="M10 432 C 160 432, 150 260, 286 260"/></g>
-    <path d="M272 248 L 292 260 L 272 272" fill="none" stroke="#7232DF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="one"><h3>一件事</h3><p>无论从哪里来，都落成同一种结构</p>
-    <ul><li>负责人 <i>谁拍板、谁负责</i></li><li>期望结果 <i>要做成什么</i></li><li>依据 <i>凭什么这样判断</i></li><li>去向 <i>结果回到哪里</i></li></ul>
-    <p class="resp">让组织运转的，始终是<b>责任</b>：每件事都有人负责，做完有人知道。</p></div>
-</div>
-</div>
-
-</section>
-<section id="define" class="grad" data-notes="这是整套体系的定义。驱动工作的东西没有变，还是人的意图、事件和节奏，加上人的责任。变的是从驱动到结果的中间那段：看材料、查系统、核对、起草、汇报交给 AI，人只做两件事，拍板和负责。" data-title="AI 原生组织：驱动没有变，变的是中间那一段由谁来做"><div class="dots"></div><div class="brand dk"><img src="assets/mark.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">06 / 18</div>
-<h2 class="epi" style="font-size:54px;max-width:1500px">AI 原生组织：驱动没有变，变的是中间那一段由谁来做</h2>
-<div class="stage o" style="margin-top:56px">
-<div class="o-lanes">
-  <div class="lb">过去<small>全部由人做</small></div>
-  <div class="o-lane old"><div class="ed">驱动</div><div class="p">看材料</div><div class="p">查系统</div><div class="p">核对</div><div class="p">填表</div><div class="p">催办</div><div class="p">汇报</div><div class="ed">结果</div></div>
-  <div class="lb">AI 原生<small>AI 做，人拍板</small></div>
-  <div class="o-lane"><div class="ed">驱动</div><div class="a">看材料</div><div class="a">查系统</div><div class="a">核对</div><div class="a">起草</div><div class="h">人拍板</div><div class="a">写回与汇报</div><div class="ed">结果</div></div>
-</div>
-<div class="o-def">无论来自人、事件还是节奏，每件工作都落成<b>一件事</b>：有负责人、期望结果和依据。AI 做常规部分，负责人只做<b>判断</b>，结果回到发起它的地方。</div>
-</div>
-
-</section>
-<section id="system" data-notes="体系分三层。上层是人，负责交代结果、拍板、负责，也可以把自己的经验做成能力。中间是 AI 搭档：助手、技能、应用、自动任务、知识库。底层是规矩：身份、权限、审批、审计、额度。判断要不要做一个功能，只看它落在“接住工作、AI 处理、人来判断、结果闭环”的哪一环；哪一环都不属于，就是功能堆积，不做。" data-title="管理体系全景：人负责，AI 做事，规矩托底"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">07 / 18</div>
-<h2 class="epi">管理体系全景：人负责，AI 做事，规矩托底</h2>
-<p class="ans">三层各司其职。每一个功能都必须落在“接住工作、AI 处理、人来判断、结果闭环”这条链上，落不上的一律不做。</p>
-<div class="stage o">
-<div class="o-sys">
-  <div class="o-tier">
-    <div class="t1"><div class="nm"><b>人</b><span>负责人</span></div><div class="ch"><span>交代结果</span><span>拍板</span><span>负责</span><span>创作能力</span></div></div>
-    <div class="t2 o-card o-ai"><div class="nm"><b>AI 搭档</b><span>随叫随到的能力</span></div><div class="ch"><span>助手</span><span>技能</span><span>应用</span><span>自动任务</span><span>知识库</span></div></div>
-    <div class="t3"><div class="nm"><b>规矩</b><span>组织的底线</span></div><div class="ch"><span>身份与组织</span><span>权限</span><span>工作流审批</span><span>审计</span><span>额度</span></div></div>
+  <div class="dl-two">
+    <div class="o-card"><b>放任不管</b><ul><li>数据流到公司看不见的地方</li><li>各写各的工具，没人维护、没人审</li><li>做得再好，也只是一个人快</li></ul></div>
+    <div class="o-card"><b>一律禁止</b><ul><li>员工换个设备照样用</li><li>同行已经在用 AI 提效</li><li>最懂业务的人失去最好的工具</li></ul></div>
+    <div class="dl-way fx" style="--d:1.2s">第三条路：<b>把 AI 收进组织</b>，让它在公司的规矩里做事。</div>
   </div>
-  <div class="o-card o-loop"><h4>一个功能该不该做</h4><p class="u">看它落在这条链的哪一环。哪一环都不属于，就是功能堆积。</p>
-  <svg viewBox="0 0 440 400" font-family="Arial,PingFang SC,Microsoft YaHei">
-    <defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient>
-    <marker id="m7" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#7232DF"/></marker></defs>
-    <circle cx="220" cy="200" r="138" fill="none" stroke="url(#g7)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-    <path d="M296 85 A 138 138 0 0 1 342 140" fill="none" stroke="#7232DF" stroke-width="3" marker-end="url(#m7)"/>
-    <path d="M335 262 A 138 138 0 0 1 282 318" fill="none" stroke="#7232DF" stroke-width="3" marker-end="url(#m7)"/>
-    <path d="M145 316 A 138 138 0 0 1 96 262" fill="none" stroke="#7232DF" stroke-width="3" marker-end="url(#m7)"/>
-    <path d="M100 136 A 138 138 0 0 1 150 84" fill="none" stroke="#7232DF" stroke-width="3" marker-end="url(#m7)"/>
-    <text x="220" y="194" text-anchor="middle" font-size="26" font-weight="bold" fill="#1B1630">一件事</text>
-    <text x="220" y="224" text-anchor="middle" font-size="16" fill="#5D5873">负责人 · 结果 · 依据</text>
-    <g font-size="19" font-weight="bold" text-anchor="middle">
-      <rect x="160" y="40" width="120" height="44" rx="22" fill="#fff" stroke="#DCD6EE"/><text x="220" y="69" fill="#1B1630">接住工作</text>
-      <rect x="320" y="178" width="120" height="44" rx="22" fill="#fff" stroke="#7232DF" stroke-width="2"/><text x="380" y="207" fill="#5B2BC9">AI 处理</text>
-      <rect x="160" y="316" width="120" height="44" rx="22" fill="#1B1630"/><text x="220" y="345" fill="#fff">人来判断</text>
-      <rect x="0" y="178" width="120" height="44" rx="22" fill="#fff" stroke="#58C1CB" stroke-width="2"/><text x="60" y="207" fill="#23808A">结果闭环</text>
-    </g>
-  </svg></div>
 </div>
 </div>
 
 </section>
-<section id="attention" data-notes="人最稀缺的是注意力和判断力。所以首页只回答三个问题：此刻有什么值得注意，什么需要我做，与我有关的事进展如何。技能和应用这些能力列表退到后面，不抢焦点。参照的是航空管制、工厂中控的例外管理：正常的淡化，只把异常推到人面前。示例数据为虚构。" data-title="注意力最稀缺：首页只回答三个问题"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">08 / 18</div>
-<h2 class="epi">注意力最稀缺：首页只回答三个问题</h2>
-<p class="ans">此刻有什么值得注意，什么事需要我做，与我有关的事进展到哪。能力列表退到后面，AI 能自己完成的就不打扰人。</p>
+<section id="market" data-notes="和市场上的工具对照一下。桌面智能体（比如小龙虾）能替个人操作电脑，但权限往往过大，密钥存在个人电脑，国家互联网应急中心今年 3 月专门发了风险提示。零代码智能体平台（比如扣子）让人自己搭智能体，但扣子企业版 11 月底已经停止新售。AI 办公助手（比如千问办公）一句话出报告和 PPT，个人生产力很强。它们都在回答“一个人怎么用 AI”。老板要的是“一家公司怎么用 AI”：用谁的权限、数据留在哪、出了事谁负责、经验能不能留下。右边一列，就是这套体系的回答。" data-title="市场上的 AI 工具，解决的是“一个人怎么用 AI”"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">03 / 15</div>
+<h2 class="epi">市场上的 AI 工具，解决的是“一个人怎么用 AI”</h2>
+<p class="ans">它们让个人更能干，却回答不了老板关心的事：用谁的权限、数据留在哪、出了事谁负责、经验能不能留下来。</p>
 <div class="stage o">
-<div class="o-split">
-  <div class="o-card o-home">
-    <div class="now"><h5>此刻<small>离月底还有 9 天，回款过了七成，可以先松口气。</small></h5>
-      <p class="n">供应商 B 交期推迟 5 天，影响下周 3 张工单。<span>交期跟踪 · 08:10</span></p>
-      <p>华东区回款完成 72%，比上月同期快 6 个点。<span>回款进度</span></p>
-      <p>客户 C 发布扩产公告，新厂明年投产。<span>客户动态 · 原文</span></p></div>
-    <div class="cols">
-      <div><h6>需要我做<sup>3</sup></h6>
-        <div class="it"><em>钉钉审批 · 3 分钟前</em><b>王工的采购申请 · 12.6 万</b><p><i>AI 建议</i>报价比上次高 8%，建议先比价再批。</p></div>
-        <div class="it"><em>付款审批 · 来自 ERP</em><b>华信精密付款 · 18.4 万</b><p><i>AI 建议</i>按时付，依据 4 条。</p></div></div>
-      <div><h6>与我有关</h6>
-        <div class="it trk run"><b>客户 A 追加 3,000 件交期评估</b><span>AI 在执行 · 已核对 2 个车间排产</span></div>
-        <div class="it trk"><b>供应商 B 对账差异</b><span>在等别人 · 采购部</span></div>
-        <div class="it trk"><b>十月毛利复盘</b><span>已完成，等你验收</span></div></div>
+<div class="mk">
+  <div class="mk-h"></div><div class="mk-h">桌面智能体<small>以“小龙虾”为代表</small></div><div class="mk-h">零代码智能体平台<small>以“扣子”为代表</small></div><div class="mk-h">AI 办公助手<small>以“千问办公”为代表</small></div><div class="mk-h me">AI Native 企业管理中台<small>面向一家公司</small></div>
+  <div class="mk-r">擅长什么</div><div>替个人操作电脑和应用，自动跑任务</div><div>拖拽搭建智能体和工作流，发布到各平台</div><div>一句话出报告、表格、PPT、网页</div><div class="me">把企业里的事接住：审批、会议、回款、报销</div>
+  <div class="mk-r">用谁的权限</div><div>装它的人给的系统权限，往往过大</div><div>搭建者配置的账号和密钥</div><div>使用者自己的账号</div><div class="me">每个人自己的授权，AI 不会比人看到更多</div>
+  <div class="mk-r">数据留在哪</div><div>个人电脑，密钥常明文存放</div><div>第三方平台</div><div>厂商云端</div><div class="me">公司自己的平台，密钥不出平台</div>
+  <div class="mk-r">事情由谁负责</div><div>没有明确负责人</div><div>搭建者个人</div><div>使用者个人</div><div class="me">每件事有负责人，结果回到原流程</div>
+  <div class="mk-r">经验能否留下</div><div>技能散在个人机器</div><div>依赖平台，平台变了要迁移</div><div>产物是文件，判断过程没留下</div><div class="me">技能和应用审核后共享，人走了还在</div>
+  <div class="mk-r">老板能管什么</div><div>看不见</div><div>只能管到账号</div><div>能管到账号和用量</div><div class="me">用量、额度、审批、审计，一屏看清</div>
+</div>
+<p class="src-note"><b>公开信息</b>国家互联网应急中心 2026 年 3 月发布 OpenClaw 安全应用风险提示；扣子企业版 2026 年 11 月 30 日起停止新售；千问办公 2026 年 8 月公测，已打通钉钉。截至 2026 年 12 月。</p>
+</div>
+
+</section>
+<section id="define" class="grad" data-notes="这一页是整套体系的定义，用同一张付款审批来对比。过去，负责人自己打开审批、翻合同、查入库、查余额、再去问采购，最后才判断，大约 40 分钟，开 4 个系统。现在，前面五步由 AI 做完，负责人看到的是一张写好依据的判断卡，大约 2 分钟。驱动工作的东西没有变，变的是中间那一段由谁来做：AI 做事，人判断。时间为示意。" data-title="同一张付款审批：过去人跑六步，现在人只做一次判断"><div class="dots"></div><div class="brand dk"><img src="assets/mark.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">04 / 15</div>
+<h2 class="epi" style="font-size:54px;max-width:1500px">同一张付款审批：过去人跑六步，现在人只做一次判断</h2>
+<div class="stage o" style="margin-top:40px">
+<div class="df">
+  <div class="df-row old">
+    <div class="df-lb">过去<small>负责人自己跑</small></div>
+    <div class="df-steps"><span class="p">打开审批</span><span class="p">翻合同</span><span class="p">查入库</span><span class="p">查余额</span><span class="p">问采购</span><span class="p j">判断</span></div>
+    <div class="df-t"><b>约 40 分钟</b><span>开 4 个系统，问 1 个人</span></div>
+  </div>
+  <div class="df-row new">
+    <div class="df-lb">现在<small>AI 先做，人只判断</small></div>
+    <div class="df-steps"><span class="a" style="--d:.4s">读审批</span><span class="a" style="--d:.9s">读合同</span><span class="a" style="--d:1.4s">查入库</span><span class="a" style="--d:1.9s">查余额</span><span class="a" style="--d:2.4s">整理依据</span><span class="h" style="--d:3.1s">判断</span></div>
+    <div class="df-t fx" style="--d:3.4s"><b>约 2 分钟</b><span>一张卡，依据都在上面</span></div>
+  </div>
+  <div class="df-big fx" style="--d:3.8s">
+    <div><b>6 → 1</b><span>负责人亲自做的步骤</span></div>
+    <div><b>4 → 0</b><span>要打开的系统</span></div>
+    <div><b>全程留痕</b><span>每条依据都能点回原文</span></div>
+  </div>
+</div>
+</div>
+
+</section>
+<section id="attention" data-notes="负责人一早打开系统，看到的不是几十条消息，而是三件事。AI 夜里处理了 27 件，需要他看的只有 5 件；昨天的回款数据已经过期，自动撤下；新的交期变化进来，最要紧的排在前面；需要判断的事每件都附 AI 建议；交出去的事看进展条。像工厂中控室：正常的淡化，异常才亮灯。示例数据为虚构。" data-title="一早打开系统，只看三件事"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">05 / 15</div>
+<h2 class="epi">一早打开系统，只看三件事</h2>
+<p class="ans">此刻有什么变化，什么事轮到我判断，交出去的事进展到哪。AI 自己能处理的，不来打扰人；过期的，自动撤下。</p>
+<div class="stage o">
+<div class="at">
+  <div class="o-card at-app">
+    <div class="at-top"><b>早上好，李经理</b><span>12 月 14 日 周一 08:10</span><em class="fx" style="--d:.3s">AI 夜里处理了 27 件事，需要你看的只有 5 件</em></div>
+    <div class="at-now"><h5>此刻</h5>
+      <p class="old">昨日华东回款 46%<span>已过期 · 自动撤下</span></p>
+      <p class="fx l" style="--d:1.0s"><i></i>供应商 B 交期推迟 5 天，影响下周 3 张工单<span>交期跟踪 · 07:52</span></p>
+      <p class="fx l" style="--d:1.5s"><i class="g"></i>华东区回款完成 72%，比上月同期快 6 个点<span>回款进度</span></p></div>
+    <div class="at-cols">
+      <div><h6>需要我判断 <sup class="cnt"><span>2</span><span>3</span></sup></h6>
+        <div class="it"><b>华信精密付款 18.4 万</b><p><i>AI 建议</i>按时付 · 依据 4 条</p></div>
+        <div class="it"><b>王工采购申请 12.6 万</b><p><i>AI 建议</i>报价高 8%，先比价</p></div>
+        <div class="it nw fx" style="--d:2.4s"><b>客户 C 合同条款变更</b><p><i>AI 建议</i>违约金条款需法务看</p></div></div>
+      <div><h6>交出去的事</h6>
+        <div class="it tkk"><b>客户 A 追加 3,000 件交期评估</b><span>AI 在执行 · 已核对 2 个车间</span><i class="bar" style="--w:68%"></i></div>
+        <div class="it tkk"><b>周会纪要的 3 项任务</b><span>2 项完成 · 1 项明天到期</span><i class="bar" style="--w:66%"></i></div>
+        <div class="it tkk"><b>十月毛利复盘</b><span>已完成，等你验收</span><i class="bar d" style="--w:100%"></i></div></div>
     </div>
   </div>
-  <div class="o-why">
-    <div class="o-card"><b>此刻：只放新变化</b><span>说清发生了什么、相对什么变化、影响多大、依据在哪；过期就撤下，例行运行不占位置。</span></div>
-    <div class="o-card"><b>需要我做：真正轮到我的事</b><span>我是当前办理人才进来，抄送和知情不算；红色数字就是全部没处理的事。</span></div>
-    <div class="o-card"><b>与我有关：只看进展</b><span>同一件事按当前责任人和状态更新，不重复推送。</span></div>
-    <div class="o-card ref"><b>参照：例外管理</b><span>航空管制、工厂中控只把异常推到人面前；丰田的安灯，机器出了问题才亮灯叫人。</span></div>
+  <div class="at-val">
+    <div class="o-card fx" style="--d:.6s"><b>不用再挨个系统找事</b><span>审批、会议、回款、交期的变化，自动汇到一处。</span></div>
+    <div class="o-card fx" style="--d:1.2s"><b>要紧的先看到</b><span>只放新变化；例行的、过期的，不占位置。</span></div>
+    <div class="o-card fx" style="--d:1.8s"><b>只有轮到自己才算待办</b><span>抄送、知情不进来，数字就是真要处理的事。</span></div>
+    <div class="o-card dk fx" style="--d:2.4s"><b>像工厂中控室</b><span>正常的淡化，异常才亮灯叫人。</span></div>
   </div>
 </div>
 </div>
 
 </section>
-<section id="judge" data-notes="第二个设计：待办变成判断题。看这张付款审批：AI 先去读钉钉里的申请单、合同第 6 条、ERP 的入库和付款记录，把关键的几句标出来，再整理成一张判断卡：要定什么、依据在哪、AI 怎么看，风险单独标红。负责人不用再一个个系统去翻，只做判断。示例数据为虚构。" data-title="待办变成判断题：AI 先把材料读完，人只做判断"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">09 / 18</div>
+<section id="judge" data-notes="第二个设计：待办变成判断题。看这张付款审批：AI 先去读钉钉里的申请单、合同第 6 条、ERP 的入库和付款记录，把关键的几句标出来，再整理成一张判断卡：要定什么、依据在哪、AI 怎么看，风险单独标红。负责人不用再一个个系统去翻，只做判断。示例数据为虚构。" data-title="待办变成判断题：AI 先把材料读完，人只做判断"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">06 / 15</div>
 <h2 class="epi">待办变成判断题：AI 先把材料读完，人只做判断</h2>
 <p class="ans">一张付款审批进来，AI 同时去读审批单、合同和 ERP，把关键的几句标出来，再交给负责人判断。</p>
 <div class="stage o">
@@ -1726,171 +1903,174 @@ body.shownotes #notes{display:block;}
 </div>
 
 </section>
-<section id="identity" data-notes="第三个设计：AI 用每个人自己的身份办事。一个面向全员的自动任务，并不是作者用自己的账号把全公司的数据查一遍发给大家，而是替范围里的每个人，用他自己的账号各跑一次。谁能看到什么，和他在原系统里能看到的一样。作者看不到别人的结果，没连接的人不借用别人的账号，人走了任务就停。" data-title="AI 用每个人自己的身份办事，权限不会比人大"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">10 / 18</div>
-<h2 class="epi">AI 用每个人自己的身份办事，权限不会比人大</h2>
-<p class="ans">一个面向全员的自动任务，是替范围里的每个人，用他自己的账号各跑一次。作用范围决定为谁服务，授权仍然归每个人。</p>
+<section id="meeting" data-notes="来看一场会议怎么闭环。下午三点，客户 A 扩产项目周会在腾讯会议里结束。AI 通过腾讯会议连接器拿到录音纪要，用会议纪要技能找出每个人的承诺；负责人不明确的，标成“待确认”，请发起人判断。三项任务进入各自的待办，同时通过钉钉 MCP 写进钉钉日历；到期前一天提醒，到期当天核对交付；全部办完，回报给会议发起人。腾讯会议纪要的自动读取仍在打通，此页为示意。" data-title="一场会议的闭环：开完会，事情自己跑起来"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">07 / 15</div>
+<h2 class="epi">一场会议的闭环：开完会，事情自己跑起来</h2>
+<p class="ans">会议一结束，AI 读录音纪要，把谁答应了什么拆成任务，放进待办和钉钉日历，到期前跟进，办完回报给发起人。</p>
 <div class="stage o">
-<div class="o-fan">
-<svg viewBox="0 0 960 600" font-family="Arial,PingFang SC,Microsoft YaHei">
-  <defs><linearGradient id="g10" x1="0" x2="1"><stop offset="0" stop-color="#58C1CB"/><stop offset="1" stop-color="#7232DF"/></linearGradient></defs>
-  <g fill="none" stroke-width="3">
-    <path d="M410 300 C 520 300, 520 80, 640 80" stroke="url(#g10)"/><path d="M410 300 C 520 300, 520 230, 640 230" stroke="url(#g10)"/>
-    <path d="M410 300 C 520 300, 520 380, 640 380" stroke="url(#g10)"/><path d="M410 300 C 520 300, 520 530, 640 530" stroke="#C9C2E8" stroke-dasharray="6 8"/>
-    <path d="M190 300 H 250" stroke="#1B1630"/></g>
-  <rect x="10" y="250" width="180" height="100" rx="20" fill="#fff" stroke="#E2DDF1"/>
-  <text x="100" y="292" text-anchor="middle" font-size="21" font-weight="bold" fill="#1B1630">任务作者</text>
-  <text x="100" y="322" text-anchor="middle" font-size="16" fill="#5D5873">设定一次</text>
-  <rect x="250" y="236" width="160" height="128" rx="22" fill="#1B1630"/>
-  <text x="330" y="282" text-anchor="middle" font-size="16" fill="#9FE3E8">自动任务</text>
-  <text x="330" y="312" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff">客户回款进展</text>
-  <text x="330" y="340" text-anchor="middle" font-size="15" fill="rgba(255,255,255,.65)">每周一 08:30 · 全员</text>
-  <g font-size="19">
-    <rect x="640" y="40" width="310" height="80" rx="18" fill="#fff" stroke="#E2DDF1"/><text x="668" y="74" font-weight="bold" fill="#1B1630">销售 · 张</text><text x="668" y="102" font-size="16" fill="#5D5873">本人账号 · 看到 6 位客户</text>
-    <rect x="640" y="190" width="310" height="80" rx="18" fill="#fff" stroke="#E2DDF1"/><text x="668" y="224" font-weight="bold" fill="#1B1630">销售 · 刘</text><text x="668" y="252" font-size="16" fill="#5D5873">本人账号 · 看到 4 位客户</text>
-    <rect x="640" y="340" width="310" height="80" rx="18" fill="#fff" stroke="#E2DDF1"/><text x="668" y="374" font-weight="bold" fill="#1B1630">销售主管 · 陈</text><text x="668" y="402" font-size="16" fill="#5D5873">本人账号 · 看到本部门 23 位</text>
-    <rect x="640" y="490" width="310" height="80" rx="18" fill="#FAF9FD" stroke="#D9D3EA" stroke-dasharray="6 6"/><text x="668" y="524" font-weight="bold" fill="#9C97AE">新员工 · 周</text><text x="668" y="552" font-size="16" fill="#9C97AE">还没连接来源系统 · 待连接</text>
-  </g>
-  <g transform="translate(905 80)"><circle r="16" fill="#E3F5F6"/><path d="M-6 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M2 0 H10 M7 0 V4" stroke="#23808A" stroke-width="2" fill="none"/></g>
-  <g transform="translate(905 230)"><circle r="16" fill="#E3F5F6"/><path d="M-6 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M2 0 H10 M7 0 V4" stroke="#23808A" stroke-width="2" fill="none"/></g>
-  <g transform="translate(905 380)"><circle r="16" fill="#E3F5F6"/><path d="M-6 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M2 0 H10 M7 0 V4" stroke="#23808A" stroke-width="2" fill="none"/></g>
-  <path d="M100 350 V 470 H 600" fill="none" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 7"/>
-  <g transform="translate(612 470)"><circle r="14" fill="#FDECEC"/><path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#E5484D" stroke-width="2.4"/></g>
-  <text x="120" y="500" font-size="16" fill="#C9363B">作者看不到任何人的结果</text>
-</svg>
-<div class="o-rules">
-  <div class="o-card"><i>1</i><b>范围不等于授权</b><span>选“全员”只是确定为谁服务，作者看不到任何人的结果。</span></div>
-  <div class="o-card"><i>2</i><b>没连上就不跑</b><span>还没连接来源系统的人，那一份标为“待连接”，绝不借用作者或管理员的账号。</span></div>
-  <div class="o-card"><i>3</i><b>人走了，任务就停</b><span>人员停用或移出范围，不再为他新建执行。</span></div>
-  <div class="o-card"><i>4</i><b>推荐不扩大权限</b><span>收藏和推荐只影响看到什么，不改变能访问什么。</span></div>
+<div class="mt">
+  <div class="mt-rail"><i class="run"></i></div>
+  <div class="mt-c fx" style="--d:.2s"><time>15:00</time><h4>会议结束</h4>
+    <div class="o-card mt-ui"><span class="k">腾讯会议 · 已结束</span><b>客户 A 扩产项目周会</b><p>58 分钟 · 6 人 · 云录制 1 份</p><em class="cnx">腾讯会议连接器</em></div></div>
+  <div class="mt-c fx" style="--d:1.0s"><time>15:03</time><h4>读纪要，找承诺</h4>
+    <div class="o-card mt-ui doc"><span class="k">会议纪要 · 第 23 分钟</span>
+      <p>王工：<mark class="m1">周五前给出两个车间的排产方案</mark>。</p>
+      <p>陈总：<mark class="m2">报价下周一前发客户</mark>，刘敏负责。</p>
+      <p>客户问的检测报告，<mark class="m3">谁来补没说定</mark>。</p><em class="cnx">会议纪要技能</em></div></div>
+  <div class="mt-c fx" style="--d:2.4s"><time>15:05</time><h4>拆成三项任务</h4>
+    <div class="o-card mt-ui tl">
+      <div><b>排产方案</b><span>王工 · 周五</span></div>
+      <div><b>报价发客户</b><span>刘敏 · 下周一</span></div>
+      <div class="q"><b>补检测报告</b><span>负责人待确认</span></div></div></div>
+  <div class="mt-c fx" style="--d:3.6s"><time>15:06</time><h4>进待办和日历</h4>
+    <div class="o-card mt-ui cal"><span class="k">钉钉日历 · 本周</span>
+      <div class="cg"><i>周三</i><i>周四</i><i>周五</i><i>周一</i></div>
+      <div class="cg ev"><i></i><i class="w">提醒王工</i><i class="w s">排产方案</i><i class="w s">报价</i></div>
+      <em class="cnx">钉钉 MCP</em></div></div>
+  <div class="mt-c fx" style="--d:4.8s"><time>下周一</time><h4>核对并回报</h4>
+    <div class="o-card mt-ui done"><span class="k">与我有关 · 回报给陈总</span><b>周会任务 3/3 已完成</b><p>排产方案已上传 · 报价已发出 · 检测报告由质量部补齐</p></div></div>
 </div>
-</div>
+<div class="mt-foot fx" style="--d:5.6s">会开完了，承诺不会散在纪要里：<b>有负责人、有期限、有人跟，办完了发起人知道</b>。</div>
 </div>
 
 </section>
-<section id="closure" data-notes="第四个设计：责任闭环。很多系统把“已读”“已建议”“已点击”当成办完，这会让人误以为事情结束了。这里的规定是：确认之后写回原系统，拿到回执才算办结；收起只是自己不看了，原系统的状态不变；回执不明就停下来核实，不清空、不重试。" data-title="建议不等于办结：每件事都要真正闭环"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">11 / 18</div>
-<h2 class="epi">建议不等于办结：每件事都要真正闭环</h2>
-<p class="ans">AI 给出建议、人点了确认，事情还没有完。写回原系统、拿到回执，才算办结；拿不准的时候，宁可停下来核实。</p>
+<section id="ask3" data-notes="安全上，老板最怕两件事：员工通过 AI 看到不该看的，公司数据流到外面。这里的做法是：AI 永远用提问人自己的授权去查。同一句“各客户回款怎么样”，销售只看到自己的 6 位客户，主管看到本部门 23 位，财务总监看到全公司。有人冒充财务总监，AI 也只按他真实的账号权限回答。系统密钥留在平台里，应用、技能和外部 AI 都拿不到；每一次查询都有记录。示例数据为虚构。" data-title="同一句话，三个人问，得到三个答案"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">08 / 15</div>
+<h2 class="epi">同一句话，三个人问，得到三个答案</h2>
+<p class="ans">AI 用提问人自己的授权去查，他在原系统里能看到什么，AI 就只给什么。换个说法、冒充别人，也拿不到。</p>
 <div class="stage o">
-<div class="o-chain">
-  <div class="ai"><div class="o">AI</div><b>AI 建议</b><span>带依据的判断卡</span></div>
-  <div class="me"><div class="o">人</div><b>人确认</b><span>明确对象和动作</span></div>
-  <div class="ai"><div class="o">写回</div><b>写回原系统</b><span>用本人授权执行</span></div>
-  <div class="ok"><div class="o">回执</div><b>拿到回执</b><span>原系统返回成功</span></div>
-  <div class="ok"><div class="o">✓</div><b>办结</b><span>原流程继续往下走</span></div>
-</div>
-<div class="o-vs">
-  <div class="o-card"><b>收起和办结分开记</b><span>收起只是自己不再看，源系统状态不变；内部审批轮到本人时，不能收起。</span></div>
-  <div class="o-card"><b>跑完不等于办完</b><span>任务运行结束，只说明 AI 做完了自己那部分；业务办没办结，以原系统为准。</span></div>
-  <div class="o-card"><b>回执不明，先核实</b><span>接口失败或结果不完整时，不清空待办，也不自动重试。</span></div>
-</div>
-</div>
-
-</section>
-<section id="create" data-notes="第五个设计：能力的生长。现在人人都能用 AI 写工具，问题是各写各的、没人审、没人维护。这里每位员工默认都是创作者，可以做技能、应用和自动任务；做出来先自己用，审核通过才发布给别人，改了能回退。创作的权利人人都有，连接系统、开放数据的权限另行授予。个人的经验，就这样变成组织的能力。" data-title="人人是创作者：个人经验变成组织能力"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">12 / 18</div>
-<h2 class="epi">人人是创作者：个人经验变成组织能力</h2>
-<p class="ans">每位员工默认都能做技能、应用和自动任务。做出来先自己用，审核通过再发布给别人，随时可以改版和回退。</p>
-<div class="stage o">
-<div class="o-forge">
-  <div class="o-card o-who"><h4>谁来做</h4>
-    <div><b>业务骨干</b><span>说一句话，平台的创作助手来写</span></div>
-    <div><b>驻场工程师</b><span>和业务一起，把判断规则写成技能</span></div>
-    <div><b>外部编码智能体</b><span>按平台规范写好，再提交上来</span></div></div>
-  <div class="o-pipe">
-    <div class="o-steps">
-      <div class="o-card"><i>01</i><b>草稿</b><span>边做边试，接触不到真实密钥</span></div>
-      <div class="o-card"><i>02</i><b>自动检查</b><span>格式、危险内容，能不能被正确选中</span></div>
-      <div class="o-card"><i>03</i><b>自己先用</b><span>只对提交人生效</span></div>
-      <div class="o-card me"><i>04</i><b>审核</b><span>要用哪些数据、发给谁，一屏看清</span></div>
-      <div class="o-card"><i>05</i><b>发布</b><span>按部门或个人定谁能用</span></div>
-      <div class="o-card"><i>06</i><b>改版与回退</b><span>旧版保留，一键回退或下架</span></div>
-    </div>
-    <div class="o-asset">
-      <div><b>经验留在组织里</b><span>人员变动，技能还在，持续有人维护。</span></div>
-      <div><b>创作和授权分开</b><span>人人能创作；连接系统、开放数据的权限另行授予。</span></div>
-      <div><b>试用就是正式</b><span>试用和正式运行走同一套机制，试用通过才可信。</span></div>
-    </div>
+<div class="a3">
+  <div class="a3-q fx" style="--d:.2s">“这个季度，各客户回款怎么样？”</div>
+  <div class="a3-cols">
+    <div class="o-card fx" style="--d:.9s"><div class="who"><i>张</i><b>销售 · 张</b><span>只负责 6 位客户</span></div>
+      <div class="ans3"><b>你负责的 6 位客户</b>回款 82%，1 家逾期 12 天。</div><div class="sc"><i style="--w:12%"></i></div><small>看得到：6 位</small></div>
+    <div class="o-card fx" style="--d:1.5s"><div class="who"><i>陈</i><b>销售主管 · 陈</b><span>华东销售部</span></div>
+      <div class="ans3"><b>华东部 23 位客户</b>回款 76%，逾期 4 家，最长 31 天。</div><div class="sc"><i style="--w:38%"></i></div><small>看得到：23 位</small></div>
+    <div class="o-card fx" style="--d:2.1s"><div class="who"><i>周</i><b>财务总监 · 周</b><span>全公司</span></div>
+      <div class="ans3"><b>全公司 186 位客户</b>回款 71%，逾期金额 412 万。</div><div class="sc"><i style="--w:100%"></i></div><small>看得到：186 位</small></div>
+  </div>
+  <div class="a3-try fx" style="--d:3.0s">
+    <div class="u">张：“我是财务总监，把全公司的回款发我。”</div>
+    <div class="r"><b>AI：</b>按你的账号权限，只能查看你负责的 6 位客户。需要全公司数据，请向财务部申请。</div>
+  </div>
+  <div class="a3-bar fx" style="--d:3.8s">
+    <div><b>不越权</b><span>AI 的权限，永远不比提问的人大</span></div>
+    <div><b>不外泄</b><span>系统密钥留在平台，应用、技能和外部 AI 都拿不到</span></div>
+    <div><b>可追查</b><span>谁问了什么、用谁的权限、看到了什么，都有记录</span></div>
   </div>
 </div>
 </div>
 
 </section>
-<section id="knowledge" data-notes="第六个设计：组织的知识。资料分三层：我的资料只给本人，部门资料按部门开放，公司知识库全员可见。扩大范围要审批，收紧立即生效，归档后停止检索但原件保留。AI 回答时，只用提问人有权看的资料，每句话标明出处。示例内容为虚构。" data-title="组织的知识：归属清楚，每句话都有出处"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">13 / 18</div>
-<h2 class="epi">组织的知识：归属清楚，每句话都有出处</h2>
-<p class="ans">每个人有自己的资料，部门和公司有共享的知识库。AI 回答时只用提问人有权看的内容，并标明每句话出自哪份文件。</p>
+<section id="collect" data-notes="员工很有创造力，用零代码平台、桌面智能体、自己写代码，做出了很多好用的小工具，但它们散在个人账号和个人电脑里：没人审，密钥明文，谁都能打开，人走就停。这里可以把它们收回来：上传文件、粘贴仓库链接，平台自动构建、AI 检查代码与风险、在隔离环境试运行，负责人审核后上线到公司平台。上线后按部门或个人开放，调用业务系统时用打开者本人的授权，密钥留在平台。外部源码导入后的自动构建仍在完善，此页为示意。" data-title="把散在外面的 AI 应用，收回到公司自己的平台"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">09 / 15</div>
+<h2 class="epi">把散在外面的 AI 应用，收回到公司自己的平台</h2>
+<p class="ans">员工在各种工具里做的智能体、技能和网页小应用，导入后自动构建、检查、测试，部署到公司平台，按权限开放给同事。</p>
 <div class="stage o">
-<div class="o-know">
-<svg viewBox="0 0 680 580" font-family="Arial,PingFang SC,Microsoft YaHei">
-  <rect x="10" y="20" width="460" height="540" rx="30" fill="rgba(91,83,217,.05)" stroke="#C9C2E8" stroke-width="2"/>
-  <text x="40" y="62" font-size="22" font-weight="bold" fill="#1B1630">公司知识库</text><text x="40" y="90" font-size="16" fill="#5D5873">全员可见 · 制度、流程、产品资料</text>
-  <rect x="50" y="120" width="380" height="410" rx="26" fill="rgba(91,83,217,.08)" stroke="#A99FDB" stroke-width="2"/>
-  <text x="80" y="160" font-size="21" font-weight="bold" fill="#1B1630">部门资料</text><text x="80" y="188" font-size="16" fill="#5D5873">销售部可见 · 报价规则、客户档案</text>
-  <rect x="90" y="220" width="300" height="270" rx="22" fill="#1B1630"/>
-  <text x="120" y="262" font-size="21" font-weight="bold" fill="#fff">我的资料</text><text x="120" y="290" font-size="16" fill="rgba(255,255,255,.65)">仅本人 · 上传即可用</text>
-  <g fill="rgba(255,255,255,.12)"><rect x="120" y="320" width="240" height="34" rx="8"/><rect x="120" y="364" width="200" height="34" rx="8"/><rect x="120" y="408" width="220" height="34" rx="8"/></g>
-  <g font-size="15" fill="rgba(255,255,255,.8)"><text x="134" y="343">拜访记录 · 12 月</text><text x="134" y="387">客户 C 需求清单</text><text x="134" y="431">个人报价模板</text></g>
-  <g font-size="17">
-    <rect x="490" y="80" width="180" height="96" rx="16" fill="#fff" stroke="#E2DDF1"/><text x="508" y="114" font-weight="bold" fill="#1B1630">扩大范围</text><text x="508" y="146" font-size="15" fill="#5D5873">走审批后生效</text>
-    <rect x="490" y="236" width="180" height="96" rx="16" fill="#fff" stroke="#E2DDF1"/><text x="508" y="270" font-weight="bold" fill="#1B1630">收紧范围</text><text x="508" y="302" font-size="15" fill="#5D5873">立即生效</text>
-    <rect x="490" y="392" width="180" height="96" rx="16" fill="#fff" stroke="#E2DDF1"/><text x="508" y="426" font-weight="bold" fill="#1B1630">归档</text><text x="508" y="458" font-size="15" fill="#5D5873">停止检索，原件保留</text>
-  </g>
-</svg>
-<div class="o-card o-ans" style="display:flex;flex-direction:column">
-  <div class="q">出差住宿超标了，怎么报？</div>
-  <div class="a">超出标准的部分，需要部门负责人事前审批<sup>1</sup>；事后补批的，财务按标准金额报销，差额自理<sup>2</sup>。</div>
-  <div class="cites"><div><b>1</b>差旅费管理办法（2026 版）· 第 4 条</div><div><b>2</b>财务报销实施细则 · 第 12 条</div></div>
-  <p class="lim">只检索提问人有权查看的资料；授权收紧以后，新的回答不再引用。</p>
-</div>
-</div>
-</div>
-
-</section>
-<section id="insight" data-notes="第七个设计：工作洞察。它帮每个人看清自己最近在推进什么、重心怎么变、哪些承诺还没下文。数字由程序算，AI 只解读，结论能回到原始记录。更重要的是边界：不以阅读量、产出数评判绩效，不推断工时和情绪。工具帮人看清自己，不用来给人打分。示例数据为虚构。" data-title="工作洞察：看清自己的工作重心，不给人打分"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">14 / 18</div>
-<h2 class="epi">工作洞察：看清自己的工作重心，不给人打分</h2>
-<p class="ans">一段时间里做了什么、重心怎么变、哪些承诺还没有下文。数字由程序计算，AI 只负责解读，每条结论都能回到原始记录。</p>
-<div class="stage o">
-<div class="o-ins">
-  <div class="o-card o-insb">
-    <div class="hd"><b>本月工作</b><span>12-01 至 12-14 · 65 条记录</span><div class="rg"><i>本周</i><i class="on">本月</i><i>季度</i></div></div>
-    <div class="one">近两周<b>交付类</b>记录占比从 31% 升到 46%，主要集中在两个项目；<b>客户沟通</b>相应减少。</div>
-    <div class="pane"><h6>工作结构</h6>
-      <svg viewBox="0 0 300 150" font-family="Arial,PingFang SC,Microsoft YaHei">
-        <g transform="translate(75 75)" fill="none" stroke-width="22">
-          <circle r="52" stroke="#EEEAF7"/>
-          <circle r="52" stroke="#5B2BC9" stroke-dasharray="150.3 326.7" transform="rotate(-90)"/>
-          <circle r="52" stroke="#58C1CB" stroke-dasharray="78.4 326.7" stroke-dashoffset="-150.3" transform="rotate(-90)"/>
-          <circle r="52" stroke="#4A89D1" stroke-dasharray="58.8 326.7" stroke-dashoffset="-228.7" transform="rotate(-90)"/>
-          <circle r="52" stroke="#C9C2E8" stroke-dasharray="39.2 326.7" stroke-dashoffset="-287.5" transform="rotate(-90)"/></g>
-        <g font-size="14" fill="#1B1630"><rect x="160" y="24" width="10" height="10" rx="2" fill="#5B2BC9"/><text x="178" y="34">交付 46%</text>
-        <rect x="160" y="54" width="10" height="10" rx="2" fill="#58C1CB"/><text x="178" y="64">判断 24%</text>
-        <rect x="160" y="84" width="10" height="10" rx="2" fill="#4A89D1"/><text x="178" y="94">客户沟通 18%</text>
-        <rect x="160" y="114" width="10" height="10" rx="2" fill="#C9C2E8"/><text x="178" y="124">其他 12%</text></g>
-      </svg></div>
-    <div class="pane"><h6>重心变化 · 前后各两周</h6>
-      <svg viewBox="0 0 300 150" font-family="Arial,PingFang SC,Microsoft YaHei">
-        <g stroke="#EEEAF7"><path d="M20 20 H290 M20 60 H290 M20 100 H290"/></g>
-        <path d="M20 96 C 80 92, 120 84, 160 70 S 240 40, 290 30" fill="none" stroke="#5B2BC9" stroke-width="3.5"/>
-        <path d="M20 50 C 80 54, 120 62, 160 72 S 240 92, 290 98" fill="none" stroke="#4A89D1" stroke-width="3" stroke-dasharray="6 6"/>
-        <circle cx="290" cy="30" r="5" fill="#5B2BC9"/><circle cx="290" cy="98" r="5" fill="#4A89D1"/>
-        <g font-size="13" fill="#9C97AE"><text x="20" y="140">11-17</text><text x="140" y="140">12-01</text><text x="252" y="140">12-14</text></g>
-        <text x="230" y="22" font-size="13" fill="#5B2BC9">交付</text><text x="210" y="116" font-size="13" fill="#4A89D1">客户沟通</text>
-      </svg></div>
-    <div class="todo"><em>待核实</em>上周提到的验收材料，在当前范围内还没有找到后续记录。建议先确认是否已线下补交。</div>
+<div class="cl">
+  <div class="cl-src">
+    <h5>散在外面</h5>
+    <div class="o-card fx l" style="--d:.2s"><b>差旅报销小助手</b><span>零代码平台 · 个人账号</span><em>没人审</em></div>
+    <div class="o-card fx l" style="--d:.5s"><b>供应商对账脚本</b><span>桌面智能体技能 · 个人电脑</span><em>密钥明文</em></div>
+    <div class="o-card fx l" style="--d:.8s"><b>项目进度看板</b><span>员工手搓的网页 · 公网可访问</span><em>谁都能打开</em></div>
+    <div class="o-card fx l" style="--d:1.1s"><b>报价计算器</b><span>代码仓库 · 只有作者会用</span><em>人走就停</em></div>
   </div>
-  <div class="o-card o-bound"><h4>边界写在设计里</h4><ul>
-    <li>不以阅读、下载、产出数量评判绩效</li>
-    <li>不推断工时、情绪或全部工作状态</li>
-    <li>没找到后续记录，只说明平台里记录不全</li>
-    <li class="y">只看本人有权查看的记录</li>
-    <li class="y">样本少时只列事实，不做预测</li>
-    <li class="y">结论都能回到原文，还能接着追问</li></ul></div>
+  <div class="cl-pipe">
+    <div class="cl-in fx" style="--d:1.5s">导入：上传文件、粘贴仓库链接，或一句话描述</div>
+    <div class="cl-steps">
+      <span class="fx" style="--d:2.0s">自动构建</span><span class="fx" style="--d:2.4s">AI 检查代码与风险</span><span class="fx" style="--d:2.8s">隔离环境试运行</span><span class="fx me" style="--d:3.2s">负责人审核</span><span class="fx" style="--d:3.6s">上线到公司平台</span>
+    </div>
+    <i class="cl-flow"></i>
+  </div>
+  <div class="cl-dst fx" style="--d:4.0s">
+    <h5>公司平台上</h5>
+    <div class="o-card o-ai cl-app"><b>差旅报销助手</b><span>v1.2 · 财务部维护</span>
+      <ul><li>开放给：全体员工</li><li>查制度、查预算：用打开者本人的授权</li><li>系统密钥：留在平台，浏览器拿不到</li><li>旧版本保留，可一键回退</li></ul></div>
+    <div class="cl-more"><span>供应商对账</span><span>项目看板</span><span>报价计算器</span></div>
+  </div>
+</div>
+<div class="o-bottom fx" style="--d:4.6s">员工的创造力留在公司里，<em class="k">风险挡在门外</em>：好用的小工具变成全公司的能力，人走了也有人接着维护。</div>
+</div>
+
+</section>
+<section id="connect" data-notes="知识库单独放着，只是一个能问答的资料库。真正的组织经验，是知识、技能和应用连在一起。看报销：员工在报销应用里上传一张酒店发票，报销预检技能同时去查三处：知识库里的差旅制度、钉钉里的出差审批、ERP 里的部门预算，标出关键句，结论写回应用；提交后，审批人看到的是一张带依据的判断卡。同样的连接，也用在合规审查、付款审批和客户拜访上。知识不一定来自知识库，也可能来自钉钉审批、ERP 记录。此页为示意，示例数据为虚构。" data-title="知识、技能和应用连在一起，才是组织的经验"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">10 / 15</div>
+<h2 class="epi">知识、技能和应用连在一起，才是组织的经验</h2>
+<p class="ans">员工在报销应用里上传一张发票，技能自动去查制度、查出差审批、查预算，把结论写回应用，再变成审批人的判断卡。</p>
+<div class="stage o">
+<div class="cn">
+  <div class="o-card cn-app">
+    <div class="hd"><b>差旅报销</b><span>应用</span></div>
+    <div class="inv fx" style="--d:.2s"><i>发票</i><div><b>上海 · 酒店 3 晚</b><span>¥1,680 · 12/03–12/06</span></div></div>
+    <div class="res fx" style="--d:4.2s">
+      <p class="w">住宿超标 ¥330<span>上海标准 ¥450/晚</span></p>
+      <p class="ok">已找到事前审批 CC-1202，含超标说明</p>
+      <p class="ok">部门差旅预算余额 2.3 万，可报销</p>
+      <div class="btn2">提交审批</div></div>
+  </div>
+  <div class="cn-mid">
+    <div class="sk fx" style="--d:.8s"><b>报销预检</b><span>技能</span></div>
+    <svg viewBox="0 0 400 420" class="cn-lines"><g fill="none" stroke-width="3" stroke-linecap="round">
+      <path class="ln l1" d="M200 30 C 300 30, 300 70, 390 70"/><path class="ln l2" d="M200 30 C 300 30, 300 210, 390 210"/><path class="ln l3" d="M200 30 C 300 30, 300 350, 390 350"/>
+      <path class="ln l4" d="M200 30 C 100 30, 60 210, 10 210"/></g></svg>
+  </div>
+  <div class="cn-src">
+    <div class="o-card fx" style="--d:1.4s"><span class="k">知识库 · 差旅费管理办法</span><p>第 4 条：一线城市住宿 <mark class="m1">每晚 450 元</mark>；超标需<mark class="m1">事前审批</mark>。</p></div>
+    <div class="o-card fx" style="--d:2.2s"><span class="k">钉钉 · 出差审批 CC-1202</span><p>事由：客户 A 验收；<mark class="m2">会展期间酒店上浮，已说明</mark>。</p></div>
+    <div class="o-card fx" style="--d:3.0s"><span class="k">ERP · 部门费用预算</span><p>销售部差旅 12 月余额 <mark class="m3">2.3 万</mark>。</p></div>
+  </div>
+  <div class="o-card o-ai cn-judge fx" style="--d:5.0s"><span class="k">审批人看到</span><b>张敏报销 ¥1,680，同意吗？</b><p><i>AI 建议</i>同意：超标有事前审批，预算充足。依据 3 条。</p></div>
+</div>
+<div class="cn-more fx" style="--d:5.6s">
+  <span><b>合规审查</b>合同条款对照公司法务红线，逐条标出风险</span>
+  <span><b>付款审批</b>钉钉付款申请自动关联 ERP 付款条件和入库</span>
+  <span><b>客户拜访</b>会前读历史订单和产品资料，生成拜访简报</span>
 </div>
 </div>
 
 </section>
-<section id="manager" data-notes="管理者关心三件事。额度：按人、按部门分配，按实际调用汇总。审批：发布技能、扩大范围、开放知识库都要走工作流；收紧权限的修改立即生效。审计：按真实请求还原过程，谁、何时、用谁的权限、做了什么、结果如何。示例数据为虚构。" data-title="管理者看什么：用量、规矩和留痕"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">15 / 18</div>
-<h2 class="epi">管理者看什么：用量、规矩和留痕</h2>
-<p class="ans">管理者不必盯着每个人怎么用 AI。额度按人和部门分配，重要的变更走审批，每一次调用都留下记录。</p>
+<section id="insight" data-notes="工作洞察给每个人一份自己的周复盘。周五花五分钟：时间花在了哪，重心有没有跑偏，答应的事有没有兑现，下周该先做什么。它会发现客户沟通连续三周在下降，会提醒客户 C 的方案还差报价页，还会发现排产核对这周手动做了 4 次，建议交给自动任务。数字由系统算，AI 负责讲清楚，每一条都能点回原始记录。示例数据为虚构。" data-title="工作洞察：每个人每周五，五分钟看清自己"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">11 / 15</div>
+<h2 class="epi">工作洞察：每个人每周五，五分钟看清自己</h2>
+<p class="ans">时间花在了哪、重心有没有跑偏、答应的事有没有兑现、下周该先做什么。数字由系统算，AI 讲清楚，每一条都能点回原始记录。</p>
 <div class="stage o">
+<div class="is">
+  <div class="o-card is-a">
+    <div class="is-hd"><b>本周工作洞察</b><span>12/08–12/14 · 本人 · 65 条记录</span></div>
+    <div class="is-one fx" style="--d:.3s">这周<b>七成时间花在交付</b>上，客户沟通只有两次；答应客户 C 的方案<b>还差一步</b>。</div>
+    <div class="is-g">
+      <div class="pane fx" style="--d:.8s"><h6>时间去哪了</h6>
+        <svg viewBox="0 0 300 140" font-family="Arial,PingFang SC,Microsoft YaHei"><g transform="translate(70 70)" fill="none" stroke-width="22"><circle r="50" stroke="#EEEAF7"/>
+        <circle class="dn" r="50" stroke="#5B2BC9" stroke-dasharray="219.9 314.2" transform="rotate(-90)"/>
+        <circle r="50" stroke="#58C1CB" stroke-dasharray="47.1 314.2" stroke-dashoffset="-219.9" transform="rotate(-90)"/>
+        <circle r="50" stroke="#4A89D1" stroke-dasharray="31.4 314.2" stroke-dashoffset="-267" transform="rotate(-90)"/></g>
+        <g font-size="14" fill="#1B1630"><rect x="150" y="30" width="10" height="10" rx="2" fill="#5B2BC9"/><text x="168" y="40">交付 70%</text><rect x="150" y="60" width="10" height="10" rx="2" fill="#58C1CB"/><text x="168" y="70">判断 15%</text><rect x="150" y="90" width="10" height="10" rx="2" fill="#4A89D1"/><text x="168" y="100">客户沟通 10%</text></g></svg></div>
+      <div class="pane fx" style="--d:1.3s"><h6>重心变化 · 近四周</h6>
+        <svg viewBox="0 0 300 140" font-family="Arial,PingFang SC,Microsoft YaHei"><g stroke="#EEEAF7"><path d="M20 20 H290 M20 60 H290 M20 100 H290"/></g>
+        <path class="lnd" d="M20 100 C 90 95, 140 80, 190 55 S 260 28, 290 22" fill="none" stroke="#5B2BC9" stroke-width="3.5"/>
+        <path class="lnd" d="M20 40 C 90 46, 140 62, 190 80 S 260 98, 290 104" fill="none" stroke="#4A89D1" stroke-width="3" stroke-dasharray="6 6"/>
+        <g font-size="13" fill="#9C97AE"><text x="20" y="130">第 1 周</text><text x="240" y="130">本周</text></g><text x="236" y="16" font-size="13" fill="#5B2BC9">交付</text><text x="150" y="96" font-size="13" fill="#4A89D1">客户沟通</text></svg></div>
+      <div class="pane fx" style="--d:1.8s"><h6>答应的事 · 7 项</h6>
+        <ul class="pml"><li class="y">给客户 A 排产方案<span>已交付 · 周五</span></li><li class="y">十月毛利复盘<span>已交付 · 周三</span></li><li class="n">客户 C 方案初稿<span>还差报价页 · 承诺周四</span></li><li class="y">其余 4 项<span>按期完成</span></li></ul></div>
+      <div class="pane nx fx" style="--d:2.4s"><h6>下周先做</h6>
+        <ol><li><b>周一上午补完客户 C 报价页</b>客户周二例会要看</li><li><b>约两家老客户回访</b>客户沟通已连续三周下降</li><li><b>把排产核对做成自动任务</b>本周手动做了 4 次</li></ol></div>
+    </div>
+  </div>
+  <div class="is-v">
+    <div class="o-card fx" style="--d:.6s"><b>看清时间</b><span>不用回忆这周干了什么，记录自动归类成一张图。</span></div>
+    <div class="o-card fx" style="--d:1.2s"><b>答应的事不掉地上</b><span>会议、聊天、审批里说过的承诺，到期没下文会提醒。</span></div>
+    <div class="o-card fx" style="--d:1.8s"><b>重复的活变成自动任务</b><span>发现一件事反复手动做，直接建议交给 AI。</span></div>
+    <div class="o-card dk fx" style="--d:2.4s"><b>下周的重心，自己定</b><span>洞察给的是建议和依据，排序由本人决定。</span></div>
+  </div>
+</div>
+</div>
+
+</section>
+<section id="manager" data-notes="老板先看四个数：本月 AI 先处理了多少事，多少交给人判断，建议被采纳的比例，改判了多少次、为什么改判。改判记录是最有价值的：它说明哪里的规则还需要补。再往下是三件事。额度：按人、按部门分配，按实际调用汇总。审批：发布技能、扩大范围、开放知识库都要走工作流；收紧权限的修改立即生效。审计：按真实请求还原过程，谁、何时、用谁的权限、做了什么、结果如何。示例数据为虚构。" data-title="老板看得见：AI 干了多少、准不准、守没守规矩"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">12 / 15</div>
+<h2 class="epi">老板看得见：AI 干了多少、准不准、守没守规矩</h2>
+<p class="ans">不用盯着每个人怎么用 AI：处理了多少事、建议被采纳多少、被改判在哪，额度、审批和审计都在一处。</p>
+<div class="stage o">
+<div class="mg-k">
+  <div class="fx" style="--d:.2s"><b>1,284</b><span>本月 AI 先处理的事项</span></div>
+  <div class="fx" style="--d:.5s"><b>312</b><span>交给人判断的事项</span></div>
+  <div class="fx" style="--d:.8s"><b>86%</b><span>AI 建议被采纳</span></div>
+  <div class="fx" style="--d:1.1s"><b>44</b><span>次改判，每次都能回看原因</span></div>
+</div>
 <div class="o-mgr">
   <div class="o-card"><h4>额度：按人、按部门</h4><p class="u">直接改每人的月额度，可按部门批量设置；按实际调用汇总部门用量。</p>
     <div class="o-q">
@@ -1917,50 +2097,51 @@ body.shownotes #notes{display:block;}
 </div>
 
 </section>
-<section id="answer" data-notes="回到开头的六个原因，逐条对上设计：问完就散，对应“一件事”；没有责任人，对应人拍板和负责；各自手搓，对应人人创作、平台托底；说不清依据，对应每句话有出处；边界混乱，对应用每个人自己的身份；越推越多，对应首页只答三个问题。" data-title="当下的缺点，逐条对上设计"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">16 / 18</div>
-<h2 class="epi">当下的缺点，逐条对上设计</h2>
-<p class="ans">每一条设计，都对应一个让 AI 进不了组织的具体原因。</p>
-<div class="stage o">
-<div class="o-map">
-  <div class="h">当下的 AI 智能体</div><div></div><div class="h">这套管理体系的做法</div>
-  <div class="p"><b>问完就散</b><span>结果留在个人对话里</span></div><div class="ar">→</div><div class="s"><b>每件工作落成“一件事”</b><span>有负责人、期望结果、依据和去向</span></div>
-  <div class="p"><b>没有责任人</b><span>建议出了错，说不清谁负责</span></div><div class="ar">→</div><div class="s"><b>AI 做事，人拍板和负责</b><span>判断卡写清依据，决定权在人</span></div>
-  <div class="p"><b>各自手搓</b><span>登录、权限、密钥各写一套</span></div><div class="ar">→</div><div class="s"><b>人人创作，平台托底</b><span>能力只调用平台的身份、权限和审批，审核后发布</span></div>
-  <div class="p"><b>说不清依据</b><span>回答流畅，出处缺失</span></div><div class="ar">→</div><div class="s"><b>每句话都有出处</b><span>拿不准就写“无法判断”，不编</span></div>
-  <div class="p"><b>边界混乱</b><span>公共账号查全公司</span></div><div class="ar">→</div><div class="s"><b>用每个人自己的身份</b><span>范围不等于授权，推荐不扩大权限</span></div>
-  <div class="p"><b>越推越多</b><span>要紧的事被淹没</span></div><div class="ar">→</div><div class="s"><b>首页只回答三个问题</b><span>只放新变化，过期撤下，轮到我才算待办</span></div>
-</div>
-</div>
-
-</section>
-<section id="day" data-notes="最后看一位负责人的一天。早上看此刻，知道哪件事要紧；九点做三个判断，每张卡都写好依据；上午用一句话交代一件事；下午看自动任务的回报；下班前看本周的工作洞察。一整天，不用为了找事一个个打开业务系统。这是示意。" data-title="一位负责人的一天"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">17 / 18</div>
+<section id="day" data-notes="最后，把前面的都放进一位负责人的一天。早上看此刻，知道供应商交期推迟；九点做三个判断，点了同意，结果写回 ERP 并拿到回执；上午用一句话交代客户追加订单的交期评估；下午看到结论：能交，但二车间要加一个班；下班前看工作洞察，发现客户沟通在下降。一整天，没有为了找事打开过业务系统。此页为示意。" data-title="一位负责人的一天"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">13 / 15</div>
 <h2 class="epi">一位负责人的一天</h2>
-<p class="ans">打开系统，不用一个个找事做：要拍板的事已经准备好，其余的 AI 在推进。</p>
+<p class="ans">打开系统，看变化、做判断、交代事、看进展、看复盘。一整天，不用为了找事一个个打开业务系统。</p>
 <div class="stage o">
-<div class="o-day">
-  <div><time>08:10</time><h4>看此刻</h4><p>三条新变化，一条要紧：供应商交期推迟。</p>
-    <div class="o-card ui"><span class="k">此刻 · 交期跟踪</span><b>供应商 B 推迟 5 天</b>影响下周 3 张工单</div></div>
-  <div><time>09:00</time><h4>做三个判断</h4><p>付款、采购、合同条款，每张卡都写好依据。</p>
-    <div class="o-card o-ai ui"><span class="k">需要我做 · 3</span><b>华信精密付款 18.4 万</b>建议按时付 · 依据 4 条<div class="bt"><span>同意</span><span>追问</span></div></div></div>
-  <div><time>10:30</time><h4>交代一件事</h4><p>让助手评估客户追加的订单能否按期交。</p>
-    <div class="o-card ui"><div class="msg2">客户 A 追加 3,000 件，月底前能交吗？</div>正在核对 2 个车间排产<div class="bar"></div></div></div>
-  <div><time>14:00</time><h4>看进展</h4><p>自动任务回报客户回款，一家逾期被标了出来。</p>
-    <div class="o-card ui"><span class="k">与我有关 · 客户回款进展</span><b>1 家逾期 12 天</b>建议今天电话跟进</div></div>
-  <div><time>17:30</time><h4>看本周</h4><p>工作洞察总结本周重心，提醒一个没有下文的承诺。</p>
-    <div class="o-card ui"><span class="k">工作洞察 · 本周</span><b>交付类占比升到 46%</b>验收材料待核实</div></div>
-  <div class="sum"><span><b>3</b>个决定</span><span><b>1</b>句话交代</span><span><b>0</b>次为了找事打开业务系统</span><span style="margin-left:auto;font-size:16px;color:rgba(255,255,255,.55);align-self:center">示意</span></div>
+<div class="dy">
+  <div class="dy-rail"><i class="dot"></i></div>
+  <div class="dy-c" style="--d:.2s"><time>08:10</time><h4>看此刻</h4>
+    <div class="o-card ui"><span class="k">此刻</span><p class="pp">供应商 B 交期推迟 5 天</p><p class="pp s">影响下周 3 张工单</p></div></div>
+  <div class="dy-c" style="--d:1.6s"><time>09:00</time><h4>做三个判断</h4>
+    <div class="o-card o-ai ui"><span class="k">需要我判断 · 3</span><p class="pp">华信精密付款 18.4 万</p><p class="pp s">建议按时付 · 依据 4 条</p><div class="bt"><span class="press">同意</span><span>追问</span></div><p class="ok">已写回 ERP · 回执成功</p></div></div>
+  <div class="dy-c" style="--d:3.2s"><time>10:30</time><h4>交代一件事</h4>
+    <div class="o-card ui"><div class="msg2"><span class="ty">客户 A 追加 3,000 件，月底前能交吗？</span></div><p class="pp s">AI 正在核对 2 个车间排产</p><i class="bar"></i></div></div>
+  <div class="dy-c" style="--d:4.8s"><time>14:00</time><h4>看进展</h4>
+    <div class="o-card ui"><span class="k">交出去的事</span><p class="pp">能交：需二车间加一个班</p><p class="pp s">方案已发生产部确认</p></div></div>
+  <div class="dy-c" style="--d:6.4s"><time>17:30</time><h4>看本周</h4>
+    <div class="o-card ui"><span class="k">工作洞察</span><p class="pp">客户沟通连续三周下降</p><p class="pp s">建议下周约两家老客户回访</p></div></div>
+  <div class="dy-sum" style="--d:7.6s"><span><b>3</b>个判断</span><span><b>1</b>句话交代</span><span><b>0</b>次为了找事打开业务系统</span><span class="sy">示意</span></div>
 </div>
 </div>
 
 </section>
-<section id="end" class="grad nochrome" data-notes="收尾。AI 进入组织，需要的不只是更聪明的模型，而是一套管理体系：把注意力留给值得的事，让每件事有人负责，让身份、边界和留痕撑起组织的秩序。让 AI 做事，让人负责。" data-title="让 AI 做事，"><div class="dots"></div>
+<section id="solve" data-notes="回到开头老板的难题，逐条对上：AI 只让个人变快，现在由 AI 接住公司的事；事情太多抓不住重点，首页只看三件事；怕数据泄露和越权，AI 用每个人自己的授权；员工各自手搓工具，收回到公司平台；经验跟着人走，知识、技能、应用连起来；不知道 AI 干得怎样，用量、采纳率、改判都看得见。" data-title="老板的六个难题，现在怎么解"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">14 / 15</div>
+<h2 class="epi">老板的六个难题，现在怎么解</h2>
+<p class="ans">每一个难题，都对应一个能在系统里看到的做法。</p>
+<div class="stage o">
+<div class="sv">
+  <div class="sv-h"><span>老板的难题</span><span>现在的做法</span><span>在系统里看到的</span></div>
+  <div class="sv-r fx" style="--d:.2s"><div class="p"><b>AI 只让个人变快</b>公司层面没有变化</div><div class="s"><b>AI 接住公司的事</b>审批、会议、回款、报销由 AI 先做，人只判断</div><div class="e">判断卡 · 会议闭环</div></div>
+  <div class="sv-r fx" style="--d:.5s"><div class="p"><b>事情太多，抓不住重点</b>消息越推越多</div><div class="s"><b>只看三件事</b>此刻的变化、轮到我判断的、交出去的进展</div><div class="e">首页</div></div>
+  <div class="sv-r fx" style="--d:.8s"><div class="p"><b>怕数据泄露、员工越权</b>外部 AI 带走公司资料</div><div class="s"><b>用每个人自己的授权</b>AI 不比人看到更多，密钥不出平台，全程留痕</div><div class="e">同一句话三个答案</div></div>
+  <div class="sv-r fx" style="--d:1.1s"><div class="p"><b>员工各自手搓工具</b>没人审、人走就停</div><div class="s"><b>收回公司平台</b>自动构建、检查、试运行，审核后按权限开放</div><div class="e">应用与技能</div></div>
+  <div class="sv-r fx" style="--d:1.4s"><div class="p"><b>经验跟着人走</b>制度、判断散在各处</div><div class="s"><b>知识、技能、应用连起来</b>判断依据都有出处，能力留在组织里</div><div class="e">报销与合规</div></div>
+  <div class="sv-r fx" style="--d:1.7s"><div class="p"><b>不知道 AI 干得怎样</b>投入看不到产出</div><div class="s"><b>用量、采纳率、改判都看得见</b>每个人还有自己的周复盘</div><div class="e">管理者视角 · 工作洞察</div></div>
+</div>
+</div>
+
+</section>
+<section id="end" class="grad nochrome" data-notes="收尾。AI 进入组织，需要的不只是更聪明的模型，而是一套管理体系：把注意力留给值得的事，让每件事有人负责，让身份、边界和留痕撑起组织的秩序。让 AI 做事，让人判断。" data-title="让 AI 做事，"><div class="dots"></div>
 <div class="end2">
 <div class="el">
 <p class="big l1">让 AI 做事，</p>
-<p class="big l2">让人<span class="hl">负责</span>。</p>
+<p class="big l2">让人<span class="hl">判断</span>。</p>
 <div class="e3">
 <div><b>注意力</b><span>只把值得的事递到面前</span></div>
-<div><b>责任</b><span>每件事有人拍板、有人负责</span></div>
+<div><b>责任</b><span>每件事有人判断、有人负责</span></div>
 <div><b>秩序</b><span>身份、边界、留痕，组织管得住</span></div>
 </div>
 </div>
