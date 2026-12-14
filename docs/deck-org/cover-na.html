@@ -2225,21 +2225,20 @@ section#cover .dots{ display:none; }
 #cover .n-ph{ position:absolute !important; left:auto !important; margin:0 !important; z-index:0; right:0; top:0; bottom:0; width:47%; background-size:cover; filter:grayscale(1) contrast(1.08) brightness(.92); opacity:0; }
 #cover .n-ov{ position:absolute !important; left:auto !important; right:0; top:0; bottom:0; width:47%; height:auto !important; margin:0 !important; z-index:1; pointer-events:none; content:""; position:absolute; inset:0; background:linear-gradient(90deg,#1F0F57 0%,rgba(31,15,87,.55) 18%,rgba(31,15,87,0) 46%), linear-gradient(0deg,rgba(20,8,60,.85) 0%,rgba(20,8,60,0) 34%); }
 section.active#cover .n-ph{ animation:fo 1.4s .1s both; }
-#cover .n-cap{ position:absolute; right:96px; bottom:84px; width:520px; display:flex; flex-direction:column; gap:6px; color:rgba(255,255,255,.72); font-size:17px; line-height:1.6; z-index:2; opacity:0; }
+#cover .n-cap{ position:absolute; right:64px; bottom:56px; z-index:2; font-size:15px; color:rgba(255,255,255,.62); opacity:0; }
 section.active#cover .n-cap{ animation:fo .8s 1.4s both; }
-#cover .n-cap b{ font:700 40px var(--en); color:#fff; letter-spacing:.04em; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,.4); margin-bottom:6px; align-self:flex-start; }
-#cover .n-cap .n-to{ color:#fff; font-weight:600; }
 #cover .cv-brand{ top:84px; left:150px; } #cover .cv-brand img{ width:54px; height:54px; } #cover .cv-brand span{ font-size:24px; }
-#cover .n-t{ position:absolute; left:150px; top:50%; transform:translateY(-46%); z-index:2; color:#fff; max-width:980px; }
-#cover .n-k{ margin:0 0 34px; font-size:22px; letter-spacing:.18em; color:rgba(255,255,255,.66); }
-#cover .n-h{ margin:0; font-size:112px; line-height:1.14; font-weight:700; letter-spacing:.01em; }
-#cover .n-h em{ font-style:normal; font-family:var(--en); background:linear-gradient(90deg,#fff,#CDB8FF); -webkit-background-clip:text; background-clip:text; color:transparent; }
-#cover .n-r{ display:block; width:120px; height:4px; background:#9B7BFF; margin:46px 0 30px; }
-#cover .n-s{ margin:0 0 12px; font-size:40px; font-weight:600; }
-#cover .n-q{ margin:0; font-size:28px; color:rgba(255,255,255,.72); letter-spacing:.12em; }
+#cover .n-t{ position:absolute; left:150px; top:50%; transform:translateY(-54%); z-index:2; color:#fff; max-width:980px; }
+#cover .n-k{ margin:0 0 40px; font-size:24px; font-weight:600; letter-spacing:.04em; color:rgba(255,255,255,.78); }
+#cover .n-h{ margin:0; font-size:120px; line-height:1.12; font-weight:700; letter-spacing:0; color:#fff; }
+#cover .n-s{ margin:48px 0 14px; font-size:40px; font-weight:600; color:#fff; }
+#cover .n-q{ margin:0; font-size:28px; color:rgba(255,255,255,.7); }
+#cover .n-ft{ position:absolute; left:150px; bottom:92px; width:640px; z-index:2; display:flex; gap:56px; padding-top:22px; border-top:1px solid rgba(255,255,255,.28); font-size:22px; color:#fff; opacity:0; }
+#cover .n-ft small{ font-size:22px; color:rgba(255,255,255,.6); margin-right:14px; }
+section.active#cover .n-ft{ animation:fo .8s 1.1s both; }
 #cover .n-t > *{ opacity:0; } section.active#cover .n-t > *{ animation:fxin .7s both; }
 section.active#cover .n-t > :nth-child(2){ animation-delay:.2s } section.active#cover .n-t > :nth-child(3){ animation-delay:.5s }
-section.active#cover .n-t > :nth-child(4){ animation-delay:.7s } section.active#cover .n-t > :nth-child(5){ animation-delay:.9s }
+section.active#cover .n-t > :nth-child(4){ animation-delay:.7s }
 </style>
 </head>
 <body>
@@ -2247,15 +2246,15 @@ section.active#cover .n-t > :nth-child(4){ animation-delay:.7s } section.active#
 <div id="stage">
 <section id="cover" class="grad nochrome" data-notes="封面。今天讲的是一套组织的管理体系：AI 进入企业以后，工作如何发起、由谁执行、谁来负责、如何管理。右边这张图是整套体系的样子：钉钉、飞书、企业微信、ERP、OA、腾讯会议、企业知识库，都是企业现有的系统，信息沿着箭头汇入中间的 AI 中台，由 AI 先把事情做在前面。一句话：AI 做事，人判断。" data-title="AI Native组织的管理体系"><div class="dots"></div>
 <div class="n-ph" style="background-image:url(assets/photo-line.jpg);background-position:center;background-size:cover"></div><div class="n-ov"></div>
-<div class="n-cap"><b>1913</b><span>汽车装配流水线。工作被拆解为标准动作，人随流水线运转。</span><span class="n-to">今天，AI 承担执行，人专注判断。</span></div>
+<div class="n-cap"><span>1913 年，汽车装配流水线</span></div>
 <div class="cv-brand"><img src="assets/mark-anim.svg" alt=""><span>AI Native 先行一步</span></div>
 <div class="n-t">
-<p class="n-k">AI Native 企业管理中台　·　设计理念</p>
-<h1 class="n-h">下一个路口：<br><em>AI Native</em></h1>
-<i class="n-r"></i>
-<p class="n-s">组织的管理体系</p>
+<p class="n-k">陕西知远驭盛科技有限公司</p>
+<h1 class="n-h">下一个路口<br>AI Native</h1>
+<p class="n-s">从科学管理到 AI Native</p>
 <p class="n-q">AI 做事，人判断</p>
 </div>
+<div class="n-ft"><span><small>主讲人</small>席朋飞</span><span>2026.12</span></div>
 </section>
 <section id="dilemma" data-notes="先看管理层今天面对的处境。个人桌面智能体、AI 办公助手、个人自建的小工具，已经进入日常工作。如果只是自发使用、缺少治理：合同、报价这类核心数据流向外部模型，流向和范围都不可知；ERP、钉钉的系统凭证分散在个人终端上；个人自建的工具没有纳入管理，岗位一变动就失效。如果全面限制：限制很难覆盖个人设备，风险只是转到了看不见的地方；行业整体在加速，差距会持续扩大；更重要的是业务经验无从沉淀，知识资产在流失。第三条路，是把 AI 纳入统一的企业平台：数据不出边界，按每个人原有的权限调用系统，知识、技能和应用沉淀为组织的核心能力。" data-title="AI 已进入日常工作，企业的数据与能力需要一个可控的归属"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">02 / 17</div>
 <h2 class="epi">AI 已进入日常工作，企业的数据与能力需要一个可控的归属</h2>
