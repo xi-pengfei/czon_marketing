@@ -2512,7 +2512,7 @@ body.shownotes #notes{display:block;}
 <div class="kp fx" style="--d:11.3s">
  <div><small>管理者亲自执行的环节</small><b><s>6 步</s><span class="ar">→</span><em class="cnt" data-from="6" data-to="1" data-suf=" 步" style="--dd:11.5s">1 步</em></b><span>仅保留最终决策</span></div>
  <div><small>需登录的系统</small><b><s>4 个</s><span class="ar">→</span><em class="cnt" data-from="4" data-to="0" data-suf=" 个" style="--dd:11.7s">0 个</em></b><span>钉钉、合同库、ERP 入库、资金日报，均由 AI 中台读取</span></div>
- <div><small>依据可追溯</small><b><em class="cnt" data-from="0" data-to="100" data-suf="%" style="--dd:11.9s">100%</em></b><span>每条依据均可回溯原文，全程留痕，事后可审</span></div>
+ <div><small>依据可追溯</small><b><em class="cnt" data-from="0" data-to="100" data-suf="%" data-dur="2800" data-ease="2" style="--dd:11.9s">100%</em></b><span>每条依据均可回溯原文，全程留痕，事后可审</span></div>
 </div>
 <p class="nt">注：示意场景，判断卡为界面示意，用时与数据为模拟。</p>
 </div></div>
@@ -2521,7 +2521,7 @@ body.shownotes #notes{display:block;}
  function run(sec){ sec.querySelectorAll('.cnt').forEach(function(el){
   var a=+el.dataset.from,b=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
   var d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=pre+a+suf;
-  setTimeout(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/1000); p=1-Math.pow(1-p,3);
+  setTimeout(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/(+el.dataset.dur||1000)); p=1-Math.pow(1-p,+el.dataset.ease||3);
    el.textContent=pre+Math.round(a+(b-a)*p)+suf; if(p<1)requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); }); }
  var s=document.getElementById('define'); if(!s||document.getElementById('__hide')) return;
  new MutationObserver(function(){ if(s.classList.contains('active')) run(s); }).observe(s,{attributes:true,attributeFilter:['class']});
