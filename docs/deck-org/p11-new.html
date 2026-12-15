@@ -2971,65 +2971,39 @@ body.shownotes #notes{display:block;}
 </style>
 <style>
 section#collect .stage.p11{ margin-top:22px; justify-content:flex-start !important; flex:none !important; display:flex; flex-direction:column; }
-#collect .p9h{ font-size:17px; color:var(--sub); padding-bottom:12px; border-bottom:2px solid var(--ink); display:flex; gap:14px; margin-bottom:16px; } #collect .p9h .ex{ font-weight:700; color:var(--ink); }
-#collect .g11{ display:grid; grid-template-columns:380px 560px 1fr; gap:16px; height:440px; }
-#collect .pt9{ display:flex; align-items:baseline; gap:10px; padding-bottom:8px; border-bottom:1px solid var(--ink); } #collect .pt9 b{ font-size:13.5px; } #collect .pt9 span{ font-size:11px; color:var(--mute); }
-#collect .rk11{ width:100%; border-collapse:collapse; margin-top:6px; }
-#collect .rk11 th{ font-size:11px; font-weight:400; color:var(--mute); line-height:1.3; padding:6px 0 8px; text-align:center; border-bottom:1px solid #DDD7EA; }
-#collect .rk11 tbody td{ padding:12px 0; border-bottom:1px solid #EEEAF5; text-align:center; } #collect .rk11 tbody td:first-child{ text-align:left; }
-#collect .rk11 td b{ display:block; font-size:14px; color:var(--ink); } #collect .rk11 td span{ font-size:11px; color:var(--mute); }
-#collect .rk11 td i{ display:inline-block; width:16px; height:16px; background:#F1EFF6; } #collect .rk11 td i.on{ background:#C8373C; }
-section.active#collect .rk11 tbody tr{ animation:jin .5s var(--k) both; }
-section.active#collect .rk11 td i.on{ animation:m11f .4s var(--k) both; } @keyframes m11f{ from{ background:#F1EFF6; transform:scale(.6); } }
-#collect .rk11 tfoot td{ padding-top:8px; border-top:2px solid var(--ink); text-align:center; font:400 22px/1 Georgia,serif; color:#B3262B; } #collect .rk11 tfoot td:first-child{ text-align:left; font:700 12px sans-serif; color:var(--ink); }
-section.active#collect .rk11 tfoot{ animation:fo .4s 2.4s both; }
-#collect .w11{ border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px #DDD6F0, 0 18px 40px rgba(40,20,100,.12), 0 3px 8px rgba(40,20,100,.05); display:flex; flex-direction:column; }
-section.active#collect .w11{ animation:jin .6s 2.6s both; } section.active#collect .w11.ac11{ animation-delay:9.6s; }
-#collect .bw-bar{ height:26px; background:#EBE7F3; border-bottom:1px solid #DDD7EA; display:flex; align-items:center; gap:6px; padding:0 10px; flex:none; }
-#collect .bw-bar i{ width:9px; height:9px; border-radius:50%; background:#FF6159; } #collect .bw-bar i:nth-child(2){ background:#FFBD2E; } #collect .bw-bar i:nth-child(3){ background:#28C941; }
-#collect .bw-bar span{ margin-left:10px; flex:1; height:16px; border-radius:4px; background:#fff; font-size:9.5px; line-height:16px; color:#9C97AE; padding-left:8px; }
-#collect .bd11{ padding:10px 16px; display:flex; flex-direction:column; flex:1; min-height:0; }
-#collect .bd11 > .hd{ display:flex; align-items:baseline; gap:10px; padding-bottom:8px; border-bottom:2px solid var(--ink); } #collect .bd11 > .hd > b{ font-size:14px; } #collect .bd11 > .hd > span{ margin-left:auto; font-size:11px; color:var(--mute); }
-#collect .bd11 .tb11{ display:flex; gap:14px; } #collect .bd11 .tb11 em{ font-style:normal; color:var(--ink); font-weight:700; border-bottom:2px solid var(--violet); }
-#collect .bd11 .src{ margin:8px 0 4px; font-size:11.5px; color:var(--sub); min-height:18px; }
-#collect .sp11{ display:grid; grid-template-columns:24px 104px 1fr; column-gap:8px; align-items:center; padding:7px 0; border-bottom:1px solid #F1EFF6; }
-section.active#collect .sp11{ animation:fo .4s var(--k) both; }
-#collect .sp11 .n{ font:400 16px Georgia,serif; color:var(--violet); font-style:normal; } #collect .sp11 > b{ font-size:13px; }
-#collect .pg{ display:block; height:5px; background:#F1EFF6; } #collect .pg b{ display:block; height:100%; width:100%; background:var(--ink); }
-section.active#collect .pg b{ animation:m11w 1s var(--k) ease-out both; } @keyframes m11w{ from{ width:0; } }
-#collect .sp11.wx11 .pg b{ background:#E08A3C; }
-#collect .sp11 p{ grid-column:2 / -1; margin:4px 0 0; font-size:12px; color:var(--ink); line-height:1.5; min-height:18px; } #collect .sp11.wx11 p{ color:#9A4A12; }
-#collect .bt11{ margin-top:auto; padding-top:8px; border-top:1px solid #DDD7EA; } #collect .bt11 > b{ font-size:11px; color:var(--mute); font-weight:400; }
-#collect .bt11 ul{ list-style:none; margin:4px 0 0; padding:0; } #collect .bt11 li{ display:grid; grid-template-columns:96px 62px 1fr auto; gap:8px; align-items:center; font-size:12px; padding:3px 0; }
-#collect .bt11 li span{ color:var(--mute); font-size:11px; } #collect .bt11 li em{ font-style:normal; color:#1F7A4D; font-size:11.5px; }
-section.active#collect .bt11{ animation:fo .4s 10.4s both; } section.active#collect .bt11 li{ animation:jin .4s var(--k) both; }
-#collect .gd11{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; flex:1; }
-#collect .ti11{ border:1px solid #E3DEEE; border-top:3px solid var(--ink); padding:8px 12px; display:flex; flex-direction:column; }
-section.active#collect .ti11{ animation:jin .5s var(--k) both; }
-#collect .ti11 .h{ display:flex; font-size:11px; color:var(--mute); } #collect .ti11 .h em{ margin-left:auto; font-style:normal; color:#1F7A4D; display:flex; align-items:center; gap:5px; } #collect .ti11 .h em i{ width:7px; height:7px; background:#1F7A4D; }
-#collect .ti11 > b{ font-size:15px; margin:2px 0 4px; }
-#collect .ti11 dl{ display:grid; grid-template-columns:56px 1fr; gap:2px 6px; margin:0; font-size:11.5px; } #collect .ti11 dt{ color:var(--mute); } #collect .ti11 dd{ margin:0; color:var(--ink); }
-#collect .ti11 .u{ margin-top:auto; display:flex; align-items:baseline; gap:4px; padding-top:4px; } #collect .ti11 .u b{ font:400 22px/1 Georgia,serif; color:var(--violet); } #collect .ti11 .u span{ font-size:11px; color:var(--mute); }
-#collect .bd11 .ft{ margin:10px 0 0; font-size:11.5px; color:var(--sub); padding-top:8px; border-top:1px solid #EEEAF5; }
-#collect .in11{ display:grid; grid-template-columns:380px 560px 1fr; gap:16px; margin-top:12px; }
-#collect .in11 > div{ display:flex; gap:12px; align-items:flex-start; border-top:1px solid var(--ink); padding-top:8px; }
-section.active#collect .in11 > div{ animation:jin .5s var(--k) both; }
-#collect .in11 .n{ font:400 34px/1 Georgia,"Times New Roman",serif; color:var(--violet); flex:none; } #collect .in11 .n small{ font-size:17px; margin-left:2px; }
-#collect .in11 p{ margin:0; font-size:12px; line-height:1.55; color:var(--sub); } #collect .in11 p b{ display:block; font-size:13.5px; color:var(--ink); }
-#collect .sf10{ margin-top:14px; border-top:2px solid var(--ink); }
-#collect .sf10 > .hd{ display:flex; align-items:baseline; gap:12px; padding:8px 0 6px; } #collect .sf10 > .hd b{ font-size:14px; } #collect .sf10 > .hd span{ font-size:11.5px; color:var(--mute); }
-section.active#collect .sf10{ animation:fo .5s 13.0s both; }
-#collect .sf10 .c10{ display:grid; grid-template-columns:repeat(3,1fr); }
-#collect .sf10 .c10 > div{ padding:0 24px 0 0; display:flex; flex-direction:column; gap:8px; } #collect .sf10 .c10 > div + div{ padding-left:24px; border-left:1px solid var(--hair); }
-section.active#collect .sf10 .c10 > div{ animation:jin .5s var(--k) both; }
-#collect .sf10 .t10{ display:grid; grid-template-columns:auto 1fr; column-gap:10px; } #collect .sf10 .n10{ grid-row:1 / span 2; font:400 26px/1 Georgia,serif; color:var(--violet); font-style:normal; }
-#collect .sf10 .t10 b{ font-size:15px; } #collect .sf10 .t10 span{ font-size:11.5px; color:var(--mute); }
-#collect .sf10 .e10{ background:#F7F5FB; padding:8px 12px; font-size:12px; color:var(--ink); min-height:72px; }
-#collect .us11 p{ margin:0; display:grid; grid-template-columns:84px 1fr 72px; gap:8px; align-items:center; font-size:11px; line-height:1.6; } #collect .us11 i{ height:6px; background:#E6E1F2; display:block; } #collect .us11 i b{ display:block; height:100%; width:var(--w); background:var(--ink); } #collect .us11 em{ font-style:normal; text-align:right; }
-section.active#collect .us11 i b{ animation:m11w 1s 13.6s ease-out both; }
-#collect .v10{ display:grid; grid-template-columns:1fr 1fr; gap:12px; } #collect .v10 em{ font-style:normal; display:flex; flex-direction:column; font-size:12px; }
-#collect .v10 em b{ font:400 30px/1 Georgia,serif; color:var(--ink); } #collect .v10 em:last-child b{ color:var(--violet); } #collect .v10 small{ font-size:10.5px; color:var(--mute); }
-#collect .mt11 p{ margin:0; display:grid; grid-template-columns:46px 1fr; font-size:11.5px; line-height:1.7; } #collect .mt11 time{ color:var(--mute); } #collect .mt11 .ok{ color:#1F7A4D; font-weight:700; }
+#collect .p9h{ font-size:17px; color:var(--sub); padding-bottom:12px; border-bottom:2px solid var(--ink); display:flex; gap:14px; margin-bottom:14px; } #collect .p9h .ex{ font-weight:700; color:var(--ink); }
+#collect .fl11{ list-style:none; margin:0 0 16px; padding:0; display:grid; grid-template-columns:repeat(5,1fr); }
+#collect .fl11 li{ display:grid; grid-template-columns:auto 1fr; column-gap:10px; padding:8px 16px 8px 0; border-top:3px solid var(--ink); position:relative; }
+#collect .fl11 li + li{ padding-left:16px; } #collect .fl11 li + li::before{ content:""; position:absolute; left:0; top:10px; bottom:8px; border-left:1px solid var(--hair); }
+section.active#collect .fl11 li{ animation:jin .5s var(--k) both; }
+#collect .fl11 i{ grid-row:1 / span 2; font:400 22px/1 Georgia,serif; color:var(--violet); font-style:normal; } #collect .fl11 b{ font-size:14px; } #collect .fl11 span{ font-size:11.5px; color:var(--mute); }
+#collect .g11{ display:grid; grid-template-columns:1fr 430px; gap:32px; }
+#collect .mx11{ width:100%; border-collapse:collapse; font-size:12.5px; }
+#collect .mx11 th{ font-size:11px; font-weight:400; color:var(--mute); padding:4px 4px 6px; text-align:center; white-space:nowrap; }
+#collect .mx11 tr.g th{ font-size:11.5px; color:var(--ink); font-weight:700; border-bottom:1px solid var(--ink); padding-bottom:4px; }
+#collect .mx11 tr.g th:empty{ border-bottom:none; }
+#collect .mx11 thead tr:last-child th{ border-bottom:2px solid var(--ink); } #collect .mx11 thead tr:last-child th:nth-child(-n+2){ text-align:left; }
+#collect .mx11 td{ padding:13px 6px; background:none !important; box-shadow:none !important; border-radius:0 !important; border-bottom:1px solid #E8E4F1; text-align:center; vertical-align:middle; }
+section.active#collect .mx11 tbody tr{ animation:fo .4s var(--k) both; }
+#collect .mx11 .nm11{ text-align:left; white-space:nowrap; } #collect .mx11 .nm11 b{ display:block; font-size:14px; color:var(--ink); } #collect .mx11 .nm11 span{ font-size:11px; color:var(--mute); }
+#collect .mx11 .og11{ text-align:left; font-size:11.5px; color:#B3262B; width:150px; }
+#collect .mx11 td.d11, #collect .mx11 td.s11{ width:52px; } #collect .mx11 td.d11:nth-child(3), #collect .mx11 td.s11:nth-child(8){ border-left:1px solid #E8E4F1; }
+#collect .mx11 td i{ display:inline-block; width:14px; height:14px; background:#F0EEF5; }
+#collect .mx11 td.d11 i.on{ background:var(--ink); } #collect .mx11 td.s11 i.on{ background:#8B6BF0; }
+section.active#collect .mx11 td i.on{ animation:m11f .35s var(--k) both; } @keyframes m11f{ from{ background:#F0EEF5; transform:scale(.5); } }
+#collect .mx11 .mn11{ white-space:nowrap; color:var(--ink); border-left:1px solid #E8E4F1; font-size:13px; width:86px; }
+#collect .mx11 .u11{ width:150px; text-align:left; } #collect .mx11 .u11 b{ font:400 18px/1 Georgia,serif; color:var(--ink); display:inline-block; width:52px; }
+#collect .mx11 .u11 i{ display:inline-block; vertical-align:middle; width:84px; height:6px; background:#F0EEF5; } #collect .mx11 .u11 em{ display:block; height:100%; width:var(--w); background:var(--violet); }
+section.active#collect .mx11 .u11 em{ animation:m11w .8s var(--k) ease-out both; } @keyframes m11w{ from{ width:0; } }
+#collect .rl11{ display:flex; flex-direction:column; border-top:2px solid var(--ink); }
+#collect .rl11 .r{ display:grid; grid-template-columns:40px 1fr; padding:14px 0; border-bottom:1px solid var(--hair); }
+section.active#collect .rl11 .r{ animation:jin .5s var(--k) both; }
+#collect .rl11 .n10{ font:400 26px/1 Georgia,serif; color:var(--violet); font-style:normal; } #collect .rl11 b{ font-size:15px; color:var(--ink); }
+#collect .rl11 p{ margin:5px 0 0; font-size:12.5px; line-height:1.65; color:var(--sub); min-height:40px; }
+#collect .k11{ display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--ink); margin-top:26px; }
+#collect .k11 > div{ display:flex; align-items:baseline; gap:10px; padding:12px 24px 0 0; } #collect .k11 > div + div{ padding-left:24px; border-left:1px solid var(--hair); }
+section.active#collect .k11 > div{ animation:jin .5s var(--k) both; }
+#collect .k11 b{ font:400 48px/1 Georgia,"Times New Roman",serif; color:var(--ink); } #collect .k11 > div:last-child b{ color:var(--violet); } #collect .k11 span{ font-size:13.5px; color:var(--ink); font-weight:700; }
 #collect .tw-c{ display:inline-block; width:6px; height:1em; vertical-align:-2px; margin-left:1px; background:var(--violet); animation:twb .9s steps(1) infinite; } @keyframes twb{ 50%{ opacity:0; } }
 </style></head>
 <body>
@@ -3574,48 +3548,31 @@ f();setTimeout(f,4000);})();</script>
 </script>
 
 </section>
-<section id="collect" data-notes="个体的创造力很强：用 AI 办公助手做智能体，用个人桌面智能体写技能，自己写网页小应用。可这些东西散在个人账号和个人电脑里：只有自己能用，密码明文，谁都能打开，人走就停。这套体系的重点是：把它们都放到公司自己的平台上。导入很简单，上传文件或者粘贴仓库链接，平台自动构建、自动检查代码和风险、自动部署。放上来以后，它就出现在公司的应用中心里，地址是公司内网地址；谁能用、调系统时用谁的权限、谁来维护，都在平台上管。人走了，工具还在。外部源码导入后的自动构建仍在完善，此页为示意，地址为示例。" data-title="个体自建的智能体、技能与应用，统一纳入企业平台，沉淀为组织资产"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">11 / 18</div>
-<h2 class="epi">个体自建的智能体、技能与应用，统一纳入企业平台，沉淀为组织资产</h2>
-<p class="ans">外部构建的成果直接导入，平台自动构建、检查与部署；纳入后按权限开放，不因人员变动而失效。</p>
+<section id="collect" data-notes="个体的创造力很强：用 AI 办公助手做智能体，用个人桌面智能体写技能，自己写网页小应用。可这些东西散在个人账号和个人电脑里：只有自己能用，密码明文，谁都能打开，人走就停。这套体系的重点是：把它们都放到公司自己的平台上。导入很简单，上传文件或者粘贴仓库链接，平台自动构建、自动检查代码和风险、自动部署。放上来以后，它就出现在公司的应用中心里，地址是企业平台地址；谁能用、调系统时用谁的权限、谁来维护，都在平台上管。人走了，工具还在。外部源码导入后的自动构建仍在完善，此页为示意，地址为示例。" data-title="个体自建的智能体、技能与应用，统一纳入企业平台，沉淀为组织资产"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">11 / 18</div>
+<h2 class="epi">个体自建的智能体、技能与应用，纳入企业平台统一管控</h2>
+<p class="ans">每项成果纳入后明确三件事：谁可以使用、以谁的权限调用系统、由谁维护；人员变动不影响使用。</p>
 <div class="stage o p11">
-<div class="p9h"><span class="ex">图表 10</span>4 项个体成果经导入、构建、检查与部署，成为按权限开放的组织资产</div>
+<div class="p9h"><span class="ex">图表 10</span>6 项个体成果纳入企业平台后的管控矩阵：使用范围、调用权限与维护责任逐项明确</div>
+<ol class="fl11"><li style="--k:0.30s"><i>01</i><b>导入</b><span>上传导出包或代码仓库链接</span></li><li style="--k:0.75s"><i>02</i><b>自动构建</b><span>6 项均通过，平均 41 秒</span></li><li style="--k:1.20s"><i>03</i><b>代码与风险检查</b><span>处置问题 14 处，含明文凭证 4 处</span></li><li style="--k:1.65s"><i>04</i><b>权限配置</b><span>设定使用范围、调用系统与维护部门</span></li><li style="--k:2.10s"><i>05</i><b>发布</b><span>进入企业平台应用中心</span></li></ol>
 <div class="g11">
- <div class="ra11"><div class="pt9"><b>分散状态</b><span>■ 表示存在该项风险</span></div><table class="rk11"><thead><tr><th></th><th>仅个人<br>可用</th><th>凭证<br>明文</th><th>暴露<br>公网</th><th>依赖个人<br>维护</th></tr></thead><tbody><tr style="--k:0.30s"><td><b>客户拜访简报</b><span>智能体　AI 办公助手个人账号</span></td><td><i class="on" style="--k:0.80s"></i></td><td><i class="" style="--k:0.90s"></i></td><td><i class="" style="--k:1.00s"></i></td><td><i class="on" style="--k:1.10s"></i></td></tr><tr style="--k:0.45s"><td><b>供应商对账</b><span>技能　个人桌面智能体</span></td><td><i class="on" style="--k:1.20s"></i></td><td><i class="on" style="--k:1.30s"></i></td><td><i class="" style="--k:1.40s"></i></td><td><i class="on" style="--k:1.50s"></i></td></tr><tr style="--k:0.60s"><td><b>差旅报销助手</b><span>Web 应用　个人网页，公网可访问</span></td><td><i class="" style="--k:1.60s"></i></td><td><i class="on" style="--k:1.70s"></i></td><td><i class="on" style="--k:1.80s"></i></td><td><i class="on" style="--k:1.90s"></i></td></tr><tr style="--k:0.75s"><td><b>报价计算器</b><span>Web 应用　个人代码仓库</span></td><td><i class="on" style="--k:2.00s"></i></td><td><i class="" style="--k:2.10s"></i></td><td><i class="" style="--k:2.20s"></i></td><td><i class="on" style="--k:2.30s"></i></td></tr></tbody><tfoot><tr><td>合计</td><td>3</td><td>2</td><td>1</td><td>4</td></tr></tfoot></table></div>
- <div class="w11"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 应用中心 / 导入</span></div>
-  <div class="bd11"><div class="hd"><b>导入　供应商对账</b><span>提交人：王　财务部</span></div>
-   <p class="src" data-q="src" data-at="2900" data-sp="30">来源：个人桌面智能体导出包 supplier-recon.zip，共 12 个文件</p>
-   <div class="sp11" style="--k:3.4s"><i class="n">01</i><b>导入</b><span class="pg"><b style="--k:3.4s"></b></span><p data-q="s01" data-at="4300" data-sp="34">解析完成：技能说明 1 份，脚本 3 个，依赖 12 个</p></div><div class="sp11" style="--k:5.0s"><i class="n">02</i><b>自动构建</b><span class="pg"><b style="--k:5.0s"></b></span><p data-q="s02" data-at="5900" data-sp="34">构建通过：运行环境已打包，用时 38 秒</p></div><div class="sp11 wx11" style="--k:6.6s"><i class="n">03</i><b>代码与风险检查</b><span class="pg"><b style="--k:6.6s"></b></span><p data-q="s03" data-at="7500" data-sp="34">发现 3 处：明文凭证 1 处，已改为平台托管；外部网络调用 2 处，已登记</p></div><div class="sp11" style="--k:9.0s"><i class="n">04</i><b>自动部署</b><span class="pg"><b style="--k:9.0s"></b></span><p data-q="s04" data-at="9900" data-sp="34">已上线 ai.czon.cn/apps/supplier-recon，开放给财务部、采购部</p></div>
-   <div class="bt11"><b>同批导入</b><ul><li style="--k:10.6s"><b>客户拜访简报</b><span>智能体</span><i class="pg"><b style="--k:10.6s"></b></i><em>处置 1 处，已上线</em></li><li style="--k:11.0s"><b>差旅报销助手</b><span>Web 应用</span><i class="pg"><b style="--k:11.0s"></b></i><em>处置 4 处，已上线</em></li><li style="--k:11.4s"><b>报价计算器</b><span>Web 应用</span><i class="pg"><b style="--k:11.4s"></b></i><em>处置 2 处，已上线</em></li></ul></div></div></div>
- <div class="w11 ac11"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 应用中心</span></div>
-  <div class="bd11"><div class="hd"><b>公司 AI 中台　应用中心</b><span class="tb11"><em>全部</em><span>智能体</span><span>技能</span><span>应用</span></span></div>
-   <div class="gd11"><div class="ti11" style="--k:10.0s"><div class="h"><span>技能　v2.0</span><em><i></i>运行中</em></div><b>供应商对账</b>
- <dl><dt>开放给</dt><dd>财务部、采购部</dd><dt>维护</dt><dd>财务部</dd><dt>调用权限</dt><dd>使用者本人授权</dd></dl><div class="u"><b>86</b><span>次　本月使用</span></div></div><div class="ti11" style="--k:11.0s"><div class="h"><span>智能体　v1.0</span><em><i></i>运行中</em></div><b>客户拜访简报</b>
- <dl><dt>开放给</dt><dd>销售部</dd><dt>维护</dt><dd>销售运营</dd><dt>调用权限</dt><dd>使用者本人授权</dd></dl><div class="u"><b>212</b><span>次　本月使用</span></div></div><div class="ti11" style="--k:11.4s"><div class="h"><span>Web 应用　v1.2</span><em><i></i>运行中</em></div><b>差旅报销助手</b>
- <dl><dt>开放给</dt><dd>全体员工</dd><dt>维护</dt><dd>财务部</dd><dt>调用权限</dt><dd>使用者本人授权</dd></dl><div class="u"><b>1,046</b><span>次　本月使用</span></div></div><div class="ti11" style="--k:11.8s"><div class="h"><span>Web 应用　v1.4</span><em><i></i>运行中</em></div><b>报价计算器</b>
- <dl><dt>开放给</dt><dd>销售部</dd><dt>维护</dt><dd>销售运营</dd><dt>调用权限</dt><dd>使用者本人授权</dd></dl><div class="u"><b>342</b><span>次　本月使用</span></div></div></div>
-   <p class="ft">调用 ERP、钉钉时，使用打开者本人的授权；系统密钥留在平台，浏览器端不可见。</p></div></div>
-</div>
-<div class="in11">
- <div style="--k:2.6s"><b class="n">10<small>/16</small></b><p><b>项检查存在风险</b>4 项成果分布在个人账号、个人电脑、公网与个人仓库，仅作者可用、可维护。</p></div>
- <div style="--k:11.8s"><b class="n">10<small>处</small></b><p><b>问题在上线前处置</b>明文凭证、公网暴露、外部调用等，由平台在构建与检查环节自动处置。</p></div>
- <div style="--k:12.4s"><b class="n">1,686<small>次</small></b><p><b>本月组织内使用</b>4 项成果开放给全体员工与销售、财务、采购部门，按权限使用。</p></div>
-</div>
-<div class="sf10">
- <div class="hd"><b>组织资产的管理</b><span>纳入平台后由组织统一管理的三件事</span></div>
- <div class="c10">
-  <div style="--k:13.2s"><div class="t10"><i class="n10">01</i><b>使用范围</b><span>开放给谁，由平台统一配置</span></div>
-   <div class="e10 us11"><p><span>差旅报销助手</span><i><b style="--w:100%"></b></i><em>1 → 640 人</em></p><p><span>客户拜访简报</span><i><b style="--w:9%"></b></i><em>1 → 58 人</em></p><p><span>报价计算器</span><i><b style="--w:9%"></b></i><em>1 → 58 人</em></p><p><span>供应商对账</span><i><b style="--w:4%"></b></i><em>1 → 24 人</em></p></div></div>
-  <div style="--k:13.6s"><div class="t10"><i class="n10">02</i><b>调用权限</b><span>以使用者本人授权调用系统</span></div>
-   <div class="e10 v10"><em><b>2</b>套系统按本人授权调用<small>ERP、钉钉，权限随使用者变化</small></em><em><b>0</b>份密钥在浏览器端可见<small>系统凭证留在平台</small></em></div></div>
-  <div style="--k:14.0s"><div class="t10"><i class="n10">03</i><b>维护责任</b><span>维护归属部门，人员变动不失效</span></div>
-   <div class="e10 mt11"><p><time>11-03</time>报价计算器作者调岗</p><p><time>11-03</time>维护责任转至销售运营，无需迁移</p><p class="ok"><time>11 月</time>持续运行，使用 342 次</p></div></div>
+ <div class="mxw"><table class="mx11"><thead><tr class="g"><th colspan="2"></th><th colspan="5">使用范围</th><th colspan="3">调用系统（使用者本人授权）</th><th></th><th></th></tr><tr><th>成果</th><th>纳入前</th><th>全体员工</th><th>销售部</th><th>财务部</th><th>采购部</th><th>管理层</th><th>ERP</th><th>CRM</th><th>钉钉</th><th>维护</th><th>本月使用（次）</th></tr></thead><tbody><tr style="--k:2.80s"><td class="nm11"><b>差旅报销助手</b><span>Web 应用</span></td><td class="og11">个人网页，公网可访问</td><td class="d11"><i class="on" style="--k:3.10s"></i></td><td class="d11"><i class="on" style="--k:3.16s"></i></td><td class="d11"><i class="on" style="--k:3.22s"></i></td><td class="d11"><i class="on" style="--k:3.28s"></i></td><td class="d11"><i class="on" style="--k:3.34s"></i></td><td class="s11"><i class="on" style="--k:3.45s"></i></td><td class="s11"><i class="" style="--k:3.51s"></i></td><td class="s11"><i class="on" style="--k:3.57s"></i></td><td class="mn11">财务部</td><td class="u11"><b>1,046</b><i><em style="--w:100.0%;--k:3.70s"></em></i></td></tr><tr style="--k:3.35s"><td class="nm11"><b>供应商对账</b><span>技能</span></td><td class="og11">个人电脑，凭证明文存储</td><td class="d11"><i class="" style="--k:3.65s"></i></td><td class="d11"><i class="" style="--k:3.71s"></i></td><td class="d11"><i class="on" style="--k:3.77s"></i></td><td class="d11"><i class="on" style="--k:3.83s"></i></td><td class="d11"><i class="" style="--k:3.89s"></i></td><td class="s11"><i class="on" style="--k:4.00s"></i></td><td class="s11"><i class="" style="--k:4.06s"></i></td><td class="s11"><i class="" style="--k:4.12s"></i></td><td class="mn11">财务部</td><td class="u11"><b>86</b><i><em style="--w:8.2%;--k:4.25s"></em></i></td></tr><tr style="--k:3.90s"><td class="nm11"><b>客户拜访简报</b><span>智能体</span></td><td class="og11">个人账号，仅作者可用</td><td class="d11"><i class="" style="--k:4.20s"></i></td><td class="d11"><i class="on" style="--k:4.26s"></i></td><td class="d11"><i class="" style="--k:4.32s"></i></td><td class="d11"><i class="" style="--k:4.38s"></i></td><td class="d11"><i class="on" style="--k:4.44s"></i></td><td class="s11"><i class="" style="--k:4.55s"></i></td><td class="s11"><i class="on" style="--k:4.61s"></i></td><td class="s11"><i class="on" style="--k:4.67s"></i></td><td class="mn11">销售运营</td><td class="u11"><b>212</b><i><em style="--w:20.3%;--k:4.80s"></em></i></td></tr><tr style="--k:4.45s"><td class="nm11"><b>报价计算器</b><span>Web 应用</span></td><td class="og11">个人代码仓库，仅作者维护</td><td class="d11"><i class="" style="--k:4.75s"></i></td><td class="d11"><i class="on" style="--k:4.81s"></i></td><td class="d11"><i class="" style="--k:4.87s"></i></td><td class="d11"><i class="" style="--k:4.93s"></i></td><td class="d11"><i class="" style="--k:4.99s"></i></td><td class="s11"><i class="on" style="--k:5.10s"></i></td><td class="s11"><i class="on" style="--k:5.16s"></i></td><td class="s11"><i class="" style="--k:5.22s"></i></td><td class="mn11">销售运营</td><td class="u11"><b>342</b><i><em style="--w:32.7%;--k:5.35s"></em></i></td></tr><tr style="--k:5.00s"><td class="nm11"><b>合同条款比对</b><span>技能</span></td><td class="og11">个人账号，仅作者可用</td><td class="d11"><i class="" style="--k:5.30s"></i></td><td class="d11"><i class="" style="--k:5.36s"></i></td><td class="d11"><i class="on" style="--k:5.42s"></i></td><td class="d11"><i class="on" style="--k:5.48s"></i></td><td class="d11"><i class="on" style="--k:5.54s"></i></td><td class="s11"><i class="" style="--k:5.65s"></i></td><td class="s11"><i class="" style="--k:5.71s"></i></td><td class="s11"><i class="on" style="--k:5.77s"></i></td><td class="mn11">法务部</td><td class="u11"><b>64</b><i><em style="--w:6.1%;--k:5.90s"></em></i></td></tr><tr style="--k:5.55s"><td class="nm11"><b>经营周报汇总</b><span>智能体</span></td><td class="og11">个人桌面智能体</td><td class="d11"><i class="" style="--k:5.85s"></i></td><td class="d11"><i class="" style="--k:5.91s"></i></td><td class="d11"><i class="" style="--k:5.97s"></i></td><td class="d11"><i class="" style="--k:6.03s"></i></td><td class="d11"><i class="on" style="--k:6.09s"></i></td><td class="s11"><i class="on" style="--k:6.20s"></i></td><td class="s11"><i class="on" style="--k:6.26s"></i></td><td class="s11"><i class="on" style="--k:6.32s"></i></td><td class="mn11">总经办</td><td class="u11"><b>38</b><i><em style="--w:3.6%;--k:6.45s"></em></i></td></tr></tbody></table></div>
+ <div class="rl11">
+  <div class="r" style="--k:7.0s"><i class="n10">01</i><div><b>使用范围按部门与角色开放</b><p>6 项成果覆盖 5 类使用者；纳入前每项只有作者 1 人可用，纳入后平均 196 人。</p></div></div>
+  <div class="r" style="--k:7.6s"><i class="n10">02</i><div><b>调用系统沿用使用者本人权限</b><p data-q="e2" data-at="8000" data-sp="40">销售张打开报价计算器，ERP 只返回其负责的 6 位客户价格；系统凭证由平台托管，浏览器端不可见。</p></div></div>
+  <div class="r" style="--k:8.2s"><i class="n10">03</i><div><b>维护责任归属部门</b><p>11 月 3 日报价计算器作者调岗，维护转至销售运营，当月照常使用 342 次。</p></div></div>
  </div>
+</div>
+<div class="k11">
+ <div style="--k:9.2s"><b>6</b><span>项个体成果纳入企业平台</span></div>
+ <div style="--k:9.5s"><b>14</b><span>处问题在发布前处置</span></div>
+ <div style="--k:9.8s"><b>3</b><span>套系统以使用者本人授权调用</span></div>
+ <div style="--k:10.1s"><b>0</b><span>项因人员变动停用</span></div>
 </div>
 </div>
 </section>
-<section id="publish" data-notes="再看员工自己怎么做一个应用。财务部小刘在 AI 中台里说一句话：做一个供应商对账工具，上传对方的对账单，和 ERP 应付自动比对，标出差异。AI 生成页面、接好 ERP，小刘预览没问题，选好开放给采购部和财务部，点发布。发布后，它就在公司平台上。采购部王工打开公司内网地址，上传华信精密的对账单，48 行比完，只有 1 行差 1,500 元，AI 顺手说明了原因。王工看到的数据，是他自己 ERP 权限里的。此页为示意，地址为示例，示例数据为虚构。" data-title="以自然语言生成应用，发布后即可在企业内网共享使用"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">12 / 18</div>
-<h2 class="epi">以自然语言生成应用，发布后即可在企业内网共享使用</h2>
-<p class="ans">财务部提出需求，AI 生成应用并完成预览与发布；采购部通过企业内网地址直接使用，数据范围以使用者本人的 ERP 权限为准。</p>
+<section id="publish" data-notes="再看员工自己怎么做一个应用。财务部小刘在 AI 中台里说一句话：做一个供应商对账工具，上传对方的对账单，和 ERP 应付自动比对，标出差异。AI 生成页面、接好 ERP，小刘预览没问题，选好开放给采购部和财务部，点发布。发布后，它就在公司平台上。采购部王工打开企业平台地址，上传华信精密的对账单，48 行比完，只有 1 行差 1,500 元，AI 顺手说明了原因。王工看到的数据，是他自己 ERP 权限里的。此页为示意，地址为示例，示例数据为虚构。" data-title="以自然语言生成应用，发布后即可在企业平台内共享使用"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">12 / 18</div>
+<h2 class="epi">以自然语言生成应用，发布后即可在企业平台内共享使用</h2>
+<p class="ans">财务部提出需求，AI 生成应用并完成预览与发布；采购部通过企业平台地址直接使用，数据范围以使用者本人的 ERP 权限为准。</p>
 <div class="stage o">
 <div class="pz">
   <div class="o-card pz-mk">
@@ -3632,7 +3589,7 @@ f();setTimeout(f,4000);})();</script>
     </div></div>
   <div class="pz-mid"><i class="tile">供应商对账<small>v1.0 已发布</small></i><i class="ln"></i></div>
   <div class="o-card pz-br fx" style="--d:5.0s">
-    <div class="wbar"><i></i><i></i><i></i><div class="url"><span class="ty2">https://ai.czon.cn/apps/supplier-recon</span><em>公司内网</em></div></div>
+    <div class="wbar"><i></i><i></i><i></i><div class="url"><span class="ty2">https://ai.czon.cn/apps/supplier-recon</span><em>企业平台</em></div></div>
     <div class="bd">
       <div class="ah"><b>供应商对账</b><span>采购部 · 王工 · 用本人的 ERP 权限</span></div>
       <div class="up"><span>华信精密 11 月对账单.xlsx</span><em>已比对 48 行，差异 1 行</em></div>
