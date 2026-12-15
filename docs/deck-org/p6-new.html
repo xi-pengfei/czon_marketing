@@ -2524,6 +2524,28 @@ section#judge .stage.p6{ margin-top:22px; display:flex; flex-direction:column; j
 #judge .p6k b em, #judge .p6k b .c6{ font-style:normal; font:700 36px var(--en); color:var(--violet); } #judge .p6k b em.rd{ color:#C8373C; }
 #judge .p6k b i{ font-style:normal; font-size:22px; color:var(--mute); margin:0 4px; }
 #judge .p6k > div > span{ font-size:14.5px; color:var(--sub); line-height:1.5; }
+
+/* 骨架屏：卡片一开始就占好位置，左边读到哪条，右边哪一块就从骨架切换成内容 */
+#judge .bw6 .jz-card .top, #judge .bw6 .jz-card .q, #judge .bw6 .jz-card .ev-t, #judge .bw6 .jx-card .view p, #judge .bw6 .jx-card .act, #judge .bw6 ul.jev2 li{ opacity:1 !important; position:relative; }
+section#judge.active .bw6 .jz-card .top, section#judge.active .bw6 .jz-card .q, section#judge.active .bw6 .jz-card .ev-t, section#judge.active .bw6 .jx-card .view p, section#judge.active .bw6 .jx-card .act{ animation:none !important; }
+#judge .bw6 .xpd{ max-height:none !important; opacity:1 !important; animation:none !important; overflow:visible; }
+#judge .bw6 .jx-card .view p{ min-height:26px; }
+#judge .bw6 .sk::after{ content:""; position:absolute; inset:-2px; z-index:2; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 65%) -150% 0/50% 100% no-repeat,
+   linear-gradient(#ECE8F5,#ECE8F5) var(--x1,0) var(--y1,50%)/var(--w1,60%) var(--h1,12px) no-repeat,
+   linear-gradient(#F2EFF8,#F2EFF8) var(--x1,0) var(--y2,80%)/var(--w2,0%) var(--h2,9px) no-repeat, var(--bg,#fff); }
+section#judge.active .bw6 .sk::after{ animation:sksh 1.3s linear infinite, skout .35s var(--r) ease-out forwards; }
+@keyframes sksh{ to{ background-position:250% 0, var(--x1,0) var(--y1,50%), var(--x1,0) var(--y2,80%), 0 0; } }
+@keyframes skout{ to{ opacity:0; visibility:hidden; } }
+#judge .bw6 .jz-card .top.sk{ --w1:38%; --h1:10px; --r:1.1s; }
+#judge .bw6 .jz-card .q.sk{ --w1:58%; --h1:20px; --r:1.2s; }
+#judge .bw6 ul.jev2 li.sk{ --x1:12px; --y1:32%; --w1:58%; --h1:11px; --y2:76%; --w2:30%; --h2:8px; }
+#judge .bw6 ul.jev2 li.sk:nth-child(1){ --r:2.0s; } #judge .bw6 ul.jev2 li.sk:nth-child(2){ --r:2.9s; } #judge .bw6 ul.jev2 li.sk:nth-child(3){ --r:3.1s; } #judge .bw6 ul.jev2 li.sk:nth-child(4){ --r:3.4s; --bg:#fff; }
+#judge .bw6 .jz-card .ev-t.sk{ --x1:12px; --w1:14%; --h1:11px; --bg:#F7F5FC; --r:3.5s; }
+#judge .bw6 .jx-card .view p.sk{ --w1:86%; --h1:12px; --y1:30%; --r:3.8s; }
+#judge .bw6 .jx-card .act.sk{ --w1:34%; --h1:30px; --r:4.6s; }
+section#judge.active .bw6 .jx-card .ty{ animation:jtype 1.3s 3.9s steps(26) forwards; }
+section#judge.active .bw6 .ev-t em.tg.o{ animation:tgon2 .4s 3.6s both; } section#judge.active .bw6 .ev-t em.tg.o::after{ animation:tgo .3s 3.6s both; }
 </style></head>
 <body>
 <div id="nav"><div id="prev"></div><div id="next"></div></div>
@@ -2617,7 +2639,6 @@ section#judge .stage.p6{ margin-top:22px; display:flex; flex-direction:column; j
  <div><small>需登录的系统</small><b><s>4 个</s><span class="ar">→</span><em class="cnt" data-from="4" data-to="0" data-suf=" 个" style="--dd:11.7s">0 个</em></b><span>钉钉、合同库、ERP 入库、资金日报，均由 AI 中台读取</span></div>
  <div><small>依据可追溯</small><b><em class="cnt" data-from="0" data-to="100" data-suf="%" data-dur="2800" data-ease="2" style="--dd:11.9s">100%</em></b><span>每条依据均可回溯原文，全程留痕，事后可审</span></div>
 </div>
-<p class="nt">注：示意场景，判断卡为界面示意，用时与数据为模拟。</p>
 </div></div>
 <script>
 (function(){
@@ -2741,17 +2762,17 @@ section#judge .stage.p6{ margin-top:22px; display:flex; flex-direction:column; j
     <div class="aih"><img src="assets/mark-anim.svg" alt=""><b>AI 中台</b></div>
   </div>
   <div class="bw6"><div class="bw-bar"><i></i><i></i><i></i><span>ai-hub.企业内网 / 待办 / FK-1203</span></div><div class="o-card o-ai jx-card jz-card">
-    <div class="top"><span>需要我做 · 付款审批 · 来自钉钉</span><span>FK-1203</span></div>
-    <div class="q">付华信精密 18.4 万，是否按时付？</div>
-    <div class="view"><em>AI 看法</em><p><span class="ty">建议按时付：条件都满足，余额够，再拖会伤供应关系。</span></p></div>
-    <div class="ev-t">依据 4 条<em class="tg o" style="--d:5.4s">展开</em></div>
+    <div class="top sk"><span>需要我做 · 付款审批 · 来自钉钉</span><span>FK-1203</span></div>
+    <div class="q sk">付华信精密 18.4 万，是否按时付？</div>
+    <div class="view"><em>AI 看法</em><p class="sk"><span class="ty">建议按时付：条件都满足，余额够，再拖会伤供应关系。</span></p></div>
+    <div class="ev-t sk">依据 4 条<em class="tg o" style="--d:5.4s">展开</em></div>
     <div class="xpd o" style="--d:5.4s"><ul class="jev2">
-      <li><b>合同约定 <span class="hk">11 月 30 日前付清</span>，逾期日息 0.05%</b><span class="sys"><i class="k1">合</i>采购合同 HT-0921 · 第 6 条</span></li>
-      <li><b>入库 3 批 <span class="hk">全部质检合格</span></b><span class="sys"><i class="k3">E</i>ERP · 入库单</span></li>
-      <li><b>付后账户余额 <span class="hk">126 万</span></b><span class="sys"><i class="k3">E</i>ERP · 资金日报</span></li>
-      <li class="r"><b>过去一年对这家 <span class="hk r">平均晚付 9 天</span></b><span class="sys"><i class="k3">E</i>ERP · 付款记录 · 关系风险</span></li>
+      <li class="sk"><b>合同约定 <span class="hk">11 月 30 日前付清</span>，逾期日息 0.05%</b><span class="sys"><i class="k1">合</i>采购合同 HT-0921 · 第 6 条</span></li>
+      <li class="sk"><b>入库 3 批 <span class="hk">全部质检合格</span></b><span class="sys"><i class="k3">E</i>ERP · 入库单</span></li>
+      <li class="sk"><b>付后账户余额 <span class="hk">126 万</span></b><span class="sys"><i class="k3">E</i>ERP · 资金日报</span></li>
+      <li class="r sk"><b>过去一年对这家 <span class="hk r">平均晚付 9 天</span></b><span class="sys"><i class="k3">E</i>ERP · 付款记录 · 关系风险</span></li>
     </ul></div>
-    <div class="act"><span class="on">同意付款</span><span>退回</span><span>追问</span></div>
+    <div class="act sk"><span class="on">同意付款</span><span>退回</span><span>追问</span></div>
   </div></div>
 </div>
 <div class="p6k">
