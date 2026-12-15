@@ -3242,6 +3242,8 @@ body.shownotes #notes{display:block;}
 @media print{#bar,#prog,#nav,#tip,#notes,#grid{display:none !important;}}
 </style>
 <style>
+.gz2 .sp3 u s{ width:100% !important; transform:scaleX(0); transform-origin:0 50%; will-change:transform; } .gz2 .sp3 li.act u s{ transform:scaleX(1); transition:transform var(--dur,3s) linear !important; }
+
 .gz2 .cx5{ flex:1; padding:14px 22px; background:#fff; display:flex; flex-direction:column; gap:10px; position:relative; }
 .gz2 .cxb{ display:grid; grid-template-columns:470px 260px 1fr; height:380px; }
 .gz2 .cxa{ border:1px solid rgba(60,40,140,.12); border-radius:12px; padding:12px 16px; display:flex; flex-direction:column; gap:9px; background:#fff; }
@@ -3278,17 +3280,14 @@ body.shownotes #notes{display:block;}
 .gz2 .ev5 li{ display:grid; grid-template-columns:170px 1fr auto; gap:10px; align-items:center; font-size:12px; background:#faf9fd; border-radius:8px; padding:6px 10px; }
 .gz2 .ev5 u{ text-decoration:none; color:#5b2bc9; font-size:11.5px; }
 
-/* 重点信息：随当前步骤加色底突出（代替放大镜） */
-.gz2 .src5 mark, .gz2 .res5, .gz2 .ev5 li{ transition:background-color .35s, color .35s, box-shadow .35s; }
-.gz2.run:has(.sp3 li[data-n="3"].act) .src5[data-k="s1"] mark,
-.gz2.run:has(.sp3 li[data-n="4"].act) .src5[data-k="s2"] mark,
-.gz2.run:has(.sp3 li[data-n="4"].act) .src5[data-k="s3"] mark{ background:#5B2BD9 !important; background-image:none !important; color:#fff; padding:2px 6px; box-shadow:0 4px 12px rgba(91,43,217,.3); }
-.gz2.run:has(.sp3 li[data-n="3"].act) .src5[data-k="s1"],
-.gz2.run:has(.sp3 li[data-n="4"].act) .src5[data-k="s2"],
-.gz2.run:has(.sp3 li[data-n="4"].act) .src5[data-k="s3"]{ background:#F4EFFF; border-color:#C9B8F5; }
-.gz2 .res5{ border-radius:10px; padding:8px 10px 3px; margin:-8px -10px 0; }
-.gz2.run:has(.sp3 li[data-n="5"].act) .res5{ background:#EDE6FF; box-shadow:inset 3px 0 0 #5B2BD9; }
-.gz2.run:has(.sp3 li[data-n="6"].act) .ev5 li, .gz2.run:has(.sp3 li[data-n="6"].done) .ev5 li{ background:#EDE6FF; box-shadow:inset 3px 0 0 #5B2BD9; }
+/* 重点信息：由时间线加 .on 亮起（色底，不加边框色条） */
+.gz2 .src5i, .gz2 .src5 mark, .gz2 .res5 > .hl, .gz2 .ev5 li{ transition:background-color .35s, color .35s; }
+.gz2 .src5 mark.hl.on{ background:#5B2BD9 !important; background-image:none !important; color:#fff; padding:2px 6px; }
+.gz2 .src5i{ margin:-10px -14px; padding:10px 14px; height:100px; box-sizing:border-box; border-radius:12px; }
+.gz2 .src5i.hl.on{ background:#F4EFFF; }
+.gz2 .res5 > .hl{ border-radius:10px; padding:8px 10px 3px; margin:-8px -10px 0; }
+.gz2 .res5 > .hl.on{ background:#EDE6FF; }
+.gz2 .ev5.hl.on li{ background:#EDE6FF; }
 </style></head>
 <body>
 <div id="nav"><div id="prev"></div><div id="next"></div></div>
@@ -4019,26 +4018,26 @@ export function match(theirs: Row[], ap: Row[]) {
 <div class="cxr"><label>发票</label><div class="cxu"><span class="t0" data-k="ph0">拖入发票，或 <b class="btn2" data-k="upb">上传发票</b></span>
 <div class="inv5 t" data-k="inv"><i>发票</i><div><b>上海 · 酒店 3 晚</b><span>¥1,680 · 12/03–12/06</span></div></div></div></div>
 <div class="cxr"><label>预检</label><div class="cxp"><span class="t0 ph" data-k="ph1">上传发票后，自动核对制度、审批与预算</span>
-<div class="res5 t" data-k="res"><p class="w">住宿超标 ¥330<span>上海标准 ¥450/晚</span></p>
-<p class="ok">已找到事前审批 CC-1202，含超标说明</p><p class="ok">部门差旅预算余额 2.3 万，可报销</p></div></div></div>
+<div class="res5 t" data-k="res"><div class="hl" data-k="resh"><p class="w">住宿超标 ¥330<span>上海标准 ¥450/晚</span></p>
+<p class="ok">已找到事前审批 CC-1202，含超标说明</p><p class="ok">部门差旅预算余额 2.3 万，可报销</p></div></div></div></div>
 <div class="cxf"><span class="btn2">存草稿</span><span class="btn2 pr" data-k="sub" data-cen="1">提交审批</span></div>
 </div>
 <div class="cxm"><svg viewBox="0 0 260 380" class="cxl"><g fill="none" stroke-linecap="round">
 <path class="t" data-k="l1" d="M190 190 C 235 190, 215 62, 260 62"/><path class="t" data-k="l2" d="M190 190 L 260 190"/>
 <path class="t" data-k="l3" d="M190 190 C 235 190, 215 318, 260 318"/><path class="t b" data-k="l4" d="M70 190 C 30 190, 40 262, 0 262"/></g></svg>
 <div class="sk5 t" data-k="sk"><b>报销预检</b><span>技能</span><em class="t0" data-k="st0">查询中</em><em class="t dn" data-k="st1">已完成</em></div></div>
-<div class="cxs"><div class="src5 t" data-k="s1"><span class="sys"><i class="k4">知</i>知识库 · 差旅费管理办法</span><p>第 4 条：一线城市住宿 <mark data-k="m1" data-cen="1">每晚 450 元；超标需事前审批</mark>。</p></div><div class="src5 t" data-k="s2"><span class="sys"><i class="k2">钉</i>钉钉 · 出差审批 CC-1202</span><p>事由：客户 A 验收；<mark>会展期间酒店上浮，已说明</mark>。</p></div><div class="src5 t" data-k="s3"><span class="sys"><i class="k3">E</i>ERP · 部门费用预算</span><p>销售部差旅 12 月余额 <mark>2.3 万</mark>，本单可用。</p></div></div>
+<div class="cxs"><div class="src5 t" data-k="s1"><div class="src5i hl" data-k="h1"><span class="sys"><i class="k4">知</i>知识库 · 差旅费管理办法</span><p>第 4 条：一线城市住宿 <mark class="hl" data-k="m1">每晚 450 元；超标需事前审批</mark>。</p></div></div><div class="src5 t" data-k="s2"><div class="src5i hl" data-k="h2"><span class="sys"><i class="k2">钉</i>钉钉 · 出差审批 CC-1202</span><p>事由：客户 A 验收；<mark class="hl" data-k="m2">会展期间酒店上浮，已说明</mark>。</p></div></div><div class="src5 t" data-k="s3"><div class="src5i hl" data-k="h3"><span class="sys"><i class="k3">E</i>ERP · 部门费用预算</span><p>销售部差旅 12 月余额 <mark class="hl" data-k="m3">2.3 万</mark>，本单可用。</p></div></div></div>
 </div>
 <div class="tst2 t nst" data-k="toast">已提交，审批人会收到带依据的判断卡</div>
 </div></div></div></div><div class="scn2" data-s="H" data-url="https://ai.czon.cn/"><div class="hd2"><img src="assets/mark-light.svg" alt=""><b>AI Native</b><span class="pt">企业管理中台</span><i class="fl"></i><span class="ac"><em>赵</em>销售部负责人 赵<small>退出</small></span></div><div class="bd2"><nav class="rl2"><span class="nv2 on" data-k="home"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>首页<span class="bdg2" data-k="badge">1</span></span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>技能</span><span class="nv2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>应用</span><span class="nv2"><svg viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>自动任务</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v2"/><path d="M3 3v2a1 1 0 0 0-1 1v1a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V6a1 1 0 0 0-1-1V3"/></svg>连接器</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>知识库</span><span class="nv2"><svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>工作洞察</span><i class="sp2"></i><span class="nv2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>管理</span></nav><div class="mn2"><div class="hm2"><div class="hs2"><div class="sh2"><b>此刻</b></div><div class="mo3">本周待审报销 3 笔，均已附预检依据。</div></div>
 <div class="hg2"><div class="hc2"><div class="sh2"><b>需要我做</b><span class="ct2" data-k="todoct">1</span></div><div class="dc3 t" data-k="card"><div class="dme"><span>差旅报销</span><span>·</span><span>张敏</span><span>·</span><span class="jn">刚刚</span></div>
 <div class="dak"><b>张敏报销 ¥1,680，同意吗？</b><em>¥1,680</em><i class="chv t0" data-k="chv0">⌄</i><i class="chv up t" data-k="chv1">⌃</i></div>
 <div class="dtp"><span>AI 建议</span><span data-q="1" data-k="tip" data-sp="40">同意：超标有事前审批，预算充足。依据 3 条。</span></div>
-<div class="dco t" data-k="exp"><ul class="ev5" data-k="ev"><li><span class="sys"><i class="k4">知</i>知识库 · 差旅费管理办法</span><span>第 4 条：一线城市住宿 每晚 450 元；超标需事前审批。</span><u>原文</u></li><li><span class="sys"><i class="k2">钉</i>钉钉 · 出差审批 CC-1202</span><span>事由：客户 A 验收；会展期间酒店上浮，已说明。</span><u>原文</u></li><li><span class="sys"><i class="k3">E</i>ERP · 部门费用预算</span><span>销售部差旅 12 月余额 2.3 万，本单可用。</span><u>原文</u></li></ul><div class="db2"><span class="btn2 gh">追问</span><span class="btn2">驳回</span><span class="btn2 pr">同意</span></div></div></div></div>
+<div class="dco t" data-k="exp"><ul class="ev5 hl" data-k="ev"><li><span class="sys"><i class="k4">知</i>知识库 · 差旅费管理办法</span><span>第 4 条：一线城市住宿 每晚 450 元；超标需事前审批。</span><u>原文</u></li><li><span class="sys"><i class="k2">钉</i>钉钉 · 出差审批 CC-1202</span><span>事由：客户 A 验收；会展期间酒店上浮，已说明。</span><u>原文</u></li><li><span class="sys"><i class="k3">E</i>ERP · 部门费用预算</span><span>销售部差旅 12 月余额 2.3 万，本单可用。</span><u>原文</u></li></ul><div class="db2"><span class="btn2 gh">追问</span><span class="btn2">驳回</span><span class="btn2 pr">同意</span></div></div></div></div>
 <div class="hc2"><div class="sh2"><b>与我有关</b><span class="ct2 g">2</span></div><ul class="tk2"><li><b>销售部 12 月差旅预算</b><span>已用 76%，余额 2.3 万</span></li><li><b>付款申请 PA-1182</b><span>等待财务审批</span></li></ul></div></div></div></div><div class="as2"><div class="ash"><b>AI 工作助手</b><span>对话</span></div><div class="asb"></div><div class="cmp2 s"><span class="phd">有什么要我做的？</span><span class="snd"></span></div></div></div></div><div class="kq2 t nst" data-k="kpi"><div><small>同样用于</small><b>合同合规审查</b><span>条款逐项对照法务红线，标注风险</span></div><div><small>同样用于</small><b>付款审批</b><span>付款申请自动关联 ERP 付款条件与入库</span></div><div><small>同样用于</small><b>客户拜访准备</b><span>汇总历史订单与产品资料，生成拜访简报</span></div></div></div><div class="dm3"></div><div class="rg2"></div><svg class="ln2"><line/></svg><div class="lz2"><div class="lzc"><div class="lzi"></div></div></div><div class="lc2"><i></i><b></b></div>
 <svg class="cur2" viewBox="0 0 20 24"><path d="M2 2l15 11-6.5 1.2L14 21l-3 1.3-3.4-6.8L2 20z"/></svg></div>
 <ol class="sp3" style="grid-template-columns:repeat(6,1fr)"><li data-n="1" data-c="02"><i>01</i><div><b>上传发票</b><span>报销应用接收单据</span><em>基础能力 02 身份与权限</em></div><u><s></s></u></li><li data-n="2" data-c="05"><i>02</i><div><b>调用技能</b><span>报销预检同时查三处</span><em>基础能力 05 能力沉淀</em></div><u><s></s></u></li><li data-n="3" data-c="05"><i>03</i><div><b>查制度</b><span>知识库标出原句</span><em>基础能力 05 能力沉淀</em></div><u><s></s></u></li><li data-n="4" data-c="03"><i>04</i><div><b>查审批与预算</b><span>钉钉、ERP 按本人权限</span><em>基础能力 03 系统连接</em></div><u><s></s></u></li><li data-n="5" data-c="05"><i>05</i><div><b>结论写回</b><span>依据写回报销应用</span><em>基础能力 05 能力沉淀</em></div><u><s></s></u></li><li data-n="6" data-c="04"><i>06</i><div><b>审批人判断</b><span>判断卡附 3 条依据</span><em>基础能力 04 送达与判断</em></div><u><s></s></u></li></ol>
-<script type="application/json" class="tl2">[[0, "step", 1], [120, "cur", "upb"], [300, "click", "upb"], [390, "hide", "ph0"], [390, "show", "inv"], [1050, "step", 2], [1050, "show", "sk"], [1500, "step", 3], [1500, "show", "l1"], [3000, "show", "s1"], [4260, "step", 4], [4260, "show", "l2"], [4710, "show", "s2"], [5160, "show", "l3"], [6660, "show", "s3"], [7350, "step", 5], [7350, "hide", "st0"], [7350, "show", "st1"], [7350, "show", "l4"], [8850, "hide", "ph1"], [8850, "show", "res"], [10110, "cur", "sub"], [10290, "click", "sub"], [10350, "show", "toast"], [10950, "step", 6], [10950, "hide", "toast"], [10950, "scene", "H"], [10950, "hide", "badge"], [10950, "hide", "todoct"], [12600, "show", "card"], [12600, "unhide", "todoct"], [12600, "unhide", "badge"], [12780, "type", "tip"], [13800, "hide", "chv0"], [13800, "show", "chv1"], [13800, "show", "exp"], [15030, "step", 7], [15090, "show", "kpi"], [18750, "end"]]</script>
+<script type="application/json" class="tl2">[[0, "hide", "h1"], [0, "hide", "m1"], [0, "hide", "h2"], [0, "hide", "m2"], [0, "hide", "h3"], [0, "hide", "m3"], [0, "hide", "resh"], [0, "hide", "ev"], [0, "step", 1], [120, "cur", "upb"], [300, "click", "upb"], [390, "hide", "ph0"], [390, "show", "inv"], [1050, "step", 2], [1050, "show", "sk"], [1500, "step", 3], [1500, "show", "l1"], [3000, "show", "s1"], [3150, "show", "h1"], [3150, "show", "m1"], [4260, "hide", "h1"], [4260, "hide", "m1"], [4260, "step", 4], [4260, "show", "l2"], [4710, "show", "s2"], [4860, "show", "h2"], [4860, "show", "m2"], [5160, "show", "l3"], [6660, "show", "s3"], [6810, "show", "h3"], [6810, "show", "m3"], [7320, "hide", "h2"], [7320, "hide", "m2"], [7320, "hide", "h3"], [7320, "hide", "m3"], [7350, "step", 5], [7350, "hide", "st0"], [7350, "show", "st1"], [7350, "show", "l4"], [8850, "hide", "ph1"], [8850, "show", "res"], [9000, "show", "resh"], [10080, "hide", "resh"], [10110, "cur", "sub"], [10290, "click", "sub"], [10350, "show", "toast"], [10950, "step", 6], [10950, "hide", "toast"], [10950, "scene", "H"], [10950, "hide", "badge"], [10950, "hide", "todoct"], [12600, "show", "card"], [12600, "unhide", "todoct"], [12600, "unhide", "badge"], [12780, "type", "tip"], [13800, "hide", "chv0"], [13800, "show", "chv1"], [13800, "show", "exp"], [13950, "show", "ev"], [15030, "step", 7], [15090, "show", "kpi"], [18750, "end"]]</script>
 </div>
 <script>
 (function(){
