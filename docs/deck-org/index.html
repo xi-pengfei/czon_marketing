@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Native 组织的管理体系</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="一份 17 页的网页演示稿，介绍 AI Native 组织的管理体系：AI 中台把钉钉、飞书、企业微信、ERP、OA 等现有系统串起来，AI 做事，人判断。包括首页三件事、判断卡、自动任务、会议闭环、权限、应用中心、工作洞察和管理者视角。用方向键翻页，可查看讲稿。">
+<meta name="claude:search" content="一份 18 页的网页演示稿，介绍 AI Native 组织的管理体系：AI 中台把钉钉、飞书、企业微信、ERP、OA 等现有系统串起来，AI 做事，人判断。包括首页三件事、判断卡、自动任务、会议闭环、权限、应用中心、工作洞察和管理者视角。用方向键翻页，可查看讲稿。">
 
 <style>
 :root{
@@ -2552,6 +2552,209 @@ section#judge.active .jx-doc mark.m5{ animation:jmark .5s 3.0s ease-out forwards
 #judge .jz-mid .pm{ stroke:#1B1630 !important; } #judge .jz-mid g[stroke="#C9BDF3"]{ stroke:#B9B2CC; }
 
 
+
+
+section#chain .stage.p7{ margin-top:22px; justify-content:flex-start !important; flex:none !important; display:flex; flex-direction:column; }
+#chain .p7h{ font-size:17px; color:var(--sub); padding-bottom:12px; border-bottom:2px solid var(--ink); display:flex; gap:14px; margin-bottom:18px; }
+#chain .p7h .ex{ font-weight:700; color:var(--ink); }
+#chain .bw7{ border-radius:10px; overflow:hidden; background:#F6F4FB; box-shadow:0 0 0 1px #DDD6F0, 0 24px 50px rgba(40,20,100,.16), 0 4px 10px rgba(40,20,100,.06); }
+#chain .bw-bar{ height:28px; background:#EBE7F3; border-bottom:1px solid #DDD7EA; display:flex; align-items:center; gap:7px; padding:0 12px; }
+#chain .bw-bar i{ width:10px; height:10px; border-radius:50%; background:#FF6159; } #chain .bw-bar i:nth-child(2){ background:#FFBD2E; } #chain .bw-bar i:nth-child(3){ background:#28C941; }
+#chain .bw-bar span{ margin-left:12px; flex:1; height:18px; border-radius:5px; background:#fff; font-size:10px; line-height:18px; color:#9C97AE; padding-left:10px; }
+#chain .bw7-body{ padding:16px 18px 14px; }
+#chain .chz{ gap:14px; }
+#chain .w7-top{ display:flex; align-items:center; justify-content:space-between; }
+#chain .ch-trg{ padding:8px 14px; border-radius:10px; gap:12px; box-shadow:0 1px 3px rgba(30,15,80,.08); }
+#chain .ch-trg .clk{ font-size:16px; padding:4px 10px; border-radius:8px; } #chain .ch-trg b{ font-size:16px; } #chain .ch-trg span:last-child{ font-size:12.5px; }
+#chain .w7-st{ display:flex; align-items:center; gap:14px; font-size:13px; color:var(--sub); position:relative; }
+#chain .w7-st .r1, #chain .w7-st .r2{ display:inline-flex; align-items:center; gap:6px; font-weight:700; padding:3px 10px; border-radius:20px; }
+#chain .w7-st .r1{ color:var(--violet); background:#EFEAFD; } #chain .w7-st .r2{ color:#1E7A3C; background:#E7F6EC; position:absolute; left:0; opacity:0; }
+#chain .w7-st .r1 i, #chain .s7 .w::before{ width:10px; height:10px; border-radius:50%; border:2px solid #DCD6EE; border-top-color:#7232DF; animation:jspin 1s linear infinite; display:inline-block; content:""; }
+section.active#chain .w7-st .r1{ animation:jout .3s 4.6s forwards; } section.active#chain .w7-st .r2{ animation:jin .3s 4.7s forwards; }
+#chain .w7-st em{ font-style:normal; } #chain .w7-st em b{ font:700 16px var(--en); color:var(--ink); }
+#chain .ch-row{ gap:22px; }
+#chain .ch-n, #chain .ch-end{ padding:12px 14px; gap:5px; border-radius:10px !important; box-shadow:0 1px 3px rgba(30,15,80,.08) !important; border:1px solid #ECE8F5 !important; }
+#chain .ch-n .stp{ font-size:11.5px; display:flex; align-items:center; justify-content:space-between; }
+#chain .ch-n b{ font-size:17px; } #chain .ch-n .sys{ font-size:12px; } #chain .ch-n p{ font-size:13.5px; line-height:1.55; margin:2px 0 0; }
+#chain .ch-n > em{ font-size:11.5px; padding:4px 8px; border-radius:6px; }
+#chain .s7{ font-style:normal; position:relative; letter-spacing:0; font-weight:700; font-size:10.5px; }
+#chain .s7 span{ display:inline-flex; align-items:center; gap:4px; padding:1px 7px; border-radius:10px; opacity:0; }
+#chain .s7 .w{ color:var(--violet); background:#EFEAFD; } #chain .s7 .w::before{ width:7px; height:7px; }
+#chain .s7 .ok{ color:#1E7A3C; background:#E7F6EC; position:absolute; right:0; top:0; white-space:nowrap; }
+section.active#chain .s7 .w{ animation:fo .2s var(--a) both, jout .2s calc(var(--a) + .85s) forwards; }
+section.active#chain .s7 .ok{ animation:jin .3s calc(var(--a) + .9s) both; }
+#chain .ch-end{ position:relative; overflow:hidden; } #chain .ch-end .k{ font-size:12px; } #chain .ch-end b{ font-size:16.5px; } #chain .ch-end p{ font-size:12.5px; }
+#chain .sk7{ position:absolute; inset:0; z-index:3; background:
+  linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 65%) -150% 0/50% 100% no-repeat,
+  linear-gradient(#ECE8F5,#ECE8F5) 14px 16px/40% 9px no-repeat, linear-gradient(#ECE8F5,#ECE8F5) 14px 40px/80% 14px no-repeat,
+  linear-gradient(#ECE8F5,#ECE8F5) 14px 62px/60% 14px no-repeat, linear-gradient(#F2EFF8,#F2EFF8) 14px 92px/36% 14px no-repeat,
+  linear-gradient(#F2EFF8,#F2EFF8) 14px 118px/56% 9px no-repeat, #fff; }
+section.active#chain .sk7{ animation:sk7 1.3s linear infinite, skout .4s 4.4s ease-out forwards; }
+@keyframes sk7{ to{ background-position:250% 0, 14px 16px, 14px 40px, 14px 62px, 14px 92px, 14px 118px, 0 0; } }
+@keyframes skout{ to{ opacity:0; visibility:hidden; } }
+#chain .w7-bt{ display:grid; grid-template-columns:1fr 330px; gap:14px; }
+#chain .w7-sum{ background:#fff; border-radius:8px; box-shadow:0 1px 3px rgba(30,15,80,.08); padding:10px 16px 8px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr 1fr; column-gap:16px; }
+#chain .w7-sum .lh{ grid-column:1/-1; }
+#chain .w7-sum > div:not(.lh){ display:flex; flex-direction:column; justify-content:center; border-top:1px solid #F0EDF7; padding:4px 0; }
+#chain .w7-sum small{ font-size:11.5px; color:var(--mute); } #chain .w7-sum b{ font:700 26px var(--en); color:var(--violet); line-height:1.1; } #chain .w7-sum .r b{ color:#C8373C; } #chain .w7-sum span{ font-size:11px; color:var(--sub); }
+#chain .w7-log{ background:#fff; border-radius:8px; box-shadow:0 1px 3px rgba(30,15,80,.08); padding:10px 16px 8px; font-size:12.5px; }
+#chain .w7-log .lh{ font-size:12px; font-weight:700; color:var(--mute); padding-bottom:6px; border-bottom:1px solid #F0EDF7; margin-bottom:4px; }
+#chain .w7-log p{ margin:0; display:grid; grid-template-columns:62px 180px 1fr; gap:10px; padding:3px 0; opacity:0; color:var(--sub); }
+section.active#chain .w7-log p{ animation:jin .35s var(--k) both; }
+#chain .w7-log time{ font-family:var(--en); color:#9C97AE; } #chain .w7-log b{ color:var(--ink); font-weight:700; }
+#chain .w7-log span.r{ color:#B3262B; } #chain .w7-log p.dn b{ color:var(--violet); }
+#chain .p7t{ margin-top:22px; border-top:2px solid var(--ink); font-size:15px; }
+#chain .p7t > div{ display:grid; grid-template-columns:170px 150px 560px 1fr; gap:16px; padding:9px 0; border-bottom:1px solid var(--hair); color:var(--sub); }
+#chain .p7t .hd{ font-size:13px; color:var(--mute); padding:8px 0 6px; } #chain .p7t b{ color:var(--ink); }
+
+#chain .w7-bt{ grid-template-columns:1fr 520px !important; }
+#chain .w7-log p span[data-tw]{ white-space:nowrap; }
+#chain .tw-c{ display:inline-block; width:7px; height:1em; vertical-align:-2px; margin-left:1px; background:var(--violet); animation:twb .8s steps(1) infinite; }
+@keyframes twb{ 50%{ opacity:0; } }
+#chain .nb7{ background:linear-gradient(180deg,#FBFAFF,#fff); border-radius:8px; box-shadow:0 0 0 1px #E4DCF8, 0 1px 3px rgba(30,15,80,.08); padding:10px 16px 12px; display:flex; flex-direction:column; gap:8px; opacity:0; }
+section.active#chain .nb7{ animation:jin .4s 4.6s both; }
+#chain .nb7 .nh{ display:flex; align-items:center; gap:8px; font-size:12px; color:var(--mute); }
+#chain .nb7 .nh img{ width:20px; height:20px; border-radius:50%; background:var(--vg); padding:3px; filter:none; }
+#chain .nb7 .nh b{ color:var(--violet); font-size:12.5px; }
+#chain .nb7 .tw{ margin:0; font-size:14.5px; line-height:1.7; color:var(--ink); min-height:74px; }
+#chain .nb7 .ci{ display:flex; gap:6px; flex-wrap:wrap; }
+#chain .nb7 .ci span{ display:inline-flex; align-items:center; gap:4px; font-size:11px; color:var(--sub); background:#F4F1FB; border-radius:10px; padding:2px 8px 2px 3px; opacity:0; }
+#chain .nb7 .ci i{ font-style:normal; width:14px; height:14px; border-radius:50%; color:#fff; font:700 8.5px/14px var(--en); text-align:center; }
+#chain .nb7 .ci i.k1{ background:#58C1CB; } #chain .nb7 .ci i.k2{ background:#4A89D1; } #chain .nb7 .ci i.k3{ background:#5B53D9; }
+#chain .nb7 .ac{ display:flex; gap:8px; }
+#chain .nb7 .ac span{ font-size:12px; padding:5px 12px; border-radius:16px; border:1px solid #DCD6EE; color:var(--ink); opacity:0; }
+#chain .nb7 .ac span.on{ background:var(--violet); border-color:var(--violet); color:#fff; }
+#chain .nb7 .sy{ font-size:11.5px; color:#1E7A3C; opacity:0; }
+section.active#chain .nb7 .ci span, section.active#chain .nb7 .ac span, section.active#chain .nb7 .sy{ animation:jin .35s var(--k) both; }
+#chain .cmp{ margin-top:18px; border-top:2px solid var(--ink); padding-top:12px; display:grid; grid-template-columns:300px 1fr; column-gap:28px; row-gap:10px; align-items:center; }
+#chain .cmp-l b{ display:block; font-size:17px; } #chain .cmp-l span{ font-size:13px; color:var(--mute); }
+#chain .cmp-r{ display:flex; align-items:flex-end; gap:12px; }
+#chain .reel{ flex:1; display:flex; flex-direction:column; gap:4px; } #chain .reel.res{ flex:1.05; }
+#chain .reel small{ font-size:11.5px; color:var(--mute); letter-spacing:.04em; }
+#chain .reel .win{ height:40px; overflow:hidden; border:1px solid #DCD6EE; border-radius:8px; background:#fff; position:relative;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%); mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%); }
+#chain .reel ul{ list-style:none; margin:0; padding:0; transform:translateY(calc(var(--i,3) * -40px)); transition:transform .75s cubic-bezier(.25,1.3,.4,1); }
+#chain .reel li{ height:40px; line-height:40px; padding:0 12px; font-size:14px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#chain .reel.res .win{ border:none; background:var(--vg); } #chain .reel.res li{ color:#fff; font-weight:700; }
+#chain .cmp-r .x{ font-style:normal; font:700 18px/40px var(--en); color:var(--mute); }
+#chain .cmp-h{ grid-column:2; display:flex; align-items:center; gap:8px; font-size:12.5px; }
+#chain .cmp-h .lb{ color:var(--mute); margin-right:4px; }
+#chain .cmp-h .hc{ padding:3px 10px; border-radius:12px; background:#EFEAFD; color:var(--violet); font-weight:700; }
+#chain .cmp-h .hc em{ font-style:normal; font-weight:400; color:var(--sub); margin-left:4px; }
+#chain .cmp-h .nx{ padding:3px 12px; border-radius:12px; border:1.5px dashed #B9A6F0; color:var(--violet); }
+#chain .cmp.run .hc, #chain .cmp.run .nx{ opacity:0; transition:opacity .4s; } #chain .cmp.run .hc.on, #chain .cmp.run .nx.on{ opacity:1; }
+
+
+section.active#chain .ch-n, section.active#chain .ch-end{ animation:chn .9s var(--d) ease-out both !important; }
+section.active#chain .ch-wire .pk{ animation:pk 5.4s .85s linear forwards !important; }
+section.active#chain .sk7{ animation:sk7 1.4s linear infinite, skout .5s 6.2s ease-out forwards !important; }
+section.active#chain .w7-st .r1{ animation:jout .3s 6.5s forwards !important; } section.active#chain .w7-st .r2{ animation:jin .3s 6.6s forwards !important; }
+section.active#chain .nb7{ animation:jin .5s 6.4s both !important; }
+#chain .w7-log p span[data-tw]{ white-space:nowrap; }
+
+#chain .ch-n, #chain .ch-end{ border-radius:3px !important; border:1px solid #E3DEEE !important; border-top:3px solid var(--ink) !important; box-shadow:none !important; background:#fff !important; }
+#chain .ch-end{ border-top-color:var(--violet) !important; }
+#chain .ch-n .stp{ color:var(--ink) !important; letter-spacing:.02em; }
+#chain .ch-n > em{ background:none !important; border-radius:0 !important; padding:6px 0 0 !important; border-top:1px solid #EEEAF5; color:var(--sub) !important; font-size:11.5px !important; }
+#chain .ch-end em.cu{ background:none !important; padding:0 !important; border-radius:0 !important; color:#B3262B !important; display:inline-flex; align-items:center; gap:6px; font-size:12.5px !important; }
+#chain .ch-end em.cu::before{ content:""; width:8px; height:8px; background:#C8373C; }
+
+
+#chain .s7 span{ background:none !important; padding:0 !important; font-weight:400 !important; }
+#chain .s7 .ok{ color:#1E7A3C; } #chain .s7 .w{ color:var(--violet); }
+#chain .w7-st .r1, #chain .w7-st .r2{ background:none !important; padding:0 !important; }
+#chain .nb7{ border-radius:4px !important; background:#fff !important; box-shadow:0 0 0 1px #E3DEEE !important; border-top:3px solid var(--ink); }
+#chain .nb7 .ci{ gap:12px; border-top:1px solid #F0EDF7; padding-top:6px; }
+#chain .nb7 .ci span{ background:none !important; padding:0 !important; border-radius:0 !important; font-size:11px; color:var(--mute); }
+#chain .nb7 .ci span:first-child{ color:var(--ink); font-weight:700; }
+#chain .nb7 .ac span{ border-radius:3px !important; } #chain .nb7 .ac span.on{ background:var(--ink) !important; border-color:var(--ink) !important; }
+#chain .nb7 .sy{ color:var(--mute) !important; }
+#chain .reel .win{ border-radius:2px !important; } #chain .reel.res .win{ background:var(--ink) !important; }
+#chain .cmp-h .hc{ background:none !important; padding:0 !important; border-radius:0 !important; color:var(--ink) !important; display:inline-flex; align-items:center; gap:6px; margin-right:10px; }
+#chain .cmp-h .hc::before{ content:""; width:8px; height:8px; background:var(--violet); }
+#chain .cmp-h .nx{ border-radius:2px !important; }
+
+section#radar .stage.p8{ margin-top:22px; justify-content:flex-start !important; flex:none !important; display:flex; flex-direction:column; }
+#radar .p8h{ font-size:17px; color:var(--sub); padding-bottom:12px; border-bottom:2px solid var(--ink); display:flex; gap:14px; margin-bottom:16px; }
+#radar .p8h .ex{ font-weight:700; color:var(--ink); }
+#radar .bw8{ border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px #DDD6F0, 0 24px 50px rgba(40,20,100,.14), 0 4px 10px rgba(40,20,100,.05); }
+#radar .bw-bar{ height:28px; background:#EBE7F3; border-bottom:1px solid #DDD7EA; display:flex; align-items:center; gap:7px; padding:0 12px; }
+#radar .bw-bar i{ width:10px; height:10px; border-radius:50%; background:#FF6159; } #radar .bw-bar i:nth-child(2){ background:#FFBD2E; } #radar .bw-bar i:nth-child(3){ background:#28C941; }
+#radar .bw-bar span{ margin-left:12px; flex:1; height:18px; border-radius:5px; background:#fff; font-size:10px; line-height:18px; color:#9C97AE; padding-left:10px; }
+#radar .qy{ display:flex; align-items:baseline; gap:12px; padding:8px 18px; border-bottom:1px solid #EEEAF5; font-size:12.5px; color:var(--sub); }
+#radar .qy b{ color:var(--ink); font-size:12.5px; } #radar .qy em{ margin-left:auto; font-style:normal; font-size:12px; }
+#radar .qy .r1{ color:var(--violet); display:none; } #radar .qy .r2{ color:var(--ink); }
+#radar .qy.run .r1{ display:inline; } #radar .qy.run .r2{ display:none; }
+#radar .bw8-body{ display:grid; grid-template-columns:200px 470px 380px 1fr; height:510px; }
+#radar .c0, #radar .c1, #radar .c2, #radar .c3{ padding:12px 16px; min-height:0; display:flex; flex-direction:column; border-right:1px solid #EEEAF5; }
+#radar .c3{ border-right:none; gap:8px; }
+#radar .pt8{ display:flex; align-items:baseline; gap:10px; padding-bottom:8px; border-bottom:1px solid var(--ink); margin-bottom:8px; }
+#radar .pt8 b{ font-size:13.5px; color:var(--ink); white-space:nowrap; } #radar .pt8 span{ font-size:11px; color:var(--mute); white-space:nowrap; }
+#radar .g1{ background:#2A1B6E; fill:#2A1B6E; } #radar .g2{ background:#5B53A0; fill:#5B53A0; } #radar .g3{ background:#8C86A3; fill:#8C86A3; } #radar .g4{ background:#B9B4C9; fill:#B9B4C9; }
+#radar .sync{ display:flex; align-items:center; gap:10px; padding:2px 0 8px; }
+#radar .sync b{ font:400 40px/1 Georgia,"Times New Roman",serif; color:var(--ink); } #radar .sync span{ font-size:11.5px; color:var(--sub); line-height:1.4; }
+#radar .lst{ flex:1; overflow:hidden; -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent); mask-image:linear-gradient(180deg,#000 80%,transparent); }
+#radar .lst ul{ list-style:none; margin:0; padding:0; transform:translateY(-440px); }
+section.active#radar .lst ul{ animation:p8sc 2.6s .6s cubic-bezier(.45,0,.55,1) both; } @keyframes p8sc{ from{ transform:translateY(0); } to{ transform:translateY(-440px); } }
+#radar .lst li{ display:grid; grid-template-columns:8px 56px 1fr; gap:7px; align-items:center; height:24px; font-size:12px; color:var(--sub); border-bottom:1px solid #F3F1F8; }
+section.active#radar .lst li{ animation:fo .25s var(--k) both; }
+#radar .lst li i{ width:8px; height:8px; } #radar .lst li b{ color:var(--ink); font-weight:400; }
+#radar .lg{ display:flex; flex-direction:column; gap:3px; padding-top:8px; border-top:1px solid #EEEAF5; font-size:11px; color:var(--sub); }
+#radar .lg span{ display:flex; align-items:center; gap:6px; } #radar .lg i{ width:8px; height:8px; }
+section.active#radar .lg{ animation:fo .4s 2.9s both; }
+#radar svg{ width:100%; height:auto; overflow:visible; font-family:var(--en),"PingFang SC",sans-serif; }
+#radar .sk path{ opacity:.85; } #radar .sk .l1{ opacity:.28; } #radar .sk .lx{ fill:#ECEAF1; } #radar .sk .la{ fill:#C9BDF3; } #radar .sk .lf{ fill:#2A1B6E; opacity:1; }
+#radar .sk .n2{ fill:#5B53A0; } #radar .sk .n3f{ fill:#2A1B6E; } #radar .sk .n3a{ fill:#8B6BF0; } #radar .sk .n3x{ fill:#C9C6D3; }
+section.active#radar .sk rect.n1{ animation:fo .4s 3.0s both; } section.active#radar .sk rect.n2{ animation:fo .4s 4.4s both; } section.active#radar .sk rect.n3f, section.active#radar .sk rect.n3a, section.active#radar .sk rect.n3x{ animation:fo .4s 5.8s both; }
+#radar .skr{ width:470px; } section.active#radar .skr{ animation:skw 3.4s 3.0s linear both; } @keyframes skw{ from{ width:0; } to{ width:470px; } }
+#radar .sk .lb{ font-size:11.5px; fill:var(--ink); paint-order:stroke; stroke:#fff; stroke-width:3px; stroke-linejoin:round; } #radar .sk .lb tspan{ font-weight:700; }
+#radar .sk .lb.e{ text-anchor:end; } #radar .sk .n3ft{ fill:#2A1B6E; font-weight:700; } #radar .sk .n3xt{ fill:#9C97AE; }
+section.active#radar .sk .lb{ animation:fo .5s var(--k) both; }
+section.active#radar .sc .fr{ animation:fo .6s 6.5s both; }
+#radar .sc .ax{ stroke:#8C86A3; stroke-width:1; } #radar .sc .th{ stroke:#2A1B6E; stroke-width:1; stroke-dasharray:3 3; opacity:.5; }
+#radar .sc .zone{ fill:#F1EEFA; } #radar .sc .zt{ font-size:10.5px; fill:#2A1B6E; font-weight:700; } #radar .sc .at{ font-size:10.5px; fill:var(--mute); }
+#radar .sc circle{ transform-box:fill-box; transform-origin:center; } #radar .sc .dx{ fill:#CFCCD8; } #radar .sc .da{ fill:#A993EE; } #radar .sc .df{ fill:#2A1B6E; stroke:#fff; stroke-width:1.5; }
+section.active#radar .sc circle{ animation:p8d .45s var(--k) ease-out both; } @keyframes p8d{ from{ opacity:0; transform:scale(.2); } to{ opacity:1; transform:none; } }
+#radar .sc .fl{ font-size:10.5px; fill:var(--ink); font-weight:700; paint-order:stroke; stroke:#fff; stroke-width:3px; } section.active#radar .sc .fl{ animation:fo .4s var(--k) both; }
+#radar .sq8{ display:inline-block; width:8px; height:8px; flex:none; } #radar .sq8.o{ background:#2A1B6E; } #radar .sq8.w{ background:#E08A3C; } #radar .sq8.g{ background:#2E9AA5; }
+#radar .rx{ position:relative; border-bottom:1px solid #EEEAF5; padding-bottom:8px; }
+#radar .rx .t, #radar .rs li{ display:flex; align-items:center; gap:7px; } #radar .rx .t em, #radar .rs em{ font-style:normal; font-size:11.5px; color:var(--sub); }
+#radar .rx .t b{ font-size:14px; }
+#radar .rx dl{ margin:6px 0 0; display:grid; grid-template-columns:62px 1fr; row-gap:4px; column-gap:10px; }
+#radar .rx dt{ font-size:11px; color:var(--violet); font-weight:700; padding-top:2px; } #radar .rx dd{ margin:0; font-size:12.5px; line-height:1.6; color:var(--ink); min-height:20px; }
+#radar .rx .f{ display:flex; font-size:10.5px; color:var(--mute); margin-top:6px; } #radar .rx .f em{ margin-left:auto; font-style:normal; color:var(--ink); }
+#radar .rs{ list-style:none; margin:0; padding:0; }
+#radar .rs li{ flex-wrap:wrap; padding:6px 0; border-bottom:1px solid #F3F1F8; }
+#radar .rs b{ font-size:13px; } #radar .rs li > span{ flex-basis:100%; padding-left:15px; font-size:12px; color:var(--sub); line-height:1.5; min-height:18px; }
+#radar .sk8{ position:absolute; inset:-2px; z-index:2; background:
+  linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 65%) -150% 0/50% 100% no-repeat,
+  linear-gradient(#ECE8F5,#ECE8F5) 0 8px/70% 12px no-repeat, linear-gradient(#F2EFF8,#F2EFF8) 0 36px/94% 9px no-repeat, linear-gradient(#F2EFF8,#F2EFF8) 0 54px/86% 9px no-repeat,
+  linear-gradient(#F2EFF8,#F2EFF8) 0 72px/90% 9px no-repeat, linear-gradient(#F2EFF8,#F2EFF8) 0 90px/60% 9px no-repeat, linear-gradient(#F2EFF8,#F2EFF8) 0 108px/80% 9px no-repeat, #fff;
+  opacity:0; visibility:hidden; transition:opacity .5s, visibility .5s; }
+#radar .c3.wait .sk8{ opacity:1; visibility:visible; animation:sk8 1.4s linear infinite; }
+@keyframes sk8{ to{ background-position:250% 0, 0 8px, 0 36px, 0 54px, 0 72px, 0 90px, 0 108px, 0 0; } }
+#radar .hid{ opacity:0; } #radar .shw{ opacity:1; transition:opacity .45s; }
+#radar .tw-c{ display:inline-block; width:6px; height:1em; vertical-align:-2px; margin-left:1px; background:var(--violet); animation:twb .9s steps(1) infinite; } @keyframes twb{ 50%{ opacity:0; } }
+#radar .p8k{ display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--ink); margin-top:18px; }
+#radar .p8k > div{ padding:10px 26px 0 0; display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto auto; column-gap:10px; align-items:end; }
+#radar .p8k > div + div{ padding-left:26px; border-left:1px solid var(--hair); }
+#radar .p8k .n{ grid-row:1 / span 2; font:400 52px/1 Georgia,"Times New Roman",serif; color:var(--ink); }
+#radar .p8k .hl .n{ color:var(--violet); }
+#radar .p8k small{ font-size:13.5px; color:var(--ink); font-weight:700; align-self:start; padding-top:6px; }
+#radar .p8k > div > span{ grid-column:1 / -1; font-size:12.5px; color:var(--mute); margin-top:6px; }
+#radar .p8k .v1{ display:grid; grid-template-columns:repeat(16,7px); gap:2px; align-self:end; padding-bottom:6px; }
+#radar .p8k .v1 i{ width:7px; height:7px; background:#2A1B6E; } section.active#radar .p8k .v1 i{ animation:fo .2s var(--k) both; }
+#radar .p8k .v2{ display:flex; height:10px; align-self:end; margin-bottom:6px; background:#F1EFF7; } #radar .p8k .v2 i{ display:block; width:var(--w); height:100%; }
+#radar .p8k .v2 i:nth-child(1){ background:#5B53A0; } #radar .p8k .v2 i:nth-child(2){ background:#8C86A3; } #radar .p8k .v2 i:nth-child(3){ background:#C9C6D3; }
+section.active#radar .p8k .v2 i{ animation:p8w 1.2s linear both; } section.active#radar .p8k .v2 i:nth-child(1){ animation-delay:3.0s; } section.active#radar .p8k .v2 i:nth-child(2){ animation-delay:4.2s; } section.active#radar .p8k .v2 i:nth-child(3){ animation-delay:5.4s; }
+@keyframes p8w{ from{ width:0; } to{ width:var(--w); } }
+#radar .p8k .v3{ height:10px; background:#F1EFF7; align-self:end; margin-bottom:6px; } #radar .p8k .v3 i{ display:block; height:100%; width:17%; background:#8B6BF0; --w:17%; }
+section.active#radar .p8k .v3 i{ animation:p8w 1.6s 5.9s linear both; }
+#radar .p8k .v4{ display:flex; gap:4px; align-self:end; padding-bottom:6px; } #radar .p8k .v4 i{ width:16px; height:16px; }
+#radar .p8k .v4 .o{ background:#2A1B6E; } #radar .p8k .v4 .w{ background:#E08A3C; } #radar .p8k .v4 .g{ background:#2E9AA5; }
+section.active#radar .p8k .v4 i{ animation:fo .3s 10.4s both; } section.active#radar .p8k .v4 i:nth-child(2){ animation-delay:10.7s; } section.active#radar .p8k .v4 i:nth-child(3){ animation-delay:11.0s; } section.active#radar .p8k .v4 i:nth-child(4){ animation-delay:11.3s; }
+
+
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
@@ -2612,7 +2815,7 @@ body.shownotes #notes{display:block;}
 <div class="n-ft"><span>陕西知远驭盛科技有限公司</span><span><small>主讲人</small>席朋飞</span><span>2026.12</span></div>
 
 </section>
-<section id="dilemma" data-notes="先看管理层今天面对的处境。个人桌面智能体、AI 办公助手、个人自建的小工具，已经进入日常工作。如果只是自发使用、缺少治理：合同、报价这类核心数据流向外部模型，流向和范围都不可知；ERP、钉钉的系统凭证分散在个人终端上；个人自建的工具没有纳入管理，岗位一变动就失效。如果全面限制：限制很难覆盖个人设备，风险只是转到了看不见的地方；行业整体在加速，差距会持续扩大；更重要的是业务经验无从沉淀，知识资产在流失。第三条路，是把 AI 纳入统一的企业平台：数据不出边界，按每个人原有的权限调用系统，知识、技能和应用沉淀为组织的核心能力。" data-title="AI 已进入日常工作，企业的数据与能力需要一个可控的归属"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">02 / 17</div>
+<section id="dilemma" data-notes="先看管理层今天面对的处境。个人桌面智能体、AI 办公助手、个人自建的小工具，已经进入日常工作。如果只是自发使用、缺少治理：合同、报价这类核心数据流向外部模型，流向和范围都不可知；ERP、钉钉的系统凭证分散在个人终端上；个人自建的工具没有纳入管理，岗位一变动就失效。如果全面限制：限制很难覆盖个人设备，风险只是转到了看不见的地方；行业整体在加速，差距会持续扩大；更重要的是业务经验无从沉淀，知识资产在流失。第三条路，是把 AI 纳入统一的企业平台：数据不出边界，按每个人原有的权限调用系统，知识、技能和应用沉淀为组织的核心能力。" data-title="AI 已进入日常工作，企业的数据与能力需要一个可控的归属"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">02 / 18</div>
 <h2 class="epi">AI 已进入日常工作，企业的数据与能力需要一个可控的归属</h2>
 <p class="ans">个体自发使用 AI 已成常态。管理层需要回答的是：核心数据是否留在企业边界内，知识与能力能否沉淀为组织资产。</p>
 <div class="stage o"><div class="p2a">
@@ -2630,7 +2833,7 @@ body.shownotes #notes{display:block;}
 </div></div>
 
 </section>
-<section id="market" data-notes="和市场上的工具对照一下，用六个维度、四类方案。个人桌面智能体装在个人终端上，能替人操作软件，但权限往往过大，凭证存在个人终端上，国家互联网应急中心今年 3 月专门发过风险提示。AI 办公助手零代码，一句话出报告和 PPT，个体生产力很强。传统 OA 把流程固定下来，但材料仍需审批人自行查阅。它们解决的是个体效率或流程流转。管理者需要的是组织层面的能力：现有的钉钉、ERP、OA 不推倒重来，AI 沿用每个人原有的权限，数据留在企业，知识和能力沉淀下来。最右一列，是这套体系的回答。" data-title="市场主流 AI 工具聚焦个体效率，组织级的治理与沉淀仍是空白"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">03 / 17</div>
+<section id="market" data-notes="和市场上的工具对照一下，用六个维度、四类方案。个人桌面智能体装在个人终端上，能替人操作软件，但权限往往过大，凭证存在个人终端上，国家互联网应急中心今年 3 月专门发过风险提示。AI 办公助手零代码，一句话出报告和 PPT，个体生产力很强。传统 OA 把流程固定下来，但材料仍需审批人自行查阅。它们解决的是个体效率或流程流转。管理者需要的是组织层面的能力：现有的钉钉、ERP、OA 不推倒重来，AI 沿用每个人原有的权限，数据留在企业，知识和能力沉淀下来。最右一列，是这套体系的回答。" data-title="市场主流 AI 工具聚焦个体效率，组织级的治理与沉淀仍是空白"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">03 / 18</div>
 <h2 class="epi">市场主流 AI 工具聚焦个体效率，组织级的治理与沉淀仍是空白</h2>
 <p class="ans">从六个维度对比四类方案：圆越满，组织级能力越完整。</p>
 <div class="stage o">
@@ -2655,7 +2858,7 @@ body.shownotes #notes{display:block;}
 </div>
 
 </section>
-<section id="define" class="grad p4m dk" data-notes="这一页是整套体系的定义，用同一项付款审批来对比。传统模式下，管理者亲自打开钉钉看申请、翻合同、查 ERP 入库、查资金日报，再与采购沟通，往返 5 次才作出决策，大约 40 分钟。AI Native 模式下，中间的 AI 中台去读这 4 个系统，生成一张判断卡：依据逐条写出来，关键条款框出来，最后给出建议，管理者只做最后一步：判断，大约 2 分钟。下面三个数：管理者亲自执行的环节从 6 步变成 1 步；需要登录的系统从 4 个变成 0 个；每条依据都能回溯原文。钉钉、ERP 都还是原来的，AI 中台只是替人去读。时间为示意。" data-title="同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策"><div class="dots"></div><div class="brand dk"><img src="assets/mark.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">04 / 17</div>
+<section id="define" class="grad p4m dk" data-notes="这一页是整套体系的定义，用同一项付款审批来对比。传统模式下，管理者亲自打开钉钉看申请、翻合同、查 ERP 入库、查资金日报，再与采购沟通，往返 5 次才作出决策，大约 40 分钟。AI Native 模式下，中间的 AI 中台去读这 4 个系统，生成一张判断卡：依据逐条写出来，关键条款框出来，最后给出建议，管理者只做最后一步：判断，大约 2 分钟。下面三个数：管理者亲自执行的环节从 6 步变成 1 步；需要登录的系统从 4 个变成 0 个；每条依据都能回溯原文。钉钉、ERP 都还是原来的，AI 中台只是替人去读。时间为示意。" data-title="同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策"><div class="dots"></div><div class="brand dk"><img src="assets/mark.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">04 / 18</div>
 <h2 class="epi">同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策</h2>
 <p class="ans">以一笔 18.4 万元的付款审批为例，对比两种处理方式。</p>
 <div class="stage o"><div class="p4">
@@ -2706,7 +2909,7 @@ body.shownotes #notes{display:block;}
 </script>
 
 </section>
-<section id="attention" data-notes="管理者的工作台，遵循例外管理的原则，只呈现三类信息。AI 夜里处理了 27 件：发票验真、供应商对账、日报汇总、到期提醒，这 22 件自己办完了；需要他看的只有 5 件，其中 2 件和客户有关。此刻栏里，“供应商 B 交期推迟 5 天，影响下周 3 张工单”，点开就是依据：钉钉供应商群里的一句话、ERP 采购订单的到货日、ERP 生产工单、CRM 里客户 A 的交期，客户 A 的余量从 5 天变成了 0 天。需要判断的事，AI 建议也能展开：王工的采购申请报价比近 3 次高了 8%，另有 2 家合格供应商，所以建议先比价。右边四点：跨系统汇聚，结论可追溯，权责聚焦，例外管理，像工厂中控室，正常的淡化，异常才亮灯。示例数据为虚构。" data-title="管理者工作台：以例外管理聚焦变化、决策与进展"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">05 / 17</div>
+<section id="attention" data-notes="管理者的工作台，遵循例外管理的原则，只呈现三类信息。AI 夜里处理了 27 件：发票验真、供应商对账、日报汇总、到期提醒，这 22 件自己办完了；需要他看的只有 5 件，其中 2 件和客户有关。此刻栏里，“供应商 B 交期推迟 5 天，影响下周 3 张工单”，点开就是依据：钉钉供应商群里的一句话、ERP 采购订单的到货日、ERP 生产工单、CRM 里客户 A 的交期，客户 A 的余量从 5 天变成了 0 天。需要判断的事，AI 建议也能展开：王工的采购申请报价比近 3 次高了 8%，另有 2 家合格供应商，所以建议先比价。右边四点：跨系统汇聚，结论可追溯，权责聚焦，例外管理，像工厂中控室，正常的淡化，异常才亮灯。示例数据为虚构。" data-title="管理者工作台：以例外管理聚焦变化、决策与进展"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">05 / 18</div>
 <h2 class="epi">管理者工作台：以例外管理聚焦变化、决策与进展</h2>
 <p class="ans">常规事项由 AI 自动闭环，工作台仅呈现三类信息：关键变化、待决事项、任务进展。每项结论均附来源系统与原文依据。</p>
 <div class="stage o">
@@ -2788,7 +2991,7 @@ body.shownotes #notes{display:block;}
 </script>
 
 </section>
-<section id="judge" data-notes="待办变成判断题。看这张付款审批：AI 中台去读钉钉里的付款申请、SRM 里供应商合同的第 6 条、ERP 的入库和付款记录、资金日报，还有钉钉供应商群里对方的催款消息，把关键的几句标出来，整理成一张判断卡：要定什么、AI 怎么看。依据收在卡里，点“依据 4 条”展开：合同约定 11 月 30 日前付清，入库 3 批全部合格，付后余额 126 万，还有一条风险：过去一年对这家平均晚付 9 天。核验后点同意。结果写回钉钉和 ERP。示例数据为虚构。" data-title="待办转为决策题：AI 中台完成材料预读，管理者专注判断"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">06 / 17</div>
+<section id="judge" data-notes="待办变成判断题。看这张付款审批：AI 中台去读钉钉里的付款申请、SRM 里供应商合同的第 6 条、ERP 的入库和付款记录、资金日报，还有钉钉供应商群里对方的催款消息，把关键的几句标出来，整理成一张判断卡：要定什么、AI 怎么看。依据收在卡里，点“依据 4 条”展开：合同约定 11 月 30 日前付清，入库 3 批全部合格，付后余额 126 万，还有一条风险：过去一年对这家平均晚付 9 天。核验后点同意。结果写回钉钉和 ERP。示例数据为虚构。" data-title="待办转为决策题：AI 中台完成材料预读，管理者专注判断"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">06 / 18</div>
 <h2 class="epi">待办转为决策题：AI 中台完成材料预读，管理者专注判断</h2>
 <p class="ans">付款审批发起后，AI 中台并行调取 SRM、ERP 等四类来源，提取关键条款并生成判断卡；依据随卡留存，可随时展开核验。</p>
 <div class="stage o p6">
@@ -2856,31 +3059,150 @@ function f(){var i=p.querySelector('.refgrp')||p.appendChild(Object.assign(docum
 f();setTimeout(f,4000);})();</script>
 
 </section>
-<section id="chain" data-notes="首页那条“供应商 B 交期推迟 5 天，影响下周 3 张工单”是怎么来的？靠的是自动任务。每天早上 7:30，自动任务「供应链早报」按顺序调用四个技能：先从钉钉供应商群里读到“轴承改到 12/23 发货”，交给第二个技能去 ERP 核对采购订单，确认晚了 5 天；第三个技能查 ERP 生产工单，找到 3 张工单要用这批轴承；第四个技能去 CRM 看客户订单，发现客户 A 的余量从 5 天变成了 0 天。结论和 4 条依据一起放进李经理的“此刻”。每个技能单独也能用，自动任务负责定先后、传结果，每一步都留痕。月末回款、周会闭环、报销预检，都是同样的串法。此页为示意，示例数据为虚构。" data-title="自动任务：将多项技能编排为每日自动运行的业务流程"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">07 / 17</div>
-<h2 class="epi">自动任务：将多项技能编排为每日自动运行的业务流程</h2>
-<p class="ans">每日 07:30，「供应链早报」依次调用四项技能，跨钉钉、ERP、CRM 完成核查，并将结论推送至负责人工作台。前述交期预警即由此生成。</p>
-<div class="stage o">
-<div class="chz">
-  <div class="ch-trg fx" style="--d:.2s"><span class="clk">07:30</span><b>自动任务「供应链早报」</b><span>每日执行 · 以负责人本人权限运行 · 每一步留痕</span></div>
-  <div class="ch-row">
-    <i class="ch-wire"><i class="pk"></i></i>
-    <div class="o-card ch-n" style="--d:.7s"><span class="stp">技能 1</span><b>识别供应商变更</b><span class="sys"><i class="k2">钉</i>钉钉 · 供应商群</span><p>“12/18 那批轴承，改到 <span class="hk">12/23 发货</span>”</p><em>输出：供应商 B · 轴承</em></div>
-    <div class="o-card ch-n" style="--d:1.6s"><span class="stp">技能 2</span><b>核对采购到货</b><span class="sys"><i class="k3">E</i>ERP · 采购订单</span><p>PO-2231 到货日 <span class="hk">12/18 → 12/23</span>，晚 5 天</p><em>输出：PO-2231 · 延迟 5 天</em></div>
-    <div class="o-card ch-n" style="--d:2.5s"><span class="stp">技能 3</span><b>关联生产工单</b><span class="sys"><i class="k3">E</i>ERP · 生产工单</span><p><span class="hk">WO-551、552、560</span> 要用这批轴承</p><em>输出：3 张受影响工单</em></div>
-    <div class="o-card ch-n" style="--d:3.4s"><span class="stp">技能 4</span><b>评估客户交付影响</b><span class="sys"><i class="k1">C</i>CRM · 客户订单</span><p>客户 A 交期 12/28，<span class="hk r">余量 5 天 → 0 天</span></p><em>输出：结论及 4 条依据</em></div>
-    <div class="o-card o-ai ch-end" style="--d:4.3s"><span class="k">推送至负责人工作台</span><b>供应商 B 交期推迟 5 天，影响下周 3 张工单</b><em class="cu">客户 A 订单受影响</em><p>附 4 条依据，均可回溯原文</p></div>
-  </div>
-  <div class="ch-more fx" style="--d:5.0s">
-    <span class="lb">同类编排</span>
-    <div class="bb"><b>月末回款跟踪</b>ERP 应收 → 钉钉合同审批 → 企业微信触达销售</div>
-    <div class="bb"><b>会议决议落实</b>腾讯会议纪要 → 任务拆解 → 钉钉日程</div>
-    <div class="bb"><b>费用合规预检</b>发票 → 企业知识库制度 → ERP 预算</div>
-  </div>
+<section id="radar" data-notes="这一页是另一个自动任务：客户动态与项目进展。它每天早上从 CRM 里取出客户名单，32 家，按客户名称加上扩产、中标、融资、人事、业绩这些关键词去联网检索近 7 天的信息。中间的流向图能看到，214 条信息里，177 条和业务无关被过滤掉，33 条相关的归到各客户的时间线，真正值得跟进的只有 4 条。右边是推送给客户负责人的内容，每条都写清楚发生了什么、意味着什么、怎么推进。比如客户 C 二期开工，新产线选型通常提前一年多启动，明年上半年就是进入供应商名录的窗口，所以建议这个月带着一期的运行数据去拜访设备部。经验不多的业务员，照着这个思路就能往前推。示例数据为虚构。" data-title="客户动态：从客户名单出发，持续检索公开信息，提前发现商机"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">07 / 18</div>
+<h2 class="epi">客户动态：从客户名单出发，持续检索公开信息，提前发现商机</h2>
+<p class="ans">「客户动态与项目进展」每日按 CRM 客户名单检索公开信息，筛出业务相关变化，连同推进思路推送至客户负责人。</p>
+<div class="stage o p8">
+<div class="h0 p8h"><span class="ex">图表 6</span>32 家客户、214 条公开信息，经两轮筛选形成 4 条值得跟进的线索</div>
+<div class="bw8"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 自动任务 / 客户动态与项目进展</span></div>
+<div class="qy"><b>检索条件</b><span data-q="0">CRM 客户名单 32 家，关键词：扩产、中标、融资、人事、业绩，时间范围：近 7 天</span><em><span class="r1">运行中</span><span class="r2">已完成 08:06</span></em></div>
+<div class="bw8-body">
+ <div class="c0"><div class="pt8"><b>客户名单</b><span>来自 CRM</span></div>
+  <div class="sync"><b class="c8" data-from="0" data-to="32" data-dur="2300" style="--dd:.5s">32</b><span>家客户<br>已同步</span></div>
+  <div class="lst"><ul><li style="--k:0.60s"><i class="g1"></i><b>客户 A</b><span>装备制造</span></li><li style="--k:0.67s"><i class="g3"></i><b>客户 B</b><span>轨道交通</span></li><li style="--k:0.74s"><i class="g2"></i><b>客户 C</b><span>新能源</span></li><li style="--k:0.81s"><i class="g1"></i><b>客户 D</b><span>装备制造</span></li><li style="--k:0.88s"><i class="g4"></i><b>客户 E</b><span>消费品</span></li><li style="--k:0.95s"><i class="g1"></i><b>客户 F</b><span>装备制造</span></li><li style="--k:1.02s"><i class="g1"></i><b>客户 G</b><span>装备制造</span></li><li style="--k:1.09s"><i class="g1"></i><b>客户 H</b><span>装备制造</span></li><li style="--k:1.16s"><i class="g3"></i><b>客户 I</b><span>轨道交通</span></li><li style="--k:1.23s"><i class="g3"></i><b>客户 J</b><span>轨道交通</span></li><li style="--k:1.30s"><i class="g2"></i><b>客户 K</b><span>新能源</span></li><li style="--k:1.37s"><i class="g2"></i><b>客户 L</b><span>新能源</span></li><li style="--k:1.44s"><i class="g3"></i><b>客户 M</b><span>轨道交通</span></li><li style="--k:1.51s"><i class="g2"></i><b>客户 N</b><span>新能源</span></li><li style="--k:1.58s"><i class="g4"></i><b>客户 O</b><span>消费品</span></li><li style="--k:1.65s"><i class="g1"></i><b>客户 P</b><span>装备制造</span></li><li style="--k:1.72s"><i class="g1"></i><b>客户 Q</b><span>装备制造</span></li><li style="--k:1.79s"><i class="g4"></i><b>客户 R</b><span>消费品</span></li><li style="--k:1.86s"><i class="g1"></i><b>客户 S</b><span>装备制造</span></li><li style="--k:1.93s"><i class="g4"></i><b>客户 T</b><span>消费品</span></li><li style="--k:2.00s"><i class="g1"></i><b>客户 U</b><span>装备制造</span></li><li style="--k:2.07s"><i class="g4"></i><b>客户 V</b><span>消费品</span></li><li style="--k:2.14s"><i class="g1"></i><b>客户 W</b><span>装备制造</span></li><li style="--k:2.21s"><i class="g4"></i><b>客户 X</b><span>消费品</span></li><li style="--k:2.28s"><i class="g3"></i><b>客户 Y</b><span>轨道交通</span></li><li style="--k:2.35s"><i class="g4"></i><b>客户 Z</b><span>消费品</span></li><li style="--k:2.42s"><i class="g3"></i><b>客户 AA</b><span>轨道交通</span></li><li style="--k:2.49s"><i class="g1"></i><b>客户 AB</b><span>装备制造</span></li><li style="--k:2.56s"><i class="g1"></i><b>客户 AC</b><span>装备制造</span></li><li style="--k:2.63s"><i class="g2"></i><b>客户 AD</b><span>新能源</span></li><li style="--k:2.70s"><i class="g2"></i><b>客户 AE</b><span>新能源</span></li><li style="--k:2.77s"><i class="g2"></i><b>客户 AF</b><span>新能源</span></li></ul></div>
+  <div class="lg"><span><i class="g1"></i>装备制造 12</span><span><i class="g2"></i>新能源 7</span><span><i class="g3"></i>轨道交通 6</span><span><i class="g4"></i>消费品 7</span></div></div>
+ <div class="c1"><div class="pt8"><b>信息流向</b><span>行业 → 来源 → 判断　单位：条</span></div><svg class="sk" viewBox="0 0 470 400"><defs><clipPath id="skc"><rect class="skr" x="0" y="0" height="400" width="470"/></clipPath></defs><g clip-path="url(#skc)"><path class="l1 g1" d="M92.0 0.0C162.0 0.0 162.0 5.0 232.0 5.0L232.0 91.4C162.0 91.4 162.0 86.4 92.0 86.4Z"/><path class="l1 g1" d="M92.0 86.4C162.0 86.4 162.0 219.0 232.0 219.0L232.0 267.4C162.0 267.4 162.0 134.9 92.0 134.9Z"/><path class="l1 g1" d="M92.0 134.9C162.0 134.9 162.0 334.5 232.0 334.5L232.0 358.7C162.0 358.7 162.0 159.1 92.0 159.1Z"/><path class="l1 g2" d="M92.0 169.1C162.0 169.1 162.0 91.4 232.0 91.4L232.0 143.3C162.0 143.3 162.0 220.9 92.0 220.9Z"/><path class="l1 g2" d="M92.0 220.9C162.0 220.9 162.0 267.4 232.0 267.4L232.0 293.4C162.0 293.4 162.0 246.9 92.0 246.9Z"/><path class="l1 g2" d="M92.0 246.9C162.0 246.9 162.0 358.7 232.0 358.7L232.0 369.1C162.0 369.1 162.0 257.2 92.0 257.2Z"/><path class="l1 g3" d="M92.0 267.2C162.0 267.2 162.0 143.3 232.0 143.3L232.0 171.0C162.0 171.0 162.0 294.9 92.0 294.9Z"/><path class="l1 g3" d="M92.0 294.9C162.0 294.9 162.0 293.4 232.0 293.4L232.0 307.2C162.0 307.2 162.0 308.7 92.0 308.7Z"/><path class="l1 g3" d="M92.0 308.7C162.0 308.7 162.0 369.1 232.0 369.1L232.0 393.3C162.0 393.3 162.0 332.9 92.0 332.9Z"/><path class="l1 g4" d="M92.0 342.9C162.0 342.9 162.0 171.0 232.0 171.0L232.0 209.0C162.0 209.0 162.0 381.0 92.0 381.0Z"/><path class="l1 g4" d="M92.0 381.0C162.0 381.0 162.0 307.2 232.0 307.2L232.0 324.5C162.0 324.5 162.0 398.3 92.0 398.3Z"/><path class="l1 g4" d="M92.0 398.3C162.0 398.3 162.0 393.3 232.0 393.3L232.0 395.0C162.0 395.0 162.0 400.0 92.0 400.0Z"/><path class="lf" d="M242.0 5.0C297.0 5.0 297.0 5.0 352.0 5.0L352.0 6.7C297.0 6.7 297.0 6.7 242.0 6.7Z"/><path class="la" d="M242.0 6.7C297.0 6.7 297.0 21.9 352.0 21.9L352.0 46.1C297.0 46.1 297.0 30.9 242.0 30.9Z"/><path class="lx" d="M242.0 30.9C297.0 30.9 297.0 89.0 352.0 89.0L352.0 267.1C297.0 267.1 297.0 209.0 242.0 209.0Z"/><path class="lf" d="M242.0 219.0C297.0 219.0 297.0 6.7 352.0 6.7L352.0 10.2C297.0 10.2 297.0 222.5 242.0 222.5Z"/><path class="la" d="M242.0 222.5C297.0 222.5 297.0 46.1 352.0 46.1L352.0 66.9C297.0 66.9 297.0 243.2 242.0 243.2Z"/><path class="lx" d="M242.0 243.2C297.0 243.2 297.0 267.1 352.0 267.1L352.0 348.3C297.0 348.3 297.0 324.5 242.0 324.5Z"/><path class="lf" d="M242.0 334.5C297.0 334.5 297.0 10.2 352.0 10.2L352.0 11.9C297.0 11.9 297.0 336.2 242.0 336.2Z"/><path class="la" d="M242.0 336.2C297.0 336.2 297.0 66.9 352.0 66.9L352.0 79.0C297.0 79.0 297.0 348.3 242.0 348.3Z"/><path class="lx" d="M242.0 348.3C297.0 348.3 297.0 348.3 352.0 348.3L352.0 395.0C297.0 395.0 297.0 395.0 242.0 395.0Z"/></g><rect class="n1 g1" x="82" y="0.0" width="10" height="159.1"/><text class="lb e" x="75" y="83.5" style="--k:3.20s">装备制造<tspan> 92</tspan></text><rect class="n1 g2" x="82" y="169.1" width="10" height="88.2"/><text class="lb e" x="75" y="217.2" style="--k:3.40s">新能源<tspan> 51</tspan></text><rect class="n1 g3" x="82" y="267.2" width="10" height="65.7"/><text class="lb e" x="75" y="304.1" style="--k:3.60s">轨道交通<tspan> 38</tspan></text><rect class="n1 g4" x="82" y="342.9" width="10" height="57.1"/><text class="lb e" x="75" y="375.5" style="--k:3.80s">消费品<tspan> 33</tspan></text><rect class="n2" x="232" y="5.0" width="10" height="204.0"/><text class="lb s" x="248" y="111.0" style="--k:4.60s">新闻<tspan> 118</tspan></text><rect class="n2" x="232" y="219.0" width="10" height="105.5"/><text class="lb s" x="248" y="275.8" style="--k:4.80s">企业公告<tspan> 61</tspan></text><rect class="n2" x="232" y="334.5" width="10" height="60.5"/><text class="lb s" x="248" y="368.7" style="--k:5.00s">招投标<tspan> 35</tspan></text><rect class="n3f" x="352" y="5.0" width="10" height="6.9"/><text class="lb s n3ft" x="369" y="12.5" style="--k:6.00s">值得跟进<tspan> 4</tspan></text><rect class="n3a" x="352" y="21.9" width="10" height="57.1"/><text class="lb s n3at" x="369" y="54.4" style="--k:6.20s">相关，已归档<tspan> 33</tspan></text><rect class="n3x" x="352" y="89.0" width="10" height="306.0"/><text class="lb s n3xt" x="369" y="246.0" style="--k:6.40s">无关，已过滤<tspan> 177</tspan></text></svg></div>
+ <div class="c2"><div class="pt8"><b>信息分布</b><span>每个点代表一条信息</span></div><svg class="sc" viewBox="0 0 380 400"><g class="fr"><line class="ax" x1="30" y1="374" x2="376" y2="374"/><line class="ax" x1="30" y1="6" x2="30" y2="374"/><rect class="zone" x="283.1" y="10.0" width="88.9" height="131.0"/><line class="th" x1="283.1" y1="374.0" x2="283.1" y2="10.0"/><line class="th" x1="30" y1="141.0" x2="372.0" y2="141.0"/><text class="zt" x="286.5" y="136.0">跟进区</text><text class="at" x="376" y="394" text-anchor="end">业务相关度 →</text><text class="at" x="10" y="187" transform="rotate(-90 10 187)" text-anchor="middle">时效与影响 →</text></g><circle class="dx" cx="68.6" cy="310.5" r="3.2" style="--k:7.00s"/><circle class="dx" cx="104.8" cy="159.6" r="3.2" style="--k:7.02s"/><circle class="da" cx="209.7" cy="184.7" r="3.2" style="--k:7.03s"/><circle class="dx" cx="51.9" cy="161.3" r="3.2" style="--k:7.05s"/><circle class="dx" cx="173.1" cy="314.9" r="3.2" style="--k:7.06s"/><circle class="dx" cx="93.3" cy="312.4" r="3.2" style="--k:7.08s"/><circle class="dx" cx="139.0" cy="328.1" r="3.2" style="--k:7.09s"/><circle class="dx" cx="156.8" cy="323.5" r="3.2" style="--k:7.11s"/><circle class="dx" cx="130.2" cy="160.3" r="3.2" style="--k:7.12s"/><circle class="da" cx="220.4" cy="242.7" r="3.2" style="--k:7.14s"/><circle class="da" cx="291.3" cy="222.0" r="3.2" style="--k:7.15s"/><circle class="dx" cx="196.4" cy="275.9" r="3.2" style="--k:7.17s"/><circle class="dx" cx="69.0" cy="192.8" r="3.2" style="--k:7.18s"/><circle class="dx" cx="89.8" cy="187.1" r="3.2" style="--k:7.20s"/><circle class="dx" cx="104.3" cy="256.6" r="3.2" style="--k:7.21s"/><circle class="dx" cx="197.8" cy="220.7" r="3.2" style="--k:7.23s"/><circle class="dx" cx="54.1" cy="337.9" r="3.2" style="--k:7.24s"/><circle class="dx" cx="46.6" cy="195.0" r="3.2" style="--k:7.26s"/><circle class="da" cx="320.7" cy="222.8" r="3.2" style="--k:7.27s"/><circle class="da" cx="214.5" cy="298.6" r="3.2" style="--k:7.29s"/><circle class="dx" cx="97.4" cy="353.3" r="3.2" style="--k:7.30s"/><circle class="dx" cx="108.5" cy="184.9" r="3.2" style="--k:7.32s"/><circle class="dx" cx="181.0" cy="293.2" r="3.2" style="--k:7.34s"/><circle class="dx" cx="44.8" cy="300.4" r="3.2" style="--k:7.35s"/><circle class="dx" cx="54.6" cy="347.3" r="3.2" style="--k:7.37s"/><circle class="da" cx="288.0" cy="205.3" r="3.2" style="--k:7.38s"/><circle class="dx" cx="99.6" cy="239.9" r="3.2" style="--k:7.40s"/><circle class="dx" cx="40.9" cy="271.0" r="3.2" style="--k:7.41s"/><circle class="dx" cx="49.7" cy="197.3" r="3.2" style="--k:7.43s"/><circle class="dx" cx="156.3" cy="355.3" r="3.2" style="--k:7.44s"/><circle class="dx" cx="49.6" cy="252.3" r="3.2" style="--k:7.46s"/><circle class="dx" cx="113.1" cy="296.2" r="3.2" style="--k:7.47s"/><circle class="dx" cx="157.5" cy="298.7" r="3.2" style="--k:7.49s"/><circle class="da" cx="316.1" cy="309.4" r="3.2" style="--k:7.50s"/><circle class="dx" cx="80.8" cy="286.1" r="3.2" style="--k:7.52s"/><circle class="dx" cx="95.3" cy="303.5" r="3.2" style="--k:7.53s"/><circle class="dx" cx="156.8" cy="242.0" r="3.2" style="--k:7.55s"/><circle class="dx" cx="103.1" cy="175.5" r="3.2" style="--k:7.56s"/><circle class="dx" cx="46.6" cy="218.4" r="3.2" style="--k:7.58s"/><circle class="dx" cx="53.2" cy="264.6" r="3.2" style="--k:7.59s"/><circle class="dx" cx="122.6" cy="213.2" r="3.2" style="--k:7.61s"/><circle class="dx" cx="173.5" cy="325.4" r="3.2" style="--k:7.62s"/><circle class="dx" cx="52.0" cy="218.1" r="3.2" style="--k:7.64s"/><circle class="da" cx="207.2" cy="290.7" r="3.2" style="--k:7.66s"/><circle class="dx" cx="82.0" cy="271.0" r="3.2" style="--k:7.67s"/><circle class="dx" cx="152.0" cy="234.0" r="3.2" style="--k:7.69s"/><circle class="dx" cx="69.3" cy="236.7" r="3.2" style="--k:7.70s"/><circle class="dx" cx="123.1" cy="229.1" r="3.2" style="--k:7.72s"/><circle class="dx" cx="128.6" cy="172.9" r="3.2" style="--k:7.73s"/><circle class="dx" cx="117.1" cy="160.7" r="3.2" style="--k:7.75s"/><circle class="da" cx="308.2" cy="198.5" r="3.2" style="--k:7.76s"/><circle class="dx" cx="93.7" cy="190.4" r="3.2" style="--k:7.78s"/><circle class="dx" cx="67.3" cy="334.7" r="3.2" style="--k:7.79s"/><circle class="dx" cx="111.0" cy="320.8" r="3.2" style="--k:7.81s"/><circle class="da" cx="262.6" cy="295.4" r="3.2" style="--k:7.82s"/><circle class="dx" cx="141.1" cy="159.4" r="3.2" style="--k:7.84s"/><circle class="da" cx="256.9" cy="263.7" r="3.2" style="--k:7.85s"/><circle class="dx" cx="57.3" cy="241.2" r="3.2" style="--k:7.87s"/><circle class="dx" cx="175.3" cy="160.0" r="3.2" style="--k:7.88s"/><circle class="dx" cx="85.0" cy="271.8" r="3.2" style="--k:7.90s"/><circle class="dx" cx="97.1" cy="262.7" r="3.2" style="--k:7.91s"/><circle class="dx" cx="61.3" cy="356.4" r="3.2" style="--k:7.93s"/><circle class="dx" cx="196.3" cy="222.3" r="3.2" style="--k:7.94s"/><circle class="dx" cx="96.6" cy="243.6" r="3.2" style="--k:7.96s"/><circle class="dx" cx="40.3" cy="327.5" r="3.2" style="--k:7.98s"/><circle class="dx" cx="66.2" cy="268.3" r="3.2" style="--k:7.99s"/><circle class="dx" cx="194.2" cy="327.6" r="3.2" style="--k:8.01s"/><circle class="da" cx="231.8" cy="327.3" r="3.2" style="--k:8.02s"/><circle class="dx" cx="149.0" cy="348.0" r="3.2" style="--k:8.04s"/><circle class="dx" cx="57.1" cy="303.4" r="3.2" style="--k:8.05s"/><circle class="dx" cx="129.5" cy="193.9" r="3.2" style="--k:8.07s"/><circle class="dx" cx="134.0" cy="168.5" r="3.2" style="--k:8.08s"/><circle class="da" cx="235.7" cy="282.7" r="3.2" style="--k:8.10s"/><circle class="dx" cx="126.4" cy="282.2" r="3.2" style="--k:8.11s"/><circle class="dx" cx="191.7" cy="304.6" r="3.2" style="--k:8.13s"/><circle class="dx" cx="142.2" cy="190.2" r="3.2" style="--k:8.14s"/><circle class="da" cx="209.2" cy="160.7" r="3.2" style="--k:8.16s"/><circle class="dx" cx="50.6" cy="151.5" r="3.2" style="--k:8.17s"/><circle class="dx" cx="98.8" cy="333.5" r="3.2" style="--k:8.19s"/><circle class="dx" cx="143.0" cy="280.8" r="3.2" style="--k:8.20s"/><circle class="dx" cx="82.2" cy="282.0" r="3.2" style="--k:8.22s"/><circle class="dx" cx="63.8" cy="184.9" r="3.2" style="--k:8.23s"/><circle class="da" cx="265.9" cy="283.5" r="3.2" style="--k:8.25s"/><circle class="dx" cx="51.9" cy="308.6" r="3.2" style="--k:8.26s"/><circle class="dx" cx="56.6" cy="282.7" r="3.2" style="--k:8.28s"/><circle class="da" cx="250.8" cy="262.0" r="3.2" style="--k:8.30s"/><circle class="dx" cx="190.9" cy="150.8" r="3.2" style="--k:8.31s"/><circle class="da" cx="233.4" cy="141.3" r="3.2" style="--k:8.33s"/><circle class="dx" cx="64.7" cy="256.2" r="3.2" style="--k:8.34s"/><circle class="dx" cx="186.5" cy="194.3" r="3.2" style="--k:8.36s"/><circle class="dx" cx="171.9" cy="304.8" r="3.2" style="--k:8.37s"/><circle class="dx" cx="177.3" cy="189.3" r="3.2" style="--k:8.39s"/><circle class="dx" cx="146.4" cy="329.3" r="3.2" style="--k:8.40s"/><circle class="dx" cx="59.8" cy="266.1" r="3.2" style="--k:8.42s"/><circle class="dx" cx="75.6" cy="158.3" r="3.2" style="--k:8.43s"/><circle class="dx" cx="80.7" cy="297.6" r="3.2" style="--k:8.45s"/><circle class="da" cx="249.4" cy="230.7" r="3.2" style="--k:8.46s"/><circle class="dx" cx="186.9" cy="265.9" r="3.2" style="--k:8.48s"/><circle class="dx" cx="64.3" cy="165.4" r="3.2" style="--k:8.49s"/><circle class="da" cx="231.1" cy="140.5" r="3.2" style="--k:8.51s"/><circle class="dx" cx="132.0" cy="211.6" r="3.2" style="--k:8.52s"/><circle class="dx" cx="76.7" cy="250.2" r="3.2" style="--k:8.54s"/><circle class="dx" cx="75.7" cy="311.5" r="3.2" style="--k:8.55s"/><circle class="dx" cx="107.9" cy="165.7" r="3.2" style="--k:8.57s"/><circle class="dx" cx="133.5" cy="263.1" r="3.2" style="--k:8.58s"/><circle class="dx" cx="61.1" cy="307.2" r="3.2" style="--k:8.60s"/><circle class="dx" cx="149.6" cy="269.2" r="3.2" style="--k:8.62s"/><circle class="da" cx="239.4" cy="270.4" r="3.2" style="--k:8.63s"/><circle class="dx" cx="78.9" cy="235.6" r="3.2" style="--k:8.65s"/><circle class="dx" cx="197.8" cy="334.5" r="3.2" style="--k:8.66s"/><circle class="dx" cx="67.1" cy="196.5" r="3.2" style="--k:8.68s"/><circle class="dx" cx="179.0" cy="212.5" r="3.2" style="--k:8.69s"/><circle class="dx" cx="127.6" cy="353.7" r="3.2" style="--k:8.71s"/><circle class="da" cx="294.5" cy="273.3" r="3.2" style="--k:8.72s"/><circle class="dx" cx="175.4" cy="258.2" r="3.2" style="--k:8.74s"/><circle class="da" cx="224.3" cy="237.0" r="3.2" style="--k:8.75s"/><circle class="dx" cx="171.8" cy="203.2" r="3.2" style="--k:8.77s"/><circle class="dx" cx="138.7" cy="252.7" r="3.2" style="--k:8.78s"/><circle class="dx" cx="56.9" cy="225.5" r="3.2" style="--k:8.80s"/><circle class="dx" cx="133.0" cy="275.7" r="3.2" style="--k:8.81s"/><circle class="dx" cx="97.9" cy="172.8" r="3.2" style="--k:8.83s"/><circle class="dx" cx="60.7" cy="327.5" r="3.2" style="--k:8.84s"/><circle class="da" cx="243.2" cy="166.7" r="3.2" style="--k:8.86s"/><circle class="dx" cx="199.4" cy="183.7" r="3.2" style="--k:8.87s"/><circle class="dx" cx="150.9" cy="269.6" r="3.2" style="--k:8.89s"/><circle class="dx" cx="193.8" cy="282.5" r="3.2" style="--k:8.90s"/><circle class="dx" cx="163.2" cy="238.5" r="3.2" style="--k:8.92s"/><circle class="dx" cx="135.0" cy="304.0" r="3.2" style="--k:8.94s"/><circle class="dx" cx="103.3" cy="275.2" r="3.2" style="--k:8.95s"/><circle class="dx" cx="113.0" cy="246.9" r="3.2" style="--k:8.97s"/><circle class="dx" cx="90.8" cy="235.8" r="3.2" style="--k:8.98s"/><circle class="dx" cx="94.9" cy="348.3" r="3.2" style="--k:9.00s"/><circle class="da" cx="232.5" cy="298.2" r="3.2" style="--k:9.01s"/><circle class="dx" cx="128.3" cy="346.2" r="3.2" style="--k:9.03s"/><circle class="dx" cx="53.7" cy="178.7" r="3.2" style="--k:9.04s"/><circle class="da" cx="261.9" cy="166.3" r="3.2" style="--k:9.06s"/><circle class="da" cx="207.7" cy="304.8" r="3.2" style="--k:9.07s"/><circle class="dx" cx="49.8" cy="316.0" r="3.2" style="--k:9.09s"/><circle class="dx" cx="110.0" cy="175.4" r="3.2" style="--k:9.10s"/><circle class="da" cx="237.1" cy="240.0" r="3.2" style="--k:9.12s"/><circle class="da" cx="301.8" cy="245.4" r="3.2" style="--k:9.13s"/><circle class="dx" cx="120.9" cy="247.2" r="3.2" style="--k:9.15s"/><circle class="dx" cx="50.3" cy="345.2" r="3.2" style="--k:9.16s"/><circle class="dx" cx="130.6" cy="199.0" r="3.2" style="--k:9.18s"/><circle class="dx" cx="123.1" cy="287.8" r="3.2" style="--k:9.19s"/><circle class="dx" cx="63.4" cy="334.6" r="3.2" style="--k:9.21s"/><circle class="dx" cx="152.7" cy="174.4" r="3.2" style="--k:9.22s"/><circle class="dx" cx="124.9" cy="162.3" r="3.2" style="--k:9.24s"/><circle class="dx" cx="71.9" cy="316.3" r="3.2" style="--k:9.26s"/><circle class="dx" cx="107.5" cy="199.6" r="3.2" style="--k:9.27s"/><circle class="dx" cx="194.0" cy="265.0" r="3.2" style="--k:9.29s"/><circle class="dx" cx="116.5" cy="219.2" r="3.2" style="--k:9.30s"/><circle class="da" cx="243.7" cy="326.7" r="3.2" style="--k:9.32s"/><circle class="dx" cx="60.2" cy="312.3" r="3.2" style="--k:9.33s"/><circle class="da" cx="234.0" cy="304.9" r="3.2" style="--k:9.35s"/><circle class="dx" cx="184.9" cy="194.8" r="3.2" style="--k:9.36s"/><circle class="da" cx="269.1" cy="148.2" r="3.2" style="--k:9.38s"/><circle class="dx" cx="46.3" cy="267.9" r="3.2" style="--k:9.39s"/><circle class="dx" cx="175.3" cy="330.5" r="3.2" style="--k:9.41s"/><circle class="dx" cx="140.6" cy="251.3" r="3.2" style="--k:9.42s"/><circle class="dx" cx="80.2" cy="301.0" r="3.2" style="--k:9.44s"/><circle class="dx" cx="50.0" cy="211.3" r="3.2" style="--k:9.45s"/><circle class="da" cx="285.7" cy="137.2" r="3.2" style="--k:9.47s"/><circle class="dx" cx="185.7" cy="189.2" r="3.2" style="--k:9.48s"/><circle class="dx" cx="129.3" cy="266.5" r="3.2" style="--k:9.50s"/><circle class="dx" cx="92.7" cy="250.0" r="3.2" style="--k:9.51s"/><circle class="dx" cx="178.3" cy="298.3" r="3.2" style="--k:9.53s"/><circle class="dx" cx="172.4" cy="299.4" r="3.2" style="--k:9.54s"/><circle class="dx" cx="167.0" cy="154.3" r="3.2" style="--k:9.56s"/><circle class="dx" cx="71.7" cy="292.2" r="3.2" style="--k:9.58s"/><circle class="dx" cx="115.2" cy="257.3" r="3.2" style="--k:9.59s"/><circle class="dx" cx="102.3" cy="218.3" r="3.2" style="--k:9.61s"/><circle class="dx" cx="124.4" cy="355.5" r="3.2" style="--k:9.62s"/><circle class="dx" cx="125.9" cy="195.0" r="3.2" style="--k:9.64s"/><circle class="dx" cx="145.2" cy="190.6" r="3.2" style="--k:9.65s"/><circle class="dx" cx="182.2" cy="155.2" r="3.2" style="--k:9.67s"/><circle class="dx" cx="108.1" cy="167.0" r="3.2" style="--k:9.68s"/><circle class="dx" cx="43.9" cy="262.0" r="3.2" style="--k:9.70s"/><circle class="dx" cx="164.4" cy="252.3" r="3.2" style="--k:9.71s"/><circle class="dx" cx="166.3" cy="170.1" r="3.2" style="--k:9.73s"/><circle class="da" cx="211.4" cy="165.0" r="3.2" style="--k:9.74s"/><circle class="dx" cx="180.8" cy="191.0" r="3.2" style="--k:9.76s"/><circle class="dx" cx="43.2" cy="289.5" r="3.2" style="--k:9.77s"/><circle class="dx" cx="125.2" cy="328.5" r="3.2" style="--k:9.79s"/><circle class="dx" cx="44.0" cy="158.7" r="3.2" style="--k:9.80s"/><circle class="dx" cx="51.5" cy="340.3" r="3.2" style="--k:9.82s"/><circle class="dx" cx="53.9" cy="220.0" r="3.2" style="--k:9.83s"/><circle class="dx" cx="197.2" cy="349.6" r="3.2" style="--k:9.85s"/><circle class="dx" cx="65.1" cy="208.3" r="3.2" style="--k:9.86s"/><circle class="dx" cx="160.8" cy="258.5" r="3.2" style="--k:9.88s"/><circle class="dx" cx="144.3" cy="149.8" r="3.2" style="--k:9.90s"/><circle class="dx" cx="79.5" cy="238.2" r="3.2" style="--k:9.91s"/><circle class="dx" cx="44.4" cy="174.9" r="3.2" style="--k:9.93s"/><circle class="dx" cx="124.7" cy="174.7" r="3.2" style="--k:9.94s"/><circle class="dx" cx="144.9" cy="344.1" r="3.2" style="--k:9.96s"/><circle class="dx" cx="68.0" cy="259.5" r="3.2" style="--k:9.97s"/><circle class="dx" cx="73.8" cy="325.2" r="3.2" style="--k:9.99s"/><circle class="dx" cx="77.8" cy="257.1" r="3.2" style="--k:10.00s"/><circle class="dx" cx="83.7" cy="332.1" r="3.2" style="--k:10.02s"/><circle class="dx" cx="40.9" cy="190.7" r="3.2" style="--k:10.03s"/><circle class="dx" cx="176.7" cy="149.8" r="3.2" style="--k:10.05s"/><circle class="dx" cx="61.3" cy="167.3" r="3.2" style="--k:10.06s"/><circle class="dx" cx="167.9" cy="211.9" r="3.2" style="--k:10.08s"/><circle class="dx" cx="140.6" cy="169.4" r="3.2" style="--k:10.09s"/><circle class="dx" cx="170.7" cy="151.5" r="3.2" style="--k:10.11s"/><circle class="dx" cx="92.3" cy="327.6" r="3.2" style="--k:10.12s"/><circle class="dx" cx="172.0" cy="177.0" r="3.2" style="--k:10.14s"/><circle class="dx" cx="81.9" cy="213.2" r="3.2" style="--k:10.15s"/><circle class="dx" cx="193.5" cy="213.7" r="3.2" style="--k:10.17s"/><circle class="dx" cx="125.1" cy="152.9" r="3.2" style="--k:10.18s"/><circle class="df" cx="354.9" cy="28.2" r="5.5" style="--k:10.4s"/><text class="fl" x="345.9" y="32.2" text-anchor="end" style="--k:10.55s">客户 C 华南二期开工</text><circle class="df" cx="337.8" cy="57.3" r="5.5" style="--k:10.7s"/><text class="fl" x="328.8" y="61.3" text-anchor="end" style="--k:10.85s">客户 F 中标轨交配套</text><circle class="df" cx="361.7" cy="86.4" r="5.5" style="--k:11.0s"/><text class="fl" x="352.7" y="90.4" text-anchor="end" style="--k:11.15s">客户 D 采购总监更换</text><circle class="df" cx="324.1" cy="115.6" r="5.5" style="--k:11.3s"/><text class="fl" x="315.1" y="119.6" text-anchor="end" style="--k:11.45s">客户 B 营收增长 18%</text></svg></div>
+ <div class="c3">
+ <div class="pt8"><b>今日推送</b><span>客户负责人：华东销售　08:06</span></div>
+ <div class="rx"><i class="sk8"></i><div class="t"><i class="sq8 o"></i><em>商机</em><b>客户 C 华南二期工厂开工，规划 2027 年投产</b></div>
+  <dl>
+   <dt>发生了什么</dt><dd data-q="1">12 月 12 日公开新闻：客户 C 华南二期动工，规划产能为一期的 1.5 倍。</dd>
+   <dt>意味着什么</dt><dd data-q="2">新产线的设备与物料选型通常提前 12 至 18 个月启动，2026 年上半年是进入供应商名录的窗口；一期产线已在使用本公司产品，有现场运行数据可以佐证。</dd>
+   <dt>怎么推进</dt><dd data-q="3">① 本月约客户 C 设备部负责人，带一期运行数据切入二期配套；② 问清招标时间表与技术评审人；③ 请售前准备二期方案初稿。</dd>
+  </dl>
+  <div class="f" data-r="4"><span>来源：公开新闻 12-12；CRM 客户 C 合作记录</span><em>已写入 CRM 跟进</em></div></div>
+ <ul class="rs">
+  <li data-r="5"><i class="sq8 o"></i><em>商机</em><b>客户 F 中标轨交车辆配套</b><span data-q="6">中标后约 3 个月内启动物料招采，先确认客户 F 2026 年物料计划与供应商名录。</span></li>
+  <li data-r="7"><i class="sq8 w"></i><em>关注</em><b>客户 D 采购总监更换</b><span data-q="8">新负责人上任后通常复核供应商，两周内拜访，带上合作历史与在执行订单。</span></li>
+  <li data-r="9"><i class="sq8 g"></i><em>信号</em><b>客户 B 前三季度营收增长 18%</b><span data-q="10">需求扩张信号，评估年度框架协议扩量空间，提前准备报价。</span></li>
+ </ul>
+</div>
+</div></div>
+<div class="p8k">
+ <div><b class="n"><span class="c8" data-from="0" data-to="32" data-dur="2300" style="--dd:.5s">32</span></b><small>家客户</small><div class="v1"><i style="--k:0.60s"></i><i style="--k:0.67s"></i><i style="--k:0.74s"></i><i style="--k:0.81s"></i><i style="--k:0.88s"></i><i style="--k:0.95s"></i><i style="--k:1.02s"></i><i style="--k:1.09s"></i><i style="--k:1.16s"></i><i style="--k:1.23s"></i><i style="--k:1.30s"></i><i style="--k:1.37s"></i><i style="--k:1.44s"></i><i style="--k:1.51s"></i><i style="--k:1.58s"></i><i style="--k:1.65s"></i><i style="--k:1.72s"></i><i style="--k:1.79s"></i><i style="--k:1.86s"></i><i style="--k:1.93s"></i><i style="--k:2.00s"></i><i style="--k:2.07s"></i><i style="--k:2.14s"></i><i style="--k:2.21s"></i><i style="--k:2.28s"></i><i style="--k:2.35s"></i><i style="--k:2.42s"></i><i style="--k:2.49s"></i><i style="--k:2.56s"></i><i style="--k:2.63s"></i><i style="--k:2.70s"></i><i style="--k:2.77s"></i></div><span>CRM 名单变化自动同步</span></div>
+ <div><b class="n"><span class="c8" data-from="0" data-to="214" data-dur="3600" style="--dd:3.0s">214</span></b><small>条公开信息</small><div class="v2"><i style="--w:55.1%"></i><i style="--w:28.5%"></i><i style="--w:16.4%"></i></div><span>新闻 118　企业公告 61　招投标 35</span></div>
+ <div><b class="n"><span class="c8" data-from="0" data-to="37" data-dur="1600" style="--dd:5.9s">37</span></b><small>条与业务相关</small><div class="v3"><i></i></div><span>占检索总量 17%，其余自动过滤</span></div>
+ <div class="hl"><b class="n"><span class="c8" data-from="0" data-to="4" data-dur="1200" style="--dd:10.4s">4</span></b><small>条值得跟进</small><div class="v4"><i class="o"></i><i class="o"></i><i class="w"></i><i class="g"></i></div><span>商机 2　关注 1　信号 1，均附推进思路</span></div>
 </div>
 </div>
+<script>
+(function(){
+ var s=document.getElementById('radar'); if(!s||document.getElementById('__hide')) return; var T=[];
+ function later(f,ms){ T.push(setTimeout(f,ms)); }
+
+ function stream(el, done, sp){ var t=el.dataset.full, i=0, c=document.createElement('i'); c.className='tw-c'; el.textContent=''; el.appendChild(c); sp=sp||58;
+  (function f(){ if(i>=t.length){ later(function(){ c.remove(); if(done) done(); }, 380); return; }
+   var n=1+Math.floor(Math.random()*2); var chunk=t.slice(i,i+n); i+=n; el.insertBefore(document.createTextNode(chunk),c);
+   var last=chunk[chunk.length-1], d=sp*n*(0.75+Math.random()*0.5); if('，。；：、→'.indexOf(last)>=0) d+=sp*3.2; later(f,d); })(); }
+
+ function run(){ T.forEach(clearTimeout); T=[];
+  var q=[].slice.call(s.querySelectorAll('[data-q]')).sort(function(a,b){ return a.dataset.q-b.dataset.q; });
+  q.forEach(function(el){ if(!el.dataset.full) el.dataset.full=el.textContent; el.textContent=''; });
+  s.querySelectorAll('[data-r]').forEach(function(el){ el.classList.remove('shw'); el.classList.add('hid'); });
+  var c3=s.querySelector('.c3'), qy=s.querySelector('.qy'); c3.classList.add('wait'); qy.classList.add('run');
+  later(function(){ stream(q[0], null, 36); }, 300);
+  s.querySelectorAll('.c8').forEach(function(el){ var a=+el.dataset.from,b=+el.dataset.to,dur=+el.dataset.dur,d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=a;
+   later(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur); p=1-Math.pow(1-p,2); el.textContent=Math.round(a+(b-a)*p); if(p<1) requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); });
+  function show(n){ var e=s.querySelector('[data-r="'+n+'"]'); if(e){ e.classList.remove('hid'); e.classList.add('shw'); } }
+  var seq=[1,2,3,'r4','r5',6,'r7',8,'r9',10], k=0;
+  function next(){ if(k>=seq.length){ later(function(){ qy.classList.remove('run'); }, 400); return; }
+   var n=seq[k++]; if(typeof n==='string'){ show(n.slice(1)); later(next, 420); return; }
+   stream(s.querySelector('[data-q="'+n+'"]'), function(){ later(next, 280); }); }
+  later(function(){ c3.classList.remove('wait'); later(next, 500); }, 11400);
+ }
+ new MutationObserver(function(){ if(s.classList.contains('active')) run(); }).observe(s,{attributes:true,attributeFilter:['class']});
+ if(s.classList.contains('active')) run();
+})();
+</script>
 
 </section>
-<section id="meeting" data-notes="来看一场会议怎么闭环。下午三点，客户 A 扩产项目周会在腾讯会议里结束。中间的 AI 中台通过腾讯会议连接器取回纪要，纪要技能找出三个承诺：王工周五前给排产方案，刘敏下周一前发报价，检测报告谁来补没说定。AI 把前两个拆成任务，通过钉钉 MCP 直接写进王工和刘敏的钉钉日程和待办；没说定的那件，发一条钉钉工作通知给陈总，请他点选负责部门。到期那天，AI 核对交付，3 项全部完成，回报给陈总。腾讯会议和钉钉都还是原来的，什么都不用换，AI 中台把它们串成了闭环。腾讯会议纪要的自动读取仍在打通，此页为示意。" data-title="会议闭环：AI 中台贯通腾讯会议与钉钉，决议全程可跟踪"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">08 / 17</div>
+<section id="chain" data-notes="首页那条“供应商 B 交期推迟 5 天，影响下周 3 张工单”是怎么来的？靠的是自动任务。每天早上 7:30，自动任务「供应链早报」按顺序调用四个技能：先从钉钉供应商群里读到“轴承改到 12/23 发货”，交给第二个技能去 ERP 核对采购订单，确认晚了 5 天；第三个技能查 ERP 生产工单，找到 3 张工单要用这批轴承；第四个技能去 CRM 看客户订单，发现客户 A 的余量从 5 天变成了 0 天。结论和 4 条依据一起放进李经理的“此刻”。每个技能单独也能用，自动任务负责定先后、传结果，每一步都留痕。月末回款、周会闭环、报销预检，都是同样的串法。此页为示意，示例数据为虚构。" data-title="自动任务：将多项技能编排为每日自动运行的业务流程"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">08 / 18</div>
+<h2 class="epi">自动任务：将多项技能编排为每日自动运行的业务流程</h2>
+<p class="ans">每日 07:30，「供应链早报」依次调用四项技能，跨钉钉、ERP、CRM 完成核查，并将结论推送至负责人工作台。前述交期预警即由此生成。</p>
+<div class="stage o p7">
+<div class="h0 p7h"><span class="ex">图表 7</span>「供应链早报」每日 07:30 运行：四项技能依次核查，结论推送至负责人，并同步给客户负责人</div>
+<div class="bw7"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 自动任务 / 供应链早报</span></div>
+<div class="bw7-body">
+<div class="chz">
+  <div class="w7-top"><div class="ch-trg fx" style="--d:0.28s"><span class="clk">07:30</span><b>自动任务「供应链早报」</b><span>每日执行，以负责人本人权限运行，每一步留痕</span></div>
+   <div class="w7-st"><span class="r1"><i></i>运行中</span><span class="r2">✓ 已完成</span><em>第 <b class="c7" data-from="0" data-to="4" data-dur="5040" style="--dd:0.98s">4</b> / 4 步</em></div></div>
+  <div class="ch-row">
+    <i class="ch-wire"><i class="pk"></i></i>
+    <div class="o-card ch-n" style="--d:0.98s"><span class="stp">技能 1<i class="s7" style="--a:0.98s"><span class="w">运行中</span><span class="ok">✓ 完成</span></i></span><b>识别供应商变更</b><span class="sys"><i class="k2">钉</i>钉钉 · 供应商群</span><p>“12/18 那批轴承，改到 <span class="hk">12/23 发货</span>”</p><em>输出：供应商 B · 轴承</em></div>
+    <div class="o-card ch-n" style="--d:2.24s"><span class="stp">技能 2<i class="s7" style="--a:2.24s"><span class="w">运行中</span><span class="ok">✓ 完成</span></i></span><b>核对采购到货</b><span class="sys"><i class="k3">E</i>ERP · 采购订单</span><p>PO-2231 到货日 <span class="hk">12/18 → 12/23</span>，晚 5 天</p><em>输出：PO-2231 · 延迟 5 天</em></div>
+    <div class="o-card ch-n" style="--d:3.50s"><span class="stp">技能 3<i class="s7" style="--a:3.50s"><span class="w">运行中</span><span class="ok">✓ 完成</span></i></span><b>关联生产工单</b><span class="sys"><i class="k3">E</i>ERP · 生产工单</span><p><span class="hk">WO-551、552、560</span> 要用这批轴承</p><em>输出：3 张受影响工单</em></div>
+    <div class="o-card ch-n" style="--d:4.76s"><span class="stp">技能 4<i class="s7" style="--a:4.76s"><span class="w">运行中</span><span class="ok">✓ 完成</span></i></span><b>评估客户交付影响</b><span class="sys"><i class="k1">C</i>CRM · 客户订单</span><p>客户 A 交期 12/28，<span class="hk r">余量 5 天 → 0 天</span></p><em>输出：结论及 4 条依据</em></div>
+    <div class="o-card o-ai ch-end" style="--d:0.98s"><i class="sk7"></i><span class="k">推送至负责人工作台</span><b>供应商 B 交期推迟 5 天，影响下周 3 张工单</b><em class="cu">客户 A 订单受影响</em><p>附 4 条依据，均可回溯原文</p></div>
+  </div>
+  <div class="w7-bt"><div class="w7-log"><div class="lh">执行日志</div>
+   <p style="--k:0.42s"><time>07:30:00</time><b>任务启动</b><span data-tw>以负责人本人权限运行，读取范围与其 ERP 权限一致</span></p>
+   <p style="--k:1.82s"><time>07:30:04</time><b>技能 1 识别供应商变更</b><span data-tw>钉钉 供应商群 → 供应商 B 轴承改到 12/23 发货</span></p>
+   <p style="--k:3.08s"><time>07:30:09</time><b>技能 2 核对采购到货</b><span data-tw>ERP 采购订单 → PO-2231 延迟 5 天</span></p>
+   <p style="--k:4.34s"><time>07:30:15</time><b>技能 3 关联生产工单</b><span data-tw>ERP 生产工单 → WO-551、552、560 受影响</span></p>
+   <p style="--k:5.60s"><time>07:30:21</time><b>技能 4 评估客户交付影响</b><span data-tw class="r">CRM 客户订单 → 客户 A 余量 5 天 → 0 天</span></p>
+   <p style="--k:6.30s" class="dn"><time>07:30:22</time><b>推送至负责人工作台</b><span data-tw>结论附 4 条依据，写入「此刻」栏</span></p>
+  </div>
+  <div class="nb7"><div class="nh"><img src="assets/mark-light.svg" alt=""><b>AI 中台</b><span>同步给客户 A 负责人（华东销售）</span></div>
+   <p class="tw" data-tw data-sp="58" style="--k:6.72s">客户 A 的 12/28 交期余量已降为 0 天。供应商 B 的轴承推迟 5 天到货，下周 WO-551、552、560 三张工单受影响。建议今天先与客户 A 沟通分批交付方案。</p>
+   <div class="ci"><span style="--k:10.64s">来源</span><span style="--k:10.78s">1 钉钉供应商群</span><span style="--k:10.92s">2 ERP 采购订单 PO-2231</span><span style="--k:11.06s">3 ERP 生产工单</span><span style="--k:11.20s">4 CRM 订单 SO-1128</span></div>
+   <div class="ac"><span class="on" style="--k:11.62s">起草给客户 A 的说明</span><span style="--k:11.83s">发起排产调整</span><span style="--k:12.04s">稍后提醒</span></div>
+   <div class="sy" style="--k:12.32s">已写入 CRM 客户 A 时间线</div>
+  </div></div>
+</div>
+</div></div>
+<div class="cmp fx" style="--d:12.60s"><div class="cmp-l"><b>同一套编排方式，可以延伸到更多业务</b><span>何时触发 × 读取什么 × 交付什么，由业务部门自行组合</span></div><div class="cmp-r"><div class="reel"><small>何时触发</small><div class="win"><ul><li>每日 08:00</li><li>每月末</li><li>会议结束后</li><li>报销提交时</li></ul></div></div><i class="x">×</i><div class="reel"><small>读取什么</small><div class="win"><ul><li>CRM 客户名单与联网检索</li><li>ERP 应收与钉钉审批</li><li>腾讯会议纪要</li><li>发票、制度库与 ERP 预算</li></ul></div></div><i class="x">×</i><div class="reel"><small>交付什么</small><div class="win"><ul><li>推送商机与跟进建议</li><li>提醒销售跟进回款</li><li>拆解任务写入钉钉日程</li><li>生成审批判断卡</li></ul></div></div><i class="x eq">=</i><div class="reel res"><small>自动任务</small><div class="win"><ul><li>客户动态与项目进展</li><li>月末回款跟踪</li><li>会议决议落实</li><li>费用合规预检</li></ul></div></div></div><div class="cmp-h"><span class="lb">已组合</span><span class="hc">客户动态与项目进展<em>（见上页）</em></span><span class="hc">月末回款跟踪</span><span class="hc">会议决议落实</span><span class="hc">费用合规预检</span><span class="nx">＋ 下一个组合</span></div></div>
+</div>
+<script>
+(function(){
+ var s=document.getElementById('chain'); if(!s||document.getElementById('__hide')) return;
+ function run(){ s.querySelectorAll('.c7').forEach(function(el){
+  var a=+el.dataset.from,b=+el.dataset.to,dur=+el.dataset.dur||1500;
+  var d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=a;
+  setTimeout(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur);
+   el.textContent=Math.round(a+(b-a)*p); if(p<1)requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); }); }
+ new MutationObserver(function(){ if(s.classList.contains('active')) run(); }).observe(s,{attributes:true,attributeFilter:['class']});
+ if(s.classList.contains('active')) run();
+})();
+</script><script>
+(function(){
+ var s=document.getElementById('chain'); if(!s||document.getElementById('__hide')) return;
+ var T=[];
+ function later(f,ms){ T.push(setTimeout(f,ms)); }
+ function k(el){ return (parseFloat(getComputedStyle(el).getPropertyValue('--k'))||parseFloat(getComputedStyle(el.parentNode).getPropertyValue('--k'))||0)*1000; }
+ function type(el){ var t=el.dataset.full, i=0, sp=+el.dataset.sp||30, c=document.createElement('i'); c.className='tw-c'; el.textContent=''; el.appendChild(c);
+  (function f(){ if(i>=t.length){ later(function(){ c.remove(); },500); return; }
+   var n=1+Math.floor(Math.random()*2), ch=t.slice(i,i+n); i+=n; el.insertBefore(document.createTextNode(ch),c);
+   var d=sp*n*(0.75+Math.random()*0.5); if('，。；：、→'.indexOf(ch[ch.length-1])>=0) d+=sp*3; later(f,d); })(); }
+ function run(){
+  T.forEach(clearTimeout); T=[];
+  s.querySelectorAll('[data-tw]').forEach(function(el){ if(!el.dataset.full) el.dataset.full=el.textContent; el.textContent=''; later(function(){ type(el); }, k(el)+120); });
+  var cmp=s.querySelector('.cmp'), uls=cmp.querySelectorAll('.reel ul'), hs=cmp.querySelectorAll('.hc'), nx=cmp.querySelector('.nx');
+  cmp.classList.add('run'); hs.forEach(function(h){ h.classList.remove('on'); }); nx.classList.remove('on');
+  uls.forEach(function(u){ u.style.transition='none'; u.style.setProperty('--i',0); u.style.transform='translateY(40px)'; });
+  for(var n=0;n<4;n++)(function(n){
+   uls.forEach(function(u,j){ later(function(){ u.style.transition=''; u.style.transform=''; u.style.setProperty('--i',n); }, 13200+n*1700+j*220); });
+   later(function(){ hs[n].classList.add('on'); }, 13200+n*1700+1000);
+  })(n);
+  later(function(){ nx.classList.add('on'); }, 13200+4*1700+300);
+ }
+ new MutationObserver(function(){ if(s.classList.contains('active')) run(); }).observe(s,{attributes:true,attributeFilter:['class']});
+ if(s.classList.contains('active')) run();
+})();
+</script>
+
+</section>
+<section id="meeting" data-notes="来看一场会议怎么闭环。下午三点，客户 A 扩产项目周会在腾讯会议里结束。中间的 AI 中台通过腾讯会议连接器取回纪要，纪要技能找出三个承诺：王工周五前给排产方案，刘敏下周一前发报价，检测报告谁来补没说定。AI 把前两个拆成任务，通过钉钉 MCP 直接写进王工和刘敏的钉钉日程和待办；没说定的那件，发一条钉钉工作通知给陈总，请他点选负责部门。到期那天，AI 核对交付，3 项全部完成，回报给陈总。腾讯会议和钉钉都还是原来的，什么都不用换，AI 中台把它们串成了闭环。腾讯会议纪要的自动读取仍在打通，此页为示意。" data-title="会议闭环：AI 中台贯通腾讯会议与钉钉，决议全程可跟踪"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">09 / 18</div>
 <h2 class="epi">会议闭环：AI 中台贯通腾讯会议与钉钉，决议全程可跟踪</h2>
 <p class="ans">会议结束后，AI 中台获取纪要、识别承诺事项，经钉钉 MCP 写入相关人员的日程与待办；到期自动核验，并向发起人反馈结果。</p>
 <div class="stage o">
@@ -2920,7 +3242,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="ask3" data-notes="安全上，管理者最关心两件事：有人通过 AI 看到职责以外的数据，企业数据流出边界。先说数据从哪来：AI 中台不另建一套数据，回款在 ERP 应收里，合同在钉钉审批里，催款记录在企业微信客户群里，周报在飞书里，AI 用提问人自己的账号去这些原系统里查。所以同一句“各客户回款怎么样”，销售张只看到自己的 6 位客户，主管陈看到本部门 23 位，财务总监周看到全公司。张冒充财务总监，AI 也只按他在 ERP 里的真实权限回答。系统密钥留在平台里，每一次查询都有记录。示例数据为虚构。" data-title="同一问题，不同角色获得不同答案：AI 严格沿用个体原有权限"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">09 / 17</div>
+<section id="ask3" data-notes="安全上，管理者最关心两件事：有人通过 AI 看到职责以外的数据，企业数据流出边界。先说数据从哪来：AI 中台不另建一套数据，回款在 ERP 应收里，合同在钉钉审批里，催款记录在企业微信客户群里，周报在飞书里，AI 用提问人自己的账号去这些原系统里查。所以同一句“各客户回款怎么样”，销售张只看到自己的 6 位客户，主管陈看到本部门 23 位，财务总监周看到全公司。张冒充财务总监，AI 也只按他在 ERP 里的真实权限回答。系统密钥留在平台里，每一次查询都有记录。示例数据为虚构。" data-title="同一问题，不同角色获得不同答案：AI 严格沿用个体原有权限"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">10 / 18</div>
 <h2 class="epi">同一问题，不同角色获得不同答案：AI 严格沿用个体原有权限</h2>
 <p class="ans">AI 中台不另建数据副本，而是以提问者本人身份查询原系统：其在 ERP、钉钉中的可见范围，即为 AI 的回答边界。</p>
 <div class="stage o">
@@ -2955,7 +3277,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="collect" data-notes="个体的创造力很强：用 AI 办公助手做智能体，用个人桌面智能体写技能，自己写网页小应用。可这些东西散在个人账号和个人电脑里：只有自己能用，密码明文，谁都能打开，人走就停。这套体系的重点是：把它们都放到公司自己的平台上。导入很简单，上传文件或者粘贴仓库链接，平台自动构建、自动检查代码和风险、自动部署。放上来以后，它就出现在公司的应用中心里，地址是公司内网地址；谁能用、调系统时用谁的权限、谁来维护，都在平台上管。人走了，工具还在。外部源码导入后的自动构建仍在完善，此页为示意，地址为示例。" data-title="个体自建的智能体、技能与应用，统一纳入企业平台，沉淀为组织资产"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">10 / 17</div>
+<section id="collect" data-notes="个体的创造力很强：用 AI 办公助手做智能体，用个人桌面智能体写技能，自己写网页小应用。可这些东西散在个人账号和个人电脑里：只有自己能用，密码明文，谁都能打开，人走就停。这套体系的重点是：把它们都放到公司自己的平台上。导入很简单，上传文件或者粘贴仓库链接，平台自动构建、自动检查代码和风险、自动部署。放上来以后，它就出现在公司的应用中心里，地址是公司内网地址；谁能用、调系统时用谁的权限、谁来维护，都在平台上管。人走了，工具还在。外部源码导入后的自动构建仍在完善，此页为示意，地址为示例。" data-title="个体自建的智能体、技能与应用，统一纳入企业平台，沉淀为组织资产"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">11 / 18</div>
 <h2 class="epi">个体自建的智能体、技能与应用，统一纳入企业平台，沉淀为组织资产</h2>
 <p class="ans">外部构建的成果可直接导入，平台自动完成构建、代码与风险检查及部署。纳入后按权限开放，以使用者本人授权调用系统，不因人员变动而失效。</p>
 <div class="stage o">
@@ -2991,7 +3313,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="publish" data-notes="再看员工自己怎么做一个应用。财务部小刘在 AI 中台里说一句话：做一个供应商对账工具，上传对方的对账单，和 ERP 应付自动比对，标出差异。AI 生成页面、接好 ERP，小刘预览没问题，选好开放给采购部和财务部，点发布。发布后，它就在公司平台上。采购部王工打开公司内网地址，上传华信精密的对账单，48 行比完，只有 1 行差 1,500 元，AI 顺手说明了原因。王工看到的数据，是他自己 ERP 权限里的。此页为示意，地址为示例，示例数据为虚构。" data-title="以自然语言生成应用，发布后即可在企业内网共享使用"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">11 / 17</div>
+<section id="publish" data-notes="再看员工自己怎么做一个应用。财务部小刘在 AI 中台里说一句话：做一个供应商对账工具，上传对方的对账单，和 ERP 应付自动比对，标出差异。AI 生成页面、接好 ERP，小刘预览没问题，选好开放给采购部和财务部，点发布。发布后，它就在公司平台上。采购部王工打开公司内网地址，上传华信精密的对账单，48 行比完，只有 1 行差 1,500 元，AI 顺手说明了原因。王工看到的数据，是他自己 ERP 权限里的。此页为示意，地址为示例，示例数据为虚构。" data-title="以自然语言生成应用，发布后即可在企业内网共享使用"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">12 / 18</div>
 <h2 class="epi">以自然语言生成应用，发布后即可在企业内网共享使用</h2>
 <p class="ans">财务部提出需求，AI 生成应用并完成预览与发布；采购部通过企业内网地址直接使用，数据范围以使用者本人的 ERP 权限为准。</p>
 <div class="stage o">
@@ -3026,7 +3348,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="connect" data-notes="知识库单独放着，只是一个能问答的资料库。真正的组织经验，是知识、技能和应用连在一起。看报销：员工在报销应用里上传一张酒店发票，报销预检技能同时去查三处：知识库里的差旅制度、钉钉里的出差审批、ERP 里的部门预算，标出关键句，结论写回应用；提交后，审批人看到的是一张带依据的判断卡。同样的连接，也用在合规审查、付款审批和客户拜访上。知识不一定来自知识库，也可能来自钉钉审批、ERP 记录。此页为示意，示例数据为虚构。" data-title="知识、技能与应用相互贯通，经验方能沉淀为组织能力"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">12 / 17</div>
+<section id="connect" data-notes="知识库单独放着，只是一个能问答的资料库。真正的组织经验，是知识、技能和应用连在一起。看报销：员工在报销应用里上传一张酒店发票，报销预检技能同时去查三处：知识库里的差旅制度、钉钉里的出差审批、ERP 里的部门预算，标出关键句，结论写回应用；提交后，审批人看到的是一张带依据的判断卡。同样的连接，也用在合规审查、付款审批和客户拜访上。知识不一定来自知识库，也可能来自钉钉审批、ERP 记录。此页为示意，示例数据为虚构。" data-title="知识、技能与应用相互贯通，经验方能沉淀为组织能力"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">13 / 18</div>
 <h2 class="epi">知识、技能与应用相互贯通，经验方能沉淀为组织能力</h2>
 <p class="ans">报销单据提交后，预检技能自动核对企业知识库制度、钉钉出差审批与 ERP 预算，结论回写应用，并生成审批人的判断卡。</p>
 <div class="stage o">
@@ -3061,7 +3383,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="insight" data-notes="工作洞察给每个人一份自己的周复盘。记录来自钉钉、ERP、腾讯会议这些原系统，不用额外填。周五花五分钟：时间花在了哪，重心有没有跑偏，答应的事有没有兑现，下周该先做什么。它会发现客户沟通连续三周在下降，会提醒客户 C 的方案还差报价页，还会发现排产核对这周手动做了 4 次，建议交给自动任务。数字由系统算，AI 负责讲清楚，每一条都能点回原始记录。示例数据为虚构。" data-title="工作洞察：以数据复盘个体的时间分配与承诺兑现"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">13 / 17</div>
+<section id="insight" data-notes="工作洞察给每个人一份自己的周复盘。记录来自钉钉、ERP、腾讯会议这些原系统，不用额外填。周五花五分钟：时间花在了哪，重心有没有跑偏，答应的事有没有兑现，下周该先做什么。它会发现客户沟通连续三周在下降，会提醒客户 C 的方案还差报价页，还会发现排产核对这周手动做了 4 次，建议交给自动任务。数字由系统算，AI 负责讲清楚，每一条都能点回原始记录。示例数据为虚构。" data-title="工作洞察：以数据复盘个体的时间分配与承诺兑现"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">14 / 18</div>
 <h2 class="epi">工作洞察：以数据复盘个体的时间分配与承诺兑现</h2>
 <p class="ans">系统统计时间分布、重心变化与承诺完成情况，AI 给出解读与下周优先事项；每项结论均可回溯原始记录。</p>
 <div class="stage o">
@@ -3097,7 +3419,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="manager" data-notes="管理者先看四个数。本月 AI 先做完了 1,284 件事：读材料、对账、汇总、提醒；其中 312 件需要人判断，比如付款、采购、合同；人判断时，86% 采纳了 AI 的建议；有 44 次，人没采纳、改了 AI 的结论，每次都能回看为什么改。这 44 次最有价值：它说明哪里的规则还需要补。再往下是三件事。额度：按人、按部门分配，按实际调用汇总。审批：发布技能、扩大范围、开放知识库都要走工作流；收紧权限的修改立即生效。审计：按真实请求还原过程，谁、何时、用谁的权限、做了什么、结果如何。示例数据为虚构。" data-title="管理者视角：AI 的工作量、准确度与合规性，一屏可见"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">14 / 17</div>
+<section id="manager" data-notes="管理者先看四个数。本月 AI 先做完了 1,284 件事：读材料、对账、汇总、提醒；其中 312 件需要人判断，比如付款、采购、合同；人判断时，86% 采纳了 AI 的建议；有 44 次，人没采纳、改了 AI 的结论，每次都能回看为什么改。这 44 次最有价值：它说明哪里的规则还需要补。再往下是三件事。额度：按人、按部门分配，按实际调用汇总。审批：发布技能、扩大范围、开放知识库都要走工作流；收紧权限的修改立即生效。审计：按真实请求还原过程，谁、何时、用谁的权限、做了什么、结果如何。示例数据为虚构。" data-title="管理者视角：AI 的工作量、准确度与合规性，一屏可见"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">15 / 18</div>
 <h2 class="epi">管理者视角：AI 的工作量、准确度与合规性，一屏可见</h2>
 <p class="ans">无需逐一监督个体的 AI 使用：处理量、建议采纳率、人工改判情况，以及额度、审批与审计，均在统一视图中呈现。</p>
 <div class="stage o">
@@ -3128,7 +3450,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="day" data-notes="把前面的都放进一位负责人的一天。早上看此刻，知道供应商交期推迟，依据来自钉钉、ERP、CRM；九点做三个判断：付款、采购、合同，点了同意，结果写回 ERP 并拿到回执；上午用一句话交代客户 A 追加订单的交期评估，AI 去查 ERP 排产和库存；下午看到结论：能交，但二车间要加一个班，方案已通过钉钉发给生产部；下班前看工作洞察，发现客户沟通在下降。一整天：3 个判断，1 句话交代，0 次为了找事去打开 ERP 或钉钉。此页为示意。" data-title="管理者的一天：时间从信息收集转向决策与跟进"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">15 / 17</div>
+<section id="day" data-notes="把前面的都放进一位负责人的一天。早上看此刻，知道供应商交期推迟，依据来自钉钉、ERP、CRM；九点做三个判断：付款、采购、合同，点了同意，结果写回 ERP 并拿到回执；上午用一句话交代客户 A 追加订单的交期评估，AI 去查 ERP 排产和库存；下午看到结论：能交，但二车间要加一个班，方案已通过钉钉发给生产部；下班前看工作洞察，发现客户沟通在下降。一整天：3 个判断，1 句话交代，0 次为了找事去打开 ERP 或钉钉。此页为示意。" data-title="管理者的一天：时间从信息收集转向决策与跟进"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">16 / 18</div>
 <h2 class="epi">管理者的一天：时间从信息收集转向决策与跟进</h2>
 <p class="ans">关注变化、作出决策、分派任务、跟踪进展、周期复盘。钉钉、ERP 等系统照常运转，信息主动送达，无需逐一登录查找。</p>
 <div class="stage o">
@@ -3153,7 +3475,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="solve" data-notes="回到管理者面临的六项挑战，逐条对上：AI 只让个人变快，现在由 AI 接住公司的事；事情太多抓不住重点，一早只看三件事，条条有出处；上 AI 不用把系统推倒重来，钉钉、ERP、OA 照常用，AI 中台和自动任务把它们串成闭环；怕数据泄露和越权，AI 用每个人自己的授权；员工各自手搓工具，都放到公司平台上；不知道 AI 干得怎样，用量、采纳率、改判都看得见。" data-title="管理者面临的六项挑战与应对路径"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">16 / 17</div>
+<section id="solve" data-notes="回到管理者面临的六项挑战，逐条对上：AI 只让个人变快，现在由 AI 接住公司的事；事情太多抓不住重点，一早只看三件事，条条有出处；上 AI 不用把系统推倒重来，钉钉、ERP、OA 照常用，AI 中台和自动任务把它们串成闭环；怕数据泄露和越权，AI 用每个人自己的授权；员工各自手搓工具，都放到公司平台上；不知道 AI 干得怎样，用量、采纳率、改判都看得见。" data-title="管理者面临的六项挑战与应对路径"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">17 / 18</div>
 <h2 class="epi">管理者面临的六项挑战与应对路径</h2>
 <p class="ans">每项挑战，均对应一项可在系统中验证的机制。</p>
 <div class="stage o">
