@@ -2513,7 +2513,7 @@ section#judge.active .bw6 .ev-t em.tg.o{ animation:tgon2 .4s 3.6s both; } sectio
 #judge .st6{ margin-left:auto; position:relative; display:flex; align-items:center; gap:6px; color:var(--violet); font-weight:700; }
 #judge .st6 > i{ width:11px; height:11px; border-radius:50%; border:2px solid #DCD6EE; border-top-color:#7232DF; animation:jspin 1s linear infinite; }
 #judge .st6 .b{ position:absolute; right:0; white-space:nowrap; color:#23808A; opacity:0; }
-section#judge.active .st6 .a, section#judge.active .st6 > i{ animation:jout .3s 3.5s forwards, jspin 1s linear infinite; } section#judge.active .st6 .b{ animation:jin .4s 3.6s forwards; }
+section#judge.active .st6 .a{ animation:jout .3s 3.5s forwards; } section#judge.active .st6 > i{ animation:jspin 1s linear infinite, jout .3s 3.5s forwards; } section#judge.active .st6 .b{ animation:jin .4s 3.6s forwards; }
 #judge .jz .jx-doc.main6{ border:1.5px solid #B9A6F0; background:linear-gradient(180deg,#FBFAFF,#fff); box-shadow:0 14px 34px rgba(91,43,201,.16); padding:14px 22px 14px 26px; }
 #judge .main6::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--vg); }
 #judge .main6 .hd b .sys{ font-size:15px; color:var(--ink); font-weight:700; } #judge .main6 .hd em{ color:var(--violet); font-weight:700; }
@@ -2625,7 +2625,7 @@ body.shownotes #notes{display:block;}
 <div class="c ft fx" style="--d:1.8s"><span class="st r">不可持续</span><span>效率在个人，风险在企业</span></div>
 <div class="c ft fx" style="--d:1.9s"><span class="st y">不可持续</span><span>风险未消除，能力已落后</span></div>
 <div class="c ft rec fx" style="--d:2.0s"><span class="st g">建议采用</span><span>安全、效率与沉淀同时成立</span></div>
-<div class="nt"><span class="lg"><i class="sg"><b class="on"></b><b class=""></b><b class=""></b><b class=""></b></i>弱</span><span class="lg"><i class="sg"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></i>强</span><span>注：定性评估，示意。</span></div>
+<div class="nt"><span class="lg"><i class="sg"><b class="on"></b><b class=""></b><b class=""></b><b class=""></b></i>弱</span><span class="lg"><i class="sg"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></i>强</span><span>注：基于公开信息的定性评估。</span></div>
 <ol class="rf"><li><sup>1</sup>微软、领英《工作趋势指数》：使用 AI 的知识工作者中，78% 自带 AI 工具上班。</li><li><sup>2</sup>IBM《2026 年数据泄露成本报告》：68% 的受访组织缺少管理 AI、识别影子 AI 的治理机制；AI 相关泄露中，92% 未设置恰当的 AI 访问控制。</li><li><sup>3</sup>麦肯锡《2026 年 AI 现状》：近九成企业已在至少一个职能中常态化使用 AI，44% 已在全企业范围规模化推广。</li></ol>
 </div></div>
 
@@ -2710,7 +2710,7 @@ body.shownotes #notes{display:block;}
 <h2 class="epi">管理者工作台：以例外管理聚焦变化、决策与进展</h2>
 <p class="ans">常规事项由 AI 自动闭环，工作台仅呈现三类信息：关键变化、待决事项、任务进展。每项结论均附来源系统与原文依据。</p>
 <div class="stage o">
-<div class="h0 p5h"><span class="ex">图表 4</span>管理者工作台：例外管理视图（示意界面）</div>
+<div class="h0 p5h"><span class="ex">图表 4</span>管理者工作台按例外原则呈现信息：关键变化、待决事项与任务进展</div>
 <div class="at p5">
   <div class="bw5"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 工作台</span></div><div class="bw5-body"><div class="w-sb5"><img src="assets/mark-light.svg" alt=""><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="o-card at-app">
     <div class="at-top"><b>早上好，李经理</b><span>12 月 14 日 周一 08:10</span></div>
@@ -2792,7 +2792,7 @@ body.shownotes #notes{display:block;}
 <h2 class="epi">待办转为决策题：AI 中台完成材料预读，管理者专注判断</h2>
 <p class="ans">付款审批发起后，AI 中台并行调取 SRM、ERP 等四类来源，提取关键条款并生成判断卡；依据随卡留存，可随时展开核验。</p>
 <div class="stage o p6">
-<div class="h0 p6h"><span class="ex">图表 5</span></div>
+<div class="h0 p6h"><span class="ex">图表 5</span>一笔 18.4 万元的供应商付款：1 项申请与 4 类参考信息，汇成 1 张判断卡</div>
 <div class="p6s"><div class="fx" style="--d:.1s"><b>01</b>读取原始材料<span>钉钉触发 · SRM / ERP / 资金系统 / 沟通记录</span></div><div class="fx" style="--d:1.2s"><b>02</b>AI 预读</div><div class="fx" style="--d:3.2s"><b>03</b>形成判断卡<span>管理者核验后判断</span></div></div>
 <div class="jx jz">
   <div class="jx-src p6b">
