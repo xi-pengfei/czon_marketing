@@ -3448,6 +3448,11 @@ section .stage.gz2{ margin-top:16px; justify-content:flex-start !important; flex
 .gz2 .bt3 .fc b{ display:block; font-size:14px; color:#1B1630; transition:color .4s; } .gz2 .bt3 .fc span{ display:block; font-size:11.5px; color:#6E6987; line-height:1.45; margin-top:2px; transition:color .4s; }
 .gz2 .bt3 .fc.hl{ background:#5B2BD9; border-color:#5B2BD9; } .gz2 .bt3 .fc.hl i, .gz2 .bt3 .fc.hl b{ color:#fff; } .gz2 .bt3 .fc.hl span{ color:rgba(255,255,255,.82); }
 
+/* 信息卡未出现前保留位置，线画到哪里卡片就出在哪里 */
+.gz2.run .cxs .src5.t:not(.on){ display:block !important; visibility:hidden; }
+/* 审批人首页只留「需要我做」 */
+#connect .gz2 .hg2{ grid-template-columns:640px; } #connect .gz2 .hg2 > .hc2:nth-child(2){ display:none; }
+
 .gz2 .sp3 u s{ width:100% !important; transform:scaleX(0); transform-origin:0 50%; will-change:transform; } .gz2 .sp3 li.act u s{ transform:scaleX(1); transition:transform var(--dur,3s) linear !important; }
 
 .gz2 .cx5{ flex:1; padding:14px 22px; background:#fff; display:flex; flex-direction:column; gap:10px; position:relative; }
