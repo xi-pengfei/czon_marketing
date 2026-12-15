@@ -2375,53 +2375,8 @@ section.active#define .w-flow{ animation:fo .5s var(--k) both; }
 #define .w-flow li.ok{ color:#5D5873; } #define .w-flow li.ok::before{ background:#5B2BC9; border-color:#5B2BC9; }
 #define .w-flow li.cur{ color:#4A1FB8; font-weight:700; } #define .w-flow li.cur::before{ border-color:#5B2BC9; box-shadow:0 0 0 2px rgba(91,43,201,.2); }
 
-html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
-body.idle{cursor:none;}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
-#stage>section{position:absolute;inset:0;box-sizing:border-box;width:1920px;height:1080px;display:none;}
-#stage>section.active{display:flex;}
-#nav{position:fixed;inset:0;display:flex;z-index:5;}
-#nav div{flex:1;cursor:pointer;}
-#nav #prev{flex:0 0 30%;}
-/* 进度条：品牌渐变 */
-#prog{position:fixed;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,#58C1CB,#5B53D9 40%,#7232DF);z-index:9;transition:width .35s ease;}
-/* 控制条：鼠标移动时出现 */
-#bar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;
-  background:rgba(18,10,51,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);
-  color:#fff;z-index:10;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-size:14px;}
-body.ui #bar{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
-#bar button{all:unset;cursor:pointer;height:36px;min-width:36px;padding:0 10px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;color:rgba(255,255,255,.88);box-sizing:border-box;}
-#bar button:hover{background:rgba(255,255,255,.12);color:#fff;}
-#bar .n{font-family:Arial,sans-serif;letter-spacing:.08em;min-width:78px;text-align:center;color:rgba(255,255,255,.7);}
-#bar .sep{width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 4px;}
-#bar kbd{font:11px Arial;padding:1px 5px;border-radius:4px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.6);}
-/* 总览 */
-#grid{position:fixed;inset:0;z-index:20;background:#120A33;overflow:auto;display:none;padding:56px 64px 80px;box-sizing:border-box;}
-body.overview #grid{display:block;}
-#grid>h2{margin:0 0 24px;color:#fff;font-size:20px;font-weight:700;letter-spacing:.04em;}
-#grid>h2 span{color:rgba(255,255,255,.5);font-weight:400;font-size:14px;margin-left:12px;}
-#grid .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
-#grid .t{cursor:pointer;}
-#grid .f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s;background:#F7F6FB;}
-#grid .t:hover .f{transform:translateY(-3px);} #grid .t.cur .f{outline-color:#7B3FE6;}
-#grid .f>div{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none;}
-#grid .f section{display:flex !important;position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;}
-#grid .f section *{animation:none !important;}
-#grid .c{margin-top:8px;color:rgba(255,255,255,.72);font-size:13px;display:flex;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#grid .c b{font-family:Arial;color:#fff;}
-/* 讲稿 */
-#notes{position:fixed;left:24px;top:24px;max-width:560px;z-index:12;padding:16px 20px;border-radius:12px;background:rgba(18,10,51,.88);color:#fff;
-  font-size:16px;line-height:1.7;border:1px solid rgba(255,255,255,.12);display:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
-#notes b{display:block;font-size:12px;letter-spacing:.2em;color:#C9C2E8;margin-bottom:6px;font-family:Arial;}
-body.shownotes #notes{display:block;}
-/* 首次提示 */
-#tip{position:fixed;left:50%;top:28px;transform:translateX(-50%);z-index:11;padding:10px 18px;border-radius:999px;background:rgba(18,10,51,.8);
-  color:rgba(255,255,255,.85);font-size:14px;border:1px solid rgba(255,255,255,.12);transition:opacity .6s;}
-#tip.hide{opacity:0;pointer-events:none;}
-@media (max-width:700px){#bar .hide-s{display:none;} #tip{display:none;}}
-@media print{#bar,#prog,#nav,#tip,#notes,#grid{display:none !important;}}
-</style>
-<style>
+
+
 #attention .stage{ margin-top:22px; }
 #attention .p5h{ font-size:17px; color:var(--sub); padding-bottom:12px; border-bottom:2px solid var(--ink); display:flex; gap:14px; margin-bottom:18px; }
 #attention .p5h .ex{ font-weight:700; color:var(--ink); }
@@ -2486,7 +2441,89 @@ section.active#attention .v3 circle.off{ animation:p5off .35s calc(2.1s + var(--
 section.active#attention .v4 .a{ animation:p5sx 2.0s 2.7s linear forwards; } section.active#attention .v4 .b{ animation:p5sx .5s 4.7s linear forwards; }
 @keyframes p5sx{ to{ transform:scaleX(1); } }
 #attention .v4 .tk line{ stroke:var(--hair); }
-#attention .nt5{ margin:10px 0 0; font-size:13.5px; color:var(--mute); }
+
+html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
+body.idle{cursor:none;}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
+#stage>section{position:absolute;inset:0;box-sizing:border-box;width:1920px;height:1080px;display:none;}
+#stage>section.active{display:flex;}
+#nav{position:fixed;inset:0;display:flex;z-index:5;}
+#nav div{flex:1;cursor:pointer;}
+#nav #prev{flex:0 0 30%;}
+/* 进度条：品牌渐变 */
+#prog{position:fixed;left:0;bottom:0;height:4px;width:0;background:linear-gradient(90deg,#58C1CB,#5B53D9 40%,#7232DF);z-index:9;transition:width .35s ease;}
+/* 控制条：鼠标移动时出现 */
+#bar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);display:flex;align-items:center;gap:4px;padding:6px;border-radius:14px;
+  background:rgba(18,10,51,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);
+  color:#fff;z-index:10;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-size:14px;}
+body.ui #bar{opacity:1;transform:translate(-50%,0);pointer-events:auto;}
+#bar button{all:unset;cursor:pointer;height:36px;min-width:36px;padding:0 10px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;color:rgba(255,255,255,.88);box-sizing:border-box;}
+#bar button:hover{background:rgba(255,255,255,.12);color:#fff;}
+#bar .n{font-family:Arial,sans-serif;letter-spacing:.08em;min-width:78px;text-align:center;color:rgba(255,255,255,.7);}
+#bar .sep{width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 4px;}
+#bar kbd{font:11px Arial;padding:1px 5px;border-radius:4px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.6);}
+/* 总览 */
+#grid{position:fixed;inset:0;z-index:20;background:#120A33;overflow:auto;display:none;padding:56px 64px 80px;box-sizing:border-box;}
+body.overview #grid{display:block;}
+#grid>h2{margin:0 0 24px;color:#fff;font-size:20px;font-weight:700;letter-spacing:.04em;}
+#grid>h2 span{color:rgba(255,255,255,.5);font-weight:400;font-size:14px;margin-left:12px;}
+#grid .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
+#grid .t{cursor:pointer;}
+#grid .f{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s;background:#F7F6FB;}
+#grid .t:hover .f{transform:translateY(-3px);} #grid .t.cur .f{outline-color:#7B3FE6;}
+#grid .f>div{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;pointer-events:none;}
+#grid .f section{display:flex !important;position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;}
+#grid .f section *{animation:none !important;}
+#grid .c{margin-top:8px;color:rgba(255,255,255,.72);font-size:13px;display:flex;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#grid .c b{font-family:Arial;color:#fff;}
+/* 讲稿 */
+#notes{position:fixed;left:24px;top:24px;max-width:560px;z-index:12;padding:16px 20px;border-radius:12px;background:rgba(18,10,51,.88);color:#fff;
+  font-size:16px;line-height:1.7;border:1px solid rgba(255,255,255,.12);display:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+#notes b{display:block;font-size:12px;letter-spacing:.2em;color:#C9C2E8;margin-bottom:6px;font-family:Arial;}
+body.shownotes #notes{display:block;}
+/* 首次提示 */
+#tip{position:fixed;left:50%;top:28px;transform:translateX(-50%);z-index:11;padding:10px 18px;border-radius:999px;background:rgba(18,10,51,.8);
+  color:rgba(255,255,255,.85);font-size:14px;border:1px solid rgba(255,255,255,.12);transition:opacity .6s;}
+#tip.hide{opacity:0;pointer-events:none;}
+@media (max-width:700px){#bar .hide-s{display:none;} #tip{display:none;}}
+@media print{#bar,#prog,#nav,#tip,#notes,#grid{display:none !important;}}
+</style>
+<style>
+section#judge .stage.p6{ margin-top:22px; display:flex; flex-direction:column; justify-content:flex-start !important; flex:none !important; }
+#judge .bw6 .jz-card .view p{ min-height:0; }
+#judge .bw6 .jz-card .top{ font-size:13px; } #judge .bw6 .jz-card .view{ margin-top:10px; padding-top:10px; }
+#judge .p6h{ font-size:17px; color:var(--sub); padding-bottom:12px; border-bottom:2px solid var(--ink); display:flex; gap:14px; margin-bottom:0; }
+#judge .p6h .ex{ font-weight:700; color:var(--ink); }
+#judge .p6s{ display:grid; grid-template-columns:1fr 170px 1.02fr; border-bottom:1px solid var(--hair); margin-bottom:16px; }
+#judge .p6s > div{ display:flex; align-items:baseline; gap:10px; padding:10px 0; font-size:17px; font-weight:700; color:var(--ink); }
+#judge .p6s > div:nth-child(2){ justify-content:center; }
+#judge .p6s b{ font:700 17px var(--en); color:var(--violet); }
+#judge .p6s span{ font-size:14px; font-weight:400; color:var(--mute); margin-left:4px; }
+#judge .jx.jz{ align-items:center; min-height:0 !important; }
+#judge .jz .jx-src{ gap:10px; }
+#judge .jx-st{ height:24px; font-size:15px; }
+#judge .jz .jx-doc{ font-size:16px; line-height:1.6; padding:11px 20px; border-radius:12px; }
+#judge .jz .jx-doc .hd{ margin-bottom:2px; } #judge .jx-doc table{ font-size:15.5px; } #judge .jx-doc td{ padding:3px 0; }
+#judge .jz-mid .aih{ width:116px; height:116px; } #judge .jz-mid .aih img{ width:52px; height:52px; } #judge .jz-mid .aih b{ font-size:15px; }
+#judge .bw6{ border-radius:10px; overflow:hidden; background:#F6F4FB;
+  box-shadow:0 0 0 1px #DDD6F0, 0 24px 50px rgba(40,20,100,.16), 0 4px 10px rgba(40,20,100,.06); }
+#judge .bw-bar{ height:28px; background:#EBE7F3; border-bottom:1px solid #DDD7EA; display:flex; align-items:center; gap:7px; padding:0 12px; }
+#judge .bw-bar i{ width:10px; height:10px; border-radius:50%; background:#FF6159; } #judge .bw-bar i:nth-child(2){ background:#FFBD2E; } #judge .bw-bar i:nth-child(3){ background:#28C941; }
+#judge .bw-bar span{ margin-left:12px; flex:1; height:18px; border-radius:5px; background:#fff; font-size:10px; line-height:18px; color:#9C97AE; padding-left:10px; }
+#judge .bw6 .jz-card{ margin:12px; border-radius:8px; border:none !important; box-shadow:0 1px 3px rgba(30,15,80,.08) !important; padding:16px 22px; }
+#judge .bw6 .jz-card .q{ font-size:24px; } #judge .bw6 .jz-card .view p{ font-size:16px; }
+#judge .bw6 .jz-card .ev-t{ margin-top:10px; padding:7px 12px; font-size:15px; }
+#judge .bw6 ul.jev2{ gap:6px; margin-top:6px; } #judge .bw6 ul.jev2 li{ padding:6px 12px; gap:2px; border-radius:8px; } #judge .bw6 ul.jev2 li b{ font-size:15px; } #judge .bw6 ul.jev2 li .sys{ font-size:12px; }
+#judge .bw6 .act{ margin-top:10px; } #judge .bw6 .act span{ font-size:15px; padding:7px 18px; }
+#judge .p6k{ display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--ink); margin-top:22px; }
+#judge .p6k > div{ padding:12px 24px 0 0; display:flex; flex-direction:column; gap:3px; }
+#judge .p6k > div + div{ padding-left:24px; border-left:1px solid var(--hair); }
+#judge .p6k small{ font-size:14px; color:var(--mute); }
+#judge .p6k b{ font:700 34px var(--en); color:var(--ink); display:flex; align-items:baseline; gap:6px; line-height:1.15; }
+#judge .p6k b{ font-size:0; } #judge .p6k b > *{ font-size:34px; } #judge .p6k b{ font-size:18px !important; color:var(--sub); }
+#judge .p6k b em, #judge .p6k b .c6{ font-style:normal; font:700 36px var(--en); color:var(--violet); } #judge .p6k b em.rd{ color:#C8373C; }
+#judge .p6k b i{ font-style:normal; font-size:22px; color:var(--mute); margin:0 4px; }
+#judge .p6k > div > span{ font-size:14.5px; color:var(--sub); line-height:1.5; }
 </style></head>
 <body>
 <div id="nav"><div id="prev"></div><div id="next"></div></div>
@@ -2663,14 +2700,27 @@ section.active#attention .v4 .a{ animation:p5sx 2.0s 2.7s linear forwards; } sec
         <rect x="0" y="20" width="132" height="16" rx="2" fill="#F1EFF7"/><rect x="0" y="20" width="107" height="16" class="a"/><rect x="107" y="20" width="25" height="16" class="b"/>
         <text x="0" y="52" class="cap">验真 · 对账 · 日报 · 提醒</text><text x="132" y="66" class="cap e">异常 5 件升级至管理者</text></svg></div>
   </div></div>
-<p class="nt5">注：示意界面，人名、单据与数据均为虚构。</p>
 </div>
+<script>
+(function(){
+ var s=document.getElementById('attention'); if(!s||document.getElementById('__hide')) return;
+ function run(){ s.querySelectorAll('.c5').forEach(function(el){
+  var a=+el.dataset.from,b=+el.dataset.to,suf=el.dataset.suf||'',dur=+el.dataset.dur||1500;
+  var d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=a+suf;
+  setTimeout(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur); p=1-Math.pow(1-p,2);
+   el.textContent=Math.round(a+(b-a)*p)+suf; if(p<1)requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); }); }
+ new MutationObserver(function(){ if(s.classList.contains('active')) run(); }).observe(s,{attributes:true,attributeFilter:['class']});
+ if(s.classList.contains('active')) run();
+})();
+</script>
 
 </section>
 <section id="judge" data-notes="待办变成判断题。看这张付款审批：AI 中台去读钉钉里的付款申请、合同库里合同的第 6 条、ERP 的入库和付款记录，把关键的几句标出来，整理成一张判断卡：要定什么、AI 怎么看。依据收在卡里，点“依据 4 条”展开：合同约定 11 月 30 日前付清，入库 3 批全部合格，付后余额 126 万，还有一条风险：过去一年对这家平均晚付 9 天。核验后点同意。结果写回钉钉和 ERP。示例数据为虚构。" data-title="待办转为决策题：AI 中台完成材料预读，管理者专注判断"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">06 / 17</div>
 <h2 class="epi">待办转为决策题：AI 中台完成材料预读，管理者专注判断</h2>
 <p class="ans">付款审批发起后，AI 中台并行读取钉钉、合同库与 ERP，提取关键条款并生成判断卡；依据随卡留存，可随时展开核验。</p>
-<div class="stage o">
+<div class="stage o p6">
+<div class="h0 p6h"><span class="ex">图表 5</span>判断卡的生成过程：三份原始材料，一张判断卡（示意界面）</div>
+<div class="p6s"><div class="fx" style="--d:.1s"><b>01</b>读取原始材料<span>钉钉 · 合同库 · ERP</span></div><div class="fx" style="--d:1.2s"><b>02</b>AI 预读</div><div class="fx" style="--d:3.2s"><b>03</b>形成判断卡<span>管理者核验后判断</span></div></div>
 <div class="jx jz">
   <div class="jx-src">
     <div class="jx-st"><i></i><span class="a">AI 中台正在读取 3 个系统…</span><span class="b">已读完 3 个系统，找到 4 条依据</span></div>
@@ -2690,7 +2740,7 @@ section.active#attention .v4 .a{ animation:p5sx 2.0s 2.7s linear forwards; } sec
       <path vector-effect="non-scaling-stroke" d="M0 130 C 60 130, 60 300, 80 300"/><path vector-effect="non-scaling-stroke" d="M0 320 C 40 320, 50 300, 80 300"/><path vector-effect="non-scaling-stroke" d="M0 500 C 60 500, 60 300, 80 300"/><path vector-effect="non-scaling-stroke" d="M80 300 L160 300"/></g></svg>
     <div class="aih"><img src="assets/mark-anim.svg" alt=""><b>AI 中台</b></div>
   </div>
-  <div class="o-card o-ai jx-card jz-card">
+  <div class="bw6"><div class="bw-bar"><i></i><i></i><i></i><span>ai-hub.企业内网 / 待办 / FK-1203</span></div><div class="o-card o-ai jx-card jz-card">
     <div class="top"><span>需要我做 · 付款审批 · 来自钉钉</span><span>FK-1203</span></div>
     <div class="q">付华信精密 18.4 万，是否按时付？</div>
     <div class="view"><em>AI 看法</em><p><span class="ty">建议按时付：条件都满足，余额够，再拖会伤供应关系。</span></p></div>
@@ -2702,7 +2752,13 @@ section.active#attention .v4 .a{ animation:p5sx 2.0s 2.7s linear forwards; } sec
       <li class="r"><b>过去一年对这家 <span class="hk r">平均晚付 9 天</span></b><span class="sys"><i class="k3">E</i>ERP · 付款记录 · 关系风险</span></li>
     </ul></div>
     <div class="act"><span class="on">同意付款</span><span>退回</span><span>追问</span></div>
-  </div>
+  </div></div>
+</div>
+<div class="p6k">
+  <div class="fx" style="--d:5.6s"><small>原始材料</small><b><span class="c6" data-from="0" data-to="3" data-dur="1400" style="--dd:5.8s">3</span> 份<i>→</i><em>1</em> 张</b><span>付款申请、合同条款、ERP 记录合并为一张判断卡</span></div>
+  <div class="fx" style="--d:5.9s"><small>依据</small><b><em class="c6" data-from="0" data-to="4" data-dur="1600" style="--dd:6.1s">4</em> 条</b><span>每条标注来源系统与单据，可展开原文核验</span></div>
+  <div class="fx" style="--d:6.2s"><small>风险提示</small><b><em class="rd">1</em> 条</b><span>近 12 个月对该供应商平均晚付 9 天</span></div>
+  <div class="fx" style="--d:6.5s"><small>结果回写</small><b><em class="c6" data-from="0" data-to="2" data-dur="1400" style="--dd:6.7s">2</em> 个系统</b><span>判断结果写回钉钉与 ERP，过程留痕</span></div>
 </div>
 </div>
 
@@ -3087,12 +3143,12 @@ const tip=document.getElementById('tip');ui();setTimeout(()=>tip.classList.add('
 </script>
 <script>
 (function(){
- var s=document.getElementById('attention'); if(!s||document.getElementById('__hide')) return;
- function run(){ s.querySelectorAll('.c5').forEach(function(el){
-  var a=+el.dataset.from,b=+el.dataset.to,suf=el.dataset.suf||'',dur=+el.dataset.dur||1500;
-  var d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=a+suf;
+ var s=document.getElementById('judge'); if(!s||document.getElementById('__hide')) return;
+ function run(){ s.querySelectorAll('.c6').forEach(function(el){
+  var a=+el.dataset.from,b=+el.dataset.to,dur=+el.dataset.dur||1500;
+  var d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=a;
   setTimeout(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur); p=1-Math.pow(1-p,2);
-   el.textContent=Math.round(a+(b-a)*p)+suf; if(p<1)requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); }); }
+   el.textContent=Math.round(a+(b-a)*p); if(p<1)requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); }); }
  new MutationObserver(function(){ if(s.classList.contains('active')) run(); }).observe(s,{attributes:true,attributeFilter:['class']});
  if(s.classList.contains('active')) run();
 })();
