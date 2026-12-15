@@ -3242,6 +3242,212 @@ body.shownotes #notes{display:block;}
 @media print{#bar,#prog,#nav,#tip,#notes,#grid{display:none !important;}}
 </style>
 <style>
+section .stage.gz2{ margin-top:16px; justify-content:flex-start !important; flex:none !important; display:flex; flex-direction:column; }
+.gz2 .p9h{ font-size:16px; color:var(--sub); padding-bottom:10px; border-bottom:2px solid var(--ink); display:flex; gap:14px; } .gz2 .p9h .ex{ font-weight:700; color:var(--ink); }
+.gz2 .sp3{ list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.gz2 .sp3 li{ position:relative; display:flex; gap:8px; padding:9px 10px 10px; overflow:hidden; }
+.gz2 .sp3 u{ position:absolute; inset:0; z-index:0; background:#F1EEF7; transition:background .4s; } .gz2 .sp3 u s{ position:absolute; left:0; top:0; bottom:0; width:0; background:#5B2BD9; }
+.gz2 .sp3 li > i, .gz2 .sp3 li > div{ position:relative; z-index:1; }
+.gz2 .sp3 li > i{ font:400 20px/1 Georgia,serif; color:#B9B3CC; font-style:normal; transition:color .3s; }
+.gz2 .sp3 b{ display:block; font-size:13.5px; color:#8A85A0; transition:color .3s; } .gz2 .sp3 span{ display:block; font-size:10.5px; color:#A5A0B8; margin-top:2px; transition:color .3s; }
+.gz2 .sp3 em{ display:block; font-style:normal; font-size:9.5px; color:#B9B3CC; margin-top:3px; transition:color .3s; }
+.gz2 .sp3 li.act u{ background:#9A80EA; } .gz2 .sp3 li.act u s{ width:100%; transition:width var(--dur,3s) linear; }
+.gz2 .sp3 li.done u{ background:#2E2160; }
+.gz2 .sp3 u s{ width:100% !important; transform:scaleX(0); transform-origin:0 50%; will-change:transform; } .gz2 .sp3 li.act u s{ transform:scaleX(1); transition:transform var(--dur,3s) linear !important; }
+.gz2 .sp3 li.act > i, .gz2 .sp3 li.act b, .gz2 .sp3 li.done > i, .gz2 .sp3 li.done b{ color:#fff; }
+.gz2 .sp3 li.act span, .gz2 .sp3 li.act em, .gz2 .sp3 li.done span, .gz2 .sp3 li.done em{ color:rgba(255,255,255,.78); }
+.gz2:not(.run) .sp3 u{ background:#2E2160; } .gz2:not(.run) .sp3 li > i, .gz2:not(.run) .sp3 b{ color:#fff; } .gz2:not(.run) .sp3 span, .gz2:not(.run) .sp3 em{ color:rgba(255,255,255,.78); }
+.gz2 .win2{ position:relative; margin-top:10px; border-radius:10px; overflow:visible; background:#fff; box-shadow:0 0 0 1px #DDD6F0, 0 18px 40px rgba(40,20,100,.12); }
+.gz2 .tb2{ border-radius:10px 10px 0 0; height:32px; background:#DFE1E7; display:flex; align-items:flex-end; gap:7px; padding:0 12px; }
+.gz2 .tb2 > i{ width:11px; height:11px; border-radius:50%; background:#FF6159; align-self:center; } .gz2 .tb2 > i:nth-child(2){ background:#FFBD2E; } .gz2 .tb2 > i:nth-child(3){ background:#28C941; margin-right:14px; }
+.gz2 .tb2 .tab{ height:26px; width:250px; background:#fff; border-radius:9px 9px 0 0; display:flex; align-items:center; gap:8px; padding:0 12px; font-size:12px; color:#1b1630; }
+.gz2 .tb2 .tab em{ width:14px; height:14px; border-radius:4px; background:linear-gradient(135deg,#6434e9,#1768d7); } .gz2 .tb2 .tab small{ margin-left:auto; color:#9c97ae; } .gz2 .tb2 .nt{ align-self:center; color:#6E6987; font-size:15px; }
+.gz2 .bw2{ height:36px; background:#fff; border-bottom:1px solid #E3E0EA; display:flex; align-items:center; gap:12px; padding:0 14px; }
+.gz2 .bw2 .nav{ color:#6E6987; font-size:17px; width:16px; text-align:center; }
+.gz2 .omn{ flex:1; height:26px; border-radius:13px; background:#F1F2F5; display:flex; align-items:center; gap:8px; padding:0 14px; }
+.gz2 .omn svg{ width:13px; height:13px; fill:none; stroke:#5d5873; stroke-width:2; } .gz2 .url2{ font:13px var(--en); color:#1b1630; }
+.gz2 .scr2 *{ box-sizing:border-box; }
+.gz2 .scr2{ border-radius:0 0 10px 10px; position:relative; height:500px; overflow:hidden; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#1b1630; background:#faf9fd; }
+.gz2 .scn2{ position:absolute; inset:0; display:flex; flex-direction:column; }
+.gz2:not(.run) .scn2:not(.st), .gz2.run .scn2:not(.cur){ display:none; }
+.gz2:not(.run) .nst, .gz2:not(.run) .t0{ display:none !important; }
+.gz2.run .t:not(.on), .gz2.run .t0.off{ display:none !important; }
+.gz2.run .t.on{ animation:fo .35s both; }
+.gz2 .hd2{ height:40px; flex:none; display:flex; align-items:center; gap:9px; padding:0 16px; color:#fff; background:radial-gradient(ellipse 22% 170% at 52% 115%,#2aafff9e,transparent),linear-gradient(110deg,#4b1eaf,#6434e9 22%,#4057ed 54%,#1768d7 83%,#2453c5); }
+.gz2 .hd2 > img{ width:22px; height:22px; filter:brightness(0) invert(1); } .gz2 .hd2 b{ font-size:14px; } .gz2 .hd2 .pt{ font-size:12px; opacity:.9; } .gz2 .hd2 .fl{ flex:1; }
+.gz2 .hd2 .ac{ display:flex; align-items:center; gap:8px; font-size:12px; padding-left:14px; border-left:1px solid #ffffff42; }
+.gz2 .hd2 .fc3, .gz2 .hd2 img.fc3{ width:24px; height:24px; border-radius:50%; flex:none; background:#EFE9FF; object-fit:cover; display:block; filter:none; }
+.gz2 .hd2 .hac3{ display:flex; align-items:center; gap:8px; font-size:12px; margin-right:16px; white-space:nowrap; }
+.gz2 .hd2 .agd3{ display:grid; grid-template-columns:repeat(3,4px); gap:2px; color:#baffff; } .gz2 .hd2 .agd3 i{ height:4px; background:currentColor; border-radius:1px; opacity:.45; }
+.gz2 .hd2 .agd3 i:nth-child(odd){ opacity:.9; }
+.gz2 .hd2 .tk3{ display:flex; align-items:center; gap:5px; } .gz2 .hd2 .tk3::before{ content:""; width:1px; height:13px; background:#ffffff66; margin-right:3px; }
+.gz2 .hd2 .tk3 b{ color:#fff; font-size:12.5px; line-height:1; font-variant-numeric:tabular-nums; } .gz2 .hd2 .tk3 small{ font-size:10.5px; opacity:.8; line-height:1; } .gz2 .hd2 .ac em{ width:22px; height:22px; border-radius:50%; background:#ffffff33; font-style:normal; font-size:11px; display:grid; place-items:center; } .gz2 .hd2 .ac small{ opacity:.8; }
+.gz2 .bd2{ flex:1; min-height:0; display:flex; }
+.gz2 .rl2{ width:66px; flex:none; border-right:1px solid rgba(60,40,140,.1); display:flex; flex-direction:column; align-items:center; gap:4px; padding:10px 0; }
+.gz2 .nv2{ position:relative; width:56px; padding:6px 0; border-radius:10px; display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10.5px; color:#5d5873; }
+.gz2 .nv2 svg{ width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.gz2 .nv2.on{ background:#fff; color:#5b2bc9; box-shadow:0 0 0 1px rgba(60,40,140,.1),0 1px 2px rgba(60,40,140,.04); }
+.gz2 .bdg2{ position:absolute; top:1px; right:8px; background:#e5484d; color:#fff; font-size:9.5px; border-radius:9px; padding:0 5px; line-height:15px; min-width:15px; text-align:center; }
+.gz2 .sp2{ flex:1; }
+.gz2 .mn2{ flex:1; min-width:0; position:relative; display:flex; flex-direction:column; }
+.gz2 .ed2, .gz2 .tf2{ flex:1; min-height:0; display:flex; flex-direction:column; position:relative; background:#fff; }
+.gz2 .eh2{ display:flex; align-items:center; gap:8px; padding:9px 16px; border-bottom:1px solid rgba(60,40,140,.1); font-size:13px; } .gz2 .mu{ color:#9c97ae; } .gz2 .sm{ font-size:11px; }
+.gz2 .eb2{ flex:1; min-height:0; display:grid; grid-template-columns:1fr 520px; }
+.gz2 .ec2{ display:flex; flex-direction:column; min-height:0; border-right:1px solid rgba(60,40,140,.1); }
+.gz2 .msgs2{ flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; gap:10px; padding:14px 18px; font-size:12.5px; line-height:1.6; }
+.gz2 .wel2{ color:#5d5873; background:#f4f3f8; border-radius:12px; padding:10px 14px; align-self:flex-start; }
+.gz2 .mu2{ align-self:flex-end; max-width:78%; background:#5b2bc9; color:#fff; padding:8px 12px; border-radius:12px; border-top-right-radius:4px; }
+.gz2 .ma2{ align-self:flex-start; max-width:86%; background:#f4f3f8; padding:8px 12px; border-radius:12px; border-top-left-radius:4px; }
+.gz2 .ma2 p{ margin:4px 0; } .gz2 .ma2 small{ color:#9c97ae; font-size:10.5px; }
+.gz2 .un2{ font-size:10.5px; color:#5b2bc9; margin-bottom:3px; }
+.gz2 .cmp2{ margin:0 14px 12px; border:1px solid rgba(60,40,140,.18); border-radius:14px; padding:9px 12px; display:flex; flex-direction:column; gap:6px; font-size:12px; }
+.gz2 .cmp2 .phd{ color:#9c97ae; min-height:22px; } .gz2 .cmp2 .rw{ display:flex; align-items:center; gap:8px; } .gz2 .cmp2 .tip{ flex:1; font-size:10.5px; color:#9c97ae; }
+.gz2 .cmp2 .clip{ width:12px; height:12px; border:1.5px solid #9c97ae; border-radius:6px; } .gz2 .snd{ width:22px; height:22px; border-radius:50%; background:#5b2bc9; display:inline-block; }
+.gz2 .cmp2.s{ flex-direction:row; align-items:center; justify-content:space-between; margin:0 10px 10px; }
+.gz2 .ef2{ display:flex; flex-direction:column; min-height:0; background:#fff; }
+.gz2 .cn2{ border-bottom:1px solid rgba(60,40,140,.1); padding-bottom:6px; position:relative; }
+.gz2 .fh2{ display:flex; align-items:center; justify-content:space-between; padding:7px 12px 3px 14px; font-size:12.5px; } .gz2 .pl{ color:#5d5873; font-size:13px; padding:0 4px; border-radius:6px; }
+.gz2 .ce2{ padding:0 14px 4px; font-size:11px; color:#9c97ae; }
+.gz2 .dd2{ position:absolute; left:12px; right:12px; top:30px; z-index:5; background:#fff; border:1px solid rgba(60,40,140,.18); border-radius:8px; box-shadow:0 8px 24px rgba(60,40,140,.14); padding:5px 0; font-size:11.5px; }
+.gz2 .og2{ display:block; padding:3px 10px; color:#9c97ae; font-size:10.5px; } .gz2 .op2{ display:block; padding:3px 18px; } .gz2 .op2.hi{ color:#5b2bc9; }
+.gz2 .cl2{ list-style:none; margin:0; padding:0; font-size:11.5px; background:#fff; }
+.gz2 .cl2 li{ display:flex; align-items:center; gap:6px; padding:3px 12px 3px 14px; min-height:24px; } .gz2 .cl2 b{ font-weight:600; } .gz2 .cl2 span{ color:#9c97ae; font-size:10.5px; } .gz2 .cl2 code{ margin-left:auto; color:#9c97ae; font-size:10.5px; }
+.gz2 .tr2{ list-style:none; margin:0; padding:0 0 4px; border-bottom:1px solid rgba(60,40,140,.1); font-size:11.5px; font-family:ui-monospace,Menlo,monospace; }
+.gz2 .tr2 li{ padding:3px 14px; } .gz2 .tr2 li:first-child{ background:#f4f3f8; }
+.gz2 .vw2{ flex:1; min-height:0; display:flex; flex-direction:column; padding:8px 12px 10px; gap:5px; }
+.gz2 .vh2{ display:flex; justify-content:space-between; align-items:center; font:11px ui-monospace,Menlo,monospace; }
+.gz2 .cd2{ flex:1; margin:0; border:1px solid rgba(60,40,140,.1); border-radius:8px; padding:8px 10px; background:#fff; font:11px/1.55 ui-monospace,Menlo,monospace; white-space:pre-wrap; overflow:hidden; color:#1b1630; }
+.gz2 .btn2{ display:inline-flex; align-items:center; padding:5px 12px; border-radius:8px; border:1px solid rgba(60,40,140,.18); background:#fff; font-size:11.5px; color:#1b1630; transition:transform .15s, box-shadow .15s; }
+.gz2 .btn2.pr{ background:#5b2bc9; border-color:#5b2bc9; color:#fff; } .gz2 .btn2.dg{ color:#e5484d; } .gz2 .btn2.gh{ border-color:transparent; color:#5b2bc9; } .gz2 .btn2.sm{ padding:1px 8px; font-size:10px; color:#9c97ae; }
+.gz2 .prs{ transform:scale(.94); box-shadow:0 0 0 4px rgba(91,43,201,.25) !important; }
+.gz2 .ea2{ border-top:1px solid rgba(60,40,140,.1); padding:9px 16px; background:#fff; min-height:46px; display:flex; align-items:center; }
+.gz2 .acts2{ flex:1; display:flex; align-items:center; gap:8px; } .gz2 .acts2 .fl{ flex:1; }
+.gz2 .rp2{ flex:1; display:flex; align-items:center; gap:9px; font-size:12px; color:#5d5873; } .gz2 .rp2 b{ color:#1b1630; }
+.gz2 .rp2 svg{ width:16px; height:16px; fill:none; stroke:#5b2bc9; stroke-width:2.2; animation:spin2 1s linear infinite; } .gz2 .rp2 small{ margin-left:auto; color:#9c97ae; }
+@keyframes spin2{ to{ transform:rotate(360deg); } }
+.gz2 .mo2{ position:absolute; inset:0; z-index:8; background:rgba(27,22,48,.28); display:flex; align-items:center; justify-content:center; }
+.gz2 .mb2{ width:600px; background:#fff; border-radius:14px; box-shadow:0 20px 50px rgba(27,22,48,.25); padding:16px 20px; } .gz2 .mb2.w{ width:640px; }
+.gz2 .mt2{ display:flex; justify-content:space-between; font-size:14px; margin-bottom:8px; } .gz2 .mt2 span{ color:#9c97ae; }
+.gz2 .cks2{ list-style:none; margin:4px 0; padding:0; font-size:12px; }
+.gz2 .ck2{ display:grid; grid-template-columns:18px 86px 1fr; padding:5px 6px; border-radius:6px; line-height:1.5; background:#fff; }
+.gz2 .ck2 .cm2{ font-weight:700; } .gz2 .ck2.ok .cm2{ color:#2e7d32; } .gz2 .ck2.bad .cm2{ color:#c62828; } .gz2 .ck2.skip .cm2{ color:#9c97ae; }
+.gz2 .ck2.bad{ background:#fdecec; } .gz2 .ck2.bad .cmsg{ color:#b0262b; } .gz2 .ck2.skip .cmsg{ color:#9c97ae; }
+.gz2 .mn3{ font-size:11px; color:#9c97ae; margin:8px 0; } .gz2 .ma3{ display:flex; justify-content:flex-end; gap:8px; }
+.gz2 .vp2{ border:1px solid rgba(60,40,140,.1); border-radius:10px; padding:8px 12px; margin-bottom:10px; background:#fff; } .gz2 .vp2.inl{ margin-bottom:4px; }
+.gz2 .fl3{ font-size:11.5px; color:#5d5873; margin:2px 0 6px; }
+.gz2 .rd2{ display:inline-flex; align-items:center; gap:5px; margin-right:16px; font-size:12px; } .gz2 .rd2 i{ width:12px; height:12px; border-radius:50%; border:1.5px solid #9c97ae; }
+.gz2 .rd2.on i{ border:4px solid #5b2bc9; }
+.gz2 .dp2{ margin-top:8px; display:flex; gap:6px; } .gz2 .chp{ display:inline-flex; align-items:center; gap:6px; background:#f1ecfc; color:#5b2bc9; border-radius:8px; padding:3px 9px; font-size:11.5px; } .gz2 .chp em{ font-style:normal; color:#5d5873; font-size:10.5px; }
+.gz2 .ta2{ border:1px solid rgba(60,40,140,.18); border-radius:8px; padding:7px 10px; min-height:44px; font-size:12px; margin-bottom:10px; } .gz2 .ta2.h{ min-height:40px; margin:0; padding:5px 10px; }
+.gz2 .tst2{ position:absolute; left:50%; bottom:58px; transform:translateX(-50%); z-index:9; background:#1b1630; color:#fff; font-size:12px; padding:8px 16px; border-radius:10px; }
+.gz2 .as2{ width:300px; flex:none; border-left:1px solid rgba(60,40,140,.1); background:#fff; display:flex; flex-direction:column; } .gz2 .as2.w{ width:560px; }
+.gz2 .ash{ display:flex; gap:8px; align-items:baseline; padding:10px 14px; border-bottom:1px solid rgba(60,40,140,.1); font-size:12.5px; } .gz2 .ash span{ font-size:10.5px; color:#9c97ae; }
+.gz2 .asb{ flex:1; min-height:0; display:flex; flex-direction:column; gap:10px; padding:12px 14px; font-size:12.5px; line-height:1.6; }
+.gz2 .hm2{ flex:1; padding:14px 18px; display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+.gz2 .sh2{ display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:6px; } .gz2 .ct2{ background:#e5484d; color:#fff; font-size:10px; border-radius:9px; padding:0 6px; line-height:16px; } .gz2 .ct2.g{ background:#9c97ae; }
+.gz2 .mo3{ background:#fff; border:1px solid rgba(60,40,140,.1); border-radius:12px; padding:9px 14px; font-size:12px; color:#5d5873; }
+.gz2 .hg2{ display:grid; grid-template-columns:560px 1fr; gap:14px; flex:1; min-height:0; }
+.gz2 .dc2{ background:#fff; border:1px solid rgba(60,40,140,.12); border-radius:12px; padding:12px 14px; font-size:12px; display:flex; flex-direction:column; gap:7px; }
+.gz2 .dt2 b{ display:block; font-size:13.5px; } .gz2 .dt2 span{ font-size:10.5px; color:#9c97ae; } .gz2 .dm2{ color:#5d5873; line-height:1.6; font-size:11.5px; }
+.gz2 .ds2, .gz2 .dr2{ border-radius:8px; padding:6px 10px; } .gz2 .ds2{ background:#f1ecfc; } .gz2 .dr2{ background:#fff7e6; }
+.gz2 .ds2 b{ color:#5b2bc9; font-size:11px; } .gz2 .dr2 b{ color:#b7791f; font-size:11px; } .gz2 .ds2 p, .gz2 .dr2 p{ margin:2px 0 0; line-height:1.55; }
+.gz2 .dai{ display:flex; flex-direction:column; gap:7px; background:#fff; }
+.gz2 .db2{ display:flex; gap:8px; justify-content:flex-end; } .gz2 .dk2{ color:#1f9d6b; font-size:11.5px; background:#eaf7f1; border-radius:8px; padding:6px 10px; }
+.gz2 .tk2{ list-style:none; margin:0; padding:0; background:#fff; border:1px solid rgba(60,40,140,.1); border-radius:12px; font-size:12px; }
+.gz2 .tk2 li{ padding:9px 14px; border-bottom:1px solid rgba(60,40,140,.08); } .gz2 .tk2 li span{ display:block; font-size:10.5px; color:#9c97ae; }
+.gz2 .pt2{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; } .gz2 .pt2 span{ background:#fff; border:1px solid rgba(60,40,140,.1); border-radius:12px; padding:14px 10px; font-size:12px; text-align:center; position:relative; }
+.gz2 .pt2 span.nw{ border-color:#5b2bc9; color:#5b2bc9; } .gz2 .pt2 em{ position:absolute; top:-7px; right:8px; font-style:normal; font-size:9.5px; background:#5b2bc9; color:#fff; border-radius:6px; padding:0 5px; }
+.gz2 .tb3{ width:100%; border-collapse:collapse; font-size:11.5px; margin:4px 0; background:#fff; } .gz2 .tb3 th{ text-align:left; font-weight:400; color:#9c97ae; border-bottom:1px solid #1b1630; padding:4px 6px; }
+.gz2 .tb3 td{ color:#1b1630; padding:5px 6px; border-bottom:1px solid #eeeaf5; } .gz2 .tb3 tr.rr td{ background:#fdecec; } .gz2 .tb3 tr.rr td:nth-child(2){ color:#c62828; font-weight:700; }
+.gz2 .tb3 .ok3{ color:#1f9d6b !important; } .gz2 .tb3 .no3{ color:#c62828; font-weight:700; } .gz2 .tb3.big{ font-size:13px; max-width:640px; } .gz2 .tb3.big td{ padding:8px 8px; }
+.gz2 .av2{ flex:1; padding:16px 26px; background:#fff; } .gz2 .avw{ max-width:700px; display:flex; flex-direction:column; gap:10px; background:#fff; }
+.gz2 .avh b{ font-size:17px; margin-right:12px; } .gz2 .avh span{ font-size:11.5px; color:#5b2bc9; background:#f1ecfc; padding:2px 8px; border-radius:6px; }
+.gz2 .avu{ border:1.5px dashed #cfc7e6; border-radius:10px; padding:12px 16px; font-size:12.5px; display:flex; } .gz2 .avu em{ margin-left:auto; font-style:normal; color:#5b2bc9; }
+.gz2 .avn{ margin:0; font-size:12.5px; background:#f4f3f8; border-radius:10px; padding:10px 14px; } .gz2 .avn b{ color:#5b2bc9; }
+.gz2 .tfb{ flex:1; min-height:0; max-width:860px; padding:8px 22px; display:flex; flex-direction:column; gap:6px; overflow:hidden; } .gz2 .tfb .vp2{ padding:5px 10px; } .gz2 .tfb .dp2{ margin-top:4px; } .gz2 .tfb .sel2, .gz2 .tfb .in2{ min-height:26px; padding:3px 10px; }
+.gz2 .fr2{ position:relative; flex:none; display:grid; grid-template-columns:150px 1fr; align-items:start; font-size:12px; background:#fff; } .gz2 .fr2 > label{ font-size:11.5px; color:#5d5873; padding-top:6px; }
+.gz2 .fw2{ display:flex; flex-direction:column; gap:6px; background:#fff; } .gz2 .fx3{ display:flex; gap:10px; align-items:center; } .gz2 .fx3 .sg3{ width:340px; }
+.gz2 .tfb .dd2{ left:150px; right:auto; width:300px; top:32px; }
+.gz2 .sel2{ border:1px solid rgba(60,40,140,.18); border-radius:8px; padding:5px 10px; min-height:28px; display:flex; align-items:center; gap:6px; } .gz2 .sel2 em{ font-style:normal; color:#9c97ae; } .gz2 .sel2.sm{ font-size:11.5px; }
+.gz2 .in2{ border:1px solid rgba(60,40,140,.18); border-radius:8px; padding:5px 10px; min-height:28px; }
+.gz2 .sg3{ display:flex; border:1px solid rgba(60,40,140,.18); border-radius:8px; overflow:hidden; font-size:11px; } .gz2 .sg3 span{ flex:1; text-align:center; padding:5px 0; border-right:1px solid rgba(60,40,140,.12); }
+.gz2 .sg3 span:last-child{ border-right:none; } .gz2 .sg3 span.on{ background:#5b2bc9; color:#fff; } .gz2 .sg3 small{ display:none; }
+.gz2 .hp2{ margin:2px 0 0; font-size:11px; color:#5b2bc9; }
+.gz2 .cp2{ position:absolute; inset:0; z-index:26; background:rgba(250,249,253,.97); display:flex; align-items:center; justify-content:center; }
+.gz2 .cpb{ width:1240px; }
+.gz2 .cph{ font-size:22px; font-weight:700; color:#1B1630; padding-bottom:10px; border-bottom:3px solid #1B1630; margin-bottom:4px; }
+.gz2 .cr2{ display:grid; grid-template-columns:1fr 130px 1fr; align-items:center; border-bottom:1px solid #D6D1E4; padding:11px 0; font-size:17px; }
+.gz2 .cr2 b{ text-align:center; font-size:14px; color:#55506A; } .gz2 .cr2 .a{ color:#8A85A0; display:flex; gap:10px; align-items:center; } .gz2 .cr2 .b{ color:#1B1630; font-weight:600; display:flex; gap:10px; align-items:center; }
+.gz2 .cr2 .a i{ width:11px; height:11px; background:#C8373C; flex:none; } .gz2 .cr2 .b i{ width:11px; height:11px; background:#5B2BD9; flex:none; }
+.gz2 .cr2.h{ padding:6px 0; font-size:14px; } .gz2 .cr2.h .a{ color:#C8373C; font-weight:700; } .gz2 .cr2.h .b{ color:#5B2BD9; font-weight:700; }
+.gz2.run .cp2.on .cr2{ animation:jin .35s calc(var(--i,0) * .32s + .3s) both; }
+.gz2.run .cp2.on .cr2 .b{ animation:fo .4s calc(var(--i,0) * .32s + .55s) both; }
+.gz2 .pu{ display:inline-block; white-space:pre-wrap; opacity:0; animation:pu2 .42s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes pu2{ from{ opacity:0; transform:translateY(10px); filter:blur(3px); } to{ opacity:1; transform:none; filter:none; } }
+.gz2 .lzi .pu{ animation:none; opacity:1; transform:none; filter:none; }
+.gz2 .rn2{ align-self:flex-start; width:92%; background:#fff; border:1px solid #DDD6F0; border-radius:12px; padding:8px 12px; font-size:12px; }
+.gz2 .rnh{ display:flex; align-items:center; gap:8px; color:#5d5873; } .gz2 .rnh i{ width:16px; height:16px; border-radius:5px; background:linear-gradient(135deg,#6434e9,#1768d7); }
+.gz2 .rnh b{ color:#5b2bc9; font-size:13px; } .gz2 .rnh em{ font-style:normal; font-size:10.5px; color:#9c97ae; background:#f1ecfc; padding:1px 6px; border-radius:5px; }
+.gz2 .rn2 ol{ list-style:none; margin:6px 0 0; padding:0 0 0 24px; display:flex; flex-direction:column; gap:3px; color:#1b1630; }
+.gz2 .rn2 li{ position:relative; } .gz2 .rn2 li::before{ content:"✓"; position:absolute; left:-18px; color:#1a8a5a; font-weight:700; }
+.gz2 .tb4{ float:right; display:flex; gap:8px; background:none!important; padding:0!important; } .gz2 .avw{ max-width:900px!important; }
+.gz2 .al2{ flex:1; padding:16px 22px; display:flex; flex-direction:column; gap:12px; } .gz2 .al2 .sh2 span{ font-size:11.5px; color:#9c97ae; margin-left:10px; }
+.gz2 .ag2{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.gz2 .ac2{ position:relative; background:#fff; border:1px solid rgba(60,40,140,.12); border-radius:12px; padding:14px 16px; display:grid; grid-template-columns:40px 1fr; column-gap:12px; }
+.gz2 .ac2 i{ grid-row:span 2; width:40px; height:40px; border-radius:10px; background:#efeaff; color:#5b2bc9; font-style:normal; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:16px; }
+.gz2 .ac2 b{ font-size:14px; } .gz2 .ac2 span{ font-size:11.5px; color:#8a85a0; } .gz2 .ac2.nw{ border-color:#5b2bc9; box-shadow:0 0 0 3px rgba(91,43,201,.1); }
+.gz2 .ac2 em{ position:absolute; top:-7px; right:10px; font-style:normal; font-size:9.5px; background:#5b2bc9; color:#fff; border-radius:6px; padding:1px 6px; }
+.gz2 .ac2.prs{ transform:scale(.97); }
+.gz2 .dc3{ background:#fff; border:1px solid rgba(60,40,140,.12); border-radius:12px; padding:12px 16px; display:grid; gap:6px; }
+.gz2 .dme{ display:flex; gap:6px; font-size:12px; color:#6e6987; } .gz2 .dme .jn{ color:#5b2bc9; font-weight:600; }
+.gz2 .dak{ display:grid; grid-template-columns:1fr auto 18px; gap:10px; align-items:center; } .gz2 .dak b{ font-size:15px; } .gz2 .dak em{ font-style:normal; font-weight:650; font-size:15px; } .gz2 .chv{ font-style:normal; color:#9c97ae; }
+.gz2 .dtp{ display:flex; gap:9px; font-size:13px; color:#6e6987; line-height:1.65; } .gz2 .dtp > span:first-child{ color:#5b2bc9; font-size:12px; font-weight:600; flex:none; }
+.gz2 .dco{ border-top:1px solid rgba(60,40,140,.1); padding-top:8px; display:grid; gap:8px; }
+.gz2.run .dc3.t.on{ animation:tick3 .52s ease-in-out both; }
+@keyframes tick3{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
+.gz2.run .dco.t.on{ animation:tick3 .3s ease-out both; }
+.gz2 .nw4{ font-style:normal; font-size:10px; background:#e5484d; color:#fff; border-radius:6px; padding:1px 6px; margin-right:6px; vertical-align:2px; }
+.gz2 .pt3{ position:absolute; left:592px; top:112px; z-index:7; display:flex; align-items:center; gap:10px; }
+.gz2 .pt3 svg{ width:64px; height:26px; fill:none; stroke:#5B2BD9; stroke-width:3.5; stroke-linecap:round; stroke-linejoin:round; }
+.gz2 .pt3 > div{ background:#5B2BD9; color:#fff; border-radius:10px; padding:8px 14px; box-shadow:0 12px 28px rgba(91,43,201,.35); max-width:300px; }
+.gz2 .pt3 b{ display:block; font-size:15px; } .gz2 .pt3 span{ display:block; font-size:11.5px; color:#E4DCFF; margin-top:2px; line-height:1.45; }
+.gz2.run .pt3.on{ animation:pt3in .5s cubic-bezier(.2,1.2,.4,1) both; } .gz2.run .pt3.on svg{ animation:pt3nudge 1s .5s ease-in-out infinite; }
+@keyframes pt3in{ from{ opacity:0; transform:translateX(60px); } to{ opacity:1; transform:none; } }
+@keyframes pt3nudge{ 50%{ transform:translateX(-10px); } }
+@keyframes glow3{ 0%{ box-shadow:0 0 0 0 rgba(91,43,201,.55); } 100%{ box-shadow:0 0 0 14px rgba(91,43,201,0); } }
+.gz2 .nt3{ position:absolute; top:12px; right:18px; z-index:6; width:340px; display:flex; gap:10px; align-items:center; background:#1B1630; color:#fff; border-radius:12px; padding:10px 14px; box-shadow:0 14px 32px rgba(27,22,48,.3); }
+.gz2 .nt3 > i{ flex:none; width:10px; height:10px; border-radius:50%; background:#ff5a5f; box-shadow:0 0 0 0 rgba(255,90,95,.6); animation:glow4 1s infinite; }
+@keyframes glow4{ 100%{ box-shadow:0 0 0 10px rgba(255,90,95,0); } }
+.gz2 .nt3 b{ display:block; font-size:13.5px; } .gz2 .nt3 span{ display:block; font-size:11px; color:#CFC7EE; margin-top:2px; } .gz2 .nt3 em{ margin-left:auto; font-style:normal; font-size:10.5px; color:#9C8FE0; }
+.gz2.run .nt3.on{ animation:nt3in .45s cubic-bezier(.2,1.2,.4,1) both; } @keyframes nt3in{ from{ opacity:0; transform:translateX(40px); } to{ opacity:1; transform:none; } }
+@keyframes pop2{ from{ opacity:0; transform:translateY(-16px) scale(.96); } to{ opacity:1; transform:none; } }
+.gz2.run .bdg2:not(.off), .gz2.run [data-k="todoct"]:not(.off){ animation:pop2 .5s both; } .gz2.run [data-k="todoct"].off{ display:none; }
+.gz2 .dm3{ position:absolute; inset:0; border-radius:10px; z-index:19; background:rgba(27,22,48,.62); opacity:0; transition:opacity .5s; pointer-events:none; }
+.gz2 .spot .dm3{ opacity:1; }
+.gz2 .kq2{ position:absolute; left:0; right:0; bottom:0; z-index:24; display:grid; grid-template-columns:1fr 1.25fr 1.25fr; background:#1B1630; }
+.gz2 .kq2 div{ padding:10px 26px 12px; border-right:1px solid #3A3260; } .gz2 .kq2 small{ display:block; font-size:11px; color:#9C8FE0; letter-spacing:.1em; }
+.gz2 .kq2 b{ display:block; font-size:24px; color:#fff; margin-top:2px; } .gz2 .kq2 span{ display:block; font-size:12.5px; color:#CFC7EE; margin-top:2px; }
+.gz2 .kq2 div:first-child b{ font-size:30px; color:#B9A4FF; }
+.gz2.run .kq2.on div{ animation:jin .4s both; } .gz2.run .kq2.on div:nth-child(2){ animation-delay:.25s; } .gz2.run .kq2.on div:nth-child(3){ animation-delay:.5s; }
+.gz2 .rg2{ display:none; position:absolute; z-index:20; border:2px solid #8F6BFF; border-radius:8px; box-shadow:0 0 0 4px rgba(143,107,255,.25); opacity:0; pointer-events:none; transition:opacity .3s; }
+.gz2 .ln2{ position:absolute; inset:0; width:100%; height:100%; z-index:20; pointer-events:none; opacity:0; transition:opacity .3s; } .gz2 .ln2 line{ stroke:#5B2BD9; stroke-width:1.5; stroke-dasharray:4 3; }
+.gz2 .lz2{ position:absolute; z-index:21; border-radius:50%; background:#fff; border:7px solid #1B1630; box-shadow:0 0 0 2px #8F6BFF, 0 22px 48px rgba(27,22,48,.4); opacity:0; transform:scale(.6); transition:opacity .35s, transform .45s cubic-bezier(.3,1.4,.5,1); pointer-events:none; }
+.gz2 .lz2::after{ content:""; position:absolute; left:84%; top:84%; width:78px; height:18px; background:linear-gradient(#3a3062,#1B1630); border-radius:9px; transform:rotate(45deg); transform-origin:0 50%; }
+.gz2 .lz2 .lzc{ position:absolute; inset:0; overflow:hidden; border-radius:50%; }
+.gz2 .lz2 .lzc::after{ content:""; position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),rgba(255,255,255,0) 40%); box-shadow:inset 0 0 18px rgba(27,22,48,.25); }
+.gz2 .lz2 .lzi{ position:absolute; left:0; top:0; transform-origin:0 0; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:#1b1630; background:#faf9fd; } .gz2 .lzi *{ box-sizing:border-box; }
+.gz2 .lc2{ position:absolute; z-index:22; white-space:nowrap; display:flex; gap:8px; align-items:flex-start; opacity:0; transition:opacity .35s; background:#1B1630; color:#fff; padding:6px 12px; font-size:14px; line-height:1.45; pointer-events:none; border-radius:16px; transform:translateX(-50%); }
+.gz2 .lc2 i{ flex:none; width:9px; height:9px; border-radius:50%; background:#8F6BFF; margin-top:5px; } .gz2 .lc2 b{ font-weight:600; }
+.gz2 .lens-on .ln2x, .gz2 .lens-on .lc2{ opacity:1; } .gz2 .lens-on .lz2{ opacity:1; transform:none; }
+.gz2 .cur2{ position:absolute; z-index:30; width:18px; height:22px; left:0; top:0; opacity:0; transition:left .45s cubic-bezier(.3,.7,.3,1), top .45s cubic-bezier(.3,.7,.3,1), opacity .3s; pointer-events:none; }
+.gz2 .cur2 path{ fill:#1B1630; stroke:#fff; stroke-width:1.4; } .gz2 .cur2.on{ opacity:1; }
+.gz2 .bt3{ margin-top:10px; display:grid; grid-template-columns:96px repeat(4,1fr); gap:6px; }
+.gz2 .bt3 .h{ background:#1B1630; color:#fff; display:flex; flex-direction:column; justify-content:center; padding:0 14px; font-size:13px; line-height:1.5; }
+.gz2 .bt3 .fc{ display:flex; gap:12px; align-items:center; padding:9px 14px; background:#fff; border:1px solid #DDD6F0; transition:background .4s, border-color .4s; }
+.gz2 .bt3 .fc i{ font:400 26px/1 Georgia,serif; color:#5B2BD9; font-style:normal; transition:color .4s; }
+.gz2 .bt3 .fc b{ display:block; font-size:14px; color:#1B1630; transition:color .4s; } .gz2 .bt3 .fc span{ display:block; font-size:11.5px; color:#6E6987; line-height:1.45; margin-top:2px; transition:color .4s; }
+.gz2 .bt3 .fc.hl{ background:#5B2BD9; border-color:#5B2BD9; } .gz2 .bt3 .fc.hl i, .gz2 .bt3 .fc.hl b{ color:#fff; } .gz2 .bt3 .fc.hl span{ color:rgba(255,255,255,.82); }
+
 .gz2 .sp3 u s{ width:100% !important; transform:scaleX(0); transform-origin:0 50%; will-change:transform; } .gz2 .sp3 li.act u s{ transform:scaleX(1); transition:transform var(--dur,3s) linear !important; }
 
 .gz2 .cx5{ flex:1; padding:14px 22px; background:#fff; display:flex; flex-direction:column; gap:10px; position:relative; }
@@ -3273,8 +3479,9 @@ body.shownotes #notes{display:block;}
 .gz2 .sys i.k4{ background:#5B2BD9; } .gz2 .sys i.k2{ background:#2F7CF6; } .gz2 .sys i.k3{ background:#1f9d6b; }
 .gz2 .src5 p{ margin:7px 0 0; font-size:13px; line-height:1.6; }
 .gz2 .src5 mark{ background:#ece5ff; color:#1b1630; padding:1px 3px; border-radius:4px; }
-.gz2.run .src5.on{ animation:tick3 .4s ease-out both; }
-.gz2.run .src5.on mark{ background-size:200% 100%; background-image:linear-gradient(90deg,#ece5ff 50%,transparent 50%); background-color:transparent; background-position:100% 0; animation:mk5 .6s .45s ease-out forwards; }
+.gz2.run .src5.on{ animation:src5 .45s .62s ease-out both; } @keyframes src5{ from{ opacity:0; transform:translateX(-10px); } to{ opacity:1; transform:none; } }
+.gz2.run .res5.on{ animation:res5 .45s .62s ease-out both; } @keyframes res5{ from{ opacity:0; transform:translateX(10px); } to{ opacity:1; transform:none; } }
+.gz2.run .src5.on mark{ background-size:200% 100%; background-image:linear-gradient(90deg,#ece5ff 50%,transparent 50%); background-color:transparent; background-position:100% 0; animation:mk5 .6s 1.05s ease-out forwards; }
 @keyframes mk5{ to{ background-position:0 0; } }
 .gz2 .ev5{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
 .gz2 .ev5 li{ display:grid; grid-template-columns:170px 1fr auto; gap:10px; align-items:center; font-size:12px; background:#faf9fd; border-radius:8px; padding:6px 10px; }
@@ -4009,7 +4216,7 @@ export function match(theirs: Row[], ap: Row[]) {
 <div class="bt3"><div class="h"><b>对照</b><b>基础能力</b></div><div class="fc" data-c="02"><i>02</i><div><b>身份与权限</b><span>张敏提交，按她本人权限读取审批与预算</span></div></div><div class="fc" data-c="03"><i>03</i><div><b>系统连接</b><span>钉钉审批、ERP 预算直接读取，不用导出</span></div></div><div class="fc" data-c="05"><i>05</i><div><b>能力沉淀</b><span>制度进知识库，预检做成技能，结论回写应用</span></div></div><div class="fc" data-c="04"><i>04</i><div><b>送达与判断</b><span>审批人收到判断卡，依据逐条可查</span></div></div></div>
 <div class="win2"><div class="tb2"><i></i><i></i><i></i><span class="tab"><em></em>AI Native 企业管理中台<small>×</small></span><span class="nt">＋</span></div>
 <div class="bw2"><span class="nav">‹</span><span class="nav">›</span><span class="nav">↻</span><span class="omn" data-k="omn"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="url2" data-k="url">https://ai.czon.cn/apps/view/travel-expense</span></span><span class="nav">⋮</span></div>
-<div class="scr2"><div class="scn2 st" data-s="E" data-url="https://ai.czon.cn/apps/view/travel-expense"><div class="hd2"><img src="assets/mark-light.svg" alt=""><b>AI Native</b><span class="pt">企业管理中台</span><i class="fl"></i><span class="ac"><em>敏</em>销售部 张敏<small>退出</small></span></div><div class="bd2"><nav class="rl2"><span class="nv2" data-k="home"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>首页</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>技能</span><span class="nv2 on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>应用</span><span class="nv2"><svg viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>自动任务</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v2"/><path d="M3 3v2a1 1 0 0 0-1 1v1a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V6a1 1 0 0 0-1-1V3"/></svg>连接器</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>知识库</span><span class="nv2"><svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>工作洞察</span><i class="sp2"></i><span class="nv2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>管理</span></nav><div class="mn2"><div class="cx5">
+<div class="scr2"><div class="scn2 st" data-s="E" data-url="https://ai.czon.cn/apps/view/travel-expense"><div class="hd2"><img src="assets/mark-light.svg" alt=""><b>AI Native</b><span class="pt">企业管理中台</span><i class="fl"></i><span class="hac3"><span class="agd3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>待命</span><span class="tk3"><b>1,480</b><small>Token</small></span></span><span class="ac"><img class="fc3" src="assets/avatar.png" alt="">销售部 张敏<small>退出</small></span></div><div class="bd2"><nav class="rl2"><span class="nv2" data-k="home"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>首页</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>技能</span><span class="nv2 on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>应用</span><span class="nv2"><svg viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>自动任务</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v2"/><path d="M3 3v2a1 1 0 0 0-1 1v1a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V6a1 1 0 0 0-1-1V3"/></svg>连接器</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>知识库</span><span class="nv2"><svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>工作洞察</span><i class="sp2"></i><span class="nv2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>管理</span></nav><div class="mn2"><div class="cx5">
 <div class="avh"><b>差旅报销</b><span>网页应用 · 张敏用本人身份</span></div>
 <div class="cxb">
 <div class="cxa">
@@ -4029,7 +4236,7 @@ export function match(theirs: Row[], ap: Row[]) {
 <div class="cxs"><div class="src5 t" data-k="s1"><div class="src5i hl" data-k="h1"><span class="sys"><i class="k4">知</i>知识库 · 差旅费管理办法</span><p>第 4 条：一线城市住宿 <mark class="hl" data-k="m1">每晚 450 元；超标需事前审批</mark>。</p></div></div><div class="src5 t" data-k="s2"><div class="src5i hl" data-k="h2"><span class="sys"><i class="k2">钉</i>钉钉 · 出差审批 CC-1202</span><p>事由：客户 A 验收；<mark class="hl" data-k="m2">会展期间酒店上浮，已说明</mark>。</p></div></div><div class="src5 t" data-k="s3"><div class="src5i hl" data-k="h3"><span class="sys"><i class="k3">E</i>ERP · 部门费用预算</span><p>销售部差旅 12 月余额 <mark class="hl" data-k="m3">2.3 万</mark>，本单可用。</p></div></div></div>
 </div>
 <div class="tst2 t nst" data-k="toast">已提交，审批人会收到带依据的判断卡</div>
-</div></div></div></div><div class="scn2" data-s="H" data-url="https://ai.czon.cn/"><div class="hd2"><img src="assets/mark-light.svg" alt=""><b>AI Native</b><span class="pt">企业管理中台</span><i class="fl"></i><span class="ac"><em>赵</em>销售部负责人 赵<small>退出</small></span></div><div class="bd2"><nav class="rl2"><span class="nv2 on" data-k="home"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>首页<span class="bdg2" data-k="badge">1</span></span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>技能</span><span class="nv2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>应用</span><span class="nv2"><svg viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>自动任务</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v2"/><path d="M3 3v2a1 1 0 0 0-1 1v1a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V6a1 1 0 0 0-1-1V3"/></svg>连接器</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>知识库</span><span class="nv2"><svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>工作洞察</span><i class="sp2"></i><span class="nv2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>管理</span></nav><div class="mn2"><div class="hm2"><div class="hs2"><div class="sh2"><b>此刻</b></div><div class="mo3">本周待审报销 3 笔，均已附预检依据。</div></div>
+</div></div></div></div><div class="scn2" data-s="H" data-url="https://ai.czon.cn/"><div class="hd2"><img src="assets/mark-light.svg" alt=""><b>AI Native</b><span class="pt">企业管理中台</span><i class="fl"></i><span class="hac3"><span class="agd3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>待命</span><span class="tk3"><b>6,230</b><small>Token</small></span></span><span class="ac"><svg viewBox="0 0 64 64" class="fc3"><circle cx="32" cy="32" r="32" fill="#EFE9FF"/><path d="M10 64 C12 51 22 47 32 47 C42 47 52 51 54 64Z" fill="#2E2160"/><rect x="28" y="38" width="8" height="10" rx="3" fill="#EDC2AC"/><ellipse cx="32" cy="29" rx="11.5" ry="13" fill="#F7D7C4"/><path d="M20.5 27 C20 14 44 12 43.5 27 C41 22 34 21 28 20 C25 22 22 23 20.5 27Z" fill="#2B2220"/><circle cx="27.5" cy="30" r="1.3" fill="#2B2220"/><circle cx="36.5" cy="30" r="1.3" fill="#2B2220"/><path d="M29 36 Q32 38.4 35 36" fill="none" stroke="#C0706A" stroke-width="1.3" stroke-linecap="round"/><g fill="none" stroke="#2B2220" stroke-width="1.2"><circle cx="27.5" cy="30" r="3.6"/><circle cx="36.5" cy="30" r="3.6"/><path d="M31.1 30h1.8"/></g></svg>销售部负责人 赵<small>退出</small></span></div><div class="bd2"><nav class="rl2"><span class="nv2 on" data-k="home"><svg viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>首页<span class="bdg2" data-k="badge">1</span></span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>技能</span><span class="nv2"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>应用</span><span class="nv2"><svg viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>自动任务</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M19 15V6.5a3.5 3.5 0 0 0-7 0v11a3.5 3.5 0 0 1-7 0V9"/><path d="M17 21v-2a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v2"/><path d="M3 3v2a1 1 0 0 0-1 1v1a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V6a1 1 0 0 0-1-1V3"/></svg>连接器</span><span class="nv2"><svg viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>知识库</span><span class="nv2"><svg viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>工作洞察</span><i class="sp2"></i><span class="nv2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>管理</span></nav><div class="mn2"><div class="hm2"><div class="hs2"><div class="sh2"><b>此刻</b></div><div class="mo3">本周待审报销 3 笔，均已附预检依据。</div></div>
 <div class="hg2"><div class="hc2"><div class="sh2"><b>需要我做</b><span class="ct2" data-k="todoct">1</span></div><div class="dc3 t" data-k="card"><div class="dme"><span>差旅报销</span><span>·</span><span>张敏</span><span>·</span><span class="jn">刚刚</span></div>
 <div class="dak"><b>张敏报销 ¥1,680，同意吗？</b><em>¥1,680</em><i class="chv t0" data-k="chv0">⌄</i><i class="chv up t" data-k="chv1">⌃</i></div>
 <div class="dtp"><span>AI 建议</span><span data-q="1" data-k="tip" data-sp="40">同意：超标有事前审批，预算充足。依据 3 条。</span></div>
@@ -4037,7 +4244,7 @@ export function match(theirs: Row[], ap: Row[]) {
 <div class="hc2"><div class="sh2"><b>与我有关</b><span class="ct2 g">2</span></div><ul class="tk2"><li><b>销售部 12 月差旅预算</b><span>已用 76%，余额 2.3 万</span></li><li><b>付款申请 PA-1182</b><span>等待财务审批</span></li></ul></div></div></div></div><div class="as2"><div class="ash"><b>AI 工作助手</b><span>对话</span></div><div class="asb"></div><div class="cmp2 s"><span class="phd">有什么要我做的？</span><span class="snd"></span></div></div></div></div><div class="kq2 t nst" data-k="kpi"><div><small>同样用于</small><b>合同合规审查</b><span>条款逐项对照法务红线，标注风险</span></div><div><small>同样用于</small><b>付款审批</b><span>付款申请自动关联 ERP 付款条件与入库</span></div><div><small>同样用于</small><b>客户拜访准备</b><span>汇总历史订单与产品资料，生成拜访简报</span></div></div></div><div class="dm3"></div><div class="rg2"></div><svg class="ln2"><line/></svg><div class="lz2"><div class="lzc"><div class="lzi"></div></div></div><div class="lc2"><i></i><b></b></div>
 <svg class="cur2" viewBox="0 0 20 24"><path d="M2 2l15 11-6.5 1.2L14 21l-3 1.3-3.4-6.8L2 20z"/></svg></div>
 <ol class="sp3" style="grid-template-columns:repeat(6,1fr)"><li data-n="1" data-c="02"><i>01</i><div><b>上传发票</b><span>报销应用接收单据</span><em>基础能力 02 身份与权限</em></div><u><s></s></u></li><li data-n="2" data-c="05"><i>02</i><div><b>调用技能</b><span>报销预检同时查三处</span><em>基础能力 05 能力沉淀</em></div><u><s></s></u></li><li data-n="3" data-c="05"><i>03</i><div><b>查制度</b><span>知识库标出原句</span><em>基础能力 05 能力沉淀</em></div><u><s></s></u></li><li data-n="4" data-c="03"><i>04</i><div><b>查审批与预算</b><span>钉钉、ERP 按本人权限</span><em>基础能力 03 系统连接</em></div><u><s></s></u></li><li data-n="5" data-c="05"><i>05</i><div><b>结论写回</b><span>依据写回报销应用</span><em>基础能力 05 能力沉淀</em></div><u><s></s></u></li><li data-n="6" data-c="04"><i>06</i><div><b>审批人判断</b><span>判断卡附 3 条依据</span><em>基础能力 04 送达与判断</em></div><u><s></s></u></li></ol>
-<script type="application/json" class="tl2">[[0, "hide", "h1"], [0, "hide", "m1"], [0, "hide", "h2"], [0, "hide", "m2"], [0, "hide", "h3"], [0, "hide", "m3"], [0, "hide", "resh"], [0, "hide", "ev"], [0, "step", 1], [120, "cur", "upb"], [300, "click", "upb"], [390, "hide", "ph0"], [390, "show", "inv"], [1050, "step", 2], [1050, "show", "sk"], [1500, "step", 3], [1500, "show", "l1"], [3000, "show", "s1"], [3150, "show", "h1"], [3150, "show", "m1"], [4260, "hide", "h1"], [4260, "hide", "m1"], [4260, "step", 4], [4260, "show", "l2"], [4710, "show", "s2"], [4860, "show", "h2"], [4860, "show", "m2"], [5160, "show", "l3"], [6660, "show", "s3"], [6810, "show", "h3"], [6810, "show", "m3"], [7320, "hide", "h2"], [7320, "hide", "m2"], [7320, "hide", "h3"], [7320, "hide", "m3"], [7350, "step", 5], [7350, "hide", "st0"], [7350, "show", "st1"], [7350, "show", "l4"], [8850, "hide", "ph1"], [8850, "show", "res"], [9000, "show", "resh"], [10080, "hide", "resh"], [10110, "cur", "sub"], [10290, "click", "sub"], [10350, "show", "toast"], [10950, "step", 6], [10950, "hide", "toast"], [10950, "scene", "H"], [10950, "hide", "badge"], [10950, "hide", "todoct"], [12600, "show", "card"], [12600, "unhide", "todoct"], [12600, "unhide", "badge"], [12780, "type", "tip"], [13800, "hide", "chv0"], [13800, "show", "chv1"], [13800, "show", "exp"], [13950, "show", "ev"], [15030, "step", 7], [15090, "show", "kpi"], [18750, "end"]]</script>
+<script type="application/json" class="tl2">[[0, "hide", "h1"], [0, "hide", "m1"], [0, "hide", "h2"], [0, "hide", "m2"], [0, "hide", "h3"], [0, "hide", "m3"], [0, "hide", "resh"], [0, "hide", "ev"], [0, "step", 1], [120, "cur", "upb"], [300, "click", "upb"], [390, "hide", "ph0"], [390, "show", "inv"], [1050, "step", 2], [1050, "show", "sk"], [1500, "step", 3], [1500, "show", "l1"], [1500, "show", "s1"], [2160, "show", "h1"], [2160, "show", "m1"], [3600, "step", 4], [3600, "hide", "h1"], [3600, "hide", "m1"], [3600, "show", "l2"], [3600, "show", "s2"], [4260, "show", "h2"], [4260, "show", "m2"], [4650, "show", "l3"], [4650, "show", "s3"], [5310, "show", "h3"], [5310, "show", "m3"], [6750, "step", 5], [6750, "hide", "h2"], [6750, "hide", "m2"], [6750, "hide", "h3"], [6750, "hide", "m3"], [6750, "hide", "st0"], [6750, "show", "st1"], [6750, "show", "l4"], [6750, "hide", "ph1"], [6750, "show", "res"], [7410, "show", "resh"], [8850, "hide", "resh"], [8910, "cur", "sub"], [9090, "click", "sub"], [9150, "show", "toast"], [9750, "step", 6], [9750, "hide", "toast"], [9750, "scene", "H"], [9750, "hide", "badge"], [9750, "hide", "todoct"], [11400, "show", "card"], [11400, "unhide", "todoct"], [11400, "unhide", "badge"], [11580, "type", "tip"], [12600, "hide", "chv0"], [12600, "show", "chv1"], [12600, "show", "exp"], [12750, "show", "ev"], [14700, "step", 7], [14760, "show", "kpi"], [18300, "end"]]</script>
 </div>
 <script>
 (function(){
