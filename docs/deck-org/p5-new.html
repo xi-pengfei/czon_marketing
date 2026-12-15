@@ -2456,13 +2456,36 @@ section.active#attention .rg i{ animation:p5w 1.2s var(--k) linear forwards; }
 #attention .w5 svg{ width:100%; height:auto; display:block; }
 #attention .sp5{ fill:none; stroke:#5B2BC9; stroke-width:2; stroke-dasharray:200; stroke-dashoffset:200; }
 section.active#attention .sp5{ animation:drw 2.4s 2.9s linear forwards; }
-#attention .at-val.av2{ height:auto; border-top:none; grid-template-rows:repeat(4,1fr); }
-#attention .at-val.av2 .o-card{ grid-template-rows:auto auto auto; align-content:center; }
-#attention .at-val.av2 .o-card:first-child{ padding-top:4px; }
-#attention .at-val.av2 em{ align-self:start; margin-top:12px; }
-#attention .at-val.av2 .no{ font-family:var(--en) !important; font-weight:700; font-size:22px; color:var(--violet); }
-#attention .at-val.av2 b{ font-size:21px; } #attention .at-val.av2 span:not(.no){ font-size:15px; }
-#attention .at-val.av2 em strong{ font-size:24px; }
+#attention .at-val.av3{ display:flex; flex-direction:column; border-top:none; gap:0; height:auto; }
+#attention .av3-h{ display:flex; justify-content:space-between; align-items:baseline; padding-bottom:10px; border-bottom:2px solid var(--ink); }
+#attention .av3-h b{ font-size:17px; } #attention .av3-h span{ font-size:13px; color:var(--mute); }
+#attention .av3 .r{ flex:1; display:grid; grid-template-columns:40px 1fr 132px; column-gap:14px; align-items:start; border-bottom:1px solid var(--hair); padding:14px 0; }
+#attention .av3 .no{ font:700 21px var(--en); color:var(--violet); line-height:30px; }
+#attention .av3 .tx b{ display:block; font-size:20px; line-height:30px; margin-bottom:4px; }
+#attention .av3 .tx span{ display:block; font-size:14px; line-height:1.55; color:var(--sub); }
+#attention .av3 .tx em{ display:flex; align-items:baseline; gap:6px; font-style:normal; font-size:14px; color:var(--sub); margin-top:8px; }
+#attention .av3 .tx em strong{ font:700 22px var(--en); color:var(--violet); }
+#attention .av3 .lk{ margin-left:auto; font-style:normal; font-size:11.5px; color:#7B6FA8; background:#EFEBFA; border-radius:4px; padding:2px 7px; white-space:nowrap; }
+#attention .vz{ align-self:center; width:132px; height:76px; overflow:visible; }
+#attention .vz text{ font-family:var(--en),system-ui; }
+#attention .v1 .ch text{ font-size:10px; font-weight:700; fill:#fff; text-anchor:middle; }
+#attention .v1 .ln path{ fill:none; stroke:#C9BDF3; stroke-width:1.6; stroke-dasharray:110; stroke-dashoffset:110; }
+section.active#attention .v1 .ln path{ animation:drw 1.2s 1.0s linear forwards; }
+#attention .v1 .hub{ opacity:0; } section.active#attention .v1 .hub{ animation:fo .4s 2.1s both; }
+#attention .v1 .hub text{ font-size:14px; font-weight:700; fill:#fff; text-anchor:middle; }
+#attention .v2 circle{ fill:none; stroke-width:7; } #attention .v2 .bg{ stroke:#EFEBFA; }
+#attention .v2 .fg{ stroke:#5B2BC9; stroke-linecap:round; stroke-dasharray:189; stroke-dashoffset:189; transform:rotate(-90deg); transform-origin:66px 38px; }
+section.active#attention .v2 .fg{ animation:drw 2.8s 1.5s cubic-bezier(.33,.6,.5,1) forwards; }
+#attention .v2 .t1{ font-size:15px; font-weight:700; fill:#1B1630; text-anchor:middle; } #attention .v2 .t2{ font-size:9px; fill:#9C97AE; text-anchor:middle; }
+#attention .v3 circle{ fill:#5B2BC9; } #attention .v3 circle.off{ fill:#5B2BC9; }
+section.active#attention .v3 circle.off{ animation:p5off .35s calc(2.1s + var(--i)*.075s) both; }
+@keyframes p5off{ to{ fill:#E4DEF6; } }
+#attention .vz .cap{ font-size:9px; fill:#9C97AE; } #attention .vz .cap.e{ text-anchor:end; }
+#attention .v4 .a{ fill:#C9BDF3; } #attention .v4 .b{ fill:#5B2BC9; }
+#attention .v4 .a, #attention .v4 .b{ transform:scaleX(0); transform-box:fill-box; transform-origin:left; }
+section.active#attention .v4 .a{ animation:p5sx 2.0s 2.7s linear forwards; } section.active#attention .v4 .b{ animation:p5sx .5s 4.7s linear forwards; }
+@keyframes p5sx{ to{ transform:scaleX(1); } }
+#attention .v4 .tk line{ stroke:var(--hair); }
 #attention .nt5{ margin:10px 0 0; font-size:13.5px; color:var(--mute); }
 </style></head>
 <body>
@@ -2625,13 +2648,21 @@ section.active#attention .sp5{ animation:drw 2.4s 2.9s linear forwards; }
  <div class="w5" style="--k:2.6s"><small>审批时效 · 近 6 周</small>
   <svg viewBox="0 0 140 44"><path class="sp5" d="M2 8 L28 14 L54 18 L80 26 L106 33 L138 38"/></svg><p>平均 2.1 天 → 0.4 天</p></div>
 </div></div></div>
-  <div class="at-val av2">
-    <div class="o-card fx" style="--d:.6s"><span class="no">01</span><b>跨系统信息汇聚</b><span>钉钉审批、ERP 交期、CRM 订单等变化统一汇聚，无需逐一登录核查。</span><em><strong>4 类系统</strong>→ 1 个入口</em></div>
-    <div class="o-card fx" style="--d:1.2s"><span class="no">02</span><b>结论可追溯</b><span>每项结论标注来源系统、单据与原文，支持一键回溯核验。</span><em><strong class="c5" data-from="0" data-to="100" data-suf="%" data-dur="2800" style="--dd:1.5s">100%</strong>附来源依据</em></div>
-    <div class="o-card fx" style="--d:1.8s"><span class="no">03</span><b>权责聚焦</b><span>仅呈现本人负责的待决事项，知会类信息不占用决策注意力。</span><em><strong>27 项</strong>→ <strong class="c5" data-from="27" data-to="5" data-suf=" 项" data-dur="2400" style="--dd:2.1s">5 项</strong>需关注</em></div>
-    <div class="o-card bb fx" style="--d:2.4s"><span class="no">04</span><b>例外管理</b><span>常规事项自动闭环，异常事项即时升级，如同工厂中控室。</span><em><strong class="c5" data-from="0" data-to="22" data-suf=" 项" data-dur="2400" style="--dd:2.7s">22 项</strong>自动闭环</em></div>
-  </div>
-</div>
+  <div class="at-val av3">
+    <div class="av3-h"><b>四项设计原则</b><span>与左侧界面对应</span></div>
+    <div class="r fx" style="--d:.6s"><span class="no">01</span><div class="tx"><b>跨系统信息汇聚</b><span>钉钉审批、ERP 交期、CRM 订单等变化统一汇聚，无需逐一登录核查。</span><em><strong>4 类系统</strong>→ 1 个入口<i class="lk">界面 · 此刻栏</i></em></div>
+      <svg class="vz v1" viewBox="0 0 132 76"><g class="ln"><path d="M24 9 C70 9,70 38,104 38"/><path d="M24 29 C70 29,70 38,104 38"/><path d="M24 49 C70 49,70 38,104 38"/><path d="M24 69 C70 69,70 38,104 38"/></g>
+        <g class="ch"><rect x="2" y="1" width="22" height="16" rx="3" fill="#4A89D1"/><text x="13" y="12.5">钉</text><rect x="2" y="21" width="22" height="16" rx="3" fill="#5B53D9"/><text x="13" y="32.5">E</text><rect x="2" y="41" width="22" height="16" rx="3" fill="#58C1CB"/><text x="13" y="52.5">C</text><rect x="2" y="61" width="22" height="16" rx="3" fill="#E08A3C"/><text x="13" y="72.5">合</text></g>
+        <g class="hub"><circle cx="114" cy="38" r="13" fill="#5B2BC9"/><text x="114" y="42.5">1</text></g></svg></div>
+    <div class="r fx" style="--d:1.2s"><span class="no">02</span><div class="tx"><b>结论可追溯</b><span>每项结论标注来源系统、单据与原文，支持一键回溯核验。</span><em><strong class="c5" data-from="0" data-to="100" data-suf="%" data-dur="2800" style="--dd:1.5s">100%</strong>附来源依据<i class="lk">界面 · 依据</i></em></div>
+      <svg class="vz v2" viewBox="0 0 132 76"><circle cx="66" cy="38" r="30" class="bg"/><circle cx="66" cy="38" r="30" class="fg"/><text x="66" y="36" class="t1">4/4</text><text x="66" y="51" class="t2">条附原文</text></svg></div>
+    <div class="r fx" style="--d:1.8s"><span class="no">03</span><div class="tx"><b>权责聚焦</b><span>仅呈现本人负责的待决事项，知会类信息不占用决策注意力。</span><em><strong>27 项</strong>→ <strong class="c5" data-from="27" data-to="5" data-suf=" 项" data-dur="2400" style="--dd:2.1s">5 项</strong>需关注<i class="lk">界面 · 需要我判断</i></em></div>
+      <svg class="vz v3" viewBox="0 0 132 76"><g transform="translate(6,8)"><circle cx="6.0" cy="10" r="4.2" class="off" style="--i:0"/><circle cx="19.5" cy="10" r="4.2" class="off" style="--i:1"/><circle cx="33.0" cy="10" r="4.2" class="on" style="--i:2"/><circle cx="46.5" cy="10" r="4.2" class="off" style="--i:3"/><circle cx="60.0" cy="10" r="4.2" class="off" style="--i:4"/><circle cx="73.5" cy="10" r="4.2" class="off" style="--i:5"/><circle cx="87.0" cy="10" r="4.2" class="off" style="--i:6"/><circle cx="100.5" cy="10" r="4.2" class="on" style="--i:7"/><circle cx="114.0" cy="10" r="4.2" class="off" style="--i:8"/><circle cx="6.0" cy="25" r="4.2" class="off" style="--i:9"/><circle cx="19.5" cy="25" r="4.2" class="off" style="--i:10"/><circle cx="33.0" cy="25" r="4.2" class="off" style="--i:11"/><circle cx="46.5" cy="25" r="4.2" class="on" style="--i:12"/><circle cx="60.0" cy="25" r="4.2" class="off" style="--i:13"/><circle cx="73.5" cy="25" r="4.2" class="off" style="--i:14"/><circle cx="87.0" cy="25" r="4.2" class="off" style="--i:15"/><circle cx="100.5" cy="25" r="4.2" class="off" style="--i:16"/><circle cx="114.0" cy="25" r="4.2" class="off" style="--i:17"/><circle cx="6.0" cy="40" r="4.2" class="off" style="--i:18"/><circle cx="19.5" cy="40" r="4.2" class="on" style="--i:19"/><circle cx="33.0" cy="40" r="4.2" class="off" style="--i:20"/><circle cx="46.5" cy="40" r="4.2" class="off" style="--i:21"/><circle cx="60.0" cy="40" r="4.2" class="off" style="--i:22"/><circle cx="73.5" cy="40" r="4.2" class="on" style="--i:23"/><circle cx="87.0" cy="40" r="4.2" class="off" style="--i:24"/><circle cx="100.5" cy="40" r="4.2" class="off" style="--i:25"/><circle cx="114.0" cy="40" r="4.2" class="off" style="--i:26"/></g><text x="6" y="72" class="cap">每点 1 项 · 深色为本人待决</text></svg></div>
+    <div class="r fx" style="--d:2.4s"><span class="no">04</span><div class="tx"><b>例外管理</b><span>常规事项自动闭环，异常事项即时升级，如同工厂中控室。</span><em><strong class="c5" data-from="0" data-to="22" data-suf=" 项" data-dur="2400" style="--dd:2.7s">22 项</strong>自动闭环<i class="lk">界面 · 夜间处理</i></em></div>
+      <svg class="vz v4" viewBox="0 0 132 76"><text x="0" y="12" class="cap">自动闭环 81%</text><text x="132" y="12" class="cap e">升级 19%</text>
+        <rect x="0" y="20" width="132" height="16" rx="2" fill="#F1EFF7"/><rect x="0" y="20" width="107" height="16" class="a"/><rect x="107" y="20" width="25" height="16" class="b"/>
+        <text x="0" y="52" class="cap">验真 · 对账 · 日报 · 提醒</text><text x="132" y="66" class="cap e">异常 5 件升级至管理者</text></svg></div>
+  </div></div>
 <p class="nt5">注：示意界面，人名、单据与数据均为虚构。</p>
 </div>
 
