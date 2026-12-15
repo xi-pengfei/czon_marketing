@@ -2805,67 +2805,86 @@ body.shownotes #notes{display:block;}
 section#meeting .stage.p9{ margin-top:22px; justify-content:flex-start !important; flex:none !important; display:flex; flex-direction:column; }
 #meeting .p9h{ font-size:17px; color:var(--sub); padding-bottom:12px; border-bottom:2px solid var(--ink); display:flex; gap:14px; margin-bottom:16px; }
 #meeting .p9h .ex{ font-weight:700; color:var(--ink); }
-#meeting .bw9{ border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px #DDD6F0, 0 24px 50px rgba(40,20,100,.14), 0 4px 10px rgba(40,20,100,.05); }
-#meeting .bw-bar{ height:28px; background:#EBE7F3; border-bottom:1px solid #DDD7EA; display:flex; align-items:center; gap:7px; padding:0 12px; }
-#meeting .bw-bar i{ width:10px; height:10px; border-radius:50%; background:#FF6159; } #meeting .bw-bar i:nth-child(2){ background:#FFBD2E; } #meeting .bw-bar i:nth-child(3){ background:#28C941; }
-#meeting .bw-bar span{ margin-left:12px; flex:1; height:18px; border-radius:5px; background:#fff; font-size:10px; line-height:18px; color:#9C97AE; padding-left:10px; }
-#meeting .qy9{ display:flex; align-items:baseline; gap:12px; padding:8px 18px; border-bottom:1px solid #EEEAF5; font-size:12.5px; color:var(--sub); }
-#meeting .qy9 > b{ color:var(--ink); } #meeting .qy9 em{ margin-left:auto; font-style:normal; font-size:12px; color:var(--mute); } #meeting .qy9 .clk{ color:var(--ink); font-variant-numeric:tabular-nums; }
-#meeting .b9{ display:grid; grid-template-columns:430px 560px 1fr; height:520px; }
-#meeting .m0, #meeting .m1, #meeting .m2{ padding:14px 20px; min-height:0; display:flex; flex-direction:column; border-right:1px solid #EEEAF5; }
-#meeting .m2{ border-right:none; gap:12px; }
-#meeting .pt9{ display:flex; align-items:baseline; gap:10px; padding-bottom:8px; border-bottom:1px solid var(--ink); }
-#meeting .pt9 b{ font-size:13.5px; color:var(--ink); } #meeting .pt9 span{ font-size:11px; color:var(--mute); }
-#meeting .mt{ display:flex; align-items:baseline; gap:10px; padding:12px 0 6px; } #meeting .mt b{ font-size:16px; } #meeting .mt span{ font-size:11.5px; color:var(--mute); }
-#meeting .tsc9 p{ margin:0; padding:7px 0; font-size:13.5px; line-height:1.55; color:var(--ink); border-bottom:1px solid #F3F1F8; }
-#meeting .tsc9 em{ font-style:normal; font-weight:700; color:var(--violet); display:inline-block; width:42px; }
+#meeting .b9{ display:grid; grid-template-columns:400px 440px 390px 1fr; gap:14px; height:540px; }
+#meeting .cA, #meeting .cC{ display:flex; flex-direction:column; gap:12px; min-height:0; } #meeting .cD{ display:flex; min-height:0; } #meeting .cD .aw{ flex:1; }
+#meeting .aw{ border-radius:10px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px #DDD6F0, 0 18px 40px rgba(40,20,100,.12), 0 3px 8px rgba(40,20,100,.05); display:flex; flex-direction:column; }
+section.active#meeting .aw{ animation:jin .6s .2s both; }
+#meeting .ab{ height:34px; display:flex; align-items:center; gap:8px; padding:0 14px; border-bottom:1px solid #ECEAF2; font-size:12.5px; }
+#meeting .ab span{ margin-left:auto; font-size:11px; color:var(--mute); }
+#meeting .tl{ width:20px; height:20px; border-radius:5px; color:#fff; font:700 11px/20px sans-serif; text-align:center; font-style:normal; } #meeting .tl.tx{ background:#1E6FFF; } #meeting .tl.dd{ background:#1890FF; }
+#meeting .aw.tx .ab{ background:#F4F7FD; } #meeting .aw.dd .ab{ background:#F3F8FE; }
+#meeting .ac{ padding:10px 14px; display:flex; flex-direction:column; min-height:0; flex:1; }
+#meeting .mt{ display:flex; flex-direction:column; gap:2px; padding-bottom:6px; } #meeting .mt b{ font-size:15px; } #meeting .mt span{ font-size:11px; color:var(--mute); }
+#meeting .tsc9 p{ margin:0; padding:6px 0; font-size:13px; line-height:1.5; color:var(--ink); border-bottom:1px solid #F3F1F8; }
+#meeting .tsc9 em{ font-style:normal; font-weight:700; color:#1E6FFF; display:inline-block; width:40px; }
 section.active#meeting .tsc9 p{ animation:jin .5s var(--k) both; }
 #meeting .tsc9 u{ text-decoration:none; background:linear-gradient(#C9BDF3,#C9BDF3) 0 100%/100% 6px no-repeat; }
 #meeting .tsc9 u.r{ background-image:linear-gradient(#F4B9BB,#F4B9BB); color:#B3262B; }
 section.active#meeting .tsc9 u{ animation:m9u .6s var(--u) ease-out both; } @keyframes m9u{ from{ background-size:0 6px; } to{ background-size:100% 6px; } }
-#meeting .id9{ margin-top:auto; border-top:2px solid var(--ink); padding-top:8px; font-size:12.5px; line-height:1.6; }
-#meeting .id9 b{ display:block; font-size:11.5px; color:var(--violet); margin-bottom:2px; } #meeting .id9 span{ min-height:40px; display:block; }
-section.active#meeting .id9{ animation:fo .4s 5.8s both; }
-#meeting .dp9{ margin-top:14px; } #meeting .dp9 .row{ display:flex; align-items:center; gap:8px; margin-top:10px; }
-#meeting .dp9 .bx{ flex:1; border:1px solid #DDD7EA; border-top:3px solid var(--ink); padding:6px 10px; font-size:11.5px; color:var(--mute); display:flex; flex-direction:column; }
-#meeting .dp9 .bx b{ font-size:13px; color:var(--ink); } #meeting .dp9 .bx.rd{ border-top-color:#C8373C; } #meeting .dp9 .bx.gy{ border-top-color:var(--violet); }
-#meeting .dp9 .ar9{ font-style:normal; font-size:11px; color:var(--sub); display:flex; flex-direction:column; align-items:center; }
-#meeting .dp9 .ar9::after{ content:""; width:34px; height:0; border-top:1.5px solid var(--ink); margin-top:2px; }
-#meeting .dp9 .ar9.q::after{ border-top-style:dashed; }
-section.active#meeting .dp9 .pt9{ animation:fo .4s 4.0s both; } section.active#meeting .dp9 .bx, section.active#meeting .dp9 .ar9{ animation:jin .45s var(--k) both; }
-#meeting .m1{ align-items:center; justify-content:space-between; }
+#meeting .a1{ display:flex; gap:16px; align-items:center; padding:14px 16px; border-top:2px solid var(--ink); background:#fff; }
+section.active#meeting .a1{ animation:jin .6s .4s both; }
+#meeting .dev{ width:62px; height:96px; flex:none; border-radius:10px; background:linear-gradient(160deg,#2B2B30,#111114); box-shadow:0 8px 18px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.08); position:relative; color:rgba(255,255,255,.55); font:600 10px/1 sans-serif; }
+#meeting .dev span{ position:absolute; bottom:10px; left:0; right:0; text-align:center; letter-spacing:.1em; }
+#meeting .dev .led{ position:absolute; top:12px; left:50%; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:#FF4D4F; box-shadow:0 0 6px #FF4D4F; }
+section.active#meeting .dev .led{ animation:m9b 1.2s ease-in-out 3; } @keyframes m9b{ 50%{ opacity:.2; } }
+#meeting .a1t{ display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--mute); } #meeting .a1t b{ font-size:13.5px; color:var(--ink); } #meeting .a1t .mg{ color:var(--violet); }
+#meeting .wv{ display:flex; align-items:center; gap:3px; height:26px; } #meeting .wv i{ width:3px; height:var(--h); background:#8C86A3; }
+section.active#meeting .wv i{ animation:m9w .5s var(--k) both; } @keyframes m9w{ from{ height:2px; } }
+#meeting .cB{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
 #meeting .lp{ width:100%; height:auto; overflow:visible; font-family:var(--en),"PingFang SC",sans-serif; }
-#meeting .lp .trk{ fill:none; stroke:#E6E1F2; stroke-width:2; stroke-dasharray:3 5; }
-#meeting .lp .ar{ fill:none; stroke:var(--violet); stroke-width:3; stroke-dasharray:100; stroke-dashoffset:0; }
+#meeting .lp .trk{ fill:none; stroke:#DCD5EE; stroke-width:2; stroke-dasharray:3 5; }
+#meeting .lp .ar{ fill:none; stroke:var(--violet); stroke-width:3.5; stroke-dasharray:100; stroke-dashoffset:0; }
 section.active#meeting .lp .ar{ animation:m9a var(--l) var(--a) linear both; } @keyframes m9a{ from{ stroke-dashoffset:100; } to{ stroke-dashoffset:0; } }
 #meeting .lp .nd{ fill:var(--ink); stroke:#fff; stroke-width:3; }
 section.active#meeting .lp .nd{ animation:m9n .4s var(--a) both; } @keyframes m9n{ from{ fill:#fff; stroke:#C9C6D3; } to{ fill:#2A1B6E; stroke:#fff; } }
-#meeting .lp .lb{ font-size:14px; font-weight:700; fill:var(--ink); } #meeting .lp .lb .n{ font:400 15px Georgia,serif; fill:var(--violet); } #meeting .lp .lb .sy{ font-size:11.5px; font-weight:400; fill:var(--mute); }
+#meeting .lp .lb{ font-size:16px; font-weight:700; fill:var(--ink); } #meeting .lp .lb .n{ font:400 17px Georgia,serif; fill:var(--violet); } #meeting .lp .lb .sy{ font-size:12.5px; font-weight:400; fill:var(--mute); }
 section.active#meeting .lp .lb{ animation:m9l .5s var(--a) both; } @keyframes m9l{ from{ opacity:.25; } to{ opacity:1; } }
-#meeting .lp .c1{ font-size:12px; fill:var(--mute); letter-spacing:.08em; } #meeting .lp .c2{ font-size:24px; font-weight:700; fill:var(--ink); } #meeting .lp .c3{ font-size:12px; fill:var(--violet); }
-#meeting .ap9{ width:100%; display:flex; align-items:center; gap:16px; padding-top:10px; border-top:1px solid #EEEAF5; font-size:12.5px; color:var(--sub); }
-#meeting .ap9 b{ color:var(--ink); font-size:12.5px; } #meeting .ap9 span{ display:flex; align-items:center; gap:6px; } #meeting .ap9 i{ width:8px; height:8px; background:var(--violet); }
+#meeting .lp .c1{ font-size:13px; fill:var(--mute); letter-spacing:.08em; } #meeting .lp .c2{ font-size:27px; font-weight:700; fill:var(--ink); } #meeting .lp .c3{ font-size:13px; fill:var(--violet); }
+#meeting .ap9{ width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding-top:10px; border-top:1px solid var(--hair); font-size:12.5px; color:var(--sub); }
+#meeting .ap9 b{ color:var(--ink); font-size:12.5px; width:100%; } #meeting .ap9 span{ display:flex; align-items:center; gap:6px; } #meeting .ap9 i{ width:8px; height:8px; background:var(--violet); }
 section.active#meeting .ap9{ animation:fo .6s 14.4s both; }
-#meeting .tb9{ width:100%; border-collapse:collapse; font-size:12.5px; }
-#meeting .tb9 th{ text-align:left; font-size:11px; color:var(--mute); font-weight:400; padding:2px 0 6px; border-bottom:1px solid #DDD7EA; }
-#meeting .tb9 td{ padding:8px 0; border-bottom:1px solid #F3F1F8; color:var(--ink); white-space:nowrap; }
-section.active#meeting .tb9 tbody tr{ animation:jin .5s var(--k) both; }
-#meeting .sw{ position:relative; } #meeting .sw .a{ position:absolute; left:0; top:8px; opacity:0; color:var(--mute); } #meeting .sw .a.rd{ color:#B3262B; }
-#meeting .sw .ok{ color:#1F7A4D; }
-section.active#meeting .sw .a{ animation:m9x var(--x) linear both; } @keyframes m9x{ 0%,99%{ opacity:1; } 100%{ opacity:0; } }
-section.active#meeting .sw .b{ animation:fo .4s var(--x) both; }
-#meeting .dc9{ border-top:2px solid var(--ink); padding-top:8px; }
-#meeting .dc9 .h, #meeting .fb9 .h{ display:flex; align-items:center; gap:8px; font-size:11px; color:var(--mute); } #meeting .dc9 .h span + span{ margin-left:auto; }
-#meeting .dc9 p{ margin:4px 0 8px; font-size:14px; font-weight:700; color:var(--ink); }
-#meeting .ch9{ display:flex; align-items:center; gap:8px; } #meeting .ch9 span{ font-size:12.5px; padding:4px 14px; border:1px solid #C9C6D3; border-radius:2px; color:var(--sub); }
-#meeting .ch9 .pk9{ background:var(--ink); border-color:var(--ink); color:#fff; } #meeting .ch9 em{ margin-left:auto; font-style:normal; font-size:11px; color:var(--mute); }
-section.active#meeting .dc9{ animation:jin .5s 7.6s both; }
-section.active#meeting .ch9 .pk9{ animation:m9p .4s 8.8s both; } @keyframes m9p{ from{ background:#fff; color:var(--sub); border-color:#C9C6D3; } }
-section.active#meeting .ch9 em{ animation:fo .4s 9.0s both; }
-#meeting .fb9{ border-top:2px solid var(--violet); padding-top:8px; }
+#meeting .cal9 .hd9, #meeting .cal9 .bd9{ display:grid; grid-template-columns:repeat(3,1fr); } #meeting .cal9 .hd9 span{ font-size:11px; color:var(--mute); text-align:center; padding-bottom:6px; border-bottom:1px solid #ECEAF2; }
+#meeting .cal9 .hd9 span:first-child{ color:#1890FF; font-weight:700; }
+#meeting .cal9 .bd9{ min-height:92px; margin-bottom:8px; } #meeting .cal9 .bd9 > span{ border-right:1px solid #F1F0F5; padding:6px 4px; } #meeting .cal9 .bd9 > span:last-child{ border-right:none; }
+#meeting .ev9{ display:flex; flex-direction:column; font-style:normal; font-size:11.5px; line-height:1.35; color:#0B4A8F; background:#E6F2FF; border-left:3px solid #1890FF; border-radius:3px; padding:5px 6px; }
+#meeting .ev9 b{ font-size:11px; } #meeting .ev9 small{ font-size:10px; color:#5B7DA3; margin-top:2px; }
+section.active#meeting .ev9{ animation:jin .5s var(--k) both; }
+#meeting .td9{ display:flex; flex-direction:column; gap:5px; padding-top:8px; border-top:1px solid #ECEAF2; font-size:12px; color:var(--ink); } #meeting .td9 b{ font-size:11px; color:var(--mute); font-weight:400; }
+#meeting .td9 span{ display:flex; align-items:center; gap:8px; } #meeting .td9 i{ width:11px; height:11px; border:1.5px solid #1890FF; border-radius:50%; }
+section.active#meeting .td9 span{ animation:jin .5s var(--k) both; }
+#meeting .msg{ display:flex; gap:10px; } #meeting .av{ width:30px; height:30px; flex:none; border-radius:8px; background:var(--ink); color:#fff; font:700 11px/30px sans-serif; text-align:center; font-style:normal; }
+#meeting .msg > div{ flex:1; } #meeting .mh{ display:flex; gap:8px; font-size:12px; } #meeting .mh span{ color:var(--mute); font-size:11px; }
+#meeting .mc{ margin-top:5px; border:1px solid #E5E8EF; border-radius:6px; padding:9px 11px; } #meeting .mc b{ font-size:13px; } #meeting .mc p{ margin:4px 0 8px; font-size:12px; color:var(--sub); line-height:1.5; }
+#meeting .ch9{ display:flex; gap:8px; } #meeting .ch9 span{ flex:1; text-align:center; font-size:12px; padding:5px 0; border:1px solid #D9DDE6; border-radius:5px; color:var(--sub); }
+#meeting .ch9 .pk9{ background:#1890FF; border-color:#1890FF; color:#fff; }
+#meeting .mf{ font-size:11px; color:var(--mute); margin-top:6px; }
+section.active#meeting .nt{ animation:jin .6s 7.6s both; }
+section.active#meeting .ch9 .pk9{ animation:m9p .4s 8.8s both; } @keyframes m9p{ from{ background:#fff; color:var(--sub); border-color:#D9DDE6; } }
+section.active#meeting .mf{ animation:fo .4s 9.0s both; }
+#meeting .aw.zw .bw-bar{ height:28px; background:#EBE7F3; border-bottom:1px solid #DDD7EA; display:flex; align-items:center; gap:7px; padding:0 12px; }
+#meeting .bw-bar i{ width:10px; height:10px; border-radius:50%; background:#FF6159; } #meeting .bw-bar i:nth-child(2){ background:#FFBD2E; } #meeting .bw-bar i:nth-child(3){ background:#28C941; }
+#meeting .bw-bar span{ margin-left:10px; flex:1; height:18px; border-radius:5px; background:#fff; font-size:10px; line-height:18px; color:#9C97AE; padding-left:10px; }
+#meeting .zh{ display:flex; align-items:baseline; gap:10px; padding-bottom:8px; border-bottom:2px solid var(--ink); } #meeting .zh > b{ font-size:14px; } #meeting .zh span{ font-size:11px; color:var(--mute); }
+#meeting .zh em{ margin-left:auto; font-style:normal; font-size:11px; color:var(--mute); } #meeting .zh .clk{ color:var(--violet); font-size:12.5px; }
+#meeting .id9{ font-size:12px; color:var(--sub); line-height:1.5; padding:7px 0 4px; min-height:42px; }
+#meeting .gt{ width:100%; height:auto; overflow:visible; font-family:var(--en),"PingFang SC",sans-serif; }
+#meeting .gt .ax{ font-size:10.5px; fill:var(--mute); } #meeting .gt .gl{ stroke:#EEEAF5; stroke-width:1; }
+#meeting .gt .tn{ font-size:12px; font-weight:700; fill:var(--ink); } #meeting .gt .to{ font-size:11px; fill:var(--mute); } #meeting .gt .to.rd{ fill:#C8373C; }
+#meeting .gt .b{ fill:#8B6BF0; transform-box:fill-box; transform-origin:left center; } #meeting .gt .bq{ fill:none; stroke:#C8373C; stroke-width:1.2; stroke-dasharray:4 3; }
+section.active#meeting .gt .b{ animation:m9g .8s var(--k) ease-out both; } @keyframes m9g{ from{ transform:scaleX(0); } }
+#meeting .gt .sa{ opacity:0; } section.active#meeting .gt .sa{ animation:m9x var(--x) linear both; } @keyframes m9x{ 0%,99%{ opacity:1; } 100%{ opacity:0; } }
+section.active#meeting .gt .bq.sa{ animation:fo .4s var(--k) both, m9o .3s var(--x) forwards; } @keyframes m9o{ to{ opacity:0; } }
+section.active#meeting .gt .sb{ animation:fo .5s var(--x) both; }
+#meeting .gt .ok{ font-size:10.5px; fill:#1F7A4D; } section.active#meeting .gt .ok{ animation:fo .4s var(--k) both; }
+#meeting .gt .dep{ stroke:var(--ink); stroke-width:1.2; stroke-dasharray:3 2; marker-end:none; } #meeting .gt .dpt{ font-size:10px; fill:var(--sub); }
+section.active#meeting .gt .dep, section.active#meeting .gt .dpt{ animation:fo .4s var(--k) both; }
+#meeting .gt .now line{ stroke:var(--violet); stroke-width:1.5; } #meeting .gt .now text{ font-size:10px; fill:var(--violet); font-weight:700; }
+section.active#meeting .gt .now{ animation:fo .3s 8.6s both, m9t 4s 8.6s linear both; } @keyframes m9t{ from{ transform:translateX(-224px); } }
+#meeting .fb9{ margin-top:auto; border-top:2px solid var(--violet); padding-top:8px; }
+#meeting .fb9 .h{ display:flex; align-items:center; gap:8px; font-size:11px; color:var(--mute); } #meeting .fb9 .h span{ margin-left:auto; }
 #meeting .fb9 .sqv{ width:8px; height:8px; background:var(--violet); } #meeting .fb9 .h b{ color:var(--violet); font-size:12.5px; }
-#meeting .fb9 p{ margin:6px 0; font-size:13.5px; line-height:1.65; color:var(--ink); min-height:46px; }
-#meeting .src9{ font-size:11px; color:var(--mute); }
+#meeting .fb9 p{ margin:6px 0; font-size:12.5px; line-height:1.6; color:var(--ink); min-height:80px; }
+#meeting .src9{ font-size:10.5px; color:var(--mute); }
 section.active#meeting .fb9{ animation:jin .5s 12.6s both; } section.active#meeting .src9{ animation:fo .4s 19.5s both; }
 #meeting .tw-c{ display:inline-block; width:6px; height:1em; vertical-align:-2px; margin-left:1px; background:var(--violet); animation:twb .9s steps(1) infinite; } @keyframes twb{ 50%{ opacity:0; } }
 #meeting .k9{ display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--ink); margin-top:18px; }
@@ -3283,42 +3302,46 @@ f();setTimeout(f,4000);})();</script>
 <p class="ans">闭环管理是 AI 中台的设计理念：业务中产生的每项承诺，由 AI 分派、跟踪、核验，直至结果回到发起人。</p>
 <div class="stage o p9">
 <div class="p9h"><span class="ex">图表 8</span>客户 A 扩产项目周会：3 项承诺经六个环节闭环，到期 3/3 完成</div>
-<div class="bw9"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 业务闭环 / 客户 A 扩产项目周会</span></div>
-<div class="qy9"><b>闭环对象</b><span>客户 A 扩产项目周会　发起人：陈总　参会 6 人</span><em>系统时间　<b class="clk">下周一 09:10</b></em></div>
 <div class="b9">
- <div class="m0">
-  <div class="pt9"><b>会议纪要</b><span>来自腾讯会议　15:00 结束</span></div>
-  <div class="mt"><b>客户 A 扩产项目周会</b><span>58 分钟　6 人　智能纪要</span></div>
-  <div class="tsc9">
-   <p style="--k:1.0s"><em>陈总</em>客户 A 下月追加 3,000 件，两个车间都要排进去。</p>
-   <p style="--k:1.5s"><em>王工</em><u style="--u:4.0s">周五前给出两个车间的排产方案</u>。</p>
-   <p style="--k:2.0s"><em>陈总</em>报价<u style="--u:4.5s">下周一前发客户</u>，刘敏负责。</p>
-   <p style="--k:2.5s"><em>客户</em>检测报告<u class="r" style="--u:5.0s">谁来补？</u>会上没说定。</p>
-   <p style="--k:3.0s"><em>刘敏</em>报价要等排产方案出来才能定交期。</p>
-  </div>
-  <div class="dp9"><div class="pt9"><b>承诺与依赖</b><span>AI 识别</span></div>
-   <div class="row"><span class="bx" style="--k:4.2s"><b>排产方案</b>王工　周五</span><i class="ar9" style="--k:4.8s">先于</i><span class="bx" style="--k:4.7s"><b>报价发客户</b>刘敏　周一</span></div>
-   <div class="row"><span class="bx rd" style="--k:5.2s"><b>检测报告</b>责任人未定</span><i class="ar9 q" style="--k:5.4s">交由</i><span class="bx gy" style="--k:5.5s"><b>发起人判断</b>陈总</span></div></div>
-  <div class="id9"><b>识别结果</b><span data-q="1">3 项承诺，其中 1 项责任人未定，交由发起人判断；报价依赖排产方案，按先后安排。</span></div>
+ <div class="cA">
+  <div class="aw tx"><div class="ab"><i class="tl tx">腾</i><b>腾讯会议</b><span>纪要　转写　录制</span></div>
+   <div class="ac"><div class="mt"><b>客户 A 扩产项目周会</b><span>15:00 已结束　58 分钟　线上 4 人</span></div>
+    <div class="tsc9">
+     <p style="--k:1.0s"><em>陈总</em>客户 A 下月追加 3,000 件，两个车间都要排进去。</p>
+     <p style="--k:1.5s"><em>王工</em><u style="--u:4.0s">周五前给出两个车间的排产方案</u>。</p>
+     <p style="--k:2.0s"><em>陈总</em>报价<u style="--u:4.5s">下周一前发客户</u>，刘敏负责。</p>
+     <p style="--k:2.5s"><em>客户</em>检测报告<u class="r" style="--u:5.0s">谁来补？</u>会上没说定。</p>
+     <p style="--k:3.0s"><em>刘敏</em>报价要等排产方案出来才能定交期。</p>
+    </div></div></div>
+  <div class="a1"><div class="dev"><i class="led"></i><span>A1</span></div>
+   <div class="a1t"><b>钉钉 A1 录音卡</b><span>会议室线下 2 人发言，录音 58:12</span><div class="wv"><i style="--h:6px;--k:0.40s"></i><i style="--h:12px;--k:0.45s"></i><i style="--h:18px;--k:0.50s"></i><i style="--h:9px;--k:0.55s"></i><i style="--h:22px;--k:0.60s"></i><i style="--h:14px;--k:0.65s"></i><i style="--h:8px;--k:0.70s"></i><i style="--h:16px;--k:0.75s"></i><i style="--h:24px;--k:0.80s"></i><i style="--h:11px;--k:0.85s"></i><i style="--h:7px;--k:0.90s"></i><i style="--h:15px;--k:0.95s"></i><i style="--h:20px;--k:1.00s"></i><i style="--h:10px;--k:1.05s"></i><i style="--h:6px;--k:1.10s"></i><i style="--h:13px;--k:1.15s"></i><i style="--h:19px;--k:1.20s"></i><i style="--h:8px;--k:1.25s"></i><i style="--h:12px;--k:1.30s"></i><i style="--h:5px;--k:1.35s"></i></div><span class="mg">已转写，与线上纪要合并</span></div></div>
  </div>
- <div class="m1"><svg class="lp" viewBox="0 0 520 430"><circle class="trk" cx="260" cy="205" r="138"/><path class="ar" pathLength="100" d="M260.0 67.0A138 138 0 0 1 379.5 136.0" style="--a:1.0s;--l:2.8s"/><path class="ar" pathLength="100" d="M379.5 136.0A138 138 0 0 1 379.5 274.0" style="--a:4.0s;--l:2.0s"/><path class="ar" pathLength="100" d="M379.5 274.0A138 138 0 0 1 260.0 343.0" style="--a:6.2s;--l:2.4s"/><path class="ar" pathLength="100" d="M260.0 343.0A138 138 0 0 1 140.5 274.0" style="--a:8.8s;--l:1.6s"/><path class="ar" pathLength="100" d="M140.5 274.0A138 138 0 0 1 140.5 136.0" style="--a:10.6s;--l:2.0s"/><path class="ar" pathLength="100" d="M140.5 136.0A138 138 0 0 1 260.0 67.0" style="--a:12.8s;--l:1.2s"/><circle class="nd" cx="260.0" cy="67.0" r="7" style="--a:0.8s"/><circle class="nd" cx="379.5" cy="136.0" r="7" style="--a:3.8s"/><circle class="nd" cx="379.5" cy="274.0" r="7" style="--a:6.0s"/><circle class="nd" cx="260.0" cy="343.0" r="7" style="--a:8.6s"/><circle class="nd" cx="140.5" cy="274.0" r="7" style="--a:10.4s"/><circle class="nd" cx="140.5" cy="136.0" r="7" style="--a:12.6s"/><text class="lb" x="260.0" y="23.0" text-anchor="middle" style="--a:0.8s"><tspan class="n">01</tspan> 获取纪要<tspan class="sy" x="260.0" dy="16">腾讯会议连接器</tspan></text><text class="lb" x="398.6" y="125.0" text-anchor="start" style="--a:3.8s"><tspan class="n">02</tspan> 识别承诺<tspan class="sy" x="398.6" dy="16">纪要技能</tspan></text><text class="lb" x="398.6" y="285.0" text-anchor="start" style="--a:6.0s"><tspan class="n">03</tspan> 分派到人<tspan class="sy" x="398.6" dy="16">钉钉 MCP</tspan></text><text class="lb" x="260.0" y="379.0" text-anchor="middle" style="--a:8.6s"><tspan class="n">04</tspan> 跟踪进度<tspan class="sy" x="260.0" dy="16">钉钉日程与待办</tspan></text><text class="lb" x="121.4" y="285.0" text-anchor="end" style="--a:10.4s"><tspan class="n">05</tspan> 到期核验<tspan class="sy" x="121.4" dy="16">邮件与共享目录</tspan></text><text class="lb" x="121.4" y="125.0" text-anchor="end" style="--a:12.6s"><tspan class="n">06</tspan> 反馈发起人<tspan class="sy" x="121.4" dy="16">钉钉工作通知</tspan></text><text class="c1" x="260" y="183" text-anchor="middle">AI Native</text><text class="c2" x="260" y="211" text-anchor="middle">闭环管理</text><text class="c3" x="260" y="237" text-anchor="middle"><tspan class="lpst">3/3 已核验，闭环完成</tspan></text></svg>
+ <div class="cB"><svg class="lp" viewBox="0 0 520 430"><circle class="trk" cx="260" cy="205" r="138"/><path class="ar" pathLength="100" d="M260.0 67.0A138 138 0 0 1 379.5 136.0" style="--a:1.0s;--l:2.8s"/><path class="ar" pathLength="100" d="M379.5 136.0A138 138 0 0 1 379.5 274.0" style="--a:4.0s;--l:2.0s"/><path class="ar" pathLength="100" d="M379.5 274.0A138 138 0 0 1 260.0 343.0" style="--a:6.2s;--l:2.4s"/><path class="ar" pathLength="100" d="M260.0 343.0A138 138 0 0 1 140.5 274.0" style="--a:8.8s;--l:1.6s"/><path class="ar" pathLength="100" d="M140.5 274.0A138 138 0 0 1 140.5 136.0" style="--a:10.6s;--l:2.0s"/><path class="ar" pathLength="100" d="M140.5 136.0A138 138 0 0 1 260.0 67.0" style="--a:12.8s;--l:1.2s"/><circle class="nd" cx="260.0" cy="67.0" r="7" style="--a:0.8s"/><circle class="nd" cx="379.5" cy="136.0" r="7" style="--a:3.8s"/><circle class="nd" cx="379.5" cy="274.0" r="7" style="--a:6.0s"/><circle class="nd" cx="260.0" cy="343.0" r="7" style="--a:8.6s"/><circle class="nd" cx="140.5" cy="274.0" r="7" style="--a:10.4s"/><circle class="nd" cx="140.5" cy="136.0" r="7" style="--a:12.6s"/><text class="lb" x="260.0" y="23.0" text-anchor="middle" style="--a:0.8s"><tspan class="n">01</tspan> 获取纪要<tspan class="sy" x="260.0" dy="16">腾讯会议连接器</tspan></text><text class="lb" x="398.6" y="125.0" text-anchor="start" style="--a:3.8s"><tspan class="n">02</tspan> 识别承诺<tspan class="sy" x="398.6" dy="16">纪要技能</tspan></text><text class="lb" x="398.6" y="285.0" text-anchor="start" style="--a:6.0s"><tspan class="n">03</tspan> 分派到人<tspan class="sy" x="398.6" dy="16">钉钉 MCP</tspan></text><text class="lb" x="260.0" y="379.0" text-anchor="middle" style="--a:8.6s"><tspan class="n">04</tspan> 跟踪进度<tspan class="sy" x="260.0" dy="16">钉钉日程与待办</tspan></text><text class="lb" x="121.4" y="285.0" text-anchor="end" style="--a:10.4s"><tspan class="n">05</tspan> 到期核验<tspan class="sy" x="121.4" dy="16">邮件与共享目录</tspan></text><text class="lb" x="121.4" y="125.0" text-anchor="end" style="--a:12.6s"><tspan class="n">06</tspan> 反馈发起人<tspan class="sy" x="121.4" dy="16">钉钉工作通知</tspan></text><text class="c1" x="260" y="183" text-anchor="middle">AI Native</text><text class="c2" x="260" y="211" text-anchor="middle">闭环管理</text><text class="c3" x="260" y="237" text-anchor="middle"><tspan class="lpst">3/3 已核验，闭环完成</tspan></text></svg>
   <div class="ap9"><b>同一闭环适用于</b><span><i></i>审批事项</span><span><i></i>回款承诺</span><span><i></i>客诉处理</span><span><i></i>项目里程碑</span></div>
  </div>
- <div class="m2">
-  <div class="pt9"><b>承诺事项</b><span>经钉钉 MCP 写入日程与待办</span></div>
-  <table class="tb9"><thead><tr><th>事项</th><th>责任人</th><th>时限</th><th>状态</th></tr></thead><tbody>
-   <tr style="--k:6.3s"><td>两个车间排产方案</td><td>王工</td><td>周五 10:00</td><td class="sw"><span class="a" style="--x:10.4s">已写入日程</span><span class="b ok" style="--x:10.4s">✓ 周五 09:40 提交</span></td></tr>
-   <tr style="--k:6.8s"><td>报价发客户 A</td><td>刘敏</td><td>周一 09:00</td><td class="sw"><span class="a" style="--x:11.6s">已写入待办</span><span class="b ok" style="--x:11.6s">✓ 周一 08:52 发出</span></td></tr>
-   <tr style="--k:7.3s"><td>补充检测报告</td><td class="sw"><span class="a rd" style="--x:9.0s">待判断</span><span class="b" style="--x:9.0s">质量部 李工</span></td><td>周一 09:00</td><td class="sw"><span class="a" style="--x:11.0s">待分派</span><span class="b ok" style="--x:11.0s">✓ 周一 08:30 上传</span></td></tr>
-  </tbody></table>
-  <div class="dc9"><div class="h"><span>工作通知　发给陈总</span><span>15:04</span></div><p>客户要的检测报告，由谁来补？</p><div class="ch9"><span class="pk9">质量部</span><span>销售部</span><em>陈总已选择，15:12</em></div></div>
-  <div class="fb9"><div class="h"><i class="sqv"></i><b>AI 中台</b><span>反馈发起人陈总　下周一 09:10</span></div>
-   <p data-q="2">周会 3 项承诺已全部完成：排产方案周五 09:40 提交；检测报告由质量部李工补齐，周一 08:30 上传；报价周一 08:52 发出客户 A。已归入客户 A 项目时间线。</p>
-   <div class="src9">核验依据　1 钉钉待办记录　2 邮件发送记录　3 共享目录文件</div></div>
+ <div class="cC">
+  <div class="aw dd"><div class="ab"><i class="tl dd">钉</i><b>钉钉</b><span>日历</span></div>
+   <div class="ac"><div class="cal9"><div class="hd9"><span>周四 今天</span><span>周五</span><span>周一</span></div>
+    <div class="bd9"><span></span><span><i class="ev9" style="--k:6.3s"><b>10:00</b>两个车间排产方案截止<small>王工　来自 AI 中台</small></i></span><span><i class="ev9" style="--k:6.8s"><b>09:00</b>报价发客户 A<small>刘敏　来自 AI 中台</small></i></span></div></div>
+    <div class="td9"><b>待办</b><span style="--k:6.5s"><i></i>王工　排产方案</span><span style="--k:7.0s"><i></i>刘敏　报价</span><span style="--k:9.2s"><i></i>李工　检测报告</span></div></div></div>
+  <div class="aw dd nt"><div class="ab"><i class="tl dd">钉</i><b>钉钉</b><span>工作通知</span></div>
+   <div class="ac"><div class="msg"><i class="av">AI</i><div><div class="mh"><b>AI 中台</b><span>15:04</span></div>
+    <div class="mc"><b>请确认责任人</b><p>客户 A 扩产项目周会：客户要的检测报告，由谁来补？</p><div class="ch9"><span class="pk9">质量部</span><span>销售部</span></div></div>
+    <div class="mf">陈总已选择质量部　15:12</div></div></div></div></div>
  </div>
-</div></div>
+ <div class="cD">
+  <div class="aw zw"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 业务闭环 / 客户 A 扩产项目周会</span></div>
+   <div class="ac"><div class="zh"><b>承诺跟踪</b><span>发起人：陈总</span><em>系统时间　<b class="clk">周一 09:10</b></em></div>
+    <div class="id9" data-q="1">AI 识别 3 项承诺：1 项责任人未定，交由发起人判断；报价依赖排产方案。</div>
+    <svg class="gt" viewBox="0 0 380 190"><text class="ax" x="128" y="12" text-anchor="middle">今天</text><line class="gl" x1="128" y1="20" x2="128" y2="170"/><text class="ax" x="248" y="12" text-anchor="middle">周五</text><line class="gl" x1="248" y1="20" x2="248" y2="170"/><text class="ax" x="348" y="12" text-anchor="middle">周一</text><line class="gl" x1="348" y1="20" x2="348" y2="170"/><text class="tn" x="0" y="48">排产方案</text><text class="to" x="0" y="63">王工</text><rect class="b" x="128" y="44" width="120" height="12" style="--k:4.2s"/><text class="ok" x="241" y="72" text-anchor="end" style="--k:10.4s">✓ 周五 09:40 提交</text><text class="tn" x="0" y="98">报价发客户 A</text><text class="to" x="0" y="113">刘敏</text><rect class="b" x="248" y="94" width="100" height="12" style="--k:4.6s"/><text class="ok" x="341" y="122" text-anchor="end" style="--k:11.6s">✓ 周一 08:52 发出</text><text class="tn" x="0" y="148">补充检测报告</text><text class="to rd sa" x="0" y="163" style="--x:9.0s">待判断</text><text class="to sb" x="0" y="163" style="--x:9.0s">质量部 李工</text><rect class="bq sa" x="128" y="144" width="220" height="12" style="--k:5.0s;--x:9.0s"/><rect class="b sb" x="128" y="144" width="220" height="12" style="--x:9.0s"/><text class="ok" x="341" y="172" text-anchor="end" style="--k:11.0s">✓ 周一 08:30 上传</text><path class="dep" d="M248 56 L248 88" style="--k:5.2s"/><text class="dpt" x="254" y="86" style="--k:5.2s">排产方案先于报价</text><g class="now"><line x1="352" y1="18" x2="352" y2="172"/><text x="352" y="186" text-anchor="middle">现在</text></g></svg>
+    <div class="fb9"><div class="h"><i class="sqv"></i><b>反馈发起人</b><span>周一 09:10　同步至钉钉</span></div>
+     <p data-q="2">周会 3 项承诺已全部完成：排产方案周五 09:40 提交；检测报告由质量部李工补齐，周一 08:30 上传；报价周一 08:52 发出客户 A。已归入客户 A 项目时间线。</p>
+     <div class="src9">核验依据　1 钉钉待办记录　2 邮件发送记录　3 共享目录文件</div></div>
+   </div></div>
+ </div>
+</div>
 <div class="k9">
- <div style="--dd:4.0s"><b class="n"><span class="c9" data-to="3">3</span></b><small>项承诺</small><div class="v"><i class="o"></i><i class="o"></i><i class="r"></i></div><span>识别自 58 分钟会议纪要</span></div>
+ <div style="--dd:4.0s"><b class="n"><span class="c9" data-to="3">3</span></b><small>项承诺</small><div class="v"><i class="o"></i><i class="o"></i><i class="r"></i></div><span>识别自线上与线下两路纪要</span></div>
  <div style="--dd:6.3s"><b class="n"><span class="c9" data-to="5">5</span></b><small>项写入钉钉</small><div class="v"><i class="o"></i><i class="o"></i><i class="p"></i><i class="p"></i><i class="p"></i></div><span>2 项日程、3 条待办，无需手工录入</span></div>
  <div style="--dd:7.6s"><b class="n"><span class="c9" data-to="1">1</span></b><small>项交由发起人判断</small><div class="v"><i class="r"></i></div><span>责任人未定的事项，不由 AI 代为决定</span></div>
  <div class="hl" style="--dd:10.4s"><b class="n"><span class="c9" data-to="3">3</span>/3</b><small>到期核验完成</small><div class="v"><i class="o"></i><i class="o"></i><i class="o"></i></div><span>依据原始记录核验，结果回到发起人</span></div>
@@ -3652,7 +3675,7 @@ const tip=document.getElementById('tip');ui();setTimeout(()=>tip.classList.add('
   var clk=s.querySelector('.clk'), st=s.querySelector('.lpst');
   [[0,'今天 15:00','获取纪要中'],[3.8,'今天 15:02','识别承诺中'],[6.0,'今天 15:04','分派到人'],[8.6,'今天 15:12','跟踪进度'],[10.4,'周五 09:40','到期核验 1/3'],[11.0,'周一 08:30','到期核验 2/3'],[11.6,'周一 08:52','到期核验 3/3'],[12.6,'周一 09:10','反馈发起人'],[14.0,null,'3/3 已核验，闭环完成']].forEach(function(e){
    later(function(){ if(e[1]) clk.textContent=e[1]; st.textContent=e[2]; }, e[0]*1000); });
-  later(function(){ stream(s.querySelector('[data-q="1"]'), null, 46); }, 5600);
+  later(function(){ stream(s.querySelector('[data-q="1"]'), null, 46); }, 5400);
   later(function(){ stream(s.querySelector('[data-q="2"]'), null, 62); }, 13100);
   s.querySelectorAll('.c9').forEach(function(el){ var b=+el.dataset.to, d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=0;
    later(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/900); el.textContent=Math.round(b*(1-Math.pow(1-p,2))); if(p<1) requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); });
