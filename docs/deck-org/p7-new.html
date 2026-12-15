@@ -2648,33 +2648,109 @@ section.active#chain .sk7{ animation:sk7 1.3s linear infinite, skout .4s 4.4s ea
 section.active#chain .w7-log p{ animation:jin .35s var(--k) both; }
 #chain .w7-log time{ font-family:var(--en); color:#9C97AE; } #chain .w7-log b{ color:var(--ink); font-weight:700; }
 #chain .w7-log span.r{ color:#B3262B; } #chain .w7-log p.dn b{ color:var(--violet); }
-#chain .p7t{ margin-top:16px; border-top:2px solid var(--ink); font-size:15px; }
-#chain .p7t > div{ display:grid; grid-template-columns:170px 150px 560px 1fr; gap:16px; padding:6px 0; border-bottom:1px solid var(--hair); color:var(--sub); }
+#chain .p7t{ margin-top:22px; border-top:2px solid var(--ink); font-size:15px; }
+#chain .p7t > div{ display:grid; grid-template-columns:170px 150px 560px 1fr; gap:16px; padding:9px 0; border-bottom:1px solid var(--hair); color:var(--sub); }
 #chain .p7t .hd{ font-size:13px; color:var(--mute); padding:8px 0 6px; } #chain .p7t b{ color:var(--ink); }
-#chain .ch-row{ grid-template-columns:repeat(5,1fr) 1.25fr !important; gap:16px !important; }
-section.active#chain .ch-wire .pk{ animation:pk 4.8s .6s linear forwards; }
-#chain .ch-n p{ font-size:12.5px !important; } #chain .ch-n b{ font-size:15.5px !important; } #chain .ch-n .sys{ font-size:11px !important; }
-#chain .sys i.k4{ background:#7232DF; }
-#chain .ch-end .fu{ margin:2px 0 0; padding-left:16px; font-size:12px; color:var(--sub); line-height:1.6; }
-section.active#chain .sk7{ animation:sk7 1.3s linear infinite, skout .4s 5.3s ease-out forwards !important; }
-section.active#chain .w7-st .r1{ animation:jout .3s 5.5s forwards !important; } section.active#chain .w7-st .r2{ animation:jin .3s 5.6s forwards !important; }
-#chain .w7-bt{ grid-template-columns:1fr 430px !important; }
-#chain .crm7{ background:#fff; border-radius:8px; box-shadow:0 1px 3px rgba(30,15,80,.08); overflow:hidden; font-size:12.5px; display:flex; flex-direction:column; }
-#chain .crm7 .cb{ display:flex; align-items:center; gap:8px; padding:7px 12px; background:#F1F6F7; border-bottom:1px solid #E2ECEE; }
-#chain .crm7 .cb i{ font-style:normal; width:18px; height:18px; border-radius:4px; color:#fff; font:700 11px/18px var(--en); text-align:center; background:#58C1CB; }
-#chain .crm7 .cb b{ font-size:12.5px; } #chain .crm7 .cb span{ margin-left:auto; font-size:11px; color:var(--mute); }
-#chain .crm7 .cf{ display:grid; grid-template-columns:repeat(4,1fr); padding:7px 12px; border-bottom:1px solid #F0EDF7; }
-#chain .crm7 .cf span{ display:flex; flex-direction:column; font-weight:700; color:var(--ink); } #chain .crm7 .cf small{ font-weight:400; font-size:10.5px; color:var(--mute); }
-#chain .crm7 .al{ margin:7px 12px 0; padding:6px 10px; border-left:3px solid #C8373C; background:#FDF1F1; display:flex; flex-direction:column; opacity:0; }
-#chain .crm7 .al b{ color:#B3262B; font-size:12.5px; } #chain .crm7 .al small{ font-size:10.5px; color:var(--sub); }
-section.active#chain .crm7 .al{ animation:jin .4s 5.5s both; }
-#chain .crm7 .tk{ display:block !important; padding:6px 12px 8px; } #chain .crm7 .th{ font-size:11px; color:var(--mute); margin-bottom:2px; opacity:0; }
-section.active#chain .crm7 .th{ animation:jin .3s 5.8s both; }
-#chain .crm7 .tk p{ margin:0; display:grid; grid-template-columns:14px 1fr auto; gap:8px; align-items:center; padding:3px 0; border-top:1px solid #F5F3FA; opacity:0; }
-section.active#chain .crm7 .tk p{ animation:jin .35s var(--k) both; }
-#chain .crm7 .tk p > span{ width:auto !important; max-width:none !important; white-space:nowrap; font-size:12.5px !important; color:var(--ink) !important; writing-mode:horizontal-tb; display:block !important; }
-#chain .crm7 .tk i{ width:11px; height:11px; border:1.5px solid #B9B2CC; border-radius:3px; } #chain .crm7 .tk em{ font-style:normal; font-size:10.5px; color:var(--mute); }
-#chain .w7-log{ font-size:12px !important; } #chain .w7-log p{ padding:2px 0 !important; }
+
+#chain .w7-bt{ grid-template-columns:1fr 520px !important; }
+#chain .w7-log p span[data-tw]{ white-space:nowrap; }
+#chain .tw-c{ display:inline-block; width:7px; height:1em; vertical-align:-2px; margin-left:1px; background:var(--violet); animation:twb .8s steps(1) infinite; }
+@keyframes twb{ 50%{ opacity:0; } }
+#chain .nb7{ background:linear-gradient(180deg,#FBFAFF,#fff); border-radius:8px; box-shadow:0 0 0 1px #E4DCF8, 0 1px 3px rgba(30,15,80,.08); padding:10px 16px 12px; display:flex; flex-direction:column; gap:8px; opacity:0; }
+section.active#chain .nb7{ animation:jin .4s 4.6s both; }
+#chain .nb7 .nh{ display:flex; align-items:center; gap:8px; font-size:12px; color:var(--mute); }
+#chain .nb7 .nh img{ width:20px; height:20px; border-radius:50%; background:var(--vg); padding:3px; filter:none; }
+#chain .nb7 .nh b{ color:var(--violet); font-size:12.5px; }
+#chain .nb7 .tw{ margin:0; font-size:14.5px; line-height:1.7; color:var(--ink); min-height:74px; }
+#chain .nb7 .ci{ display:flex; gap:6px; flex-wrap:wrap; }
+#chain .nb7 .ci span{ display:inline-flex; align-items:center; gap:4px; font-size:11px; color:var(--sub); background:#F4F1FB; border-radius:10px; padding:2px 8px 2px 3px; opacity:0; }
+#chain .nb7 .ci i{ font-style:normal; width:14px; height:14px; border-radius:50%; color:#fff; font:700 8.5px/14px var(--en); text-align:center; }
+#chain .nb7 .ci i.k1{ background:#58C1CB; } #chain .nb7 .ci i.k2{ background:#4A89D1; } #chain .nb7 .ci i.k3{ background:#5B53D9; }
+#chain .nb7 .ac{ display:flex; gap:8px; }
+#chain .nb7 .ac span{ font-size:12px; padding:5px 12px; border-radius:16px; border:1px solid #DCD6EE; color:var(--ink); opacity:0; }
+#chain .nb7 .ac span.on{ background:var(--violet); border-color:var(--violet); color:#fff; }
+#chain .nb7 .sy{ font-size:11.5px; color:#1E7A3C; opacity:0; }
+section.active#chain .nb7 .ci span, section.active#chain .nb7 .ac span, section.active#chain .nb7 .sy{ animation:jin .35s var(--k) both; }
+#chain .cmp{ margin-top:18px; border-top:2px solid var(--ink); padding-top:12px; display:grid; grid-template-columns:300px 1fr; column-gap:28px; row-gap:10px; align-items:center; }
+#chain .cmp-l b{ display:block; font-size:17px; } #chain .cmp-l span{ font-size:13px; color:var(--mute); }
+#chain .cmp-r{ display:flex; align-items:flex-end; gap:12px; }
+#chain .reel{ flex:1; display:flex; flex-direction:column; gap:4px; } #chain .reel.res{ flex:1.05; }
+#chain .reel small{ font-size:11.5px; color:var(--mute); letter-spacing:.04em; }
+#chain .reel .win{ height:40px; overflow:hidden; border:1px solid #DCD6EE; border-radius:8px; background:#fff; position:relative;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%); mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%); }
+#chain .reel ul{ list-style:none; margin:0; padding:0; transform:translateY(calc(var(--i,3) * -40px)); transition:transform .75s cubic-bezier(.25,1.3,.4,1); }
+#chain .reel li{ height:40px; line-height:40px; padding:0 12px; font-size:14px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#chain .reel.res .win{ border:none; background:var(--vg); } #chain .reel.res li{ color:#fff; font-weight:700; }
+#chain .cmp-r .x{ font-style:normal; font:700 18px/40px var(--en); color:var(--mute); }
+#chain .cmp-h{ grid-column:2; display:flex; align-items:center; gap:8px; font-size:12.5px; }
+#chain .cmp-h .lb{ color:var(--mute); margin-right:4px; }
+#chain .cmp-h .hc{ padding:3px 10px; border-radius:12px; background:#EFEAFD; color:var(--violet); font-weight:700; }
+#chain .cmp-h .hc em{ font-style:normal; font-weight:400; color:var(--sub); margin-left:4px; }
+#chain .cmp-h .nx{ padding:3px 12px; border-radius:12px; border:1.5px dashed #B9A6F0; color:var(--violet); }
+#chain .cmp.run .hc, #chain .cmp.run .nx{ opacity:0; transition:opacity .4s; } #chain .cmp.run .hc.on, #chain .cmp.run .nx.on{ opacity:1; }
+
+section#radar .stage.p8{ margin-top:22px; justify-content:flex-start !important; flex:none !important; display:flex; flex-direction:column; }
+#radar .p8h{ font-size:17px; color:var(--sub); padding-bottom:12px; border-bottom:2px solid var(--ink); display:flex; gap:14px; margin-bottom:18px; }
+#radar .p8h .ex{ font-weight:700; color:var(--ink); }
+#radar .bw8{ border-radius:10px; overflow:hidden; background:#F6F4FB; box-shadow:0 0 0 1px #DDD6F0, 0 24px 50px rgba(40,20,100,.16), 0 4px 10px rgba(40,20,100,.06); }
+#radar .bw-bar{ height:28px; background:#EBE7F3; border-bottom:1px solid #DDD7EA; display:flex; align-items:center; gap:7px; padding:0 12px; }
+#radar .bw-bar i{ width:10px; height:10px; border-radius:50%; background:#FF6159; } #radar .bw-bar i:nth-child(2){ background:#FFBD2E; } #radar .bw-bar i:nth-child(3){ background:#28C941; }
+#radar .bw-bar span{ margin-left:12px; flex:1; height:18px; border-radius:5px; background:#fff; font-size:10px; line-height:18px; color:#9C97AE; padding-left:10px; }
+#radar .bw8-body{ display:grid; grid-template-columns:270px 1fr 560px; gap:14px; padding:14px; height:490px; }
+#radar .c1, #radar .c2, #radar .c3{ background:#fff; border-radius:8px; box-shadow:0 1px 3px rgba(30,15,80,.08); padding:10px 14px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+#radar .c3{ background:linear-gradient(180deg,#FBFAFF,#fff); box-shadow:0 0 0 1px #E4DCF8, 0 1px 3px rgba(30,15,80,.08); gap:8px; }
+#radar .hd{ display:flex; align-items:center; gap:7px; font-size:12px; color:var(--mute); padding-bottom:8px; border-bottom:1px solid #F0EDF7; margin-bottom:6px; }
+#radar .hd b{ color:var(--ink); font-size:13px; } #radar .hd > span{ margin-left:auto; }
+#radar .hd > i{ font-style:normal; width:18px; height:18px; border-radius:4px; color:#fff; font:700 10px/18px var(--en); text-align:center; }
+#radar .hd i.k1{ background:#58C1CB; } #radar .hd i.k4{ background:#7232DF; }
+#radar .c3 .hd img{ width:20px; height:20px; border-radius:50%; background:var(--vg); padding:3px; } #radar .c3 .hd b{ color:var(--violet); }
+#radar .cl8{ list-style:none; margin:0; padding:0; }
+#radar .cl8 li{ display:grid; grid-template-columns:56px 1fr auto; align-items:center; gap:6px; font-size:12.5px; padding:7px 6px; border-bottom:1px solid #F5F3FA; color:var(--sub); position:relative; }
+#radar .cl8 li b{ color:var(--ink); } #radar .cl8 li em{ font-style:normal; font:700 11.5px var(--en); color:var(--violet); opacity:0; }
+#radar .cl8 li::before{ content:""; position:absolute; inset:0; background:rgba(114,50,223,.08); border-left:2px solid var(--violet); opacity:0; }
+section.active#radar .cl8 li::before{ animation:scn8 .6s var(--k) both; } section.active#radar .cl8 li em{ animation:jin .3s calc(var(--k) + .35s) both; }
+@keyframes scn8{ 0%{ opacity:0; } 30%{ opacity:1; } 100%{ opacity:0; } }
+#radar .cl8 li.more{ display:block; color:var(--mute); font-size:11.5px; border:none; opacity:0; } section.active#radar .cl8 li.more{ animation:jin .4s var(--k) both; }
+#radar .c2 .hd .q{ font-size:11px; color:var(--sub); background:#F4F1FB; border-radius:5px; padding:2px 8px; white-space:nowrap; }
+#radar .fn{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:4px 0 10px; border-bottom:1px solid #F0EDF7; }
+#radar .fn small{ display:block; font-size:11px; color:var(--mute); } #radar .fn b{ font:700 24px var(--en); color:var(--ink); }
+#radar .fn .hl b{ color:var(--violet); }
+#radar .fn i{ display:block; height:5px; border-radius:2px; background:#E4DEF6; width:0; margin-top:3px; } #radar .fn .hl i{ background:var(--violet); min-width:6px; }
+section.active#radar .fn div:nth-child(1) i{ animation:p8w 3.6s .8s linear forwards; } section.active#radar .fn div:nth-child(2) i{ animation:p8w 2.8s 1.8s linear forwards; } section.active#radar .fn div:nth-child(3) i{ animation:p8w 1.8s 3.4s linear forwards; }
+@keyframes p8w{ to{ width:var(--w); } }
+#radar .nw{ list-style:none; margin:4px 0 0; padding:0; }
+#radar .nw li{ display:grid; grid-template-columns:1fr auto; grid-template-rows:auto auto; column-gap:10px; padding:5px 0; border-bottom:1px solid #F5F3FA; opacity:0; }
+section.active#radar .nw li{ animation:jin .35s var(--k) both; }
+#radar .nw small{ font-size:10.5px; color:var(--mute); } #radar .nw li > span{ grid-row:2; font-size:13px; color:var(--ink); }
+#radar .nw .tg{ grid-row:1 / span 2; align-self:center; font-style:normal; font-size:11px; padding:2px 8px; border-radius:10px; opacity:0; }
+section.active#radar .nw .tg{ animation:jin .3s calc(var(--k) + .35s) both; }
+#radar .nw .k8 .tg{ background:#EFEAFD; color:var(--violet); font-weight:700; }
+#radar .nw .f8 .tg{ color:#9C97AE; background:#F5F4F8; }
+section.active#radar .nw .f8 > span, section.active#radar .nw .f8 small{ animation:p8f .4s calc(var(--k) + .35s) forwards; }
+@keyframes p8f{ to{ color:#C3BFD0; } }
+#radar .rc{ position:relative; border:1px solid #ECE8F5; background:#fff; border-radius:8px; padding:8px 12px; display:flex; flex-direction:column; gap:3px; }
+#radar .rc .t{ display:flex; align-items:center; gap:8px; } #radar .rc .t b{ font-size:14px; }
+#radar .rc .tg{ font-style:normal; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:4px; }
+#radar .rc .tg.o{ background:#EFEAFD; color:var(--violet); } #radar .rc .tg.w{ background:#FFF4E0; color:#B25E09; } #radar .rc .tg.g{ background:#E3F5F6; color:#23808A; }
+#radar .rc p{ margin:0; font-size:12.5px; line-height:1.55; color:var(--sub); }
+#radar .rc .f{ display:flex; align-items:center; font-size:10.5px; color:var(--mute); }
+#radar .rc .f em{ margin-left:auto; font-style:normal; position:relative; font-size:11px; }
+#radar .rc .f em span{ padding:2px 9px; border-radius:10px; } #radar .rc .f .a{ background:var(--violet); color:#fff; } #radar .rc .f .b{ position:absolute; right:0; top:0; white-space:nowrap; color:#1E7A3C; background:#E7F6EC; opacity:0; }
+section.active#radar .rc .f .a{ animation:jout .2s calc(var(--k) + 2.6s) forwards; } section.active#radar .rc .f .b{ animation:jin .3s calc(var(--k) + 2.7s) forwards; }
+#radar .sk8{ position:absolute; inset:0; z-index:2; border-radius:8px; background:
+  linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 65%) -150% 0/50% 100% no-repeat,
+  linear-gradient(#ECE8F5,#ECE8F5) 12px 12px/52% 11px no-repeat, linear-gradient(#F2EFF8,#F2EFF8) 12px 34px/84% 9px no-repeat,
+  linear-gradient(#F2EFF8,#F2EFF8) 12px 52px/30% 8px no-repeat, #fff; }
+section.active#radar .sk8{ animation:sk8 1.3s linear infinite, skout .35s var(--k) ease-out forwards; }
+@keyframes sk8{ to{ background-position:250% 0, 12px 12px, 12px 34px, 12px 52px, 0 0; } }
+@keyframes skout{ to{ opacity:0; visibility:hidden; } }
+#radar .tw-c{ display:inline-block; width:6px; height:1em; vertical-align:-2px; margin-left:1px; background:var(--violet); animation:twb .8s steps(1) infinite; }
+@keyframes twb{ 50%{ opacity:0; } }
+#radar .ar8{ margin-top:auto; font-size:11.5px; color:var(--mute); border-top:1px dashed #E4DEF6; padding-top:8px; opacity:0; } section.active#radar .ar8{ animation:jin .4s var(--k) both; }
+#radar .p8k{ display:grid; grid-template-columns:repeat(4,1fr); border-top:2px solid var(--ink); margin-top:20px; }
+#radar .p8k > div{ padding:10px 24px 0 0; display:flex; flex-direction:column; gap:2px; } #radar .p8k > div + div{ padding-left:24px; border-left:1px solid var(--hair); }
+#radar .p8k small{ font-size:13.5px; color:var(--mute); } #radar .p8k b{ font:700 30px var(--en); color:var(--ink); } #radar .p8k b i{ font-style:normal; font-size:16px; color:var(--sub); } #radar .p8k b em{ font-style:normal; color:var(--violet); }
+#radar .p8k span{ font-size:14px; color:var(--sub); }
 </style></head>
 <body>
 <div id="nav"><div id="prev"></div><div id="next"></div></div>
@@ -2689,7 +2765,7 @@ section.active#chain .crm7 .tk p{ animation:jin .35s var(--k) both; }
 <div class="n-ft"><span>陕西知远驭盛科技有限公司</span><span><small>主讲人</small>席朋飞</span><span>2026.12</span></div>
 
 </section>
-<section id="dilemma" data-notes="先看管理层今天面对的处境。个人桌面智能体、AI 办公助手、个人自建的小工具，已经进入日常工作。如果只是自发使用、缺少治理：合同、报价这类核心数据流向外部模型，流向和范围都不可知；ERP、钉钉的系统凭证分散在个人终端上；个人自建的工具没有纳入管理，岗位一变动就失效。如果全面限制：限制很难覆盖个人设备，风险只是转到了看不见的地方；行业整体在加速，差距会持续扩大；更重要的是业务经验无从沉淀，知识资产在流失。第三条路，是把 AI 纳入统一的企业平台：数据不出边界，按每个人原有的权限调用系统，知识、技能和应用沉淀为组织的核心能力。" data-title="AI 已进入日常工作，企业的数据与能力需要一个可控的归属"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">02 / 17</div>
+<section id="dilemma" data-notes="先看管理层今天面对的处境。个人桌面智能体、AI 办公助手、个人自建的小工具，已经进入日常工作。如果只是自发使用、缺少治理：合同、报价这类核心数据流向外部模型，流向和范围都不可知；ERP、钉钉的系统凭证分散在个人终端上；个人自建的工具没有纳入管理，岗位一变动就失效。如果全面限制：限制很难覆盖个人设备，风险只是转到了看不见的地方；行业整体在加速，差距会持续扩大；更重要的是业务经验无从沉淀，知识资产在流失。第三条路，是把 AI 纳入统一的企业平台：数据不出边界，按每个人原有的权限调用系统，知识、技能和应用沉淀为组织的核心能力。" data-title="AI 已进入日常工作，企业的数据与能力需要一个可控的归属"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">02 / 18</div>
 <h2 class="epi">AI 已进入日常工作，企业的数据与能力需要一个可控的归属</h2>
 <p class="ans">个体自发使用 AI 已成常态。管理层需要回答的是：核心数据是否留在企业边界内，知识与能力能否沉淀为组织资产。</p>
 <div class="stage o"><div class="p2a">
@@ -2707,7 +2783,7 @@ section.active#chain .crm7 .tk p{ animation:jin .35s var(--k) both; }
 </div></div>
 
 </section>
-<section id="market" data-notes="和市场上的工具对照一下，用六个维度、四类方案。个人桌面智能体装在个人终端上，能替人操作软件，但权限往往过大，凭证存在个人终端上，国家互联网应急中心今年 3 月专门发过风险提示。AI 办公助手零代码，一句话出报告和 PPT，个体生产力很强。传统 OA 把流程固定下来，但材料仍需审批人自行查阅。它们解决的是个体效率或流程流转。管理者需要的是组织层面的能力：现有的钉钉、ERP、OA 不推倒重来，AI 沿用每个人原有的权限，数据留在企业，知识和能力沉淀下来。最右一列，是这套体系的回答。" data-title="市场主流 AI 工具聚焦个体效率，组织级的治理与沉淀仍是空白"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">03 / 17</div>
+<section id="market" data-notes="和市场上的工具对照一下，用六个维度、四类方案。个人桌面智能体装在个人终端上，能替人操作软件，但权限往往过大，凭证存在个人终端上，国家互联网应急中心今年 3 月专门发过风险提示。AI 办公助手零代码，一句话出报告和 PPT，个体生产力很强。传统 OA 把流程固定下来，但材料仍需审批人自行查阅。它们解决的是个体效率或流程流转。管理者需要的是组织层面的能力：现有的钉钉、ERP、OA 不推倒重来，AI 沿用每个人原有的权限，数据留在企业，知识和能力沉淀下来。最右一列，是这套体系的回答。" data-title="市场主流 AI 工具聚焦个体效率，组织级的治理与沉淀仍是空白"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">03 / 18</div>
 <h2 class="epi">市场主流 AI 工具聚焦个体效率，组织级的治理与沉淀仍是空白</h2>
 <p class="ans">从六个维度对比四类方案：圆越满，组织级能力越完整。</p>
 <div class="stage o">
@@ -2732,7 +2808,7 @@ section.active#chain .crm7 .tk p{ animation:jin .35s var(--k) both; }
 </div>
 
 </section>
-<section id="define" class="grad p4m dk" data-notes="这一页是整套体系的定义，用同一项付款审批来对比。传统模式下，管理者亲自打开钉钉看申请、翻合同、查 ERP 入库、查资金日报，再与采购沟通，往返 5 次才作出决策，大约 40 分钟。AI Native 模式下，中间的 AI 中台去读这 4 个系统，生成一张判断卡：依据逐条写出来，关键条款框出来，最后给出建议，管理者只做最后一步：判断，大约 2 分钟。下面三个数：管理者亲自执行的环节从 6 步变成 1 步；需要登录的系统从 4 个变成 0 个；每条依据都能回溯原文。钉钉、ERP 都还是原来的，AI 中台只是替人去读。时间为示意。" data-title="同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策"><div class="dots"></div><div class="brand dk"><img src="assets/mark.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">04 / 17</div>
+<section id="define" class="grad p4m dk" data-notes="这一页是整套体系的定义，用同一项付款审批来对比。传统模式下，管理者亲自打开钉钉看申请、翻合同、查 ERP 入库、查资金日报，再与采购沟通，往返 5 次才作出决策，大约 40 分钟。AI Native 模式下，中间的 AI 中台去读这 4 个系统，生成一张判断卡：依据逐条写出来，关键条款框出来，最后给出建议，管理者只做最后一步：判断，大约 2 分钟。下面三个数：管理者亲自执行的环节从 6 步变成 1 步；需要登录的系统从 4 个变成 0 个；每条依据都能回溯原文。钉钉、ERP 都还是原来的，AI 中台只是替人去读。时间为示意。" data-title="同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策"><div class="dots"></div><div class="brand dk"><img src="assets/mark.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">04 / 18</div>
 <h2 class="epi">同一项付款审批：从人工跨系统核查，转向 AI 预读、管理者决策</h2>
 <p class="ans">以一笔 18.4 万元的付款审批为例，对比两种处理方式。</p>
 <div class="stage o"><div class="p4">
@@ -2783,7 +2859,7 @@ section.active#chain .crm7 .tk p{ animation:jin .35s var(--k) both; }
 </script>
 
 </section>
-<section id="attention" data-notes="管理者的工作台，遵循例外管理的原则，只呈现三类信息。AI 夜里处理了 27 件：发票验真、供应商对账、日报汇总、到期提醒，这 22 件自己办完了；需要他看的只有 5 件，其中 2 件和客户有关。此刻栏里，“供应商 B 交期推迟 5 天，影响下周 3 张工单”，点开就是依据：钉钉供应商群里的一句话、ERP 采购订单的到货日、ERP 生产工单、CRM 里客户 A 的交期，客户 A 的余量从 5 天变成了 0 天。需要判断的事，AI 建议也能展开：王工的采购申请报价比近 3 次高了 8%，另有 2 家合格供应商，所以建议先比价。右边四点：跨系统汇聚，结论可追溯，权责聚焦，例外管理，像工厂中控室，正常的淡化，异常才亮灯。示例数据为虚构。" data-title="管理者工作台：以例外管理聚焦变化、决策与进展"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">05 / 17</div>
+<section id="attention" data-notes="管理者的工作台，遵循例外管理的原则，只呈现三类信息。AI 夜里处理了 27 件：发票验真、供应商对账、日报汇总、到期提醒，这 22 件自己办完了；需要他看的只有 5 件，其中 2 件和客户有关。此刻栏里，“供应商 B 交期推迟 5 天，影响下周 3 张工单”，点开就是依据：钉钉供应商群里的一句话、ERP 采购订单的到货日、ERP 生产工单、CRM 里客户 A 的交期，客户 A 的余量从 5 天变成了 0 天。需要判断的事，AI 建议也能展开：王工的采购申请报价比近 3 次高了 8%，另有 2 家合格供应商，所以建议先比价。右边四点：跨系统汇聚，结论可追溯，权责聚焦，例外管理，像工厂中控室，正常的淡化，异常才亮灯。示例数据为虚构。" data-title="管理者工作台：以例外管理聚焦变化、决策与进展"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">05 / 18</div>
 <h2 class="epi">管理者工作台：以例外管理聚焦变化、决策与进展</h2>
 <p class="ans">常规事项由 AI 自动闭环，工作台仅呈现三类信息：关键变化、待决事项、任务进展。每项结论均附来源系统与原文依据。</p>
 <div class="stage o">
@@ -2865,7 +2941,7 @@ section.active#chain .crm7 .tk p{ animation:jin .35s var(--k) both; }
 </script>
 
 </section>
-<section id="judge" data-notes="待办变成判断题。看这张付款审批：AI 中台去读钉钉里的付款申请、SRM 里供应商合同的第 6 条、ERP 的入库和付款记录、资金日报，还有钉钉供应商群里对方的催款消息，把关键的几句标出来，整理成一张判断卡：要定什么、AI 怎么看。依据收在卡里，点“依据 4 条”展开：合同约定 11 月 30 日前付清，入库 3 批全部合格，付后余额 126 万，还有一条风险：过去一年对这家平均晚付 9 天。核验后点同意。结果写回钉钉和 ERP。示例数据为虚构。" data-title="待办转为决策题：AI 中台完成材料预读，管理者专注判断"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">06 / 17</div>
+<section id="judge" data-notes="待办变成判断题。看这张付款审批：AI 中台去读钉钉里的付款申请、SRM 里供应商合同的第 6 条、ERP 的入库和付款记录、资金日报，还有钉钉供应商群里对方的催款消息，把关键的几句标出来，整理成一张判断卡：要定什么、AI 怎么看。依据收在卡里，点“依据 4 条”展开：合同约定 11 月 30 日前付清，入库 3 批全部合格，付后余额 126 万，还有一条风险：过去一年对这家平均晚付 9 天。核验后点同意。结果写回钉钉和 ERP。示例数据为虚构。" data-title="待办转为决策题：AI 中台完成材料预读，管理者专注判断"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">06 / 18</div>
 <h2 class="epi">待办转为决策题：AI 中台完成材料预读，管理者专注判断</h2>
 <p class="ans">付款审批发起后，AI 中台并行调取 SRM、ERP 等四类来源，提取关键条款并生成判断卡；依据随卡留存，可随时展开核验。</p>
 <div class="stage o p6">
@@ -2933,54 +3009,66 @@ function f(){var i=p.querySelector('.refgrp')||p.appendChild(Object.assign(docum
 f();setTimeout(f,4000);})();</script>
 
 </section>
-<section id="chain" data-notes="首页那条“供应商 B 交期推迟 5 天，影响下周 3 张工单”是怎么来的？靠的是自动任务。每天早上 7:30，自动任务「供应链早报」按顺序调用四个技能：先从钉钉供应商群里读到“轴承改到 12/23 发货”，交给第二个技能去 ERP 核对采购订单，确认晚了 5 天；第三个技能查 ERP 生产工单，找到 3 张工单要用这批轴承；第四个技能去 CRM 看客户订单，发现客户 A 的余量从 5 天变成了 0 天。结论和 4 条依据一起放进李经理的“此刻”。每个技能单独也能用，自动任务负责定先后、传结果，每一步都留痕。月末回款、周会闭环、报销预检，都是同样的串法。此页为示意，示例数据为虚构。" data-title="自动任务：将多项技能编排为每日自动运行的业务流程"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">07 / 17</div>
+<section id="chain" data-notes="首页那条“供应商 B 交期推迟 5 天，影响下周 3 张工单”是怎么来的？靠的是自动任务。每天早上 7:30，自动任务「供应链早报」按顺序调用四个技能：先从钉钉供应商群里读到“轴承改到 12/23 发货”，交给第二个技能去 ERP 核对采购订单，确认晚了 5 天；第三个技能查 ERP 生产工单，找到 3 张工单要用这批轴承；第四个技能去 CRM 看客户订单，发现客户 A 的余量从 5 天变成了 0 天。结论和 4 条依据一起放进李经理的“此刻”。每个技能单独也能用，自动任务负责定先后、传结果，每一步都留痕。月末回款、周会闭环、报销预检，都是同样的串法。此页为示意，示例数据为虚构。" data-title="自动任务：将多项技能编排为每日自动运行的业务流程"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">07 / 18</div>
 <h2 class="epi">自动任务：将多项技能编排为每日自动运行的业务流程</h2>
-<p class="ans">每日 07:30，「供应链早报」依次调用五项技能，核查内部系统与公开信息，结论推送至工作台并写入 CRM。</p>
+<p class="ans">每日 07:30，「供应链早报」依次调用四项技能，跨钉钉、ERP、CRM 完成核查，并将结论推送至负责人工作台。前述交期预警即由此生成。</p>
 <div class="stage o p7">
-<div class="h0 p7h"><span class="ex">图表 6</span>「供应链早报」每日 07:30 运行：五项技能依次核查，结论推送至负责人工作台并写入 CRM</div>
+<div class="h0 p7h"><span class="ex">图表 6</span>「供应链早报」每日 07:30 运行：四项技能依次核查，结论推送至负责人，并同步给客户负责人</div>
 <div class="bw7"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 自动任务 / 供应链早报</span></div>
 <div class="bw7-body">
 <div class="chz">
   <div class="w7-top"><div class="ch-trg fx" style="--d:.2s"><span class="clk">07:30</span><b>自动任务「供应链早报」</b><span>每日执行 · 以负责人本人权限运行 · 每一步留痕</span></div>
-   <div class="w7-st"><span class="r1"><i></i>运行中</span><span class="r2">✓ 已完成</span><em>第 <b class="c7" data-from="0" data-to="5" data-dur="4500" style="--dd:.7s">5</b> / 5 步</em></div></div>
+   <div class="w7-st"><span class="r1"><i></i>运行中</span><span class="r2">✓ 已完成</span><em>第 <b class="c7" data-from="0" data-to="4" data-dur="3600" style="--dd:.7s">4</b> / 4 步</em></div></div>
   <div class="ch-row">
     <i class="ch-wire"><i class="pk"></i></i>
     <div class="o-card ch-n" style="--d:.7s"><span class="stp">技能 1<i class="s7" style="--a:0.7s"><span class="w">运行中</span><span class="ok">✓ 完成</span></i></span><b>识别供应商变更</b><span class="sys"><i class="k2">钉</i>钉钉 · 供应商群</span><p>“12/18 那批轴承，改到 <span class="hk">12/23 发货</span>”</p><em>输出：供应商 B · 轴承</em></div>
     <div class="o-card ch-n" style="--d:1.6s"><span class="stp">技能 2<i class="s7" style="--a:1.6s"><span class="w">运行中</span><span class="ok">✓ 完成</span></i></span><b>核对采购到货</b><span class="sys"><i class="k3">E</i>ERP · 采购订单</span><p>PO-2231 到货日 <span class="hk">12/18 → 12/23</span>，晚 5 天</p><em>输出：PO-2231 · 延迟 5 天</em></div>
     <div class="o-card ch-n" style="--d:2.5s"><span class="stp">技能 3<i class="s7" style="--a:2.5s"><span class="w">运行中</span><span class="ok">✓ 完成</span></i></span><b>关联生产工单</b><span class="sys"><i class="k3">E</i>ERP · 生产工单</span><p><span class="hk">WO-551、552、560</span> 要用这批轴承</p><em>输出：3 张受影响工单</em></div>
     <div class="o-card ch-n" style="--d:3.4s"><span class="stp">技能 4<i class="s7" style="--a:3.4s"><span class="w">运行中</span><span class="ok">✓ 完成</span></i></span><b>评估客户交付影响</b><span class="sys"><i class="k1">C</i>CRM · 客户订单</span><p>客户 A 交期 12/28，<span class="hk r">余量 5 天 → 0 天</span></p><em>输出：结论及 4 条依据</em></div>
-    <div class="o-card ch-n" style="--d:4.3s"><span class="stp">技能 5<i class="s7" style="--a:4.3s"><span class="w">运行中</span><span class="ok">✓ 完成</span></i></span><b>联网检索备选方案</b><span class="sys"><i class="k4">网</i>联网搜索 · 公开信息</span><p>华东 2 家轴承厂商有现货，报价高 <span class="hk">3%–5%</span></p><em>输出：2 个备选供应商</em></div>
-    <div class="o-card o-ai ch-end" style="--d:.7s"><i class="sk7"></i><span class="k">推送至工作台 · 写入 CRM</span><b>供应商 B 交期推迟 5 天，影响下周 3 张工单</b><em class="cu">客户 A 订单受影响</em><ol class="fu"><li>今日与客户 A 确认分批交付</li><li>向 2 家备选供应商询价</li><li>周三前调整 WO-551 排产</li></ol></div>
+    <div class="o-card o-ai ch-end" style="--d:.7s"><i class="sk7"></i><span class="k">推送至负责人工作台</span><b>供应商 B 交期推迟 5 天，影响下周 3 张工单</b><em class="cu">客户 A 订单受影响</em><p>附 4 条依据，均可回溯原文</p></div>
   </div>
   <div class="w7-bt"><div class="w7-log"><div class="lh">执行日志</div>
-   <p style="--k:.3s"><time>07:30:00</time><b>任务启动</b><span>以负责人本人权限运行，读取范围与其 ERP 权限一致</span></p>
-   <p style="--k:1.3s"><time>07:30:04</time><b>技能 1 · 识别供应商变更</b><span>钉钉 · 供应商群 → 供应商 B · 轴承改到 12/23 发货</span></p>
-   <p style="--k:2.2s"><time>07:30:09</time><b>技能 2 · 核对采购到货</b><span>ERP · 采购订单 → PO-2231 延迟 5 天</span></p>
-   <p style="--k:3.1s"><time>07:30:15</time><b>技能 3 · 关联生产工单</b><span>ERP · 生产工单 → WO-551、552、560 受影响</span></p>
-   <p style="--k:4.0s"><time>07:30:21</time><b>技能 4 · 评估客户交付影响</b><span class="r">CRM · 客户订单 → 客户 A 余量 5 天 → 0 天</span></p>
-   <p style="--k:4.9s"><time>07:30:26</time><b>技能 5 · 联网检索备选方案</b><span>公开信息 → 华东 2 家轴承厂商有现货，报价高 3%–5%</span></p>
-   <p style="--k:5.4s" class="dn"><time>07:30:28</time><b>推送至工作台 · 写入 CRM</b><span>标记客户 A 订单交期风险，创建 3 条跟进任务</span></p>
+   <p style="--k:.3s"><time>07:30:00</time><b>任务启动</b><span data-tw>以负责人本人权限运行，读取范围与其 ERP 权限一致</span></p>
+   <p style="--k:1.3s"><time>07:30:04</time><b>技能 1 · 识别供应商变更</b><span data-tw>钉钉 · 供应商群 → 供应商 B · 轴承改到 12/23 发货</span></p>
+   <p style="--k:2.2s"><time>07:30:09</time><b>技能 2 · 核对采购到货</b><span data-tw>ERP · 采购订单 → PO-2231 延迟 5 天</span></p>
+   <p style="--k:3.1s"><time>07:30:15</time><b>技能 3 · 关联生产工单</b><span data-tw>ERP · 生产工单 → WO-551、552、560 受影响</span></p>
+   <p style="--k:4.0s"><time>07:30:21</time><b>技能 4 · 评估客户交付影响</b><span data-tw class="r">CRM · 客户订单 → 客户 A 余量 5 天 → 0 天</span></p>
+   <p style="--k:4.5s" class="dn"><time>07:30:22</time><b>推送至负责人工作台</b><span data-tw>结论附 4 条依据，写入「此刻」栏</span></p>
   </div>
-  <div class="crm7"><div class="cb"><i class="k1">C</i><b>CRM · 客户订单 SO-1128</b><span>华东销售 · 本人视图</span></div>
-   <div class="cf"><span><small>客户</small>客户 A</span><span><small>交期</small>12/28</span><span><small>数量</small>3,000 件</span><span><small>状态</small>生产中</span></div>
-   <div class="al"><b>交期风险 · 余量 5 天 → 0 天</b><small>来自自动任务「供应链早报」07:30 · 附 4 条依据</small></div>
-   <div class="tk"><div class="th">跟进任务 · 已加入 CRM 待办</div>
-    <p style="--k:5.9s"><i></i><span>与客户 A 确认是否接受分批交付</span><em>今日 · 本人</em></p>
-    <p style="--k:6.1s"><i></i><span>向 2 家备选供应商询价</span><em>12-16 · 采购</em></p>
-    <p style="--k:6.3s"><i></i><span>调整 WO-551 排产计划</span><em>12-17 · 生产</em></p></div>
+  <div class="nb7"><div class="nh"><img src="assets/mark-light.svg" alt=""><b>AI 中台</b><span>同步给 客户 A 负责人 · 华东销售</span></div>
+   <p class="tw" data-tw data-sp="34" style="--k:4.8s">客户 A 的 12/28 交期余量已降为 0 天。供应商 B 的轴承推迟 5 天到货，下周 WO-551、552、560 三张工单受影响。建议今天先与客户 A 沟通分批交付方案。</p>
+   <div class="ci"><span style="--k:7.6s"><i class="k2">钉</i>供应商群</span><span style="--k:7.75s"><i class="k3">E</i>PO-2231</span><span style="--k:7.9s"><i class="k3">E</i>生产工单</span><span style="--k:8.05s"><i class="k1">C</i>SO-1128</span></div>
+   <div class="ac"><span class="on" style="--k:8.3s">起草给客户 A 的说明</span><span style="--k:8.45s">发起排产调整</span><span style="--k:8.6s">稍后提醒</span></div>
+   <div class="sy" style="--k:8.8s">✓ 已写入 CRM · 客户 A 时间线</div>
   </div></div>
 </div>
 </div></div>
-<div class="p7t fx" style="--d:5.0s">
-  <div class="hd"><span>同类编排</span><span>触发方式</span><span>串联的系统与技能</span><span>结果去向</span></div>
-  <div><b>月末回款跟踪</b><span>每月末</span><span>ERP 应收 → 钉钉合同审批 → 企业微信触达销售</span><span>销售负责人工作台</span></div>
-  <div><b>会议决议落实</b><span>会议结束后</span><span>腾讯会议纪要 → 任务拆解 → 钉钉日程</span><span>参会人待办</span></div>
-  <div><b>费用合规预检</b><span>报销提交时</span><span>发票 → 企业知识库制度 → ERP 预算</span><span>审批人判断卡</span></div>
-</div>
+<div class="cmp fx" style="--d:9.0s"><div class="cmp-l"><b>同一套编排方式，可以延伸到更多业务</b><span>何时触发 × 读取什么 × 交付什么，由业务部门自行组合</span></div><div class="cmp-r"><div class="reel"><small>何时触发</small><div class="win"><ul><li>每月末</li><li>会议结束后</li><li>报销提交时</li><li>每日 08:00</li></ul></div></div><i class="x">×</i><div class="reel"><small>读取什么</small><div class="win"><ul><li>ERP 应收 · 钉钉审批</li><li>腾讯会议纪要</li><li>发票 · 制度库 · ERP 预算</li><li>CRM 客户名单 · 联网搜索</li></ul></div></div><i class="x">×</i><div class="reel"><small>交付什么</small><div class="win"><ul><li>提醒销售跟进回款</li><li>拆解任务写入钉钉日程</li><li>生成审批判断卡</li><li>推送商机线索</li></ul></div></div><i class="x eq">=</i><div class="reel res"><small>自动任务</small><div class="win"><ul><li>月末回款跟踪</li><li>会议决议落实</li><li>费用合规预检</li><li>客户动态与项目进展</li></ul></div></div></div><div class="cmp-h"><span class="lb">已组合</span><span class="hc">月末回款跟踪</span><span class="hc">会议决议落实</span><span class="hc">费用合规预检</span><span class="hc nx8">客户动态与项目进展 <em>见下页 →</em></span><span class="nx">＋ 下一个组合</span></div></div>
 </div>
 
 </section>
-<section id="meeting" data-notes="来看一场会议怎么闭环。下午三点，客户 A 扩产项目周会在腾讯会议里结束。中间的 AI 中台通过腾讯会议连接器取回纪要，纪要技能找出三个承诺：王工周五前给排产方案，刘敏下周一前发报价，检测报告谁来补没说定。AI 把前两个拆成任务，通过钉钉 MCP 直接写进王工和刘敏的钉钉日程和待办；没说定的那件，发一条钉钉工作通知给陈总，请他点选负责部门。到期那天，AI 核对交付，3 项全部完成，回报给陈总。腾讯会议和钉钉都还是原来的，什么都不用换，AI 中台把它们串成了闭环。腾讯会议纪要的自动读取仍在打通，此页为示意。" data-title="会议闭环：AI 中台贯通腾讯会议与钉钉，决议全程可跟踪"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">08 / 17</div>
+<section id="radar" data-title="客户动态：从客户名单出发，持续检索公开信息，提前发现商机"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">08 / 18</div>
+<h2 class="epi">客户动态：从客户名单出发，持续检索公开信息，提前发现商机</h2>
+<p class="ans">「客户动态与项目进展」每日按 CRM 客户名单检索公开信息，筛出业务相关变化，连同跟进建议推送至客户负责人。</p>
+<div class="stage o p8">
+<div class="h0 p8h"><span class="ex">图表 7</span>「客户动态与项目进展」的一次运行：32 家客户、214 条公开信息，筛出 4 条值得跟进的变化</div>
+<div class="bw8"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 自动任务 / 客户动态与项目进展</span></div>
+<div class="bw8-body">
+ <div class="c1"><div class="hd"><i class="k1">C</i><b>CRM · 客户名单</b><span>华东销售部 · 32 家</span></div><ul class="cl8"><li style="--k:0.60s"><b>客户 A</b><span>汽车零部件</span><em>9 条</em></li><li style="--k:1.02s"><b>客户 B</b><span>工程机械</span><em>14 条</em></li><li style="--k:1.44s"><b>客户 C</b><span>新能源电池</span><em>21 条</em></li><li style="--k:1.86s"><b>客户 D</b><span>家电</span><em>6 条</em></li><li style="--k:2.28s"><b>客户 E</b><span>医疗器械</span><em>3 条</em></li><li style="--k:2.70s"><b>客户 F</b><span>轨道交通</span><em>11 条</em></li><li style="--k:3.12s"><b>客户 G</b><span>包装材料</span><em>0 条</em></li><li style="--k:3.54s"><b>客户 H</b><span>电子制造</span><em>5 条</em></li><li class="more" style="--k:4.0s">另 24 家客户 · 已检索</li></ul></div>
+ <div class="c2"><div class="hd"><i class="k4">网</i><b>联网检索 · 公开信息</b><span class="q"><span data-tw data-sp="40" style="--k:.4s">客户名称 + 扩产 / 中标 / 融资 / 人事 / 业绩 · 近 7 天</span></span></div>
+  <div class="fn"><div><small>检索到</small><b class="c8" data-from="0" data-to="214" data-dur="3600" style="--dd:.8s">214</b><i style="--w:100%"></i></div><div><small>与业务相关</small><b class="c8" data-from="0" data-to="37" data-dur="2800" style="--dd:1.8s">37</b><i style="--w:17%"></i></div><div class="hl"><small>值得跟进</small><b class="c8" data-from="0" data-to="4" data-dur="1800" style="--dd:3.4s">4</b><i style="--w:3%"></i></div></div>
+  <ul class="nw"><li class="k8" style="--k:1.20s"><small>客户 C · 公开新闻 · 12-12</small><span>华南二期工厂开工，计划 2027 年投产</span><i class="tg">扩产</i></li><li class="f8" style="--k:1.65s"><small>客户 A · 公开新闻 · 12-12</small><span>参加行业年会并发表演讲</span><i class="tg">无关 · 已过滤</i></li><li class="k8" style="--k:2.10s"><small>客户 F · 招投标公告 · 12-11</small><span>中标城市轨交车辆配套项目</span><i class="tg">中标</i></li><li class="f8" style="--k:2.55s"><small>客户 B · 企业公告 · 12-11</small><span>发布年度社会责任报告</span><i class="tg">无关 · 已过滤</i></li><li class="k8" style="--k:3.00s"><small>客户 D · 企业公告 · 12-10</small><span>任命新任采购总监</span><i class="tg">人事变动</i></li><li class="f8" style="--k:3.45s"><small>客户 E · 公开新闻 · 12-10</small><span>官网更新产品图册</span><i class="tg">无关 · 已过滤</i></li><li class="k8" style="--k:3.90s"><small>客户 B · 企业公告 · 12-09</small><span>前三季度营收同比增长 18%</span><i class="tg">经营向好</i></li><li class="f8" style="--k:4.35s"><small>客户 H · 公开新闻 · 12-09</small><span>所在园区举办秋季招聘会</span><i class="tg">无关 · 已过滤</i></li></ul></div>
+ <div class="c3"><div class="hd"><img src="assets/mark-light.svg" alt=""><b>今日客户动态 · 推送至客户负责人</b><span>08:06</span></div><div class="rc" style="--k:5.4s"><i class="sk8"></i><div class="t"><i class="tg o">商机</i><b>客户 C 华南二期 2027 年投产</b></div><p>本月拜访客户 C 设备与采购负责人，提前介绍二期产线配套方案。</p><div class="f"><span>公开新闻 · 12-12</span><em><span class="a">加入 CRM 跟进</span><span class="b">✓ 已加入</span></em></div></div><div class="rc" style="--k:6.3s"><i class="sk8"></i><div class="t"><i class="tg o">商机</i><b>客户 F 中标轨交车辆配套项目</b></div><p>联系客户 F 采购，确认 2026 年物料计划与供应商名录。</p><div class="f"><span>招投标公告 · 12-11</span><em><span class="a">加入 CRM 跟进</span><span class="b">✓ 已加入</span></em></div></div><div class="rc" style="--k:7.2s"><i class="sk8"></i><div class="t"><i class="tg w">关注</i><b>客户 D 采购总监更换</b></div><p>两周内拜访新任负责人，同步合作历史与在执行订单。</p><div class="f"><span>企业公告 · 12-10</span><em><span class="a">加入 CRM 跟进</span><span class="b">✓ 已加入</span></em></div></div><div class="rc" style="--k:8.1s"><i class="sk8"></i><div class="t"><i class="tg g">信号</i><b>客户 B 前三季度营收增长 18%</b></div><p>评估年度框架协议扩量空间，提前准备报价。</p><div class="f"><span>企业公告 · 12-09</span><em><span class="a">加入 CRM 跟进</span><span class="b">✓ 已加入</span></em></div></div><div class="ar8" style="--k:9.0s">其余 33 条相关信息已归入各客户的 CRM 时间线，不单独推送</div></div>
+</div></div>
+<div class="p8k">
+ <div class="fx" style="--d:9.2s"><small>覆盖客户</small><b>32 <i>家</i></b><span>来自 CRM 客户名单，名单变化自动同步</span></div>
+ <div class="fx" style="--d:9.4s"><small>检索公开信息</small><b>214 <i>条</i></b><span>新闻、企业公告、招投标信息</span></div>
+ <div class="fx" style="--d:9.6s"><small>值得跟进</small><b><em>4</em> <i>条</i></b><span>2 项商机、1 项人事变动、1 项经营信号</span></div>
+ <div class="fx" style="--d:9.8s"><small>写入 CRM</small><b>4 <i>条跟进</i></b><span>每条附信息来源，负责人一键确认</span></div>
+</div>
+</div>
+</section>
+<section id="meeting" data-notes="来看一场会议怎么闭环。下午三点，客户 A 扩产项目周会在腾讯会议里结束。中间的 AI 中台通过腾讯会议连接器取回纪要，纪要技能找出三个承诺：王工周五前给排产方案，刘敏下周一前发报价，检测报告谁来补没说定。AI 把前两个拆成任务，通过钉钉 MCP 直接写进王工和刘敏的钉钉日程和待办；没说定的那件，发一条钉钉工作通知给陈总，请他点选负责部门。到期那天，AI 核对交付，3 项全部完成，回报给陈总。腾讯会议和钉钉都还是原来的，什么都不用换，AI 中台把它们串成了闭环。腾讯会议纪要的自动读取仍在打通，此页为示意。" data-title="会议闭环：AI 中台贯通腾讯会议与钉钉，决议全程可跟踪"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">09 / 18</div>
 <h2 class="epi">会议闭环：AI 中台贯通腾讯会议与钉钉，决议全程可跟踪</h2>
 <p class="ans">会议结束后，AI 中台获取纪要、识别承诺事项，经钉钉 MCP 写入相关人员的日程与待办；到期自动核验，并向发起人反馈结果。</p>
 <div class="stage o">
@@ -3020,7 +3108,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="ask3" data-notes="安全上，管理者最关心两件事：有人通过 AI 看到职责以外的数据，企业数据流出边界。先说数据从哪来：AI 中台不另建一套数据，回款在 ERP 应收里，合同在钉钉审批里，催款记录在企业微信客户群里，周报在飞书里，AI 用提问人自己的账号去这些原系统里查。所以同一句“各客户回款怎么样”，销售张只看到自己的 6 位客户，主管陈看到本部门 23 位，财务总监周看到全公司。张冒充财务总监，AI 也只按他在 ERP 里的真实权限回答。系统密钥留在平台里，每一次查询都有记录。示例数据为虚构。" data-title="同一问题，不同角色获得不同答案：AI 严格沿用个体原有权限"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">09 / 17</div>
+<section id="ask3" data-notes="安全上，管理者最关心两件事：有人通过 AI 看到职责以外的数据，企业数据流出边界。先说数据从哪来：AI 中台不另建一套数据，回款在 ERP 应收里，合同在钉钉审批里，催款记录在企业微信客户群里，周报在飞书里，AI 用提问人自己的账号去这些原系统里查。所以同一句“各客户回款怎么样”，销售张只看到自己的 6 位客户，主管陈看到本部门 23 位，财务总监周看到全公司。张冒充财务总监，AI 也只按他在 ERP 里的真实权限回答。系统密钥留在平台里，每一次查询都有记录。示例数据为虚构。" data-title="同一问题，不同角色获得不同答案：AI 严格沿用个体原有权限"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">10 / 18</div>
 <h2 class="epi">同一问题，不同角色获得不同答案：AI 严格沿用个体原有权限</h2>
 <p class="ans">AI 中台不另建数据副本，而是以提问者本人身份查询原系统：其在 ERP、钉钉中的可见范围，即为 AI 的回答边界。</p>
 <div class="stage o">
@@ -3055,7 +3143,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="collect" data-notes="个体的创造力很强：用 AI 办公助手做智能体，用个人桌面智能体写技能，自己写网页小应用。可这些东西散在个人账号和个人电脑里：只有自己能用，密码明文，谁都能打开，人走就停。这套体系的重点是：把它们都放到公司自己的平台上。导入很简单，上传文件或者粘贴仓库链接，平台自动构建、自动检查代码和风险、自动部署。放上来以后，它就出现在公司的应用中心里，地址是公司内网地址；谁能用、调系统时用谁的权限、谁来维护，都在平台上管。人走了，工具还在。外部源码导入后的自动构建仍在完善，此页为示意，地址为示例。" data-title="个体自建的智能体、技能与应用，统一纳入企业平台，沉淀为组织资产"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">10 / 17</div>
+<section id="collect" data-notes="个体的创造力很强：用 AI 办公助手做智能体，用个人桌面智能体写技能，自己写网页小应用。可这些东西散在个人账号和个人电脑里：只有自己能用，密码明文，谁都能打开，人走就停。这套体系的重点是：把它们都放到公司自己的平台上。导入很简单，上传文件或者粘贴仓库链接，平台自动构建、自动检查代码和风险、自动部署。放上来以后，它就出现在公司的应用中心里，地址是公司内网地址；谁能用、调系统时用谁的权限、谁来维护，都在平台上管。人走了，工具还在。外部源码导入后的自动构建仍在完善，此页为示意，地址为示例。" data-title="个体自建的智能体、技能与应用，统一纳入企业平台，沉淀为组织资产"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">11 / 18</div>
 <h2 class="epi">个体自建的智能体、技能与应用，统一纳入企业平台，沉淀为组织资产</h2>
 <p class="ans">外部构建的成果可直接导入，平台自动完成构建、代码与风险检查及部署。纳入后按权限开放，以使用者本人授权调用系统，不因人员变动而失效。</p>
 <div class="stage o">
@@ -3091,7 +3179,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="publish" data-notes="再看员工自己怎么做一个应用。财务部小刘在 AI 中台里说一句话：做一个供应商对账工具，上传对方的对账单，和 ERP 应付自动比对，标出差异。AI 生成页面、接好 ERP，小刘预览没问题，选好开放给采购部和财务部，点发布。发布后，它就在公司平台上。采购部王工打开公司内网地址，上传华信精密的对账单，48 行比完，只有 1 行差 1,500 元，AI 顺手说明了原因。王工看到的数据，是他自己 ERP 权限里的。此页为示意，地址为示例，示例数据为虚构。" data-title="以自然语言生成应用，发布后即可在企业内网共享使用"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">11 / 17</div>
+<section id="publish" data-notes="再看员工自己怎么做一个应用。财务部小刘在 AI 中台里说一句话：做一个供应商对账工具，上传对方的对账单，和 ERP 应付自动比对，标出差异。AI 生成页面、接好 ERP，小刘预览没问题，选好开放给采购部和财务部，点发布。发布后，它就在公司平台上。采购部王工打开公司内网地址，上传华信精密的对账单，48 行比完，只有 1 行差 1,500 元，AI 顺手说明了原因。王工看到的数据，是他自己 ERP 权限里的。此页为示意，地址为示例，示例数据为虚构。" data-title="以自然语言生成应用，发布后即可在企业内网共享使用"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">12 / 18</div>
 <h2 class="epi">以自然语言生成应用，发布后即可在企业内网共享使用</h2>
 <p class="ans">财务部提出需求，AI 生成应用并完成预览与发布；采购部通过企业内网地址直接使用，数据范围以使用者本人的 ERP 权限为准。</p>
 <div class="stage o">
@@ -3126,7 +3214,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="connect" data-notes="知识库单独放着，只是一个能问答的资料库。真正的组织经验，是知识、技能和应用连在一起。看报销：员工在报销应用里上传一张酒店发票，报销预检技能同时去查三处：知识库里的差旅制度、钉钉里的出差审批、ERP 里的部门预算，标出关键句，结论写回应用；提交后，审批人看到的是一张带依据的判断卡。同样的连接，也用在合规审查、付款审批和客户拜访上。知识不一定来自知识库，也可能来自钉钉审批、ERP 记录。此页为示意，示例数据为虚构。" data-title="知识、技能与应用相互贯通，经验方能沉淀为组织能力"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">12 / 17</div>
+<section id="connect" data-notes="知识库单独放着，只是一个能问答的资料库。真正的组织经验，是知识、技能和应用连在一起。看报销：员工在报销应用里上传一张酒店发票，报销预检技能同时去查三处：知识库里的差旅制度、钉钉里的出差审批、ERP 里的部门预算，标出关键句，结论写回应用；提交后，审批人看到的是一张带依据的判断卡。同样的连接，也用在合规审查、付款审批和客户拜访上。知识不一定来自知识库，也可能来自钉钉审批、ERP 记录。此页为示意，示例数据为虚构。" data-title="知识、技能与应用相互贯通，经验方能沉淀为组织能力"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">13 / 18</div>
 <h2 class="epi">知识、技能与应用相互贯通，经验方能沉淀为组织能力</h2>
 <p class="ans">报销单据提交后，预检技能自动核对企业知识库制度、钉钉出差审批与 ERP 预算，结论回写应用，并生成审批人的判断卡。</p>
 <div class="stage o">
@@ -3161,7 +3249,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="insight" data-notes="工作洞察给每个人一份自己的周复盘。记录来自钉钉、ERP、腾讯会议这些原系统，不用额外填。周五花五分钟：时间花在了哪，重心有没有跑偏，答应的事有没有兑现，下周该先做什么。它会发现客户沟通连续三周在下降，会提醒客户 C 的方案还差报价页，还会发现排产核对这周手动做了 4 次，建议交给自动任务。数字由系统算，AI 负责讲清楚，每一条都能点回原始记录。示例数据为虚构。" data-title="工作洞察：以数据复盘个体的时间分配与承诺兑现"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">13 / 17</div>
+<section id="insight" data-notes="工作洞察给每个人一份自己的周复盘。记录来自钉钉、ERP、腾讯会议这些原系统，不用额外填。周五花五分钟：时间花在了哪，重心有没有跑偏，答应的事有没有兑现，下周该先做什么。它会发现客户沟通连续三周在下降，会提醒客户 C 的方案还差报价页，还会发现排产核对这周手动做了 4 次，建议交给自动任务。数字由系统算，AI 负责讲清楚，每一条都能点回原始记录。示例数据为虚构。" data-title="工作洞察：以数据复盘个体的时间分配与承诺兑现"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">14 / 18</div>
 <h2 class="epi">工作洞察：以数据复盘个体的时间分配与承诺兑现</h2>
 <p class="ans">系统统计时间分布、重心变化与承诺完成情况，AI 给出解读与下周优先事项；每项结论均可回溯原始记录。</p>
 <div class="stage o">
@@ -3197,7 +3285,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="manager" data-notes="管理者先看四个数。本月 AI 先做完了 1,284 件事：读材料、对账、汇总、提醒；其中 312 件需要人判断，比如付款、采购、合同；人判断时，86% 采纳了 AI 的建议；有 44 次，人没采纳、改了 AI 的结论，每次都能回看为什么改。这 44 次最有价值：它说明哪里的规则还需要补。再往下是三件事。额度：按人、按部门分配，按实际调用汇总。审批：发布技能、扩大范围、开放知识库都要走工作流；收紧权限的修改立即生效。审计：按真实请求还原过程，谁、何时、用谁的权限、做了什么、结果如何。示例数据为虚构。" data-title="管理者视角：AI 的工作量、准确度与合规性，一屏可见"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">14 / 17</div>
+<section id="manager" data-notes="管理者先看四个数。本月 AI 先做完了 1,284 件事：读材料、对账、汇总、提醒；其中 312 件需要人判断，比如付款、采购、合同；人判断时，86% 采纳了 AI 的建议；有 44 次，人没采纳、改了 AI 的结论，每次都能回看为什么改。这 44 次最有价值：它说明哪里的规则还需要补。再往下是三件事。额度：按人、按部门分配，按实际调用汇总。审批：发布技能、扩大范围、开放知识库都要走工作流；收紧权限的修改立即生效。审计：按真实请求还原过程，谁、何时、用谁的权限、做了什么、结果如何。示例数据为虚构。" data-title="管理者视角：AI 的工作量、准确度与合规性，一屏可见"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">15 / 18</div>
 <h2 class="epi">管理者视角：AI 的工作量、准确度与合规性，一屏可见</h2>
 <p class="ans">无需逐一监督个体的 AI 使用：处理量、建议采纳率、人工改判情况，以及额度、审批与审计，均在统一视图中呈现。</p>
 <div class="stage o">
@@ -3228,7 +3316,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="day" data-notes="把前面的都放进一位负责人的一天。早上看此刻，知道供应商交期推迟，依据来自钉钉、ERP、CRM；九点做三个判断：付款、采购、合同，点了同意，结果写回 ERP 并拿到回执；上午用一句话交代客户 A 追加订单的交期评估，AI 去查 ERP 排产和库存；下午看到结论：能交，但二车间要加一个班，方案已通过钉钉发给生产部；下班前看工作洞察，发现客户沟通在下降。一整天：3 个判断，1 句话交代，0 次为了找事去打开 ERP 或钉钉。此页为示意。" data-title="管理者的一天：时间从信息收集转向决策与跟进"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">15 / 17</div>
+<section id="day" data-notes="把前面的都放进一位负责人的一天。早上看此刻，知道供应商交期推迟，依据来自钉钉、ERP、CRM；九点做三个判断：付款、采购、合同，点了同意，结果写回 ERP 并拿到回执；上午用一句话交代客户 A 追加订单的交期评估，AI 去查 ERP 排产和库存；下午看到结论：能交，但二车间要加一个班，方案已通过钉钉发给生产部；下班前看工作洞察，发现客户沟通在下降。一整天：3 个判断，1 句话交代，0 次为了找事去打开 ERP 或钉钉。此页为示意。" data-title="管理者的一天：时间从信息收集转向决策与跟进"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">16 / 18</div>
 <h2 class="epi">管理者的一天：时间从信息收集转向决策与跟进</h2>
 <p class="ans">关注变化、作出决策、分派任务、跟踪进展、周期复盘。钉钉、ERP 等系统照常运转，信息主动送达，无需逐一登录查找。</p>
 <div class="stage o">
@@ -3253,7 +3341,7 @@ f();setTimeout(f,4000);})();</script>
 </div>
 
 </section>
-<section id="solve" data-notes="回到管理者面临的六项挑战，逐条对上：AI 只让个人变快，现在由 AI 接住公司的事；事情太多抓不住重点，一早只看三件事，条条有出处；上 AI 不用把系统推倒重来，钉钉、ERP、OA 照常用，AI 中台和自动任务把它们串成闭环；怕数据泄露和越权，AI 用每个人自己的授权；员工各自手搓工具，都放到公司平台上；不知道 AI 干得怎样，用量、采纳率、改判都看得见。" data-title="管理者面临的六项挑战与应对路径"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">16 / 17</div>
+<section id="solve" data-notes="回到管理者面临的六项挑战，逐条对上：AI 只让个人变快，现在由 AI 接住公司的事；事情太多抓不住重点，一早只看三件事，条条有出处；上 AI 不用把系统推倒重来，钉钉、ERP、OA 照常用，AI 中台和自动任务把它们串成闭环；怕数据泄露和越权，AI 用每个人自己的授权；员工各自手搓工具，都放到公司平台上；不知道 AI 干得怎样，用量、采纳率、改判都看得见。" data-title="管理者面临的六项挑战与应对路径"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">17 / 18</div>
 <h2 class="epi">管理者面临的六项挑战与应对路径</h2>
 <p class="ans">每项挑战，均对应一项可在系统中验证的机制。</p>
 <div class="stage o">
@@ -3342,6 +3430,44 @@ const tip=document.getElementById('tip');ui();setTimeout(()=>tip.classList.add('
   var d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=a;
   setTimeout(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur);
    el.textContent=Math.round(a+(b-a)*p); if(p<1)requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); }); }
+ new MutationObserver(function(){ if(s.classList.contains('active')) run(); }).observe(s,{attributes:true,attributeFilter:['class']});
+ if(s.classList.contains('active')) run();
+})();
+</script><script>
+(function(){
+ var s=document.getElementById('chain'); if(!s||document.getElementById('__hide')) return;
+ var T=[];
+ function later(f,ms){ T.push(setTimeout(f,ms)); }
+ function k(el){ return (parseFloat(getComputedStyle(el).getPropertyValue('--k'))||parseFloat(getComputedStyle(el.parentNode).getPropertyValue('--k'))||0)*1000; }
+ function type(el){ var t=el.dataset.full, i=0, sp=+el.dataset.sp||16, c=document.createElement('i'); c.className='tw-c';
+   el.textContent=''; el.appendChild(c);
+   (function f(){ if(i<t.length){ el.insertBefore(document.createTextNode(t[i++]),c); later(f,sp); } else later(function(){ c.remove(); },500); })(); }
+ function run(){
+  T.forEach(clearTimeout); T=[];
+  s.querySelectorAll('[data-tw]').forEach(function(el){ if(!el.dataset.full) el.dataset.full=el.textContent; el.textContent=''; later(function(){ type(el); }, k(el)+120); });
+  var cmp=s.querySelector('.cmp'), uls=cmp.querySelectorAll('.reel ul'), hs=cmp.querySelectorAll('.hc'), nx=cmp.querySelector('.nx');
+  cmp.classList.add('run'); hs.forEach(function(h){ h.classList.remove('on'); }); nx.classList.remove('on');
+  uls.forEach(function(u){ u.style.transition='none'; u.style.setProperty('--i',0); u.style.transform='translateY(40px)'; });
+  for(var n=0;n<4;n++)(function(n){
+   uls.forEach(function(u,j){ later(function(){ u.style.transition=''; u.style.transform=''; u.style.setProperty('--i',n); }, 9300+n*1500+j*180); });
+   later(function(){ hs[n].classList.add('on'); }, 9300+n*1500+900);
+  })(n);
+  later(function(){ nx.classList.add('on'); }, 9300+4*1500+200);
+ }
+ new MutationObserver(function(){ if(s.classList.contains('active')) run(); }).observe(s,{attributes:true,attributeFilter:['class']});
+ if(s.classList.contains('active')) run();
+})();
+</script><script>
+(function(){
+ var s=document.getElementById('radar'); if(!s||document.getElementById('__hide')) return; var T=[];
+ function later(f,ms){ T.push(setTimeout(f,ms)); }
+ function type(el){ var t=el.dataset.full,i=0,sp=+el.dataset.sp||16,c=document.createElement('i'); c.className='tw-c'; el.textContent=''; el.appendChild(c);
+  (function f(){ if(i<t.length){ el.insertBefore(document.createTextNode(t[i++]),c); later(f,sp);} else later(function(){c.remove();},600); })(); }
+ function run(){ T.forEach(clearTimeout); T=[];
+  s.querySelectorAll('[data-tw]').forEach(function(el){ if(!el.dataset.full) el.dataset.full=el.textContent; el.textContent='';
+   later(function(){ type(el); }, (parseFloat(getComputedStyle(el).getPropertyValue('--k'))||0)*1000); });
+  s.querySelectorAll('.c8').forEach(function(el){ var a=+el.dataset.from,b=+el.dataset.to,dur=+el.dataset.dur,d=parseFloat(getComputedStyle(el).getPropertyValue('--dd'))||0; el.textContent=a;
+   later(function(){ var t0=null; function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur); el.textContent=Math.round(a+(b-a)*p); if(p<1) requestAnimationFrame(f);} requestAnimationFrame(f); }, d*1000); }); }
  new MutationObserver(function(){ if(s.classList.contains('active')) run(); }).observe(s,{attributes:true,attributeFilter:['class']});
  if(s.classList.contains('active')) run();
 })();
