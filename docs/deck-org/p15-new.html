@@ -3466,8 +3466,8 @@ section .stage.gz2{ margin-top:16px; justify-content:flex-start !important; flex
 .gz2 .cxf{ margin-top:auto; display:flex; justify-content:flex-end; gap:8px; }
 .gz2 .cxm{ position:relative; }
 .gz2 .cxl{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-.gz2 .cxl path{ stroke:#7232DF; stroke-width:3; opacity:.75; stroke-dasharray:240; stroke-dashoffset:0; } .gz2 .cxl path.b{ stroke:#58C1CB; }
-.gz2.run .cxl path.on{ animation:cxd .8s ease-out both; } @keyframes cxd{ from{ stroke-dashoffset:240; } to{ stroke-dashoffset:0; } }
+.gz2 .cxl path{ stroke:#7232DF; stroke-width:3; opacity:.75; stroke-dasharray:100; stroke-dashoffset:0; } .gz2 .cxl path.b{ stroke:#58C1CB; }
+.gz2.run .cxl path.on{ animation:cxd .6s linear both; } @keyframes cxd{ from{ stroke-dashoffset:100; } to{ stroke-dashoffset:0; } }
 .gz2 .sk5{ position:absolute; left:70px; top:158px; width:120px; height:64px; border-radius:14px; background:linear-gradient(135deg,#5B2BD9,#7B4DF0); color:#fff; text-align:center; display:flex; flex-direction:column; justify-content:center; box-shadow:0 8px 20px rgba(91,43,217,.3); z-index:2; }
 .gz2 .sk5 b{ font-size:15px; } .gz2 .sk5 span{ font-size:11px; color:#D9CCFF; } .gz2 .sk5 em{ position:absolute; left:50%; top:72px; transform:translateX(-50%); white-space:nowrap; font-style:normal; font-size:11px; color:#5b2bc9; }
 .gz2 .sk5 em.dn{ color:#1f9d6b; }
@@ -3479,8 +3479,8 @@ section .stage.gz2{ margin-top:16px; justify-content:flex-start !important; flex
 .gz2 .sys i.k4{ background:#5B2BD9; } .gz2 .sys i.k2{ background:#2F7CF6; } .gz2 .sys i.k3{ background:#1f9d6b; }
 .gz2 .src5 p{ margin:7px 0 0; font-size:13px; line-height:1.6; }
 .gz2 .src5 mark{ background:#ece5ff; color:#1b1630; padding:1px 3px; border-radius:4px; }
-.gz2.run .src5.on{ animation:src5 .45s .62s ease-out both; } @keyframes src5{ from{ opacity:0; transform:translateX(-10px); } to{ opacity:1; transform:none; } }
-.gz2.run .res5.on{ animation:res5 .45s .62s ease-out both; } @keyframes res5{ from{ opacity:0; transform:translateX(10px); } to{ opacity:1; transform:none; } }
+.gz2.run .src5.on{ animation:src5 .4s .58s ease-out both; } @keyframes src5{ from{ opacity:0; transform:translateX(-10px); } to{ opacity:1; transform:none; } }
+.gz2.run .res5.on{ animation:res5 .4s .58s ease-out both; } @keyframes res5{ from{ opacity:0; transform:translateX(10px); } to{ opacity:1; transform:none; } }
 .gz2.run .src5.on mark{ background-size:200% 100%; background-image:linear-gradient(90deg,#ece5ff 50%,transparent 50%); background-color:transparent; background-position:100% 0; animation:mk5 .6s 1.05s ease-out forwards; }
 @keyframes mk5{ to{ background-position:0 0; } }
 .gz2 .ev5{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
@@ -4230,8 +4230,8 @@ export function match(theirs: Row[], ap: Row[]) {
 <div class="cxf"><span class="btn2">存草稿</span><span class="btn2 pr" data-k="sub" data-cen="1">提交审批</span></div>
 </div>
 <div class="cxm"><svg viewBox="0 0 260 380" class="cxl"><g fill="none" stroke-linecap="round">
-<path class="t" data-k="l1" d="M190 190 C 235 190, 215 62, 260 62"/><path class="t" data-k="l2" d="M190 190 L 260 190"/>
-<path class="t" data-k="l3" d="M190 190 C 235 190, 215 318, 260 318"/><path class="t b" data-k="l4" d="M70 190 C 30 190, 40 262, 0 262"/></g></svg>
+<path pathLength="100" class="t" data-k="l1" d="M190 190 C 235 190, 215 62, 260 62"/><path pathLength="100" class="t" data-k="l2" d="M190 190 L 260 190"/>
+<path pathLength="100" class="t" data-k="l3" d="M190 190 C 235 190, 215 318, 260 318"/><path pathLength="100" class="t b" data-k="l4" d="M70 190 C 30 190, 40 262, 0 262"/></g></svg>
 <div class="sk5 t" data-k="sk"><b>报销预检</b><span>技能</span><em class="t0" data-k="st0">查询中</em><em class="t dn" data-k="st1">已完成</em></div></div>
 <div class="cxs"><div class="src5 t" data-k="s1"><div class="src5i hl" data-k="h1"><span class="sys"><i class="k4">知</i>知识库 · 差旅费管理办法</span><p>第 4 条：一线城市住宿 <mark class="hl" data-k="m1">每晚 450 元；超标需事前审批</mark>。</p></div></div><div class="src5 t" data-k="s2"><div class="src5i hl" data-k="h2"><span class="sys"><i class="k2">钉</i>钉钉 · 出差审批 CC-1202</span><p>事由：客户 A 验收；<mark class="hl" data-k="m2">会展期间酒店上浮，已说明</mark>。</p></div></div><div class="src5 t" data-k="s3"><div class="src5i hl" data-k="h3"><span class="sys"><i class="k3">E</i>ERP · 部门费用预算</span><p>销售部差旅 12 月余额 <mark class="hl" data-k="m3">2.3 万</mark>，本单可用。</p></div></div></div>
 </div>
