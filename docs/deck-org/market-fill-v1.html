@@ -3356,6 +3356,13 @@ section.active#radar .fl9 .rb{ animation:p9r .9s var(--k) ease-in-out both; } @k
 section.active#radar .tb9 .th9, section.active#radar .tb9 thead{ animation:fo .5s 5.9s both; }
 section.active#radar .tb9 tbody tr{ animation:jin .5s var(--k) both; }
 
+
+section#dilemma .stage{ justify-content:flex-start !important; }
+#dilemma .p2a{ margin-top:0; }
+#dilemma .p2a .k{ padding:18px 20px 18px 16px; }
+#dilemma .p2a .cn{ background:#E6E3EE; display:flex; align-items:center; padding-left:16px; border-bottom-color:transparent; }
+#dilemma .p2a .cn::before{ content:"基础能力"; font-size:30px; font-weight:700; letter-spacing:.1em; color:var(--ink); } #dilemma .p2a .c{ padding:18px 22px; font-size:16px; } #dilemma .p2a .hd{ padding:18px 26px 16px; }
+
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
@@ -3403,9 +3410,14 @@ body.shownotes #notes{display:block;}
 @media print{#bar,#prog,#nav,#tip,#notes,#grid{display:none !important;}}
 </style>
 <style>
-section#dilemma .stage{ justify-content:flex-start !important; }
-#dilemma .p2a{ margin-top:0; }
-#dilemma .p2a .k{ padding:18px 20px 18px 0; } #dilemma .p2a .c{ padding:18px 22px; font-size:16px; } #dilemma .p2a .hd{ padding:18px 26px 16px; }
+section#market .stage{ justify-content:flex-start !important; }
+#market .mkw{ margin-top:0; }
+#market .mk.ev3{ grid-template-rows:112px repeat(6,84px) 66px; }
+#market .mk.ev3 > div.c{ font-size:16.5px; }
+#market .mkw .kf h5{ height:112px; }
+#market .mkw .kf .im{ height:68px; }
+#market .mkw .kf ol::before{ top:84px; height:336px; }
+#market .mkw .kf li small{ font-size:15.5px; line-height:1.6; }
 </style></head>
 <body>
 <div id="nav"><div id="prev"></div><div id="next"></div></div>
