@@ -3305,22 +3305,34 @@ body.shownotes #notes{display:block;}
 </style>
 <style>
 /* ===== 第 3 页：时间演进 ===== */
-#market .mk.ev3{ position:relative; margin-top:16px; }
-#market .mk.ev3 > .mk-e{ border-top:none !important; padding:0 16px 10px; font-size:14px; color:var(--mute); display:flex; align-items:center; gap:8px; position:relative; z-index:1; background:none !important; border-left:none !important; border-right:none !important; }
-#market .mk-e i{ width:11px; height:11px; border-radius:50%; background:#fff; border:2.5px solid #B9A4F2; box-sizing:border-box; flex:none; }
-#market .mk-e b{ font-weight:600; color:var(--sub); background:#fff; padding:0 6px 0 2px; }
-#market .mk-e.me i{ background:var(--violet); border-color:var(--violet); } #market .mk-e.me b{ color:var(--violet); }
-#market .mk-ar{ grid-column:2 / -1; grid-row:1; position:absolute; left:0; right:0; top:0; height:24px; pointer-events:none; padding:0 !important; border:none !important; }
-#market .mk-ar s{ position:absolute; left:20px; right:4px; top:4px; height:2.5px; background:linear-gradient(90deg,#D9D3EE,#7B4DF0); transform-origin:0 50%; }
-#market .mk-ar s::after{ content:""; position:absolute; right:-4px; top:-6px; border:7px solid transparent; border-left:12px solid #7B4DF0; border-right:none; }
-#market .mk.ev3 > div.col{ opacity:1; }
-section.active#market .mk.ev3 > div:not(.col):not(.mk-ar){ animation:fo .45s .1s both; }
+#market .mk.ev3{ position:relative; margin-top:18px; column-gap:12px; }
+#market .mk.ev3 > .col.c{ background:var(--cb) !important; }
+#market .mk.ev3 > .col{ border-left:none !important; border-right:none !important; }
+#market .mk.ev3 > [data-c="1"]{ --cb:#FAF9FC; --hb:#E9E6F0; --hc:var(--ink); --lb:#8E89A3; }
+#market .mk.ev3 > [data-c="2"]{ --cb:#F7F4FD; --hb:#DCD1F6; --hc:var(--ink); --lb:#9C84E0; }
+#market .mk.ev3 > [data-c="3"]{ --cb:#F3EEFD; --hb:#A98CEF; --hc:#fff; --lb:#7E57E8; }
+#market .mk.ev3 > [data-c="4"]{ --cb:#EEE7FD; --lb:var(--violet); }
+#market .mk.ev3 > .mk-h.col:not(.me){ background:var(--hb) !important; color:var(--hc); border-bottom-color:transparent; }
+#market .mk.ev3 > .mk-h[data-c="3"] small{ color:rgba(255,255,255,.82); }
+#market .mk.ev3 > .mk-v{ position:absolute; grid-row:1 / 8; inset:0; padding:0 !important; border:none !important; pointer-events:none;
+  background:rgba(255,255,255,.62); opacity:1; display:flex; align-items:center; justify-content:center; z-index:2; }
+#market .mk-v b{ background:var(--lb); color:#fff; font-size:19px; font-weight:700; letter-spacing:.04em; padding:9px 22px; border-radius:999px;
+  box-shadow:0 6px 18px rgba(60,30,140,.18); white-space:nowrap; }
+#market .mk.ev3 > .mk-v.now{ background:none; align-items:flex-start; }
+#market .mk-v.now b{ transform:translateY(-50%); font-size:16px; padding:6px 20px; box-shadow:0 0 0 4px #fff; }
+section.active#market .mk.ev3 > div:not(.col):not(.mk-v){ animation:fo .45s .1s both; }
 section.active#market .mk.ev3 > .col{ animation:ev3 .5s both; }
-section.active#market .mk.ev3 > .col[data-c="1"]{ animation-delay:.4s; } section.active#market .mk.ev3 > .col[data-c="2"]{ animation-delay:1.3s; }
-section.active#market .mk.ev3 > .col[data-c="3"]{ animation-delay:2.2s; } section.active#market .mk.ev3 > .col[data-c="4"]{ animation-delay:3.2s; }
-section.active#market .mk-ar s{ animation:ar3 2.9s .35s linear both; }
+section.active#market .mk.ev3 > .col[data-c="1"]{ animation-delay:.4s; } section.active#market .mk.ev3 > .col[data-c="2"]{ animation-delay:1.5s; }
+section.active#market .mk.ev3 > .col[data-c="3"]{ animation-delay:2.6s; } section.active#market .mk.ev3 > .col[data-c="4"]{ animation-delay:3.7s; }
+section.active#market .mk.ev3 > .mk-v{ animation:vw3 .7s both; } section.active#market .mk-v b{ animation:vb3 .45s both; }
+section.active#market .mk.ev3 > .mk-v[data-c="1"]{ animation-delay:1.2s; } section.active#market .mk-v[data-c="1"] b{ animation-delay:1.45s; }
+section.active#market .mk.ev3 > .mk-v[data-c="2"]{ animation-delay:2.3s; } section.active#market .mk-v[data-c="2"] b{ animation-delay:2.55s; }
+section.active#market .mk.ev3 > .mk-v[data-c="3"]{ animation-delay:3.4s; } section.active#market .mk-v[data-c="3"] b{ animation-delay:3.65s; }
+section.active#market .mk.ev3 > .mk-v.now{ animation:none; } section.active#market .mk-v.now b{ animation:vn3 .45s 4.1s both; }
 @keyframes ev3{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
-@keyframes ar3{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+@keyframes vw3{ from{ opacity:1; clip-path:inset(0 100% 0 0); } to{ opacity:1; clip-path:inset(0 0 0 0); } }
+@keyframes vb3{ from{ opacity:0; transform:scale(.85); } to{ opacity:1; transform:none; } }
+@keyframes vn3{ from{ opacity:0; transform:translateY(-35%); } to{ opacity:1; transform:translateY(-50%); } }
 </style></head>
 <body>
 <div id="nav"><div id="prev"></div><div id="next"></div></div>
@@ -3359,16 +3371,16 @@ section.active#market .mk-ar s{ animation:ar3 2.9s .35s linear both; }
 <div class="stage o">
 <div class="mkw"><div class="mkl"><div class="h0"><span class="ex">图表 2</span>四类方案在六项基础能力上的对比</div>
 <div class="mk mk2 mk3 ev3">
-  <div class="mk-e"></div><div data-c="1" class="mk-e col"><i></i><b>以前</b></div><div data-c="2" class="mk-e col"><i></i><b>2023 年起</b></div><div data-c="3" class="mk-e col"><i></i><b>2026 年起</b></div><div data-c="4" class="mk-e col me"><i></i><b>现在</b></div><div class="mk-ar"><s></s></div>
   <div class="mk-h"></div>
   <div data-c="1" class="col mk-h">传统 OA 平台<small>流程 · 表单 · 审批</small></div>
-  <div data-c="2" class="col mk-h">AI 办公助手<small>零代码 · 文档与智能体生成</small></div>
+  <div data-c="2" class="col mk-h">AI 办公助手<small>报告与智能体生成</small></div>
   <div data-c="3" class="col mk-h">个人桌面智能体<small>个体终端 · 代为操作软件</small></div>
   <div data-c="4" class="col mk-h me">AI Native 企业管理中台<small>面向组织 · 先处理，再交由人判断</small></div>
   <div class="mk-r"><em class="n3">01</em>数据主权</div><div data-c="1" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 1 1 2 14 Z"/></g></svg></span><span>企业或厂商服务器</span></div><div data-c="2" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 0 1 26 14 Z"/></g></svg></span><span>数据在厂商云端</span></div><div data-c="3" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 0 1 26 14 Z"/></g></svg></span><span>运行于个人终端</span></div><div data-c="4" class="col me c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="14" cy="14" r="12"/></g></svg></span><span>私有部署，模型可自选</span></div><div class="mk-r"><em class="n3">02</em>身份与权限</div><div data-c="1" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 1 1 2 14 Z"/></g></svg></span><span>按角色分配</span></div><div data-c="2" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 0 1 26 14 Z"/></g></svg></span><span>账号或搭建者密钥</span></div><div data-c="3" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 0 1 26 14 Z"/></g></svg></span><span>终端权限，往往过大</span></div><div data-c="4" class="col me c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="14" cy="14" r="12"/></g></svg></span><span>按本人授权调用系统</span></div><div class="mk-r"><em class="n3">03</em>系统连接</div><div data-c="1" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 2 A12 12 0 0 1 14 26 Z"/></g></svg></span><span>自成体系，需迁入</span></div><div data-c="2" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 2 A12 12 0 0 1 14 26 Z"/></g></svg></span><span>部分对接，需迁移数据</span></div><div data-c="3" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 0 1 26 14 Z"/></g></svg></span><span>个人自行配置</span></div><div data-c="4" class="col me c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="14" cy="14" r="12"/></g></svg></span><span>连接器统一接入原系统</span></div><div class="mk-r"><em class="n3">04</em>送达与判断</div><div data-c="1" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 2 A12 12 0 0 1 14 26 Z"/></g></svg></span><span>待办列表，材料自行查阅</span></div><div data-c="2" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 0 1 26 14 Z"/></g></svg></span><span>人工上传材料</span></div><div data-c="3" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 0 1 26 14 Z"/></g></svg></span><span>人工检索材料</span></div><div data-c="4" class="col me c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="14" cy="14" r="12"/></g></svg></span><span>判断卡附 AI 看法与出处</span></div><div class="mk-r"><em class="n3">05</em>能力沉淀</div><div data-c="1" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 2 A12 12 0 0 1 14 26 Z"/></g></svg></span><span>沉淀流程，缺依据</span></div><div data-c="2" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 0 1 26 14 Z"/></g></svg></span><span>仅留存产出文件</span></div><div data-c="3" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"></g></svg></span><span>散落于个人终端</span></div><div data-c="4" class="col me c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="14" cy="14" r="12"/></g></svg></span><span>技能与应用审核后发布</span></div><div class="mk-r"><em class="n3">06</em>用量与成效</div><div data-c="1" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 2 A12 12 0 0 1 14 26 Z"/></g></svg></span><span>流程进度</span></div><div data-c="2" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><path d="M14 14 L14 2 A12 12 0 0 1 26 14 Z"/></g></svg></span><span>账号与用量</span></div><div data-c="3" class="col c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"></g></svg></span><span>不可见</span></div><div data-c="4" class="col me c"><span class="hbw"><svg class="hb" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#fff" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="14" cy="14" r="12"/></g></svg></span><span>额度、采纳率、审计可查</span></div>
   <div class="mk-r ax">服务对象</div><div class="ax3"><i></i><span>个人效率与流程流转</span></div><div class="me ax">组织能力</div>
+  <div data-c="1" class="mk-v" style="grid-column:2 / span 1"><b>以前</b></div><div data-c="2" class="mk-v" style="grid-column:3 / span 1"><b>2023 年起</b></div><div data-c="3" class="mk-v" style="grid-column:4 / span 1"><b>2026 年起</b></div><div data-c="4" class="mk-v now" style="grid-column:5 / span 1"><b>现在</b></div>
 </div></div>
-<div class="kf fx" style="--d:4.1s"><h5>关键发现</h5>
+<div class="kf fx" style="--d:4.6s"><h5>关键发现</h5>
 <ol><li><span>01</span><div><b>流程平台擅长固化流程</b><small>审批路径清晰，材料与依据仍需人工查阅</small></div></li>
 <li><span>02</span><div><b>个体工具擅长个人任务</b><small>桌面智能体与办公助手提升个人效率，数据与凭证留在个人终端或厂商云端</small></div></li>
 <li><span>03</span><div><b>组织级能力需要同一平台承载</b><small>数据主权、身份权限、系统连接、能力沉淀与成效衡量，需在同一平台内同时成立</small></div></li></ol>
