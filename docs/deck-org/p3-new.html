@@ -3329,12 +3329,23 @@ section.active#market .mk.ev3 > .mk-v[data-c="3"]{ animation-delay:7.4s; } secti
 #market .mk.ev3 .ax3 i{ display:none; }
 #market .mk.ev3 > .mk-h0{ background:var(--violet) !important; color:#fff; font-weight:700; letter-spacing:.04em; display:flex; align-items:center; border-bottom-color:transparent; }
 #market .mk.ev3 > .mk-r{ padding-left:16px; }
-#market .mkw .kf h5{ margin-top:58px; height:86.5px; box-sizing:border-box; padding:0 22px; border:none; background:var(--violet); color:#fff; font-size:19px; font-weight:700; letter-spacing:.04em; }
+#market .mkw .kf h5{ margin-top:58px; height:86.5px; box-sizing:border-box; padding:0 22px; border:none; background:var(--violet); color:#fff; font-size:24px; font-weight:700; letter-spacing:.08em; }
 #market .mkw .kf ol{ flex:1; display:flex; flex-direction:column; margin:0; background:#F3EEFD; }
 #market .mkw .kf li{ flex:1; display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-content:center; align-items:start; padding:0 20px; border-bottom:none; border-top:1px solid #E3DFEE; }
 #market .mkw .kf li b{ font-size:18px; }
 #market .mkw .kf li small{ font-size:15px; line-height:1.5; }
-#market .mkw .kf li > span{ font-size:20px; }
+#market .mkw .kf ol{ position:relative; }
+#market .mkw .kf ol::before{ content:""; position:absolute; left:35px; top:53px; height:212px; width:4px; border-radius:2px; background:linear-gradient(#DCD1F6,#5B2BD9); transform-origin:50% 0; }
+#market .mkw .kf li{ align-items:center; }
+#market .mkw .kf li > span{ position:relative; z-index:1; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; line-height:1; box-shadow:0 0 0 4px #F3EEFD; }
+#market .mkw .kf li:nth-child(1) > span{ background:#DCD1F6; color:var(--violet); }
+#market .mkw .kf li:nth-child(2) > span{ background:#A98CEF; color:#fff; }
+#market .mkw .kf li:nth-child(3) > span{ background:var(--violet); color:#fff; }
+section.active#market .mkw .kf ol::before{ animation:kr3 1.4s 10s ease-in-out both; }
+section.active#market .mkw .kf li{ animation:ev3 .6s both; }
+section.active#market .mkw .kf li:nth-child(1){ animation-delay:9.9s; } section.active#market .mkw .kf li:nth-child(2){ animation-delay:10.5s; } section.active#market .mkw .kf li:nth-child(3){ animation-delay:11.1s; }
+section.active#market .mkw .kf .im{ animation:fo .6s 11.8s both; }
+@keyframes kr3{ from{ transform:scaleY(0); } to{ transform:scaleY(1); } }
 #market .mkw .kf .im{ margin-top:0; }
 #market .mkw .kf .im{ white-space:nowrap; display:flex; align-items:center; justify-content:center; height:54.5px; box-sizing:border-box; padding:0 18px; }
 section.active#market .mk.ev3 > div.me.ax{ animation:ev3 .8s 8.4s both; }
