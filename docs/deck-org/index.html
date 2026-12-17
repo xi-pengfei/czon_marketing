@@ -3761,6 +3761,48 @@ section.active#manager .m7st{ animation:fo .3s var(--k) both; }
 section.active#manager .m7st.ok{ animation:p17s .45s var(--k) cubic-bezier(.3,1.5,.5,1) both; } @keyframes p17s{ from{ opacity:0; transform:rotate(-6deg) scale(1.8); } }
 section.active#manager .m7l li:nth-child(2){ animation:jin .45s var(--k) both, p17h 1.4s 12.4s ease-out both; } @keyframes p17h{ 30%{ background:#FBEFD9; } 100%{ background:transparent; } }
 
+
+section#day .stage.p18c{ margin-top:48px !important; justify-content:flex-start !important; flex:none !important; display:flex; flex-direction:column; }
+#day .p18c .p9h{ font-size:17px; color:var(--sub); padding-bottom:12px; border-bottom:2px solid var(--ink); display:flex; gap:14px; margin-bottom:14px; } #day .p18c .p9h .ex{ font-weight:700; color:var(--ink); }
+#day .d8top{ display:flex; gap:40px; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+#day .d8ch{ position:relative; width:1300px; height:390px; flex:none; }
+#day .d8sv{ position:absolute; left:0; top:0; width:1300px; height:340px; }
+#day .d8rl{ position:absolute; left:0; width:108px; height:76px; display:flex; flex-direction:column; justify-content:center; }
+#day .d8rl b{ font-size:20px; color:var(--ink); } #day .d8rl span{ font-size:12px; color:var(--mute); }
+#day .d8bar{ position:absolute; left:120px; width:1150px; height:76px; }
+#day .d8bar i{ position:absolute; top:0; height:76px; border-radius:4px; font-style:normal; display:flex; flex-direction:column; justify-content:center; padding-left:12px; box-sizing:border-box; overflow:hidden; white-space:nowrap; }
+#day .d8bar b{ font-size:16px; } #day .d8bar span{ font:400 14px Georgia,serif; opacity:.85; }
+#day .d8sm{ position:absolute; font-size:12.5px; color:var(--mute); }
+#day .d8dls{ position:absolute; left:120px; top:356px; display:flex; gap:40px; }
+#day .d8dl{ display:flex; align-items:baseline; gap:10px; } #day .d8dl span{ font-size:13px; color:var(--sub); } #day .d8dl b{ font:400 20px Georgia,serif; color:#5C566E; }
+#day .d8dl.d8up b{ color:#B9741A; }
+#day .d8k{ flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:6px 0 10px; border-left:1px solid #CFC9E2; padding-left:30px; }
+#day .d8k > div{ display:flex; align-items:center; gap:14px; } #day .d8k b{ font:400 76px/1 Georgia,serif; color:#3D2A92; width:46px; } #day .d8k .z b{ color:#D08A22; }
+#day .d8k span{ font-size:18px; font-weight:700; color:var(--ink); } #day .d8k small{ display:block; font-size:12.5px; font-weight:400; color:var(--mute); margin-top:3px; }
+#day .d8tl{ position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:28px; margin-top:34px; padding-top:24px; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+#day .d8ln{ position:absolute; left:0; right:0; top:6px; height:2px; background:#E3DEF0; } #day .d8ln i{ position:absolute; inset:0; background:#3D2A92; transform-origin:0 50%; transform:scaleX(0); }
+#day .d8m{ position:relative; }
+#day .d8dot{ position:absolute; left:0; top:-22px; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 3px #3D2A92; }
+#day .d8m time{ display:block; font:400 32px/1 Georgia,serif; color:#3D2A92; margin-top:4px; }
+#day .d8m h4{ margin:10px 0 10px; font-size:19px; color:var(--ink); }
+#day .d8a{ margin:0; font-size:16.5px; font-weight:700; color:var(--ink); line-height:1.45; } #day .d8b{ margin:6px 0 10px; font-size:14px; color:var(--sub); }
+#day .d8q{ color:#3D2A92; } #day .d8ch1{ font-style:normal; }
+#day .d8src, #day .d8ok, #day .d8am{ display:inline-block; font-style:normal; font-size:12px; font-weight:700; border-radius:4px; padding:2px 8px; }
+#day .d8src{ color:#5B43C4; background:#EFEAFD; } #day .d8ok{ color:#3D2A92; box-shadow:inset 0 0 0 1.5px #3D2A92; transform:rotate(-4deg); } #day .d8am{ color:#8A5A0B; background:#FBEFD9; }
+#day .d8ft{ margin-top:34px; display:flex; align-items:center; gap:48px; border-top:1px solid #CFC9E2; padding-top:14px; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+#day .d8ft strong{ font-size:22px; color:#3D2A92; letter-spacing:.04em; } #day .d8ft span{ font-size:14px; color:var(--sub); } #day .d8ft span b{ color:var(--ink); margin-right:14px; }
+
+#day .d8rv{ transform-box:view-box; transform-origin:0 0; }
+section.active#day .d8rv{ animation:p18rv 1.6s 1.6s ease-in-out both; } @keyframes p18rv{ from{ transform:scaleY(.28); } to{ transform:scaleY(1); } }
+section.active#day .d8o i, section.active#day .d8n i{ animation:p9r .55s var(--k) ease-out both; transform-origin:0 50%; }
+section.active#day .d8rl, section.active#day .d8sm, section.active#day .d8dl, section.active#day .d8ch1, section.active#day .d8ft strong, section.active#day .d8ft span{ animation:fo .4s var(--k) both; }
+section.active#day .d8k > div{ animation:jin .45s var(--k) both; }
+section.active#day .d8k .z b{ animation:p18z 1s 6.4s 2 ease-out; } @keyframes p18z{ 50%{ text-shadow:0 0 18px rgba(232,163,61,.6); } }
+section.active#day .d8ln i{ animation:p18ln 6.4s 6.8s linear both; } @keyframes p18ln{ to{ transform:scaleX(1); } }
+section.active#day .d8m{ animation:jin .5s var(--k) both; }
+section.active#day .d8dot{ animation:p18d .6s var(--k) ease-out both; } @keyframes p18d{ 0%{ background:#fff; transform:scale(.4); } 60%{ background:#3D2A92; transform:scale(1.4); } 100%{ background:#3D2A92; transform:none; } }
+section.active#day .d8ok{ animation:p18s .45s 10.0s cubic-bezier(.3,1.5,.5,1) both; } @keyframes p18s{ from{ opacity:0; transform:rotate(-4deg) scale(1.8); } }
+
 html,body{margin:0;height:100%;background:#120A33;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;}
 body.idle{cursor:none;}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;box-shadow:0 30px 120px rgba(0,0,0,.45);}
@@ -4516,27 +4558,13 @@ export function match(theirs: Row[], ap: Row[]) {
 </div>
 
 </section>
-<section id="day" data-notes="关注变化、作出决策、分派任务、跟踪进展、周期复盘。钉钉、ERP 等系统照常运转，信息主动送达，无需逐一登录查找。 把前面的都放进一位负责人的一天。早上看此刻，知道供应商交期推迟，依据来自钉钉、ERP、CRM；九点做三个判断：付款、采购、合同，点了同意，结果写回 ERP 并拿到回执；上午用一句话交代客户 A 追加订单的交期评估，AI 去查 ERP 排产和库存；下午看到结论：能交，但二车间要加一个班，方案已通过钉钉发给生产部；下班前看工作洞察，发现客户沟通在下降。一整天：3 个判断，1 句话交代，0 次为了找事去打开 ERP 或钉钉。此页为示意。" data-title="管理者的一天：时间从信息收集转向决策与跟进"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">18 / 20</div>
+<section id="day" data-notes="把前面的能力放进一位负责人的一天：查找与追问的时间被压缩，时间转向决策、跟进与客户。 先看上面这张时间构成图，这是示意。以往一天十个小时，五个半小时花在查找信息和追问进度上：登录 ERP、翻钉钉、打电话问做到哪了。现在信息主动送达，这部分降到不到一小时；腾出来的时间去了决策、分派与跟进，还有客户与团队，从一小时变成三个多小时。再看下面这一天的五个时刻。早上八点十分看此刻，知道供应商 B 交期推迟，依据来自钉钉、ERP、CRM；九点做三个判断，同意付款，结果写回 ERP；十点半用一句话交代客户 A 追加订单的交期评估，AI 去查排产和库存；下午结论回来：能交，二车间加一个班，方案已通过钉钉发给生产部；下班前看工作洞察，发现客户沟通在下降。一整天：3 个判断，1 句话交代，0 次为了找信息去打开 ERP 或钉钉。此页为示意。" data-title="管理者的一天：时间从信息收集转向决策与跟进"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">18 / 20</div>
 <h2 class="epi">管理者的一天：时间从信息收集转向决策与跟进</h2>
-<div class="stage o">
-<div class="dy">
-  <div class="dy-rail"><i class="dot"></i></div>
-  <div class="dy-c" style="--d:.2s"><time>08:10</time><h4>关注变化</h4>
-    <div class="o-card ui"><span class="k">此刻</span><p class="pp">供应商 B 交期推迟 5 天</p><p class="pp s">影响下周 3 张工单</p><p class="sr">来自：钉钉、ERP、CRM</p></div></div>
-  <div class="dy-c" style="--d:1.6s"><time>09:00</time><h4>完成 3 项决策</h4>
-    <div class="o-card o-ai ui"><span class="k">需要我判断 · 3</span><p class="pp">华信精密付款 18.4 万</p><p class="pp s">建议按时付 · 依据 4 条</p><div class="bt"><span class="press">同意</span><span>追问</span></div><p class="ok">已写回 ERP · 回执成功</p></div></div>
-  <div class="dy-c" style="--d:3.2s"><time>10:30</time><h4>分派 1 项任务</h4>
-    <div class="o-card ui"><div class="msg2"><span class="ty">客户 A 追加 3,000 件，月底前能交吗？</span></div><p class="pp s">AI 正在查 ERP 排产、库存</p><i class="bar"></i></div></div>
-  <div class="dy-c" style="--d:4.8s"><time>14:00</time><h4>跟踪进展</h4>
-    <div class="o-card ui"><span class="k">交出去的事</span><p class="pp">能交：需二车间加一个班</p><p class="pp s">方案已通过钉钉发生产部确认</p></div></div>
-  <div class="dy-c" style="--d:6.4s"><time>17:30</time><h4>周度复盘</h4>
-    <div class="o-card ui"><span class="k">工作洞察</span><p class="pp">客户沟通连续三周下降</p><p class="pp s">建议下周约两家老客户回访</p></div></div>
-  <div class="dy-sum bb" style="--d:7.6s">
-    <span><b>3</b>项决策<small>付款、采购、合同</small></span>
-    <span><b>1</b>项任务分派<small>客户 A 追加订单的交付评估</small></span>
-    <span><b>0</b>次<small>为查找信息而登录 ERP、钉钉</small></span>
-  </div>
-</div>
+<div class="stage o p18c">
+<div class="p9h"><span class="ex">图表 17</span>一位负责人的一天（示意）：查找与追问从 5.5 小时降到 0.7 小时，时间转向决策、跟进与客户</div>
+<div class="d8top"><div class="d8ch"><svg class="d8sv" viewBox="0 0 1300 340"><defs><clipPath id="d8clip"><rect class="d8rv" x="0" y="0" width="1300" height="340"/></clipPath></defs><g clip-path="url(#d8clip)"><path d="M120.0 96 C120.0 173.0 120.0 173.0 120.0 250 L154.5 250 C154.5 173.0 522.5 173.0 522.5 96 Z" fill="#8F8AA3" fill-opacity=".32"/><path d="M522.5 96 C522.5 173.0 154.5 173.0 154.5 250 L200.5 250 C200.5 173.0 752.5 173.0 752.5 96 Z" fill="#C4BFD3" fill-opacity=".32"/><path d="M752.5 96 C752.5 173.0 200.5 173.0 200.5 250 L522.5 250 C522.5 173.0 925.0 173.0 925.0 96 Z" fill="#3D2A92" fill-opacity=".32"/><path d="M925.0 96 C925.0 173.0 522.5 173.0 522.5 250 L775.5 250 C775.5 173.0 1097.5 173.0 1097.5 96 Z" fill="#7B62E0" fill-opacity=".32"/><path d="M1097.5 96 C1097.5 173.0 775.5 173.0 775.5 250 L1155.0 250 C1155.0 173.0 1212.5 173.0 1212.5 96 Z" fill="#E8A33D" fill-opacity=".32"/><path d="M1212.5 96 C1212.5 173.0 1155.0 173.0 1155.0 250 L1270.0 250 C1270.0 173.0 1270.0 173.0 1270.0 96 Z" fill="#C9BDF7" fill-opacity=".32"/></g></svg><div class="d8rl" style="top:20px;--k:.3s"><b>以往</b><span>一天 10 小时</span></div><div class="d8rl" style="top:250px;--k:3.0s"><b>现在</b><span>一天 10 小时</span></div><div class="d8bar d8o" style="top:20px"><i style="left:0.0px;width:399.5px;background:#8F8AA3;color:#fff;--k:0.50s"><b>查找信息</b><span>3.5 小时</span></i><i style="left:402.5px;width:227.0px;background:#C4BFD3;color:#2A2440;--k:0.62s"><b>追问进度</b><span>2 小时</span></i><i style="left:632.5px;width:169.5px;background:#3D2A92;color:#fff;--k:0.74s"><b>决策</b><span>1.5 小时</span></i><i style="left:805.0px;width:169.5px;background:#7B62E0;color:#fff;--k:0.86s"><b>分派与跟进</b><span>1.5 小时</span></i><i style="left:977.5px;width:112.0px;background:#E8A33D;color:#3B2504;--k:0.98s"><b>客户与团队</b><span>1 小时</span></i><i style="left:1092.5px;width:54.5px;background:#C9BDF7;color:#2A1B6E;--k:1.10s"></i></div><div class="d8bar d8n" style="top:250px"><i style="left:0.0px;width:31.5px;background:#8F8AA3;color:#fff;--k:3.20s"></i><i style="left:34.5px;width:43.0px;background:#C4BFD3;color:#2A2440;--k:3.32s"></i><i style="left:80.5px;width:319.0px;background:#3D2A92;color:#fff;--k:3.44s"><b>决策</b><span>2.8 小时</span></i><i style="left:402.5px;width:250.0px;background:#7B62E0;color:#fff;--k:3.56s"><b>分派与跟进</b><span>2.2 小时</span></i><i style="left:655.5px;width:376.5px;background:#E8A33D;color:#3B2504;--k:3.68s"><b>客户与团队</b><span>3.3 小时</span></i><i style="left:1035.0px;width:112.0px;background:#C9BDF7;color:#2A1B6E;--k:3.80s"><b>复盘</b><span>1 小时</span></i></div><div class="d8sm" style="left:120px;top:334px;--k:4.2s">查找信息 0.3 + 追问进度 0.4 小时：信息主动送达</div><div class="d8dls"><div class="d8dl" style="--k:4.6s"><span>查找与追问</span><b>5.5 → 0.7 小时</b></div><div class="d8dl d8up" style="--k:4.9s"><span>客户与团队</span><b>1.0 → 3.3 小时</b></div></div></div><div class="d8k"><div style="--k:5.4s"><b>3</b><span>项决策<small>付款、采购、合同</small></span></div><div style="--k:5.7s"><b>1</b><span>项任务分派<small>客户 A 追加订单的交付评估</small></span></div><div class="z" style="--k:6.0s"><b>0</b><span>次登录查找<small>为找信息而打开 ERP、钉钉</small></span></div></div></div>
+<div class="d8tl"><div class="d8ln"><i></i></div><div class="d8m" style="--k:7.0s"><i class="d8dot" style="--k:7.0s"></i><time>08:10</time><h4>关注变化</h4><p class="d8a">供应商 B 交期推迟 5 天</p><p class="d8b">影响下周 3 张工单</p><em class="d8src">来自 钉钉 · ERP · CRM</em></div><div class="d8m" style="--k:8.3s"><i class="d8dot" style="--k:8.3s"></i><time>09:00</time><h4>完成 3 项决策</h4><p class="d8a">华信精密付款 18.4 万</p><p class="d8b">建议按时付 · 依据 4 条</p><em class="d8ok">同意 · 已写回 ERP</em></div><div class="d8m" style="--k:9.6s"><i class="d8dot" style="--k:9.6s"></i><time>10:30</time><h4>分派 1 项任务</h4><p class="d8a d8q">“<i class="d8ch1" style="--k:10.00s">客</i><i class="d8ch1" style="--k:10.05s">户</i><i class="d8ch1" style="--k:10.10s"> </i><i class="d8ch1" style="--k:10.15s">A</i><i class="d8ch1" style="--k:10.20s"> </i><i class="d8ch1" style="--k:10.25s">追</i><i class="d8ch1" style="--k:10.30s">加</i><i class="d8ch1" style="--k:10.35s"> </i><i class="d8ch1" style="--k:10.40s">3</i><i class="d8ch1" style="--k:10.45s">,</i><i class="d8ch1" style="--k:10.50s">0</i><i class="d8ch1" style="--k:10.55s">0</i><i class="d8ch1" style="--k:10.60s">0</i><i class="d8ch1" style="--k:10.65s"> </i><i class="d8ch1" style="--k:10.70s">件</i><i class="d8ch1" style="--k:10.75s">，</i><i class="d8ch1" style="--k:10.80s">月</i><i class="d8ch1" style="--k:10.85s">底</i><i class="d8ch1" style="--k:10.90s">前</i><i class="d8ch1" style="--k:10.95s">能</i><i class="d8ch1" style="--k:11.00s">交</i><i class="d8ch1" style="--k:11.05s">吗</i><i class="d8ch1" style="--k:11.10s">？</i>”</p><p class="d8b">AI 查 ERP 排产与库存</p></div><div class="d8m" style="--k:10.9s"><i class="d8dot" style="--k:10.9s"></i><time>14:00</time><h4>跟踪进展</h4><p class="d8a">能交：二车间加一个班</p><p class="d8b">方案已通过钉钉发生产部确认</p><em class="d8src">交出去的事 · 已回来</em></div><div class="d8m" style="--k:12.2s"><i class="d8dot" style="--k:12.2s"></i><time>17:30</time><h4>周度复盘</h4><p class="d8a">客户沟通连续三周下降</p><p class="d8b">建议下周约两家老客户回访</p><em class="d8am">工作洞察</em></div></div>
+<div class="d8ft"><strong style="--k:13.6s">信息主动送达，时间留给决策与跟进</strong><span style="--k:13.9s"><b>基础能力</b>03 系统连接 · 04 送达与判断 · 02 身份与权限 · 05 能力沉淀</span></div>
 </div>
 
 </section>
