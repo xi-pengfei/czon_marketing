@@ -24,7 +24,7 @@ NAV = f"""<header class="nav"><div class="wrap">
     <div class="dd"><a href="#products" class="dd-t">产品<svg viewBox="0 0 12 8" width="10" height="7" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
       <div class="dd-m"><div class="dd-g"><small>按组织规模</small>
         <a href="#products"><b>czon 企业版</b><span>成长型及以上组织</span></a>
-        <a href="#products"><b>czon 轻享版</b><span>10 人以下小团队</span></a></div>
+        <a href="#products"><b>czon 轻量版</b><span>10 人以下小团队</span></a></div>
         <div class="dd-g"><small>了解更多</small><a href="#capabilities"><b>六项基础能力</b><span>AI Native 组织的底座</span></a><a href="#products"><b>版本对比</b><span>按六项能力逐项对照</span></a></div></div></div>
     <a href="#capabilities">六项基础能力</a><a href="#scenarios">典型场景</a><a href="#delivery">交付服务</a><a href="#xinchuang">信创与开源</a></nav>
   <div class="right"><a class="tel" href="tel:4000293718">{TELSVG}400 029 3718</a>
@@ -34,7 +34,7 @@ NAV = f"""<header class="nav"><div class="wrap">
 
 foot = re.search(r'<footer class="foot">.*?</footer>', cur, re.S).group(0)
 foot = re.sub(r'<nav class="flinks".*?</nav>',
-    '<nav class="flinks" aria-label="页脚导航"><a href="#products">czon 企业版</a><a href="#products">czon 轻享版</a>'
+    '<nav class="flinks" aria-label="页脚导航"><a href="#products">czon 企业版</a><a href="#products">czon 轻量版</a>'
     '<a href="#capabilities">六项基础能力</a><a href="#delivery">交付服务</a><a href="#xinchuang">信创与开源</a><a href="book-fde/">预约演示</a></nav>',
     foot, flags=re.S)
 foot = foot.replace('alt="czon · AI Native 先行一步"', 'alt="czon AI Native 先行一步"').replace('</a> · czon.cn', '</a>　czon.cn')
@@ -584,7 +584,7 @@ PAGE = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>czon：AI Native 组织的企业平台 | 知远驭盛</title>
-<meta name="description" content="知远驭盛为成长型组织搭建 AI Native 的组织底座：数据归企业，AI 按员工本人权限办事，现有系统照常运转，经验沉淀为组织资产。产品分 czon 企业版与 czon 轻享版。">
+<meta name="description" content="知远驭盛为成长型组织搭建 AI Native 的组织底座：数据归企业，AI 按员工本人权限办事，现有系统照常运转，经验沉淀为组织资产。产品分 czon 企业版与 czon 轻量版。">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
@@ -601,7 +601,7 @@ PAGE = f"""<!DOCTYPE html>
     <h1>把个人手里的 AI，<br>变成<em>组织的能力</em></h1>
     <p class="lead">知远驭盛为企业搭建 AI Native 的组织底座：数据归企业，AI 按员工本人权限办事，现有系统照常运转，经验沉淀为组织资产。一线放心用，管理者看得清。</p>
     <div class="cta"><a class="btn book" href="book-fde/">{CAL}<span>预约演示</span><i class="go">→</i></a><a class="btn line" href="#capabilities">了解六项基础能力</a></div>
-    <p class="small">10 人以下的小团队？<a href="{GH}" rel="noopener">免费下载 czon 轻享版 →</a></p>
+    <p class="small">10 人以下的小团队？<a href="{GH}" rel="noopener">免费下载 czon 轻量版 →</a></p>
   </div>
   <div class="stage">
   <div class="ui" aria-label="czon 企业版首页界面">
@@ -636,17 +636,17 @@ PAGE = f"""<!DOCTYPE html>
   <div class="khead"><p class="eyebrow">产品</p><h2>按组织规模，选择适合的产品</h2><p>两个版本同一套理念：AI 以本人身份办事，数据留在企业自己手里。</p></div>
   <div class="prods">
     <article class="prod flag rv"><div class="pv"><span><em>01</em>数据主权</span><span><em>02</em>身份与权限</span><span><em>03</em>系统连接</span><span><em>04</em>决策支持</span><span><em>05</em>能力沉淀</span><span><em>06</em>组织洞察</span></div>
-      <span class="fit">成长型及以上组织</span><h3>czon 企业版</h3><p>AI Native 组织的企业平台，六项基础能力齐备</p>
+      <span class="fit">成长型及以上组织</span><h3>czon 企业版<small>Enterprise</small></h3><p>AI Native 组织的企业平台，六项基础能力齐备</p>
       <ul><li>{CHECK}以员工本人身份连接钉钉、ERP、CRM，原系统照常运转</li><li>{CHECK}变化与待办主动送达，决策简报附可回溯依据</li><li>{CHECK}一线用自然语言生成技能、网页应用与自动任务，审核后发布</li><li>{CHECK}额度、审批、审计统一治理，组织洞察一目了然</li></ul>
       <div class="tags"><span>私有部署</span><span>信创适配</span><span>源码对企业开放</span></div>
       <div class="cta"><a class="btn book" href="book-fde/">{CAL}<span>预约演示</span><i class="go">→</i></a><a class="btn line" href="product/">查看详情</a></div></article>
     <article class="prod rv" style="--d:.12s"><div class="pv"><div class="chat"><p class="q">把这周的客户拜访记录整理成周报</p><p class="a">已按客户汇总 12 次拜访，3 位客户需要跟进。</p></div></div>
-      <span class="fit">10 人以下小团队</span><h3>czon 轻享版</h3><p>简单、轻便，一台服务器装好即用</p>
+      <span class="fit">10 人以下小团队</span><h3>czon 轻量版<small>Lite</small></h3><p>简单、轻便，一台服务器装好即用</p>
       <ul><li>{CHECK}账号、部门与角色权限，按角色开放技能与模型</li><li>{CHECK}统一管理模型与密钥，兼容主流国产大模型</li><li>{CHECK}团队共享技能，历史会话随时找回</li><li>{CHECK}按人设置月度额度，操作留有审计记录</li></ul>
       <div class="tags"><span>免费使用</span><span>源码公开</span><span>局域网部署</span></div>
       <div class="cta"><a class="btn book" href="{GH}" rel="noopener"><span>免费下载</span><i class="go">→</i></a><a class="btn line" href="product/">查看详情</a></div></article>
   </div>
-  <table class="vcmp"><thead><tr><th>版本对比</th><th>czon 轻享版<small>简单、轻便</small></th><th class="on">czon 企业版<small>六项基础能力齐备</small></th></tr></thead><tbody>{cmp_rows}</tbody></table>
+  <table class="vcmp"><thead><tr><th>版本对比</th><th>czon 轻量版 Lite<small>简单、轻便</small></th><th class="on">czon 企业版 Enterprise<small>六项基础能力齐备</small></th></tr></thead><tbody>{cmp_rows}</tbody></table>
 </div></section>
 
 <section class="ksec anim" id="foundation"><div class="wrap">
@@ -703,7 +703,7 @@ PAGE = f"""<!DOCTYPE html>
     <p>平台与模型私有部署，支持离线安装；适配版本在评估阶段逐项验证。</p>
     <ul class="xstack">{stack}</ul></div>
   <div class="os"><p class="eyebrow">开源</p><h2>代码看得见，<br>才放心交给它核心数据</h2>
-    <ul><li>{CHECK}czon 轻享版源码在 GitHub 公开，可逐行审计</li><li>{CHECK}czon 企业版随部署向企业开放源码</li><li>{CHECK}技能、口径与连接器归企业所有，可迁移</li></ul>
+    <ul><li>{CHECK}czon 轻量版源码在 GitHub 公开，可逐行审计</li><li>{CHECK}czon 企业版随部署向企业开放源码</li><li>{CHECK}技能、口径与连接器归企业所有，可迁移</li></ul>
     <div class="links2"><a class="btn line" href="open-source/">了解信创与开源</a><a class="btn line" href="{GH}" rel="noopener">GitHub 源码</a></div></div>
 </div></section>
 
