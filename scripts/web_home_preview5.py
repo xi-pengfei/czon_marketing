@@ -458,7 +458,7 @@ PAGE = f"""<!DOCTYPE html>
 <section class="ask"><div class="wrap">
   <h2>有什么想交给 AI 的事？</h2><p>说一个具体的工作，看看在企业平台里怎样完成</p>
   <form class="askbox" action="book-fde/" method="get"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z" fill="#7232DF"/></svg>
-    <input type="text" name="q" aria-label="想交给 AI 的事" placeholder="描述您的需求，例如：我们是 200 人的制造企业，想让付款审批附上合同与入库依据">
+    <input type="text" name="q" aria-label="想交给 AI 的事" placeholder="描述您的需求，例如：200 人的制造企业，希望付款审批附上合同与入库依据">
     <button type="submit"><img src="assets/avatar.png" alt="" width="38" height="38"><span>智能助手</span></button></form>
   <div class="chips"><button type="button">小团队适合哪个版本？</button><button type="button">AI 能按员工本人权限办事吗？</button><button type="button">能接入钉钉和现有 ERP 吗？</button><button type="button">支持信创环境部署吗？</button></div>
 </div></section>
