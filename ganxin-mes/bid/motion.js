@@ -3,7 +3,7 @@ const stories={
  4:{
   title:'从金蝶下单到入库对账，一笔工单如何流转？',name:'工单流转',
   summary:'缺料时先补齐。检验退回后保留原记录，复验放行才能入库，最后核对金蝶回执。',
-  nodes:[[92,154,172,'金蝶云星空','MO-2601',0],[368,154,172,'计划与调度','PL-01',2],[644,154,172,'焊接工位','SG-01 · 06',3],[920,154,172,'过程检验','质检岗 Q1',4],[1196,154,172,'成品入库','WMS',8]],
+  nodes:[[92,154,172,'金蝶云星空','MO-2601',0],[368,154,172,'计划与调度','PL-01',2],[644,154,172,'焊接工位','SG-01　06 工位',3],[920,154,172,'过程检验','质检岗 Q1',4],[1196,154,172,'成品入库','WMS',8]],
   edges:[
    [0,1,'M178 154H274','工单',230,131],
    [1,2,'M454 154H550','派工',506,131],
@@ -24,8 +24,8 @@ const stories={
  },
  14:{
   title:'从来料查影响范围，从成品反查生产履历',name:'双向追溯',
-  summary:'正向确认受影响的成品和库存位置，反向核对人员、设备、用料、工艺、环境与测试记录。示例按单件绑定。',
-  nodes:[[117,150,210,'来料批号','M-108',1],[468,150,210,'工序投料','SG-01 · 06',3],[820,150,210,'成品序列号','SN-001',7],[1171,150,210,'入库回执','RK-01',5]],
+  summary:'正向确认受影响的成品和库存位置，反向核对人员、设备、用料、工艺、环境与测试记录。本图按单件绑定说明，现场以采集粒度为准。',
+  nodes:[[117,150,210,'来料批号','M-108',1],[468,150,210,'工序投料','SG-01　06 工位',3],[820,150,210,'成品序列号','SN-001',7],[1171,150,210,'入库回执','RK-01',5]],
   edges:[
    [0,1,'M222 121H355','投料记录',293,97],
    [1,2,'M573 121H707','装配绑定',644,97],
@@ -46,7 +46,7 @@ const stories={
  16:{
   title:'工单、图纸、物料和测试数据怎样进出 MES？',name:'系统集成',
   summary:'四类接口分别核对字段、事件号和回执。超时先查单，再补发。交付接口清单、字段说明和联调记录。',
-  nodes:[[134,79,242,'金蝶云星空','ERP',0],[134,234,242,'工艺文件','PLM',1],[644,156,256,'制造执行系统','MES · SG-01',3],[1154,79,242,'仓储物流','WMS',8],[1154,234,242,'测试与检测仪器','OPC UA / 串口 / 文件',9]],
+  nodes:[[134,79,242,'金蝶云星空','ERP',0],[134,234,242,'工艺文件','PLM',1],[644,156,256,'制造执行系统','MES　SG-01',3],[1154,79,242,'仓储物流','WMS',8],[1154,234,242,'测试与检测仪器','OPC UA / 串口 / 文件',9]],
   edges:[
    [0,2,'M255 58H558Q570 58 570 70V96','生产工单、物料、BOM',393,34],
    [1,2,'M255 234H440Q452 234 452 222V190Q452 178 464 178H508','工艺路线、图纸、指导书',348,211],
@@ -88,7 +88,7 @@ const routeSteps=[
  ['入库','仓储确认收货数量，登记入库回执，完成本条工艺路线。']
 ]
 const normalStory=stories[4]
-const fullRoute={title:'同一张任务单，怎样走完 17 道工序？',name:'17 道工序',summary:'工艺路线示例，三个过程检验点分别判定并保留结果，质量一致性检验通过后方可标识、包装和入库。',steps:[],edges:[],nodes:[]}
+const fullRoute={title:'同一张任务单，怎样走完 17 道工序？',name:'17 道工序',summary:'另一份工艺文件的路线，三个过程检验点分别判定并保留结果，质量一致性检验通过后方可标识、包装和入库。',steps:[],edges:[],nodes:[]}
 routeSteps.forEach(([name,note],i)=>{
  const row=i<7?0:i<13?1:2
  const col=row===0?i:row===1?13-i:i-12
@@ -124,7 +124,7 @@ function drawStory(){
  const overview='<svg viewBox="0 0 1288 297" role="img" aria-labelledby="'+id+'-title '+id+'-desc"><title id="'+id+'-title">'+story.title+'</title><desc id="'+id+'-desc">'+story.summary+'</desc><defs>'+arrows+'</defs>'+story.edges.map(path).join('')+story.nodes.map(full?processStop:box).join('')+'</svg>'
  const script=story.steps.map(([e,t,title,desc],i)=>'<div class="storyText" data-beat="'+i+'"><b>'+title+'</b><span>'+desc.replaceAll('{q}',d.qty).replaceAll('{less}',d.qty-1)+'</span></div>').join('')
  const stops=story.steps.map((a,i)=>btn(full?pad(i+1):'<span>'+pad(i+1)+'</span> '+a[1],'seekStory('+i+')','chapter')).join('')
- return '<div class="story '+(full?'route17':'')+'" data-motion-root data-motion-mode="step" data-frame="static"><div class="storyTabs">'+[normalStory,fullRoute,stories[14],stories[16]].map((a,i)=>btn(a.name,'switchMap('+[4,40,14,16][i]+')',story===a?'here':'')).join('')+'<small>'+(full?'独立工艺示例　 /　按工艺文件顺序演示':'示例批次　'+esc(d.batch)+'　　 '+d.qty+' 件　 /　离线推演')+'</small></div>'+overview+'<div class="storySummary">'+story.summary+'</div><div class="storyPanel"><div class="storyCount"></div><div class="storyCopy" aria-live="polite">'+script+'</div><div class="storyButtons">'+btn('上一步','seekStory(beat-1)')+btn('暂停','toggleStory()','storyToggle')+btn('下一步','seekStory(beat+1)')+btn('重播','startStory()')+'</div></div><div class="chapters">'+stops+'</div></div>'
+ return '<div class="story '+(full?'route17':'')+'" data-motion-root data-motion-mode="step" data-frame="static"><div class="storyTabs">'+[normalStory,fullRoute,stories[14],stories[16]].map((a,i)=>btn(a.name,'switchMap('+[4,40,14,16][i]+')',story===a?'here':'')).join('')+'<small>'+(full?'另一份工艺文件　按三行顺序演示':'批次　'+esc(d.batch)+'　　 '+d.qty+' 件　离线演示')+'</small></div>'+overview+'<div class="storySummary">'+story.summary+'</div><div class="storyPanel"><div class="storyCount"></div><div class="storyCopy" aria-live="polite">'+script+'</div><div class="storyButtons">'+btn('上一步','seekStory(beat-1)')+btn('暂停','toggleStory()','storyToggle')+btn('下一步','seekStory(beat+1)')+btn('重播','startStory()')+'</div></div><div class="chapters">'+stops+'</div></div>'
 }
 function stopStory(){
  clearTimeout(storyTimer);running=false
@@ -184,11 +184,11 @@ function toggleStory(){
 function liveStation(){
  return [0,d.approved?2:1,3,3,4,5,6,6,7,d.received===2?9:8][d.s]
 }
-function progressBar(){
+function progressBar(headline=''){
  const now=liveStation(),past=previousStation<0?now:previousStation
  const labels=['计划','工艺','派工','准备','焊接','清洗','检验','完工','入库','对账']
- const sign=d.s===7?'检验退回待处理':d.s===4&&d.round>1?'退回补拍':d.s===4&&cam?'影像留证':d.s===9?['等待入库','已入库，待对账','金蝶对账完成'][d.received||0]:status(d.s)
+ const sign=d.s===7?status(7):d.s===4&&d.round>1?(d.redo==='ncr'?'返修作业':'资料补正，补拍'):d.s===4&&cam?'影像留证':d.s===9?['等待入库','已入库，待对账','金蝶对账完成'][d.received||0]:status(d.s)
  const change=now<past&&d.round>1
  previousStation=now
- return '<div class="orderRail '+(d.s===7||change?'back':'')+'"><div class="orderStatus"><b>'+(d.s?'SG-01':'PL-01')+'</b><span>'+sign+'</span></div><div class="orderPath" style="--pos:'+now+';--prev:'+past+'">'+labels.map((name,i)=>'<span class="'+(now===i?'now':now>i?'done':'')+'">'+name+'</span>').join('')+'<i></i></div>'+btn('查看流转图　↗','go(4)')+'</div>'
+ return '<div class="orderRail '+(d.s===7||change?'back':'')+'"><div class="orderHead"><div class="orderStatus"><b>'+pad(page)+'</b><b>'+(d.s?'SG-01':'PL-01')+'</b><span>'+sign+'</span></div><h2>'+headline+'</h2></div><div class="orderPath" style="--pos:'+now+';--prev:'+past+'">'+labels.map((name,i)=>'<span class="'+(now===i?'now':now>i?'done':'')+'">'+name+'</span>').join('')+'<i></i></div>'+btn('查看流转图　↗','go(4)')+'</div>'
 }

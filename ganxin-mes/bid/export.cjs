@@ -14,10 +14,10 @@ const {chromium}=require('playwright');
  switchMap(40)
  mainMap.classList.add('printed-routes')
  mainMap.append(document.querySelector('.story').cloneNode(true))
- mainMap.querySelectorAll('.storyTabs').forEach((tab,i)=>tab.innerHTML='<b>'+(i?'工艺路线示例　 /　17 道工序，三次过程检验分别记录':'工单流转　 /　缺料补齐后派工，检验放行后交库')+'</b>')
+ mainMap.querySelectorAll('.storyTabs').forEach((tab,i)=>tab.innerHTML='<b>'+(i?'另一份工艺文件　17 道工序，三次过程检验分别记录':'工单流转　缺料补齐后派工，检验放行后交库')+'</b>')
  go(5)})
  for(let i=0;i<45;i++){
- const [n,s,c,round,overflow]=await p.evaluate(()=>[page,d.s,cam,d.round,$('article').scrollHeight-613])
+ const [n,s,c,round,overflow]=await p.evaluate(()=>[page,d.s,cam,d.round,$('article').scrollHeight-$('article').clientHeight])
  if(overflow)console.log('overflow',n,s,c,overflow)
  if(n===5||n===6||n===7||n===8&&s===4||n===9&&c===2||n===10&&await p.evaluate(()=>!!d.report)||n===11||n===12){
  await p.evaluate(()=>collect())

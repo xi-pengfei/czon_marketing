@@ -38,7 +38,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
    go(1);play()
   })
   await p.waitForFunction(()=>page===24&&!auto,null,{timeout:18000})
-  assert.deepEqual(await p.evaluate(()=>[framesSeen.size,d.received,d.photos.length,d.history.map(x=>x.reject)]),[36,2,2,[1,0]])
+  assert.deepEqual(await p.evaluate(()=>[framesSeen.size,d.received,d.photos.length,d.history.map(x=>x.issue)]),[36,2,2,['doc','']])
   assert.deepEqual(errors,[])
   console.log('PASS · 36 animated steps, movement, pause, seek, whole deck and receipt')
  }finally{await browser.close()}
