@@ -719,5 +719,6 @@ PAGE = f"""<!DOCTYPE html>
 </body>
 </html>
 """
-OUT.write_text(PAGE)
-print(OUT, len(PAGE))
+if __name__ == "__main__":
+    OUT.write_text(PAGE)
+    print(OUT, len(PAGE))

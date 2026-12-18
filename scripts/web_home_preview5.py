@@ -65,8 +65,8 @@ ART = {
     "xc": '<div class="pc-art a-xc"><i>业务系统</i><i class="on">czon 企业版</i><i>大模型</i><i>数据库</i><i>操作系统</i><i>芯片与算力</i></div>',
 }
 PRODS = [
-    ("lite", "10 人以下小团队", "czon 轻量版", ["一台服务器装好即用", "账号、部门与角色权限", "模型与密钥统一管理", "团队共享技能，操作留痕"], "源码公开，免费使用", ("免费下载", GH), ("查看详情", "#")),
-    ("ent", "成长型及以上组织", "czon 企业版", ["六项基础能力齐备", "以员工本人身份连接钉钉、ERP、CRM", "决策简报，例外管理", "技能、网页应用、自动任务审核后发布"], "私有部署，信创适配", ("预约演示", "book-fde/"), ("查看详情", "#")),
+    ("lite", "10 人以下小团队", "czon 轻量版", ["一台服务器装好即用", "账号、部门与角色权限", "模型与密钥统一管理", "团队共享技能，操作留痕"], "源码公开，免费使用", ("免费下载", GH), ("查看详情", "l1.html")),
+    ("ent", "成长型及以上组织", "czon 企业版", ["六项基础能力齐备", "以员工本人身份连接钉钉、ERP、CRM", "决策简报，例外管理", "技能、网页应用、自动任务审核后发布"], "私有部署，信创适配", ("预约演示", "book-fde/"), ("查看详情", "e1.html")),
     ("fde", "驻场交付服务", "FDE 驻场团队", ["业务顾问、智能体工程师、数据工程师", "评估、接入、试点、推广四步", "约 3 个月首个场景上线", "技能与成果归企业所有"], "从一个场景做起", ("预约演示", "book-fde/"), ("了解交付", "#delivery")),
     ("xc", "信创与开源", "自主可控方案", ["国产芯片、操作系统、数据库", "国产大模型本地推理", "私有部署、离线安装", "代码看得见，可审计"], "每一层都可选国产", ("了解方案", "#xinchuang"), ("预约演示", "book-fde/")),
 ]
@@ -98,7 +98,7 @@ VIS = {
 def tile(k, c, on):
     n, sub, txt, v = c
     return (f'<article class="ct{" on" if on else ""}" tabindex="0">{VIS[v]}<div class="ct-in"><em>{k + 1:02d}</em><h3>{n}</h3><p class="sub">{sub}</p>'
-            f'<div class="ct-more"><p>{txt}</p><div class="cta"><a class="b1 w" href="#">了解详情</a><a class="b2 w" href="book-fde/">预约演示 {ARR}</a></div></div></div></article>')
+            f'<div class="ct-more"><p>{txt}</p><div class="cta"><a class="b1 w" href="c1.html#cap{k + 1}">了解详情</a><a class="b2 w" href="book-fde/">预约演示 {ARR}</a></div></div></div></article>')
 
 
 row1 = "".join(tile(k, CAPS[k], k == 0) for k in range(3))
@@ -437,7 +437,7 @@ JS = r"""
 
 NAV = f"""<header class="nav"><div class="wrap">
   <a class="brand" href="./" aria-label="czon 首页"><img src="assets/badge.svg" alt="czon" width="40" height="40"></a>
-  <nav class="links" aria-label="主导航"><a href="#products">产品</a><a href="#capabilities">六项基础能力</a><a href="#scenarios">典型场景</a><a href="#delivery">交付服务</a><a href="#xinchuang">信创与开源</a></nav>
+  <nav class="links" aria-label="主导航"><a href="e1.html">产品</a><a href="c1.html">六项基础能力</a><a href="#scenarios">典型场景</a><a href="#delivery">交付服务</a><a href="#xinchuang">信创与开源</a></nav>
   <div class="right"><a class="tel" href="tel:4000293718">400 029 3718</a><a class="b1" href="book-fde/">预约演示</a>{KLANG}</div>
 </div></header>"""
 
@@ -545,5 +545,6 @@ PAGE = f"""<!DOCTYPE html>
 </body>
 </html>
 """
-OUT.write_text(PAGE)
-print(OUT, len(PAGE))
+if __name__ == "__main__":
+    OUT.write_text(PAGE)
+    print(OUT, len(PAGE))
