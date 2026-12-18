@@ -180,6 +180,30 @@ p.lead{ font-size:20px; line-height:1.7; color:var(--g); margin-top:20px; max-wi
 }
 """
 
+CSS2 = r"""
+/* 第二轮：向 OpenAI 版式收紧（中等字重、较小字号、更紧的字距） */
+body{ font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif; font-size:16px; -webkit-font-smoothing:antialiased; }
+.on-nav .ow{ height:56px; } .on-nav nav{ font-size:14px; gap:24px; } .on-nav .brand b{ font-size:16px; font-weight:500; }
+.pill{ height:36px; padding:0 16px; font-size:14px; font-weight:500; } .pill.lg{ height:40px; padding:0 18px; font-size:14px; }
+.ann a{ font-size:13px; padding:10px 0; } .ann b{ font-weight:500; }
+.hero{ padding:120px 0 88px; }
+.hero h1{ font-size:56px; font-weight:500; letter-spacing:-.025em; line-height:1.08; }
+.hero p{ font-size:18px; line-height:1.55; color:rgba(13,13,18,.62); margin-top:20px; max-width:38em; }
+.hero .cta, .s .cta{ margin-top:32px; gap:8px; }
+h2.h{ font-size:36px; font-weight:500; letter-spacing:-.02em; line-height:1.15; }
+h3.h{ font-size:28px; font-weight:500; letter-spacing:-.015em; }
+p.lead{ font-size:17px; line-height:1.6; color:rgba(13,13,18,.62); margin-top:16px; }
+.s{ padding:96px 0; }
+.vals b, .steps4 h4, .caps6 h4, .team h4, .mc h4, .guide h3, .end h2, .case b, .faqs summary{ font-weight:500; }
+.vals b{ font-size:17px; } .vals p, .steps4 p, .caps6 p, .team p, .case p{ font-size:15px; line-height:1.6; }
+.steps4 h4, .caps6 h4, .team h4{ font-size:18px; }
+.case b{ font-size:48px; letter-spacing:-.03em; } .case.big b{ font-size:72px; }
+.guide h3{ font-size:28px; } .guide p{ font-size:16px; }
+.faqs summary{ font-size:17px; padding:22px 0; } .faqs details p{ font-size:15px; line-height:1.65; }
+.end h2{ font-size:40px; letter-spacing:-.02em; } .end p{ font-size:17px; }
+.mc h4{ font-size:16px; } .steps4 li{ border-top-width:1px; }
+@media (max-width:960px){ .hero h1{ font-size:40px; } h2.h{ font-size:28px; } .end h2{ font-size:30px; } }
+"""
 FOOTCSS = wp.cut(wp.CSS, ".kft{", ".qts{")
 
 LOGOS = "".join(f'<span><img src="assets/clients/{f}" alt="" loading="lazy">{n}</span>' for f, n in
@@ -195,7 +219,7 @@ PAGE = f"""<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
-<style>{CSS}{FOOTCSS}</style>
+<style>{CSS}{FOOTCSS}{CSS2}</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>

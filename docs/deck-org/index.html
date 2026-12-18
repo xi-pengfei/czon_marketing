@@ -3501,8 +3501,10 @@ section.active#mkskill .zdg{ animation:p12dg 1s 15.34s ease-out both; } @keyfram
 section.active#mkskill .zdov{ animation:p12ov .8s 15.64s both; }
 #mkskill .fl12 .rb, #mkskill .fl12 .bd{ transform-box:fill-box; transform-origin:0 50%; }
 section.active#mkskill .fl12 .rb, section.active#mkskill .fl12 .bd{ animation:p9r .9s var(--k) ease-in-out both; }
-section.active#mkskill .zgtop, section.active#mkskill .zgbot{ animation:fo .5s 0.8s both; }
-section.active#mkskill .zgtop{ animation:fo .5s 0.8s both, p12lt .5s var(--l) both; } @keyframes p12lt{ to{ background:#4B2FC4; color:#fff; } }
+#mkskill .zgtop, #mkskill .zgbot, #mkskill .zrr{ opacity:0; }
+section.active#mkskill .zgtop, section.active#mkskill .zgbot{ animation:fo .5s 24.4s both; }
+section.active#mkskill .zrr{ animation:fo .4s 27.04s both; }
+section.active#mkskill .zgtop{ animation:fo .5s 24.4s both, p12lt .5s var(--l) both; } @keyframes p12lt{ to{ background:#4B2FC4; color:#fff; } }
 section.active#mkskill .zscn i{ animation:p12scan .9s 26.94s 3 ease-in-out; } @keyframes p12scan{ 0%{ opacity:1; transform:translateX(-46px); } 100%{ opacity:1; transform:translateX(168px); } }
 section.active#mkskill .zcap{ animation:p12cap 6.2s 25.04s linear both; }
 section.active#mkskill .zcap .zok{ animation:p12ok .3s 29.34s both; }
@@ -4094,7 +4096,7 @@ body.shownotes #notes{display:block;}
 <div class="h0 p5h"><span class="ex">图表 6</span>管理者工作台按例外原则呈现信息：关键变化、待决事项与任务进展</div>
 <div class="at p5">
   <div class="bw5"><div class="bw-bar"><i></i><i></i><i></i><span>ai.czon.cn / 工作台</span></div><div class="bw5-body"><div class="w-sb5"><img src="assets/mark-light.svg" alt=""><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="o-card at-app">
-    <div class="at-top"><b>早上好，李经理</b><span>12 月 14 日 周一 08:10</span></div>
+    <div class="at-top"><b>早上好，席朋飞</b><span>12 月 14 日 周一 08:10</span></div>
     <div class="at-ng fx" style="--d:.3s">
       <div class="hd">AI 夜里处理了 <b>27</b> 件事，需要你看的只有 <b>5</b> 件 <em class="tg lp" style="--d:1s">明细</em></div>
       <div class="xpd lp" style="--d:1s"><div class="ng">
@@ -4246,7 +4248,7 @@ f();setTimeout(f,4000);})();</script>
 
 
 </section>
-<section id="chain" data-notes="每日 07:30，「供应链早报」依次调用四项技能，跨钉钉、ERP、CRM 完成核查，并将结论推送至负责人工作台。前述交期预警即由此生成。 首页那条“供应商 B 交期推迟 5 天，影响下周 3 张工单”是怎么来的？靠的是自动任务。每天早上 7:30，自动任务「供应链早报」按顺序调用四个技能：先从钉钉供应商群里读到“轴承改到 12/23 发货”，交给第二个技能去 ERP 核对采购订单，确认晚了 5 天；第三个技能查 ERP 生产工单，找到 3 张工单要用这批轴承；第四个技能去 CRM 看客户订单，发现客户 A 的余量从 5 天变成了 0 天。结论和 4 条依据一起放进李经理的“此刻”。每个技能单独也能用，自动任务负责定先后、传结果，每一步都留痕。月末回款、周会闭环、报销预检，都是同样的串法。" data-title="自动任务：将多项技能编排为每日自动运行的业务流程"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">10 / 20</div>
+<section id="chain" data-notes="每日 07:30，「供应链早报」依次调用四项技能，跨钉钉、ERP、CRM 完成核查，并将结论推送至负责人工作台。前述交期预警即由此生成。 首页那条“供应商 B 交期推迟 5 天，影响下周 3 张工单”是怎么来的？靠的是自动任务。每天早上 7:30，自动任务「供应链早报」按顺序调用四个技能：先从钉钉供应商群里读到“轴承改到 12/23 发货”，交给第二个技能去 ERP 核对采购订单，确认晚了 5 天；第三个技能查 ERP 生产工单，找到 3 张工单要用这批轴承；第四个技能去 CRM 看客户订单，发现客户 A 的余量从 5 天变成了 0 天。结论和 4 条依据一起放进席朋飞的“此刻”。每个技能单独也能用，自动任务负责定先后、传结果，每一步都留痕。月末回款、周会闭环、报销预检，都是同样的串法。" data-title="自动任务：将多项技能编排为每日自动运行的业务流程"><div class="dots"></div><div class="brand lt"><img src="assets/mark-light.svg" alt=""><span class="bt">AI Native 先行一步</span></div><div class="pageno">10 / 20</div>
 <h2 class="epi">自动任务：将多项技能编排为每日自动运行的业务流程</h2>
 <div class="stage o p7">
 <div class="h0 p7h"><span class="ex">图表 9</span>「供应链早报」每日 07:30 运行：四项技能依次核查，结论推送至负责人，并同步给客户负责人</div>
