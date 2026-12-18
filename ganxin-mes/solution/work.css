@@ -1,0 +1,83 @@
+section.workspace{padding:0 32px;background:#fff}
+section.still,.product tr{animation:none}
+.headline{height:79px;display:flex;align-items:center;gap:24px;padding-top:5px;font-size:29px;letter-spacing:-.4px}
+.headline small{color:var(--v);border-right:1px solid #d5cfe0;padding-right:24px;font-size:16px;font-weight:bold}
+footer{left:34px;right:34px;bottom:11px;font-size:15px}
+footer button{font-size:15px;padding:6px 12px}
+.player{background:#ede8fa;border:0;color:#5123af;min-width:99px}
+.product{height:668px;display:grid;grid-template-columns:178px minmax(0,1fr);background:#f2f4f7;border:1px solid #d5dbe3;font:15px/1.45 "PingFang SC","Microsoft YaHei",sans-serif;color:#24334a;--v:#245bc9;--l:#e2e7ee;box-shadow:0 3px 10px #0c182609;overflow:hidden}
+.product nav{background:#18253a;color:#eef4ff;position:relative}
+.sys,.crumb,.meters{height:53px;display:flex;align-items:center;padding:0 21px;gap:10px;border-bottom:1px solid #e0e5ec;background:white;justify-content:space-between;font-size:14px}
+.sys{background:#142033;border-color:#ffffff14;font-size:17px;font-weight:600;justify-content:start}
+.sys svg{color:#72b3ff}
+.product nav small,.env{display:block;font-size:12px;color:#93a3bb;margin:23px 22px 8px}
+.env{position:absolute;bottom:15px;white-space:nowrap}
+.product button,.product input{font-size:15px;padding:7px 14px;border-radius:3px;border-color:#d6dce5;font-weight:400;color:#304259}
+.product button:hover{background:#eaf2fe;border-color:#6d96e5}
+.product button.primary{background:#2161ce;color:#fff;border-color:#2161ce;padding:9px 20px}
+.product button.primary:hover{background:#164caa}
+.product button.link{color:var(--v);padding:4px}
+.product nav button{width:100%;display:flex;align-items:center;gap:13px;border:0;background:transparent;color:#dbe4f2;padding:13px 22px;border-radius:0}
+.product nav button:hover{background:#243853}
+.product nav button.active{background:#255fc5;color:white}
+.crumb i{display:grid;place-items:center;background:#e3edff;color:#2958ab;width:30px;height:30px;border-radius:50%;font-style:normal}
+.product article{height:613px;overflow:auto;padding:16px 18px}
+.product .card{padding:18px 20px;color:#213147;border-radius:3px}
+.product .card h3{font-size:18px;font-weight:600}
+.product small,.product .caption,.product .log small{font-size:14px;color:#67768a}
+.product .caption{margin-top:10px}
+.product .card p,.product .rule,.product .log div{font-size:15px}
+.product .rule{padding:10px 0}
+.product .badge{font-size:13px;border-radius:3px;padding:4px 8px;background:#e9f1ff;color:#205ab6}
+.product .badge.ok{color:#067560;background:#e4f5ef}
+.product .badge.dim{background:#eff2f6;color:#516279}
+.product .badge.red{background:#ffedeb;color:#b71f2e}
+.product .fields{margin:14px 0;gap:13px 22px}
+.product .fields>div{min-height:54px;padding-bottom:5px}
+.product .fields input{padding:4px 7px;height:32px}
+.product .fields small{margin-bottom:3px}
+.product table :is(th,td){padding:10px 12px;font-size:15px;border-color:#e3e8ef}
+.product table th{background:#f3f6fa;color:#425369;font-weight:500}
+.product table tr:hover{background:#f7faff}
+.product .flow{margin:15px 0}
+.product .flow div{font-size:14px;color:#42516b}
+.product .flow div:before{top:12px;background:#e4e9f1}
+.product .flow b{width:25px;line-height:25px;margin-bottom:4px}
+.product .flow .past:before{background:#118270}
+.product .log{max-height:501px}
+#rows .item{width:100%;text-align:left;border:none;border-bottom:1px solid var(--l);padding:15px 10px}
+#rows small{display:block;margin-top:5px}
+#rows .selected,.product button.active{background:#edf4ff;color:#1652bb;border-color:#9ebff9}
+.product .card>input:not([type=file]){width:100%;margin:14px auto}
+.product .monitor{border:1px solid #cbd4de;border-radius:3px}
+.product .head{background:#22364d}
+.product .screen{grid-template-columns:1fr 350px}
+.product .screen .card{padding:26px 22px}
+.product .screen h3{font-size:23px;margin-bottom:18px}
+.product .screen .rule{padding:14px 0;font-size:17px}
+.product .screen .controls button.primary{font-size:18px;padding:14px}
+.product .monitor .media,.product .monitor .media>img,.product .monitor .media>video{height:522px}
+.sheet{height:94%;width:93%;display:grid;grid-template-rows:minmax(0,1fr) 42px;background:#fff;padding:14px;box-shadow:0 3px 10px #19294326;overflow:hidden}
+.sheet img{width:100%;height:100%;object-fit:contain}
+.sheet>div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #526071;margin-top:5px;padding:6px 12px 0;font-size:15px}
+.modal .sheet{height:625px}
+.meters{margin-bottom:14px;border:1px solid var(--l)}
+.cursor{position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:50;filter:drop-shadow(0 2px 2px #2225)}
+.cursor:before{content:'';position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;border:3px solid #f7aa38;animation:clickfx .28s .53s both}
+@keyframes clickfx{from{transform:scale(.15);opacity:0}60%{opacity:1}to{transform:scale(1.2);opacity:.4}}
+.product table.compact :is(th,td){padding:6px 10px}
+.product table.compact .link{padding:0 4px}
+.product article>.card+.card{margin-top:12px}
+.product .flow{margin:12px 0}
+.product .file{display:inline-block;padding:7px 15px;border:1px solid #bac8db;border-radius:3px;color:#205abd;cursor:pointer}
+.file:has(:disabled){pointer-events:none;opacity:.55}
+.file input{display:none}
+.sheet figure{margin:0;position:relative;min-height:0}
+.sheet em{position:absolute;top:18%;left:3%;background:white;border:1px solid #354458;padding:4px 10px;color:#213147;font:14px sans-serif}
+.sheet em:after{content:'';position:absolute;top:100%;left:80%;height:65px;width:1px;background:#f3b338}
+.sheet em+em{left:auto;right:3%;top:auto;bottom:30%}
+.sheet em+em:after{left:18%}
+@media print{.shutter:after{display:none}}
+@media(prefers-reduced-motion:reduce){.shutter:after{display:none}}
+.sheet em+em{right:12%}
+.sheet em+em:after{height:13%;min-height:27px;left:22%}

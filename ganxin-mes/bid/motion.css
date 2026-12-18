@@ -1,0 +1,99 @@
+/* Presentation palette from the Native deck. */
+.story{--ink:#5728bd;--motion-fast:160ms;--motion-step:480ms;--motion-hold:720ms;font-variant-numeric:tabular-nums}
+.storyTabs{display:flex;gap:25px;align-items:center;height:37px;border-bottom:1px solid #dcd9e5}
+.storyTabs small{margin-left:auto;font-size:16px}
+.storyTabs button{color:#645e76;background:none;font-size:17px;border:none;border-radius:0;padding:3px 3px 6px}
+.storyTabs button.here{color:#5728bd;border-bottom:3px solid #5728bd}
+.storyTabs button:hover{color:#5728bd}
+.story svg{width:100%;display:block;background:#fff;text-anchor:middle;overflow:visible;margin:14px 0}
+.story [data-stop]{color:#2a2540;transition:color .24s}
+.stopBox{fill:#f7f6fb;stroke:#cfccdd;stroke-width:1.5;transition:fill .22s,stroke .2s}
+.stopName{fill:currentColor;font-size:22px;font-weight:600}
+.stopSub{fill:currentColor;font-size:16px;opacity:.85}
+.stopName,.stopSub{user-select:none}
+.story .sender .stopBox{stroke:var(--ink);stroke-width:2.6;fill:white}
+.story .sender{color:var(--ink)}
+.story .recipient .stopBox{fill:var(--ink);stroke:var(--ink)}
+.story .recipient{color:white}
+.baseEdge,.drawEdge{stroke:var(--ink);stroke-width:2.4;fill:none}
+.edgeWord{fill:var(--ink);font-size:16px;font-weight:550}
+.story.motion-ready [data-line]:not(.onLine) .baseEdge{opacity:.4}
+.story.motion-ready [data-line]:not(.onLine) .edgeWord{fill:#6e6680}
+.story.motion-ready .ran .baseEdge{opacity:.8!important}
+.drawEdge,.parcel,.storyPanel,.chapters,.storyText{display:none}
+.story .onLine .baseEdge{opacity:.4}
+.onLine .drawEdge{display:block;stroke-width:4;stroke-dasharray:1;animation:writeLine 1.26s .1s ease-in-out both}
+.onLine .parcel{display:block;offset-rotate:0deg;animation:passFile 1.26s .1s ease-in-out both}
+@keyframes writeLine{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes passFile{from{offset-distance:0%;opacity:0}12%,90%{opacity:1}to{offset-distance:100%;opacity:0}}
+.storySummary{border-left:4px solid #5728bd;padding:18px 22px;background:#f3f1fa}
+.motion-ready .storySummary{display:none}
+.motion-ready .storyPanel{background:#f4f3fa;display:flex;align-items:center;border-left:5px solid var(--ink);height:112px;padding:0 18px;gap:21px}
+.storyCount{color:var(--ink);font:600 38px Arial;width:98px;white-space:nowrap}
+.storyCount small{font:17px Arial;color:#72688a}
+.storyCopy{flex:1}
+.storyText.current{display:block;animation:enterText .28s both}
+@keyframes enterText{from{transform:translateY(5px);opacity:.4}}
+.storyText span{display:block;font-size:18px;color:#4b455e;line-height:1.5}
+.storyText b{font-size:22px;display:block;margin-bottom:3px}
+.storyButtons{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:202px}
+.storyButtons button{font-size:16px;font-weight:500;padding:6px}
+.storyToggle{background:#442294;color:white;border-color:#442294}
+.storyToggle:hover{background:#30146e}
+.motion-ready .chapters{display:flex;gap:6px;margin-top:16px}
+.chapter{flex:1;font-size:17px;border:none;border-top:4px solid #dedce8;background:transparent;border-radius:0;color:#726d84;padding:10px 0;font-weight:500}
+.chapter span{font:15px Arial;margin-right:4px}
+.chapter.passed{border-color:#008377;color:#00695a}
+.chapter[aria-current=step]{color:var(--ink);font-weight:bold;border-color:var(--ink)}
+.story.paused:not(.settled) :is(.drawEdge,.parcel){animation-play-state:paused}
+.story.settled .drawEdge{animation:none;stroke-dashoffset:0}
+.story.settled .parcel{display:none}
+.intro button.storyJump{background:#ffd083;color:#29145a;border-color:#ffd083}
+.orderRail{display:flex;align-items:center;height:79px;gap:30px}
+.orderStatus{display:flex;gap:14px;align-items:center;min-width:239px}
+.orderStatus b{font:600 20px Arial}
+.orderStatus span{color:#5224b1;font-weight:600;font-size:17px}
+.orderRail button{font-size:15px;color:#562bad;border:1px solid #ded9ed;padding:7px 12px}
+.orderPath{flex:1;display:flex;position:relative;height:49px;margin-top:12px}
+.orderPath span{width:10%;text-align:center;position:relative;padding-top:15px;color:#787486;font-size:15px}
+.orderPath .done{color:#00796b}
+.orderPath .now{color:#5728bd;font-weight:600}
+.orderPath:before{content:"";position:absolute;left:5%;width:90%;height:2px;top:5px;background:#d8d6e2}
+.orderPath:after{content:"";position:absolute;left:5%;width:calc(var(--pos)*10%);height:2px;top:5px;background:#06806f;animation:stretchLine .78s both}
+.orderPath span:before,.orderPath i{content:'';position:absolute;top:1px;width:10px;height:10px;border-radius:50%;left:50%;margin-left:-5px;background:#d8d6e2;z-index:1}
+.orderPath .done:before{background:#06806f}
+.orderPath i{background:#5728bd;outline:4px solid #e1d9fc;left:calc(5% + var(--pos)*10%);animation:travelDot .78s both}
+.orderRail.back i{background:#c3283e;outline-color:#fbdce0}
+.orderRail.back .now,.orderRail.back .orderStatus span{color:#b32535}
+@keyframes stretchLine{from{width:calc(var(--prev)*10%)}}
+@keyframes travelDot{from{left:calc(5% + var(--prev)*10%)}}
+@media print{
+ .story .storyPanel,.story .chapters,.storyTabs button:not(.here),.parcel,.drawEdge,.orderRail button{display:none!important}
+ .story .storySummary{display:block}
+ .story [data-stop]{color:#29203c}
+ .story [data-stop] .stopBox{fill:#f7f6fb;stroke:#cfccdd}
+ .story [data-line] .baseEdge{opacity:1!important}
+}
+.story.route17 .through .stopBox{fill:#e8f5f1;stroke:#82bbae}
+.story.route17 .through{color:#00695b}
+.route17 .chapter{font:17px Arial}
+.route17 .chapter[aria-current=step]{background:#f4f1fa}
+.route17 .parcel,.route17 .drawEdge{animation-duration:.7s}
+.story.settled .drawEdge{animation:writeLine .7s ease-out both}
+.story.settled .parcel{display:block;animation:passFile .7s ease-out both}
+.intro button{padding:14px 19px}
+.intro .tools{gap:12px}
+.intro .tools button{padding:14px 15px}
+.story.route17 .onLine .parcel circle{r:10px}
+.story .onLine .edgeWord{font-weight:650}
+.story .onLine .drawEdge{stroke-width:4.5}
+@media print{
+ .printed-routes .storySummary{display:none!important}
+ .printed-routes .storyTabs{font-size:17px;color:#51259c;border:none;height:29px}
+ .printed-routes svg{height:243px;margin:0 auto 10px}
+ .printed-routes .route17 svg{height:265px}
+}
+@media(prefers-reduced-motion:reduce){
+ .story.motion-ready .drawEdge{stroke-dashoffset:0}
+ .story.motion-ready .parcel{display:none}
+}
