@@ -13,6 +13,13 @@ OUT = ROOT / "docs" / "web" / (sys.argv[1] if len(sys.argv) > 1 else "h5.html")
 cur = (ROOT / "docs" / "web" / "index.html").read_text()
 LANGSEL = re.search(r'<details class="langsel">.*?</details>', cur, re.S).group(0)
 GH = "https://github.com/xi-pengfei/czon_agent"
+# 语言切换：与金蝶一致，圆形国旗图标，悬停展开白色列表
+CNFLAG = ('<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><defs><clipPath id="fc"><circle cx="14" cy="14" r="14"/></clipPath></defs>'
+          '<g clip-path="url(#fc)"><rect width="28" height="28" fill="#EE1C25"/>'
+          '<polygon fill="#FFFF00" points="7.6,4.2 8.9,8.1 13,8.1 9.7,10.5 10.9,14.4 7.6,12 4.3,14.4 5.5,10.5 2.2,8.1 6.3,8.1"/>'
+          '<g fill="#FFFF00"><circle cx="14.6" cy="4.4" r="1.1"/><circle cx="17" cy="7" r="1.1"/><circle cx="17" cy="10.6" r="1.1"/><circle cx="14.6" cy="13.2" r="1.1"/></g></g></svg>')
+KLANG = ('<div class="klang"><button type="button" aria-label="切换语言" aria-haspopup="true">' + CNFLAG + '</button>'
+         '<div class="kl-m"><a href="./" lang="zh-CN" aria-current="true">简体中文</a><a href="zh-hant/" lang="zh-Hant">繁體中文</a><a href="en/" lang="en">English</a></div></div>')
 TICK = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 ARR = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
 
@@ -146,6 +153,15 @@ a.b1.w{ background:#fff; color:var(--ink); } a.b2.w{ background:transparent; bor
 .nav .right{ gap:20px; }
 .nav .tel{ font-size:16px; }
 .nav a.b1{ height:40px; padding:0 20px; font-size:14px; }
+
+.klang{ position:relative; display:flex; align-items:center; height:72px; margin-left:4px; }
+.klang button{ display:block; width:28px; height:28px; padding:0; border:0; border-radius:50%; background:none; cursor:pointer; box-shadow:0 0 0 1px rgba(27,22,48,.08); }
+.klang button svg{ display:block; border-radius:50%; }
+.kl-m{ position:absolute; top:100%; right:-20px; width:175px; padding:10px 0; background:#fff; box-shadow:0 6px 16px -2px rgba(27,22,48,.25); display:none; z-index:20; }
+.klang:hover .kl-m, .klang:focus-within .kl-m{ display:block; }
+.kl-m a{ display:block; padding:10px 22px; font-size:16px; line-height:1; color:var(--ink); }
+.kl-m a:hover{ background:var(--v); color:#fff; }
+.kl-m a[aria-current]{ color:var(--v); } .kl-m a[aria-current]:hover{ color:#fff; }
 
 /* 首屏轮播 */
 .hero{ position:relative; height:560px; overflow:hidden; background:linear-gradient(115deg,#F4F1FF 0%,#EEF0FF 45%,#F6EAFB 100%); }
@@ -422,7 +438,7 @@ JS = r"""
 NAV = f"""<header class="nav"><div class="wrap">
   <a class="brand" href="./" aria-label="czon 首页"><img src="assets/badge.svg" alt="czon" width="40" height="40"></a>
   <nav class="links" aria-label="主导航"><a href="#products">产品</a><a href="#capabilities">六项基础能力</a><a href="#scenarios">典型场景</a><a href="#delivery">交付服务</a><a href="#xinchuang">信创与开源</a></nav>
-  <div class="right"><a class="tel" href="tel:4000293718">400 029 3718</a>{LANGSEL}<a class="b1" href="book-fde/">预约演示</a></div>
+  <div class="right"><a class="tel" href="tel:4000293718">400 029 3718</a><a class="b1" href="book-fde/">预约演示</a>{KLANG}</div>
 </div></header>"""
 
 FOOT = f"""<footer class="kft"><div class="wrap">
