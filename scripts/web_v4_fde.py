@@ -107,6 +107,10 @@ def build():
                   '<style>:root{--font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}'
                   'html,body{font-family:var(--font-sans)}</style></head>', 1)
 
+
+    # 广告条星空图：原页写在 CSS 变量里，相对路径会按样式文件位置解析而失效，直接写到元素上
+    s = re.sub(r'(style="--banner-image:url\(&quot;([^&]+)&quot;\)"><a )', lambda m: m.group(1) + f'style="background-image:url(&quot;{m.group(2)}&quot;)" ', s, count=1)
+
     # 1. 页头 logo
     s = re.sub(r'(<a aria-label=")OpenAI 主页("[^>]*href=")[^"]*("[^>]*><span[^>]*>)<svg[^>]*viewBox="0 0 156 154".*?</svg>',
                r'\1czon 主页\2index.html\3' + BADGE, s, count=1, flags=re.S)
