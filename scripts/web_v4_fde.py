@@ -86,7 +86,11 @@ FOOT_ITEMS = {
 FOOT_HEAD = {"最新进展": "六项基础能力"}
 
 LOGO_FILES = {"amgen": "avic.svg", "tmobile": "xjtu.png", "bbva": "china-railway.svg", "morgan": "hollysys.svg",
-              "john-deere": "avic.svg", "hp-official": "xjtu.png", "american-express": "china-railway.svg", "thrive": "hollysys.svg"}
+              "john-deere": "xjtu.png", "hp-official": "china-railway.svg", "american-express": "hollysys.svg", "thrive": "avic.svg"}
+# 轮播按位置排：手机 4 个位置各在两家之间轮换（每格 6 张），桌面 5 个位置各轮换 4 家（每格 4 张）
+_A, _B, _C, _D = "avic.svg", "hollysys.svg", "xjtu.png", "china-railway.svg"
+LOGO_SEQ = ([_A, _C] * 3 + [_B, _D] * 3 + [_C, _A] * 3 + [_D, _B] * 3
+            + [_A, _B, _C, _D] + [_B, _C, _D, _A] + [_C, _D, _A, _B] + [_D, _A, _B, _C] + [_B, _C, _D, _A])
 LOGO_AR = {"avic.svg": (1, 1), "hollysys.svg": (217, 47), "xjtu.png": (324, 84), "china-railway.svg": (200, 230)}
 
 BADGE = '<img src="../assets/badge.svg" alt="" width="24" height="24" style="height:24px;width:24px;display:block">'
@@ -118,9 +122,11 @@ def build():
                '<span style="font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1">czon</span>', s, count=1, flags=re.S)
 
     # 2. 首屏 logo 墙
+    seq = list(LOGO_SEQ)
+
     def logo(m):
         label = m.group(1).lower()
-        f = next((v for k, v in LOGO_FILES.items() if k in label.replace(" ", "-")), "avic.svg")
+        f = seq.pop(0) if seq else next((v for k, v in LOGO_FILES.items() if k in label.replace(" ", "-")), "avic.svg")
         w, h = LOGO_AR[f]
         width = min(130, round(30 * w / h))
         return (f'<div role="img" aria-label="" class="relative max-w-full" style="width:min({width}px, 100cqw);aspect-ratio:{w} / {h}">'
