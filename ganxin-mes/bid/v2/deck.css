@@ -424,3 +424,43 @@ table.raci td{padding:16px 6px}
 .dmap .main{top:250px}
 .dmap .main span{height:70px;font-size:14.5px}
 .dmap .lbl{top:214px;font-size:15px}
+/* 第 3 页 现状流转图 */
+.site{grid-template-columns:640px 1fr}
+.flw{height:100%;display:flex;flex-direction:column;border-radius:14px;background:#f8f7fc;padding:20px 22px}
+.fh{display:flex;align-items:center;gap:16px;font-size:12.5px;color:#55516d}
+.fh b{font-size:16px;color:#1b1830;margin-right:auto}
+.fh span{display:flex;align-items:center;gap:5px}
+.fh i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.fh i.f2,.pq.f2{background:#ece6fd}.fh i.f1,.pq.f1{background:#e3f3ff}.fh i.f3,.pq.f3{background:#fdf1dd}
+.fh i.qn{background:#fff;box-shadow:inset 0 0 0 2px #5b35e0}
+.snk{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;margin:10px 0}
+.sr{display:flex;align-items:center}
+.sr.r1{flex-direction:row}
+.sr.r1 .ar{transform:scaleX(-1)}
+.turn{height:40px;position:relative}
+.turn:nth-of-type(2){}
+.snk>.turn:nth-child(2)::after{content:"";position:absolute;right:38px;top:2px;bottom:2px;border-right:2px solid #c9c2e6}
+.snk>.turn:nth-child(4)::after{content:"";position:absolute;left:38px;top:2px;bottom:2px;border-left:2px solid #c9c2e6}
+.pq{width:84px;height:92px;border-radius:10px;padding:8px 8px 6px;display:flex;flex-direction:column;position:relative;flex:none}
+.pq.qn{background:#fff;box-shadow:inset 0 0 0 2px #5b35e0}
+.pq em{font-style:normal;font-size:11px;color:#8b86a3}
+.pq b{font-size:14px;color:#1b1830;line-height:1.25;margin-top:2px}
+.pq small{font-size:10.5px;color:#6d6888;margin-top:auto}
+.ar{flex:1;height:2px;background:#c9c2e6;position:relative;min-width:8px}
+.ar::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid #c9c2e6;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.mk{position:absolute;right:-7px;top:-9px;width:22px;height:22px;border-radius:50%;background:#e5484d;color:#fff;font-style:normal;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+.find .f b .mk{position:static;display:inline-flex;margin-right:8px;vertical-align:1px;width:20px;height:20px;box-shadow:none}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pp>div{background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 0 0 1px #ebe8f4}
+.pp h5{font-size:13.5px;color:#1b1830;margin-bottom:5px}
+.pp p{font-size:13px;color:#55516d;line-height:1.65}
+.pp .no h5{color:#d23b41}
+.req{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:12px}
+.req div{display:grid;grid-template-columns:30px 1fr;row-gap:2px}
+.req em{grid-row:span 2;font-style:normal;font-size:20px;color:#5b35e0;font-weight:300}
+.req b{font-size:14.5px}
+.req span{font-size:13px;color:#55516d;line-height:1.55}
+
+.brand img{width:24px;height:24px;border-radius:6px}.foot .fm{width:18px;height:18px;border-radius:4px}.cover .by img{width:40px;height:40px;border-radius:9px}
+.req b,.req span{grid-column:2}.req{gap:14px 20px;margin-top:16px}.req b{font-size:15.5px}.req span{font-size:13.5px}
+.req div{display:flex;gap:10px;align-items:flex-start}.req div p{display:flex;flex-direction:column;gap:3px}.req em{line-height:1}

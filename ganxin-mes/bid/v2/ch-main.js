@@ -128,21 +128,69 @@ function qcScene(){
  </div></div></div></section>`;
 }
 
+const BD={
+ ord:[['MO2612-0031','K25019','2611-03',10,100,'已完工','d'],['MO2612-0033','K25022','2612-01',20,82,'12-23','n'],['MO2612-0034','K25019','2612-01',10,35,'12-24','w'],['MO2612-0035','K25031','2612-02',30,64,'12-27','n'],[MO,'K25019',LOT,10,59,'12-30','n'],['MO2612-0039','K25019','2612-03',10,0,'12-24 开工','s']],
+ hr0:[6,8,9,7,5,8,3],plan:8,
+ def:[['点胶溢出',3],['焊点虚焊',2],['三防漏涂',1],['标签错位',1],['外观划伤',1]],
+ ev0:[['14:19:58','3F-01','110 装配',MO+' #003','完工'],['14:19:41','2F-06','070 三防','MO2612-0034 #006','完工'],['14:19:20','2F-11','040 回流焊','MO2612-0035 #021','完工'],['14:18:47','1F-QC','100 检验2',MO+' #010','合格'],['14:18:30','2F-05','060 测试','MO2612-0033 #017','合格'],['14:18:02','3F-03','150 标识','MO2612-0033 #012','完工'],['14:17:44','2F-14','030 贴片','MO2612-0035 #022','完工']],
+ ev1:[['2F-05','060 测试','MO2612-0033 #018','合格'],['3F-01','110 装配',MO+' #004','完工'],['2F-06','070 三防','MO2612-0034 #007','完工'],['2F-11','040 回流焊','MO2612-0035 #022','完工'],['3F-04','160 包装','MO2612-0033 #009','完工'],['1F-QC','080 检验1','MO2612-0035 #015','合格'],['3F-01','110 装配',MO+' #005','完工'],['2F-14','030 贴片','MO2612-0035 #023','完工']]
+};
+let BDS=null;
+function bdChart(hr){const W=470,H=150,x0=26,y0=128,sw=(W-x0-24)/12,hm=12,cm=100;let cum=0;const cp=[];
+ let g=`<line class="gx" x1="${x0}" y1="${y0}" x2="${W-24}" y2="${y0}"/>`;
+ [0,4,8,12].forEach(v=>{const y=y0-v/hm*110;g+=`<line class="gl" x1="${x0}" y1="${y}" x2="${W-24}" y2="${y}"/><text x="${x0-6}" y="${y+3}" text-anchor="end">${v}</text>`});
+ [0,50,100].forEach(v=>{g+=`<text x="${W-20}" y="${y0-v/cm*110+3}">${v}</text>`});
+ for(let i=0;i<12;i++){const cx=x0+sw*i+sw/2;g+=`<text x="${cx}" y="${y0+14}" text-anchor="middle">${String(8+i).padStart(2,'0')}</text>`;
+  if(i<hr.length){const h=hr[i]/hm*110;g+=`<rect class="bb${i===hr.length-1?' now':''}" x="${cx-8}" y="${y0-h}" width="16" height="${h}" rx="2"/>`;cum+=hr[i];cp.push([cx,y0-cum/cm*110])}}
+ const pl=Array.from({length:13},(_,i)=>`${x0+sw*i},${y0-BD.plan*i/cm*110}`).join(' ');
+ g+=`<polyline class="pl" points="${pl}"/><polyline class="cl" points="${cp.map(p=>p.join(',')).join(' ')}"/>`+cp.map((p,i)=>`<circle class="cd${i===cp.length-1?' now':''}" cx="${p[0]}" cy="${p[1]}" r="${i===cp.length-1?4:2.6}"/>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H+6}" class="bdsv">${g}</svg>`}
 function boardScene(){
- const row=(mo,lot,st)=>`<tr><td style="width:120px"><b>${mo}</b><br><span style="color:#8a8a93;font-size:11px">批号 ${lot}</span></td>${st.map((s,i)=>`<td class="c"><span class="cell ${s}" ${mo===MO&&i===9?'id="bRed"':''}>${s==='a'?'作业中<small>0/10</small>':s==='d'?'完成<small>10/10</small>':s==='r'?'完成<small>9/10</small>':'<small>未到</small>'}</span></td>`).join('')}</tr>`;
- const S=(d,a)=>Array.from({length:17},(_,i)=>i<d?'d':i===d&&a?'a':'');
- const r37=S(10,1);r37[9]='r';
- const ws=Array.from({length:16},(_,i)=>{const n=String(i+1).padStart(2,'0');const c={'06':'a','09':'d','02':'d','05':'a'}[n]||'';return `<i class="${c}">2F-${n}</i>`}).join('');
- return `<section class="scene" id="sc-bd"><div class="tv"><div class="bd">
-  <div class="bh"><span class="lg">MES</span><b>生产车间在制看板</b><span>按生产订单显示 17 道工序状态，过站与检验提交后实时更新</span><span class="clk">2026-12-23 14:20</span></div>
-  <div class="kpi"><div>在制订单<b>4</b></div><div>今日过站<b>46 件次</b></div><div>待检验<b>1</b></div><div class="r">异常待处理<b>1</b></div></div>
-  <div class="bgw"><table class="bgrid"><tr><th>订单　批号</th>${SHORT.map(s=>`<th style="text-align:center">${s}</th>`).join('')}</tr>
-  ${row('MO2612-0031','2611-03',S(17))}${row('MO2612-0034','2612-01',S(6,1))}${row(MO,LOT,r37)}${row('MO2612-0039','2612-03',S(0))}</table></div>
-  <div class="blow"><div class="ab"><h5>异常待处理</h5><div><b>超差</b><span>${MO}　100 检验2　007 号点胶溢出</span><span style="margin-left:auto;color:#8a8a93">待评审　14:05</span></div><div style="color:#8a8a93"><span>无其他异常</span></div></div>
-   <div class="ws"><h5>2F 工位状态　紫色作业中　绿色本班已完成</h5><div class="wsg">${ws}</div></div></div>
-  <div class="pop" id="bPop"><div style="display:flex"><b style="color:#222">${MO}　100 检验2</b><span style="margin-left:auto;color:#888">检验员 Q0102　14:05</span></div><img src="${IMG.shot}" alt=""><div>007 号：<b>超差</b>　第 2 处点胶溢出至相邻器件</div><div style="color:#666;margin-top:4px">处置：不合格品评审　其余 9 件已流转装配</div></div>
+ const S=(d,a)=>Array.from({length:17},(_,i)=>i<d?'d':i===d&&a?'a':'');const r37=S(10,1);r37[9]='r';
+ const mx=[['MO2612-0031',S(17)],['MO2612-0034',S(6,1)],[MO,r37],['MO2612-0039',S(0)]];
+ const ordRows=BD.ord.map((o,i)=>`<div class="or ${o[6]}"><span class="on">${o[0].slice(2)}<small>${o[1]}　${o[3]} 件</small></span><span class="ob"><i style="--w:${o[4]}%;transition-delay:${i*.12}s"></i></span><b>${o[4]}%</b><em>${o[5]}</em></div>`).join('');
+ const st=['a','a','x','a','a','a','a','a','a','d','a','a','a','a','s','a','a','a','d','a','a','a'];
+ const tiles=st.map((c,i)=>`<i class="${c}">${i<16?'2F-'+String(i+1).padStart(2,'0'):'3F-'+String(i-15).padStart(2,'0')}</i>`).join('');
+ const evRow=e=>`<div class="ev"><span>${e[0]}</span><span>${e[1]}</span><span>${e[2]}</span><span>${e[3].replace('MO2612-','')}</span><b class="${e[4]==='超差'?'r':''}">${e[4]}</b></div>`;
+ const dmax=BD.def[0][1];
+ return `<section class="scene" id="sc-bd"><div class="tv"><div class="dash">
+ <div class="bh2"><div class="l"><span>2026-12-23　星期三</span><span>白班 08:00–20:00</span></div><div class="t"><span class="lg">MES</span>甘鑫科技　生产执行实时看板</div><div class="r"><span>2F 电子装配</span><b id="bClk">14:20:05</b></div></div>
+ <div class="k6">
+  <div><small>今日过站（件次）</small><b><span id="bK0">46</span><em>/ 计划 96</em></b><i class="kb"><u id="bKb" style="width:48%"></u></i></div>
+  <div><small>进度达成率</small><b><span id="bK1">90.7</span><em>%</em></b><p>按小时计划累计对比</p></div>
+  <div><small>一次合格率</small><b>98.1<em>%</em></b><p>今日检验 53 件次</p></div>
+  <div><small>在制订单</small><b>5<em>单</em></b><p>今日完工 1 单</p></div>
+  <div><small>设备稼动率</small><b>83.6<em>%</em></b><p>运行 18　待机 3　故障 1</p></div>
+  <div class="al"><small>待处理异常</small><b>1<em>项</em></b><p>超差待评审</p></div>
+ </div>
+ <div class="g3">
+  <div class="col">
+   <div class="pn" style="flex:1.05"><h6>订单进度</h6><div class="ors">${ordRows}</div></div>
+   <div class="pn" style="flex:1"><h6>实时过站<span class="lv"><i></i>实时</span></h6><div class="evh"><span>时间</span><span>工位</span><span>工序</span><span>订单　序号</span><b>结果</b></div><div class="evs" id="bEv">${BD.ev0.slice(0,6).map(evRow).join('')}</div></div>
+  </div>
+  <div class="col">
+   <div class="pn" style="flex:1.05"><h6>小时产出与累计进度<span class="lg2"><i class="b1"></i>小时产出　<i class="b2"></i>累计实际　<i class="b3"></i>累计计划</span></h6><div id="bCh">${bdChart(BD.hr0)}</div></div>
+   <div class="pn" style="flex:1"><h6>K25019 订单工序状态<span class="lg2"><i class="c1"></i>完成　<i class="c2"></i>作业中　<i class="c3"></i>异常</span></h6>
+    <div class="mx"><div class="mh"><span></span>${SHORT.map(x=>`<span>${x}</span>`).join('')}</div>${mx.map(r=>`<div class="mr"><span>${r[0].slice(2)}</span>${r[1].map((c,i)=>`<i class="${c}" ${r[0]===MO&&i===9?'id="bRed"':''}></i>`).join('')}</div>`).join('')}</div></div>
+  </div>
+  <div class="col">
+   <div class="pn" style="flex:1.05"><h6>质量</h6><div class="qq"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="rb"/><circle cx="50" cy="50" r="40" class="rf" id="bRing"/></svg><span><b>98.1</b>%<small>一次合格率</small></span></div>
+    <div class="dfs"><small>缺陷 Top 5</small>${BD.def.map((d,i)=>`<div><span>${d[0]}</span><i><u style="--w:${d[1]/dmax*100}%;transition-delay:${.3+i*.1}s"></u></i><b>${d[1]}</b></div>`).join('')}</div></div></div>
+   <div class="pn" style="flex:1"><h6>设备状态<span class="lg2"><i class="c1"></i>运行　<i class="c4"></i>待机　<i class="c3"></i>故障</span></h6><div class="eq">${tiles}</div><div class="eqn"><span>2F-03 阻抗测试仪　报警 E-217　维修中</span></div></div>
+  </div>
+ </div>
+ <div class="mq"><b>异常</b><div><span>14:05　${MO}　100 检验2　007 号第 2 处点胶溢出，超差待评审</span><span>14:12　2F-03 阻抗测试仪报警 E-217，维修工单 WX2612-031 已派发</span><span>13:40　MO2612-0034 进度落后计划 1.5 小时，已提示车间负责人</span></div></div>
+ <div class="pop" id="bPop"><div style="display:flex"><b style="color:#222">${MO}　100 检验2</b><span style="margin-left:auto;color:#888">检验员 Q0102　14:05</span></div><img src="${IMG.shot}" alt=""><div>007 号：<b>超差</b>　第 2 处点胶溢出至相邻器件</div><div style="color:#666;margin-top:4px">处置：不合格品评审　其余 9 件已流转装配</div></div>
  </div></div></section>`;
 }
+function bdReset(){BDS={k:46,hr:BD.hr0.slice(),ei:0,sec:5};$('#bEv').innerHTML=BD.ev0.slice(0,6).map(e=>`<div class="ev"><span>${e[0]}</span><span>${e[1]}</span><span>${e[2]}</span><span>${e[3].replace('MO2612-','')}</span><b>${e[4]}</b></div>`).join('');$('#bK0').textContent=46;$('#bK1').textContent='90.7';$('#bKb').style.width='48%';$('#bCh').innerHTML=bdChart(BDS.hr);$('#bClk').textContent='14:20:05';$('.dash').classList.remove('in')}
+function bdTick(){BDS.sec++;const m=20+Math.floor(BDS.sec/60),ss=BDS.sec%60;$('#bClk').textContent=`14:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`}
+function bdEvent(){const e=BD.ev1[BDS.ei%BD.ev1.length];BDS.ei++;BDS.k++;BDS.hr[6]++;const tm=$('#bClk').textContent;
+ const box=$('#bEv');box.insertAdjacentHTML('afterbegin',`<div class="ev new"><span>${tm}</span><span>${e[0]}</span><span>${e[1]}</span><span>${e[2].replace('MO2612-','')}</span><b>${e[3]}</b></div>`);while(box.children.length>6)box.lastChild.remove();
+ $('#bK0').textContent=BDS.k;$('#bKb').style.width=(BDS.k/96*100).toFixed(1)+'%';$('#bK1').textContent=Math.min(100,BDS.k/((6+(1200+BDS.sec)/3600)*8)*100).toFixed(1);$('#bCh').innerHTML=bdChart(BDS.hr);
+ const k=$('#bK0');k.classList.remove('bump');void k.offsetWidth;k.classList.add('bump')}
+let BDI=null;
+function bdLive(){clearInterval(BDI);let n=0;BDI=setInterval(()=>{const sc=document.getElementById('sc-bd');if(!sc||!sc.classList.contains('on')){clearInterval(BDI);return}if(paused&&!ended)return;bdTick();if(++n%4===0)bdEvent()},1000)}
 
 const tab=(k)=>{for(let i=0;i<4;i++){$('#tb'+i).classList.toggle('on',i===k);$('#tb'+i).classList.toggle('ok',i<k);$('#sp'+i).classList.toggle('on',i===k)}};
 CH.main={title:'主线：一张生产订单从金蝶下达到工位完工',wasLabel:'纸质随工单方式',groups:['金蝶云星空','MES 计划','工位终端','检验终端','看板与回写'],
@@ -199,15 +247,17 @@ CH.main={title:'主线：一张生产订单从金蝶下达到工位完工',wasLa
  {g:3,l:'查看照片',who:['检验员','1F 检验终端','MES 检验端'],h:'检验员调阅上道照片',p:'检验员在检验终端直接调阅点胶加固工位上传的 10 张照片，逐件放大核对，不必回到工位翻找。',was:'检验员到工位现场逐件查看。',next:'逐件判定',dur:8000,
   async run(t){show('sc-qc');await t.wait(800);for(const i of [0,3,6]){await t.click('#qt'+i,600);$('#qLb').textContent='序号 '+sn(i);await t.wait(900)}
    $('#qLb').textContent='序号 007'}},
- {g:3,l:'判定上传',who:['检验员','1F 检验终端','MES 检验端'],h:'逐件判定，不合格标红',p:'按检验项逐件判定。007 号判为超差，标红并写明原因；合格 9 件流转到装配，超差件自动生成不合格品评审单。',was:'在随工单专检栏手写合格、超差品、废品数量并盖章。',next:'车间看板',dur:15000,
+ {g:3,l:'判定上传',who:['检验员','1F 检验终端','MES 检验端'],h:'逐件判定，不合格标红',p:'按检验项逐件判定。007 号判为超差，标红并写明原因；合格 9 件流转到装配，超差件自动生成不合格品评审单。',was:'在随工单专检栏手写合格、超差品、废品数量并盖章。',next:'车间大屏',dur:15000,
   async run(t){show('sc-qc');$('#qLb').textContent='序号 007';$('#qMk').classList.add('on');await t.wait(900);
    for(let i=0;i<3;i++){const b=$$('#qi'+i+' .seg b');const bad=i===1;await t.click(b[bad?1:0],500);b[bad?1:0].classList.add(bad?'no':'on')}
    for(let i=0;i<10;i++){const e=$('#pc'+i);if(i===6){await t.click(e,500);e.classList.add('no');$('#qt6').classList.add('red')}else{e.classList.add('ok');if(t.anim)await t.wait(90)}$('#qA').textContent=i<6?i+1:i}
    $('#qA').textContent='9';$('#qR').textContent='1';$('#qRb').classList.add('r');
    await t.type('#qN','007 第 2 处点胶溢出至相邻器件',55);await t.click('#qSub');$('#qDone').classList.add('on');await t.wait(2600)}},
- {g:4,l:'车间看板',who:['班组长　管理者','车间大屏','MES 看板'],h:'车间看板实时汇总',p:'看板按订单显示每道工序的状态，异常用红色标出。点开即可看到照片和检验记录，不用到现场询问。',was:'到各楼层翻看纸单，或电话询问进度。',next:'回写金蝶',dur:10000,
-  async run(t){show('sc-bd');$('#bPop').classList.remove('on');await t.wait(1800);await t.click('#bRed',1000);
-   const bd=$('.bd').getBoundingClientRect(),r=$('#bRed').getBoundingClientRect();const p=$('#bPop');p.style.left=Math.min((r.left-bd.left)/scale-140,690)+'px';p.style.top=((r.bottom-bd.top)/scale+8)+'px';p.classList.add('on');await t.wait(4200)}},
+ {g:4,l:'车间大屏',who:['班组长　管理者','车间大屏','MES 看板'],h:'车间大屏实时显示生产进度',p:'大屏汇总订单进度、小时产出与累计进度、工序状态、质量和设备状态，过站与检验一提交就刷新。异常用红色标出，点开即可看到照片和检验记录。',was:'到各楼层翻看纸单，或电话询问进度。',next:'回写金蝶',dur:16000,
+  async run(t){show('sc-bd');bdReset();$('#bPop').classList.remove('on');await t.wait(300);$('.dash').classList.add('in');
+   for(let i=0;i<3;i++){await t.wait(1500);if(t.anim){bdTick();bdTick()}bdEvent()}
+   if(t.anim)bdLive();await t.wait(1200);await t.click('#bRed',1000);
+   const bd=$('.dash').getBoundingClientRect(),r=$('#bRed').getBoundingClientRect();const p=$('#bPop');p.style.left=Math.min((r.left-bd.left)/scale-150,690)+'px';p.style.top=Math.max(8,(r.top-bd.top)/scale-300)+'px';p.classList.add('on');await t.wait(5200)}},
  {g:4,l:'回写金蝶',who:['计划员','办公电脑','金蝶云星空'],h:'进度与结果回写金蝶',p:'MES 把开工、完工和合格数量回写金蝶生产订单。计划员不离开金蝶，也能看到车间的真实进度。',was:'等纸单回收后，在金蝶手工办理完工汇报。',next:'本段结束',dur:13000,
   async run(t){show('sc-erp');$('#kBill').hidden=true;$('#kList').hidden=false;$('#kt2').hidden=true;$('#kt1').classList.add('on');
    const r=$('#er2');r.querySelector('.bs').innerHTML=tag('已审核','a');r.querySelector('.ys').innerHTML=tag('开工','b');

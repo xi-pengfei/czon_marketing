@@ -1,6 +1,6 @@
 // 讲标页：静态页、演示页与翻页。
 const R=(i,html,cls='',tag='div',st='')=>`<${tag} class="rv ${cls}" style="--i:${i};${st}">${html}</${tag}>`;
-const head=(h,cap)=>`<header class="sh"><div><h2>${h}</h2>${cap?`<p class="cap"><b>${cap[0]}</b>${cap[1]}</p>`:''}</div><div class="brand"><img src="${MARKL}" alt="">知远驭盛</div></header>`;
+const head=(h,cap)=>`<header class="sh"><div><h2>${h}</h2>${cap?`<p class="cap"><b>${cap[0]}</b>${cap[1]}</p>`:''}</div><div class="brand"><img src="${MARKL}" alt="">西安财纵软件科技有限公司</div></header>`;
 const pad=n=>String(n).padStart(2,'0');
 const jump=id=>`go(${'PAGES.findIndex(p=>p.id===\''+id+'\')+1'})`;
 
@@ -13,7 +13,7 @@ add('cover','封面','',()=>{
  const cx=280,cy=280,r=210;
  const nodes=R2.map((n,i)=>{const a=-Math.PI/2+i*2*Math.PI/7,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);return `<g class="rv" style="--i:${i+3}"><circle cx="${x}" cy="${y}" r="44" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.35)"/><text x="${x}" y="${y-2}" text-anchor="middle" font-size="19" fill="#fff" font-weight="600">${n[0]}</text><text x="${x}" y="${y+18}" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.65)">${n[1]}</text></g>`}).join('');
  return `<div class="sl cover"><div class="cvL">${R(0,'西安甘鑫科技股份有限公司　MES 系统实施服务商投标','kk')}${R(1,'<h1>MES 制造执行系统<br><b>实施方案</b></h1>','','div')}${R(2,'<p>一张生产订单，从金蝶下达到工位完工，<br>每一步都有记录、照片和责任人。</p>')}
-  ${R(3,`<div class="go"><button class="p" onclick="${jump('main')}">▶　观看主线演示</button><button onclick="go(2)">按顺序讲解　→</button></div>`)}${R(4,`<div class="by"><img src="${MARK}" alt="">知远驭盛　2026 年 12 月</div>`)}</div>
+  ${R(3,`<div class="go"><button class="p" onclick="${jump('main')}">▶　观看主线演示</button><button onclick="go(2)">按顺序讲解　→</button></div>`)}${R(4,`<div class="by"><img src="${MARK}" alt="">西安财纵软件科技有限公司　2026 年 12 月</div>`)}</div>
   <svg class="cvR" viewBox="0 0 560 560"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/><circle r="8" fill="#ffd083"><animateMotion dur="14s" repeatCount="indefinite" path="M${cx} ${cy-r}A${r} ${r} 0 1 1 ${cx-.1} ${cy-r}"/></circle>${nodes}<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">MES</text><text x="${cx}" y="${cy+24}" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.7)">17 道工序　10 件　批号 2612-02</text></svg></div>`},0);
 
 /* 02 目录 */
@@ -22,11 +22,17 @@ add('agenda','汇报内容','',()=>{const A=[['理解与范围','现场纸质随
  <div class="agenda">${A.map((a,i)=>R(i+1,`<em>${pad(i+1)}</em><b>${a[0]}</b><p>${a[1]}</p><small>第 ${PAGES.findIndex(p=>p.id===a[2])+1} 页起</small>`,'ag','div','" onclick="'+jump(a[2])+'"')).join('')}</div></div></div>`});
 
 /* 03 现场理解 */
-add('site','现场理解','理解与范围',()=>`<div class="sl">${head('纸质随工单串起 17 道工序，图纸、照片与检验结果仍停留在纸面',['图 1','现场调研：生产随工单 QR CX15-03-A 与工艺规程 Q/GX.K25019.PC.01 第 1 页'])}<div class="body"><div class="site">
- ${R(0,`<img src="${IMG.sg}" alt=""><span>生产随工单　表头继承生产计划，逐工序签字、记数量，专检栏盖章</span>`,'ph','div','height:100%')}
- <div style="display:flex;flex-direction:column;gap:14px;min-height:0">${R(1,`<img src="${IMG.gy}" alt=""><span>工艺规程第 1 页　17 个流程节点，含 5 个检验节点</span>`,'ph','div','height:200px')}
- <div class="find">${[['进度','工序完成靠签字，订单走到哪一道、卡在哪里，需要到现场询问。','主线演示第 4、12 步'],['图纸','工艺规程纸质随单流转，工位翻页查找，换版后新旧版本可能并存。','工艺与基础数据支线'],['质量','专检栏只记合格、超差、废品数量，缺少照片、缺陷描述和处置过程。','不合格品处置支线'],['工时','“工时定额”一栏多为空白，工时和成本无法按工序归集。','统计与成本支线']].map((f,i)=>R(i+2,`<b>${f[0]}</b><p>${f[1]}</p><small>${f[2]}</small>`,'f')).join('')}</div>
- ${R(6,'<b style="font-size:14px">现场提出的四项要求</b><p style="font-size:13px;color:#55516d;line-height:1.7;margin-top:6px">每道工序配工位屏，按流转显示当前工序和图纸；工位配摄像头，关键工序完工拍照留存；检验结果在系统内逐项上传；楼层大屏显示每张工单、每道工序的状态。</p>','box')}</div></div></div></div>`);
+add('site','现场理解','理解与范围',()=>{const fl=st=>st.startsWith('1F')?'f1':st.startsWith('3F')||st==='成品库'?'f3':'f2';
+ const mk={8:'图',9:'质'};
+ const chips=ROUTE.map((r,i)=>`<div class="pq ${fl(r[1])}${r[0].includes('检')?' qn':''}"><em>${no(i)}</em><b>${r[0]}</b><small>${r[1]}${r[2]?'　拍照':''}</small>${mk[i]?`<i class="mk">${mk[i]}</i>`:''}</div>`);
+ const rows=[chips.slice(0,6),chips.slice(6,12).reverse(),chips.slice(12)];
+ return `<div class="sl">${head('纸质随工单串起 17 道工序，图纸、照片与检验结果仍停留在纸面',['图 1','现场调研结论：一张随工单跟随产品走完三层楼 17 道工序'])}<div class="body"><div class="site">
+ ${R(0,`<div class="flw"><div class="fh"><b>现状流转</b><span><i class="f2"></i>2F 电子装配</span><span><i class="f1"></i>1F 检验</span><span><i class="f3"></i>3F 装配与包装</span><span><i class="qn"></i>检验节点 5 个</span></div>
+  <div class="snk">${rows.map((r,i)=>`<div class="sr r${i}">${r.join('<span class="ar"></span>')}</div>`).join('<div class="turn t'+'"></div>')}</div>
+  <div class="pp"><div><h5>纸面上记录的</h5><p>工序签字、日期、完成数量；专检栏的合格、超差、废品数量和检验章</p></div><div class="no"><h5>纸面上缺失的</h5><p>过站时间、工序照片、缺陷描述与处置过程、实际工时、辅料批号、测试原始值</p></div></div></div>`,'','div','height:100%')}
+ <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+ <div class="find">${[['进度','工序完成靠签字，订单走到哪一道、卡在哪里，需要到现场询问。','主线演示第 4、12 步',''],['图纸','工艺规程纸质随单流转，工位翻页查找，换版后新旧版本可能并存。','工艺与基础数据支线','图'],['质量','专检栏只记合格、超差、废品数量，缺少照片、缺陷描述和处置过程。','不合格品处置支线','质'],['工时','“工时定额”一栏多为空白，工时和成本无法按工序归集。','统计与 AI 助手支线','']].map((f,i)=>R(i+2,`<b>${f[3]?`<i class="mk">${f[3]}</i>`:''}${f[0]}</b><p>${f[1]}</p><small>${f[2]}</small>`,'f')).join('')}</div>
+ ${R(6,'<b style="font-size:16px">现场提出的四项要求</b><div class="req">'+[['工位屏','每道工序配工位屏，按流转显示当前工序和图纸'],['摄像头','工位配摄像头，关键工序完工拍照留存'],['检验上传','检验结果在系统内逐项上传'],['楼层大屏','显示每张工单、每道工序的状态']].map((q,i)=>`<div><em>0${i+1}</em><p><b>${q[0]}</b><span>${q[1]}</span></p></div>`).join('')+'</div>','box','div','flex:1')}</div></div></div></div>`});
 
 /* 04 建设范围 */
 add('agenda2','建设范围','理解与范围',()=>{const D=[['01','基础数据','物料、BOM、工艺路线、工序、工装、设备台账','craft'],['02','计划与工单','金蝶工单接收、齐套检查、派工排产','kit'],['03','车间执行与报工','扫码开工完工、报工、在制与电子随工单','main'],['04','质量管理','首件、巡检、过程检验、不合格品、SPC','ncr'],['05','追溯管理','批次与序列号，人机料法环测正反向追溯','trace'],['06','设备与工装','点检、保养、维修、稼动率','equip'],['07','线边库与配送','领料、配送签收、线边库存','kit'],['08','看板与报表','楼层看板、工时、运行指标','report']];
@@ -124,7 +130,7 @@ add('team','责任分工','实施与服务',()=>{const us=[['项目经理','1','
  const them=[['项目负责人','主持阶段评审，裁决重大变更'],['关键用户','计划、工艺、生产、质量、仓储、设备、财务各 1 人'],['信息化运维','接口、权限与服务器环境']];
  const raci=[[2,1,1,1,1,2],[2,2,2,1,2,1],[0,1,2,2,1,0],[0,1,1,1,2,2],[1,0,0,0,2,1]];
  return `<div class="sl">${head('双方对等设岗，每个阶段都有执行人、签认人和替补',['图 13','项目组织与阶段责任矩阵'])}<div class="body"><div class="team">
- ${R(0,'<h4 class="t">知远驭盛项目组　7 人</h4>'+us.map(u=>`<div class="pr"><div><b>${u[0]}</b><small>${u[2]}</small></div><strong>${u[1]}</strong></div>`).join(''))}
+ ${R(0,'<h4 class="t">财纵软件项目组　7 人</h4>'+us.map(u=>`<div class="pr"><div><b>${u[0]}</b><small>${u[2]}</small></div><strong>${u[1]}</strong></div>`).join(''))}
  ${R(1,'<span>周例会</span><span>阶段签认</span><span>问题升级</span>','bridge')}
  ${R(2,'<h4 class="t">甘鑫协同</h4>'+them.map(u=>`<div class="pr"><div><b>${u[0]}</b><small>${u[1]}</small></div></div>`).join(''))}
  ${R(3,`<h4 class="t">阶段责任矩阵</h4><table class="raci"><tr><th></th>${['蓝图','部署','条码','接口','试运行','验收'].map(p=>`<th>${p}</th>`).join('')}</tr>${us.map((u,r)=>`<tr><td>${u[0]}</td>${raci[r].map(v=>`<td>${v?`<i class="dt ${v===2?'f':'h'}"></i>`:''}</td>`).join('')}</tr>`).join('')}</table><p style="font-size:12px;color:#77738f;margin-top:10px"><i class="dt f" style="vertical-align:-2px"></i> 主责　<i class="dt h" style="vertical-align:-2px"></i> 参与　核心岗位设 A/B 角，人员变动提前两周并行交接，经甘鑫确认后生效。</p>`)}</div></div></div>`});
@@ -152,7 +158,7 @@ add('price','报价范围','实施与服务',()=>`<div class="sl">${head('软件
  ${R(1,'<h4 class="t">现场配套的确认清单</h4><table class="tb"><tr><th>项目</th><th>确认内容</th></tr>'+[['工位终端与扫码枪','型号、数量、现有设备复用'],['摄像头与网络','点位、布线、交换机与供电'],['第三方接口','金蝶、PLM、WMS 接口许可与配合'],['仪器采集','协议、通讯方式与原厂配合']].map(r=>`<tr><td class="g">${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'</table><p style="font-size:12.5px;color:#55516d;margin-top:12px">投标总价与付款节点见商务报价文件。</p>')}</div></div></div>`);
 
 /* 28 结束 */
-add('end','结束','',()=>`<div class="sl cover end"><div class="q">${R(0,'<p>一张生产订单从金蝶下达，到工位完工、检验放行、回写金蝶，<br>每一步都有记录、照片和责任人。</p>')}${R(1,'<small>计划员能解释缺料，质量员能定位影响范围，财务能从金蝶回到原始工时。<br>知远驭盛　西安甘鑫科技股份有限公司 MES 项目</small>')}</div></div>`);
+add('end','结束','',()=>`<div class="sl cover end"><div class="q">${R(0,'<p>一张生产订单从金蝶下达，到工位完工、检验放行、回写金蝶，<br>每一步都有记录、照片和责任人。</p>')}${R(1,'<small>计划员能解释缺料，质量员能定位影响范围，财务能从金蝶回到原始工时。<br>西安财纵软件科技有限公司　西安甘鑫科技股份有限公司 MES 项目</small>')}</div></div>`);
 
 /* ---------- 翻页 ---------- */
 let page=1;
