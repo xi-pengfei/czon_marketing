@@ -13,7 +13,7 @@ html = html.replace('%%station%%', img['station'])
 for n in ('doc', 'shot'):
     html = html.replace('%%' + n + '%%', img[n])
 badge = b64(d / 'img' / 'badge.svg', 'image/svg+xml')
-html = html.replace('%%mark-light%%', badge).replace('%%mark%%', badge)
+html = html.replace('%%logo%%', b64(d.parent / 'mark-light.svg', 'image/svg+xml')).replace('%%mark-light%%', badge).replace('%%mark%%', badge)
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else d.parent / 'MES实施方案-讲标稿.html'
 out.write_text(html, encoding='utf-8')
 print(out, len(html))

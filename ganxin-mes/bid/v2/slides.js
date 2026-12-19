@@ -1,6 +1,6 @@
 // 讲标页：静态页、演示页与翻页。
 const R=(i,html,cls='',tag='div',st='')=>`<${tag} class="rv ${cls}" style="--i:${i};${st}">${html}</${tag}>`;
-const head=(h,cap)=>`<header class="sh"><div><h2>${h}</h2>${cap?`<p class="cap"><b>${cap[0]}</b>${cap[1]}</p>`:''}</div><div class="brand"><img src="${MARKL}" alt="">西安财纵软件科技有限公司</div></header>`;
+const head=(h,cap)=>`<header class="sh"><div><h2>${h}</h2>${cap?`<p class="cap"><b>${cap[0]}</b>${cap[1]}</p>`:''}</div><div class="brand"><img src="${LOGO}" alt=""><b>AI Native 先行一步</b><small>czon.cn</small></div></header>`;
 const pad=n=>String(n).padStart(2,'0');
 const jump=id=>`go(${'PAGES.findIndex(p=>p.id===\''+id+'\')+1'})`;
 
