@@ -3853,7 +3853,7 @@ section#end::before, section#end::after{ display:none !important; }
 #end .e-ph, #end .e-tone, #end .e-ov{ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%); mask-image:linear-gradient(90deg,transparent 0%,#000 45%); }
 #end .e-tone{ display:none; }
 #end .e-ov{ background:radial-gradient(42% 48% at 58% 48%, rgba(21,16,42,.55), rgba(21,16,42,.3) 70%, rgba(21,16,42,.2)), linear-gradient(0deg,rgba(21,16,42,.9),rgba(21,16,42,0) 40%); }
-#end .et{ position:absolute; left:150px; top:196px; z-index:2; color:#fff; }
+#end .et{ position:absolute; left:150px; top:240px; z-index:2; color:#fff; }
 #end .eq{ margin:0; font-size:64px; line-height:1.45; font-weight:700; white-space:nowrap; color:#FFFFFF; display:flex; flex-direction:column; } #end .eq > span:first-child{ color:rgba(255,255,255,.62); font-weight:500; }
 #end .eq b{ color:#F0B75A; font-weight:700; }
 #end .eb{ margin:44px 0 0; font-size:26px; line-height:1.7; color:rgba(255,255,255,.7); }
@@ -3895,6 +3895,42 @@ section#cover::after{ background-image:url(assets/deco-line-anim.svg) !important
 #cover .n-cap b{ font-size:24px !important; padding-bottom:4px !important; margin-bottom:4px !important; border-bottom-color:rgba(255,255,255,.3) !important; }
 #cover .n-cap span{ font-size:14px; color:rgba(255,255,255,.62); }
 #cover .n-cap .n-to{ display:none !important; }
+
+section#cover{ background:radial-gradient(900px 700px at 8% 92%, rgba(88,193,203,.3), rgba(0,0,0,0) 70%), radial-gradient(1000px 800px at 92% 10%, rgba(114,50,223,.26), rgba(0,0,0,0) 70%), radial-gradient(700px 600px at 60% 70%, rgba(74,137,209,.18), rgba(0,0,0,0) 70%), #F7F6FB !important; }
+section#cover::before{ display:block !important; }
+section#cover::after{ background-image:url(assets/deco-line-anim-v.svg) !important; opacity:.14 !important; }
+#cover .n-ph{ filter:grayscale(1) contrast(1.08) brightness(1) !important; }
+#cover .n-ov{ background:linear-gradient(0deg,rgba(247,246,251,.94) 0%,rgba(247,246,251,.45) 22%,rgba(247,246,251,0) 42%) !important; }
+#cover .n-h > span{ color:#1B1530 !important; -webkit-text-fill-color:#1B1530 !important; }
+#cover .n-h em{ color:#3A1D96 !important; -webkit-text-fill-color:#3A1D96 !important; }
+#cover .cv-brand span{ color:#1B1530 !important; }
+#cover .n-cap b{ color:#1B1530 !important; border-bottom-color:rgba(27,21,48,.25) !important; }
+#cover .n-cap span{ color:rgba(27,21,48,.66) !important; }
+#cover .n-ft{ color:#1B1530 !important; border-top-color:rgba(27,21,48,.16) !important; }
+#cover .n-ft > span + span{ border-left-color:rgba(27,21,48,.2) !important; }
+#cover .n-ft small{ color:rgba(27,21,48,.55) !important; }
+
+#cover .n-ph{ left:0 !important; right:0 !important; width:100% !important; background-position:62% 40% !important; -webkit-mask-image:none !important; mask-image:none !important; filter:grayscale(1) contrast(1.05) brightness(1.04) !important; }
+#cover .n-ov{ left:0 !important; right:0 !important; width:100% !important; -webkit-mask-image:none !important; mask-image:none !important;
+  background:radial-gradient(900px 700px at 8% 92%, rgba(88,193,203,.22), rgba(0,0,0,0) 70%), radial-gradient(1000px 800px at 92% 8%, rgba(114,50,223,.18), rgba(0,0,0,0) 70%),
+  linear-gradient(0deg, rgba(247,246,251,.85) 0%, rgba(247,246,251,0) 30%),
+  linear-gradient(180deg, rgba(247,246,251,.85) 0%, rgba(247,246,251,0) 24%),
+  linear-gradient(90deg, rgba(247,246,251,.97) 0%, rgba(247,246,251,.94) 40%, rgba(247,246,251,.62) 64%, rgba(247,246,251,.38) 100%) !important; }
+section#cover::after{ z-index:1; }
+#cover .n-t{ top:47% !important; }
+#cover .n-t::after{ content:""; display:block; width:96px; height:6px; margin-top:44px; background:linear-gradient(90deg,#58C1CB,#5B53D9 40%,#7232DF); }
+#cover .n-cap{ bottom:92px !important; }
+#cover .cv-host{ position:absolute; left:150px; top:71px; height:80px; width:auto; z-index:2; opacity:0; }
+section.active#cover .cv-host{ animation:fo .8s .2s both; }
+#cover .cv-brand{ left:auto !important; right:80px !important; top:84px !important; }
+
+#cover .n-t{ top:auto !important; bottom:250px; transform:none !important; }
+#cover .n-t::after{ display:none !important; }
+#cover .n-ov{ background:radial-gradient(900px 700px at 8% 92%, rgba(88,193,203,.22), rgba(0,0,0,0) 70%),
+  linear-gradient(180deg, rgba(247,246,251,.85) 0%, rgba(247,246,251,0) 22%),
+  linear-gradient(0deg, rgba(247,246,251,.97) 0%, rgba(247,246,251,.92) 40%, rgba(247,246,251,.35) 66%, rgba(247,246,251,.15) 100%),
+  linear-gradient(90deg, rgba(247,246,251,.6) 0%, rgba(247,246,251,0) 60%) !important; }
+#cover .n-ph{ background-position:62% 30% !important; }
 
 .brand .bt{ display:flex; flex-direction:column; align-items:center; }
 .brand .bt::after{ content:"czon.cn"; margin-top:5px; font-size:12px; font-weight:400; letter-spacing:.24em; opacity:.6; }
@@ -3966,7 +4002,8 @@ body.shownotes #notes{display:block;}
 <section id="cover" class="grad nochrome" data-notes="封面。标题是“下一个路口：AI Native”。右边是 1913 年福特海兰帕克工厂的流水线，管理学教科书里最经典的一张照片：科学管理把工作拆成工序，人跟着流水线的节奏走，这是上一个路口。下一个路口是 AI Native：AI 进入企业，工作如何发起、由谁执行、谁来负责、如何管理，都要重新设计。今天就讲这套管理体系。" data-title="下一个路口AI Native"><div class="dots"></div>
 <div class="n-ph" style="background-image:url(assets/photo-ford.jpg);background-position:30% 50%;background-size:cover"></div><div class="n-ov"></div>
 <div class="n-cap"><b>1913</b><span>福特海兰帕克工厂的流水线。科学管理把工作拆成工序，人跟着流水线的节奏走。</span></div>
-<div class="cv-brand"><img src="assets/mark-anim.svg" alt=""><span>AI Native 先行一步</span></div>
+<img class="cv-host" src="assets/xjtu-red.png" alt="西安交通大学">
+<div class="cv-brand"><img src="assets/mark-anim-v.svg" alt=""><span>AI Native 先行一步</span></div>
 <div class="n-t">
 <h1 class="n-h"><span>下一个路口</span><br><em>AI Native</em></h1>
 </div>
@@ -4687,9 +4724,9 @@ export function match(theirs: Row[], ap: Row[]) {
 </div>
 
 </section>
-<section id="end" class="grad nochrome" data-notes="收尾。背景是航母上的空中交通管制中心：雷达追踪每一架飞机，降落的先后由管制员判断。企业也一样：系统看得见每一个信号，AI 开始接管钉钉、ERP、CRM 这些系统之间的连接，人专注判断。右边这张网就是知远驭盛的 logo：六项基础能力，数据主权、身份与权限、系统连接、决策支持、能力沉淀、组织洞察，连成组织的底座；网的起点是组织，点亮它的是人，判断留给人。左下是微信二维码，欢迎扫码继续交流。现有系统不用推倒，统一平台承载六项能力，管理者掌握权限、资产与成效。一句话：AI 做事，人判断。" data-title="系统看得见每一个信号，AI 开始接管系统之间的连接，人专注判断。"><div class="dots"></div>
+<section id="end" class="grad nochrome" data-notes="收尾，呼应封面。1913 年，流水线把人变成工序，人跟着机器的节奏走；AI Native 把执行交给 AI，把人还给判断。背景是航母上的空中交通管制中心：雷达追踪每一架飞机，降落的先后由管制员判断。企业也一样：系统看得见每一个信号，AI 接管钉钉、ERP、CRM 这些系统之间的连接，判断留给人。右边这张网就是知远驭盛的 logo：六项基础能力，数据主权、身份与权限、系统连接、决策支持、能力沉淀、组织洞察，连成组织的底座；网的起点是组织，点亮它的是人，判断留给人。左下是微信二维码，欢迎扫码继续交流。现有系统不用推倒，统一平台承载六项能力，管理者掌握权限、资产与成效。一句话：AI 做事，人判断。" data-title="流水线把人变成工序AI Native 把人还给判断"><div class="dots"></div>
 <div class="e-ph" style="background-image:url(assets/photo-atc.jpg)"></div><div class="e-tone"></div><div class="e-ov"></div>
-<div class="et"><h1 class="eq"><span>系统看得见每一个信号，</span><span>AI 开始接管系统之间的连接，</span><span>人专注<b>判断</b>。</span></h1><div class="eqr"><img src="assets/wechat-qr.png" alt="微信二维码"></div></div>
+<div class="et"><h1 class="eq"><span>流水线把人变成工序</span><span>AI Native 把人还给<b>判断</b></span></h1><div class="eqr"><img src="assets/wechat-qr.png" alt="微信二维码"></div></div>
 <div class="ering"><svg viewBox="0 0 760 720"><path class="il" d="M263.8 113.4L110.2 485.8" pathLength="1" style="--k:2.20s"/><path class="il" d="M110.2 249.0L263.8 629.8" pathLength="1" style="--k:2.35s"/><path class="il" d="M446.2 69.8L110.2 249.0" pathLength="1" style="--k:2.50s"/><path class="il" d="M110.2 485.8L491.0 651.0" pathLength="1" style="--k:2.65s"/><path class="il" d="M263.8 629.8L639.4 532.6" pathLength="1" style="--k:2.80s"/><path class="il" d="M263.8 113.4L491.0 651.0" pathLength="1" style="--k:2.95s"/><path class="hx" d="M446.2 69.8 L263.8 113.4 L110.2 249.0 L110.2 485.8 L263.8 629.8 L491.0 651.0 L639.4 532.6" pathLength="1"/><path class="al" d="M446.2 69.8L635.0 169.0" pathLength="1"/><circle class="nd" cx="446.2" cy="69.8" r="10" style="--k:0.50s"/><circle class="nd" cx="263.8" cy="113.4" r="10" style="--k:0.72s"/><circle class="nd" cx="110.2" cy="249.0" r="10" style="--k:0.94s"/><circle class="nd" cx="110.2" cy="485.8" r="10" style="--k:1.16s"/><circle class="nd" cx="263.8" cy="629.8" r="10" style="--k:1.38s"/><circle class="nd" cx="491.0" cy="651.0" r="10" style="--k:1.60s"/><circle class="nd" cx="639.4" cy="532.6" r="10" style="--k:1.82s"/><circle class="glow" cx="635.0" cy="169.0" r="34"/><circle class="hm" cx="635.0" cy="169.0" r="30"/><text class="hmt" x="635.0" y="179.0" text-anchor="middle">人</text></svg><div class="e20c l og" style="left:453px;top:41px;--k:0.70s">组织</div><div class="e20c r" style="left:251px;top:86px;--k:0.92s"><span class="no">01</span>数据主权</div><div class="e20c r" style="left:83px;top:237px;--k:1.14s"><span class="no">02</span>身份与权限</div><div class="e20c r" style="left:83px;top:499px;--k:1.36s"><span class="no">03</span>系统连接</div><div class="e20c r" style="left:252px;top:658px;--k:1.58s"><span class="no">04</span>决策支持</div><div class="e20c l" style="left:502px;top:679px;--k:1.80s"><span class="no">05</span>能力沉淀</div><div class="e20c l" style="left:665px;top:549px;--k:2.02s"><span class="no">06</span>组织洞察</div></div>
 
 
