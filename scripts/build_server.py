@@ -33,6 +33,8 @@ for f in OUT.rglob("*.html"):
     t2 = re.sub(r'<meta name="robots" content="noindex"\s*/?>', "", t)
     if f == OUT / "index.html":
         t2 = t2.replace('<link rel="canonical" href="#"/>', f'<link rel="canonical" href="{SITE}"/>')
+        # 搜索引擎站点验证
+        t2 = t2.replace("</head>", '<meta name="baidu-site-verification" content="codeva-rXeWm2qGkd" /></head>', 1)
     if t2 != t:
         f.write_text(t2)
 pages = [""] + [f"v2/{p.name}" for p in sorted((OUT / "v2").glob("*.html"))] + ["book-fde/", "glossary/"]
