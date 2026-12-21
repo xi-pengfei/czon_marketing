@@ -175,6 +175,7 @@ def build():
     head, body = s[:s.index("<body")], s[s.index("<body"):]
     body = re.sub(r">([^<>]+)<", tx, body)
     body = re.sub(r'(aria-label|alt|title|placeholder)="([^"]*)"', lambda m: f'{m.group(1)}="' + m.group(2).replace("OpenAI", "czon") + '"', body)
+    head = re.sub(r'(<meta name="description" content=")([^"]*)"', lambda m: m.group(1) + m.group(2).replace("OpenAI", "czon") + '"', head)
     s = head + body
 
     # 6. 链接：不指向原站

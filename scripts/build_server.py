@@ -26,5 +26,18 @@ for d in ("assets", "book-fde", "glossary", "v2"):
 for f in ("robots.txt",):
     if (WEB / f).exists():
         shutil.copy(WEB / f, OUT / f)
+# 正式上线：允许搜索引擎收录，页面规范地址指向 czon.cn，站点地图只列线上有的页面
+SITE = "https://czon.cn/"
+for f in OUT.rglob("*.html"):
+    t = f.read_text()
+    t2 = re.sub(r'<meta name="robots" content="noindex"\s*/?>', "", t)
+    if f == OUT / "index.html":
+        t2 = t2.replace('<link rel="canonical" href="#"/>', f'<link rel="canonical" href="{SITE}"/>')
+    if t2 != t:
+        f.write_text(t2)
+pages = [""] + [f"v2/{p.name}" for p in sorted((OUT / "v2").glob("*.html"))] + ["book-fde/", "glossary/"]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                 + "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in pages) + "</urlset>\n")
+s = (OUT / "index.html").read_text()
 left = re.findall(r'(?:href|src)="\.\./[^"]*"', s)
 print(OUT, "剩余 ../ 引用：", left)
