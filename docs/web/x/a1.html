@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>事项流</title>
+<style>
+  html,body{margin:0;height:100%;background:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Arial,sans-serif}
+  .stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:inherit;
+    background:linear-gradient(28deg,#58C1CB 0%,#5B6BE0 24%,#5B53D9 40%,#7232DF 64%,#3A1D96 86%,#211058 100%);
+    --s:1;color:#fff}
+  canvas{position:absolute;inset:0;width:100%;height:100%}
+  .lb{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-radius:calc(var(--s)*999px);padding:calc(var(--s)*14px) calc(var(--s)*30px);
+    font-size:calc(var(--s)*38px);font-weight:600;letter-spacing:.02em}
+  .hub{border-radius:50%;width:calc(var(--s)*200px);height:calc(var(--s)*200px);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.2);box-shadow:0 0 calc(var(--s)*60px) rgba(255,255,255,.25)}
+  .hub b{font-size:calc(var(--s)*46px);letter-spacing:-.01em}
+  .hub span{font-size:calc(var(--s)*26px);font-weight:500;opacity:.85;margin-top:calc(var(--s)*4px)}
+  .card{position:absolute;box-sizing:border-box;transform:translate(-50%,-50%);width:calc(var(--s)*500px);
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-radius:calc(var(--s)*22px);padding:calc(var(--s)*18px) calc(var(--s)*22px)}
+  .card h4{margin:0;font-size:calc(var(--s)*28px);font-weight:500;opacity:.8}
+  .card .item{margin-top:calc(var(--s)*8px);font-size:calc(var(--s)*31px);font-weight:600;line-height:1.3;min-height:2.6em;transition:opacity .35s}
+  .card .res{margin-top:calc(var(--s)*8px);font-size:calc(var(--s)*28px);font-weight:600;height:1.4em;transition:opacity .35s}
+  .rule{transition:box-shadow .4s,background .4s}
+  .rule.on{background:rgba(205,184,255,.42);box-shadow:0 0 calc(var(--s)*40px) rgba(205,184,255,.8)}
+  .kick{position:absolute;left:calc(var(--s)*56px);top:calc(var(--s)*44px);font-size:calc(var(--s)*32px);font-weight:600;opacity:.9}
+  .stats{position:absolute;left:calc(var(--s)*56px);right:calc(var(--s)*56px);bottom:calc(var(--s)*40px);display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--s)*16px)}
+  .st{background:rgba(255,255,255,.12);border-radius:calc(var(--s)*18px);padding:calc(var(--s)*14px) calc(var(--s)*20px)}
+  .st b{display:block;font-size:calc(var(--s)*62px);font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .st span{font-size:calc(var(--s)*27px);opacity:.85}
+  .st.dec{background:rgba(232,163,61,.28)}
+  .st.back{background:rgba(205,184,255,.26)}
+</style>
+</head>
+<body>
+<div class="stage" id="st">
+  <canvas id="cv"></canvas>
+  <div class="kick">本月事项流向</div>
+  <div class="lb" style="left:9%;top:26%">钉钉</div>
+  <div class="lb" style="left:9%;top:42%">ERP</div>
+  <div class="lb" style="left:9%;top:58%">CRM</div>
+  <div class="lb hub" style="left:38%;top:42%"><b>czon</b><span>AI 预处理</span></div>
+  <div class="lb rule" id="rule" style="left:38%;top:13%">规则 <span id="rn">+0</span></div>
+  <div class="card" style="left:66%;top:25%;transform:translate(0,-50%)">
+    <h4>负责人决策</h4>
+    <div class="item" id="it">华信精密付款 18.4 万<br>AI 建议：按时付，依据 4 条</div>
+    <div class="res" id="rs" style="opacity:0"></div>
+  </div>
+  <div class="card" style="left:66%;top:58%;transform:translate(0,-50%);background:rgba(255,255,255,.1)"><h4>AI 直接完成</h4><div class="res" style="opacity:1;height:auto">材料读取、对账、汇总、提醒</div></div>
+  <div class="stats">
+    <div class="st"><b id="n0">0</b><span>AI 预处理事项</span></div>
+    <div class="st"><b id="n1">0</b><span>由 AI 直接完成</span></div>
+    <div class="st dec"><b id="n2">0</b><span>提交人工决策</span></div>
+    <div class="st back"><b id="n3">0</b><span>人工改判，补进规则</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var st=document.getElementById('st'), cv=document.getElementById('cv'), cx=cv.getContext('2d');
+  var W=1600,H=900,k=1,dpr=Math.min(2,window.devicePixelRatio||1);
+  function fit(){var r=st.getBoundingClientRect();k=r.width/W;st.style.setProperty('--s',k);cv.width=r.width*dpr;cv.height=r.height*dpr;if(typeof reduce!=='undefined'&&reduce)requestAnimationFrame(frame);}
+  fit();addEventListener('resize',fit);addEventListener('load',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(st);
+
+  // 路径（逻辑坐标 1600×900）
+  function bz(a,b,c,d){return [a,b,c,d];}
+  function pt(p,t){var u=1-t;return [u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0],u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1]];}
+  var HUB=[608,378];
+  var SRC=[[230,234],[230,378],[230,522]].map(function(s){return bz(s,[420,s[1]],[460,HUB[1]],[HUB[0]-100,HUB[1]]);});
+  var TO_DEC=bz([HUB[0]+100,HUB[1]],[880,HUB[1]],[940,225],[1050,225]);
+  var TO_DONE=bz([HUB[0]+100,HUB[1]],[880,HUB[1]],[940,522],[1050,522]);
+  var OUT=bz([1564,225],[1560,225],[1590,225],[1620,225]);
+  var BACK=bz([1290,120],[1180,20],[800,10],[HUB[0]+95,117]);
+  var RULE_HUB=bz([HUB[0],152],[HUB[0],210],[HUB[0],240],[HUB[0],HUB[1]-100]);
+  var PATHS=SRC.concat([TO_DEC,TO_DONE,OUT,BACK,RULE_HUB]);
+
+  // 一个月 = 一轮。320 个点代表 1,284 件；78 个交人决策（约 24%），其中 6 个改判回流（示意 44 次）
+  var N=320, ND=78, NB=6, CYCLE=22000, HOLD=3500;
+  var FIN=[1284,972,312,44];
+  var fates=[],i;
+  for(i=0;i<N;i++)fates.push('done');
+  var decIdx=[];for(i=0;i<ND;i++){var j=Math.floor((i+.5)*N/ND);fates[j]='dec';decIdx.push(j);}
+  [8,22,35,48,61,72].forEach(function(q){fates[decIdx[q]]='back';});
+  var ITEMS=[['华信精密付款 18.4 万','AI 建议：按时付，依据 4 条'],['采购单：钢材 32 吨','AI 建议：分两批到货'],['合同：客户 A 追加 3,000 件','AI 建议：可接，二车间加班'],['付款单 FK-1203','AI 建议：发票齐全，可付'],['采购：铝型材换供应商','AI 建议：价低 6%，交期稳']];
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!/motion=1/.test(location.search);
+
+  var ps=[],born=0,cnt=[0,0,0,0],rules=0,t0=performance.now(),ii=0,holdT=0;
+  function spawn(n){ps.push({path:SRC[n%3],t:0,v:.0011+Math.random()*.0004,f:fates[n],stage:0,a:1});}
+  function setN(){var tot=[N,N-ND,ND,NB];for(var q=0;q<4;q++){var v=q===0?cnt[0]:cnt[q];document.getElementById('n'+q).textContent=Math.round(FIN[q]*v/tot[q]).toLocaleString('en-US');}document.getElementById('rn').textContent='+'+Math.round(44*rules/NB);}
+  var it=document.getElementById('it'),rs=document.getElementById('rs'),rule=document.getElementById('rule');
+  function decide(p){
+    ii=(ii+1)%ITEMS.length;it.style.opacity=0;rs.style.opacity=0;
+    setTimeout(function(){it.innerHTML=ITEMS[ii][0]+'<br>'+ITEMS[ii][1];it.style.opacity=1;
+      rs.textContent=p.f==='back'?'改判：原因补进规则':'采纳 AI 建议，写回 ERP';rs.style.color=p.f==='back'?'#E6DAFF':'#FFE2B3';rs.style.opacity=1;},350);
+  }
+  function drawPaths(){
+    cx.lineWidth=2;cx.strokeStyle='rgba(255,255,255,.22)';
+    PATHS.forEach(function(p){cx.beginPath();cx.moveTo(p[0][0],p[0][1]);cx.bezierCurveTo(p[1][0],p[1][1],p[2][0],p[2][1],p[3][0],p[3][1]);cx.stroke();});
+    cx.setLineDash([6,8]);cx.strokeStyle='rgba(205,184,255,.55)';
+    [BACK,RULE_HUB].forEach(function(p){cx.beginPath();cx.moveTo(p[0][0],p[0][1]);cx.bezierCurveTo(p[1][0],p[1][1],p[2][0],p[2][1],p[3][0],p[3][1]);cx.stroke();});
+    cx.setLineDash([]);
+  }
+  function dot(x,y,r,c,a){cx.globalAlpha=a;cx.fillStyle=c;cx.shadowColor=c;cx.shadowBlur=14;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.shadowBlur=0;cx.globalAlpha=1;}
+
+  function frame(now){
+    var dt=Math.min(50,now-(frame.last||now));frame.last=now;
+    var el=now-t0;
+    cx.setTransform(k*dpr,0,0,k*dpr,0,0);cx.clearRect(0,0,W,H);drawPaths();
+    if(reduce){cnt=[N,N-ND,ND,NB];rules=NB;setN();return;}
+    frame.drawn=1;
+    // 按节奏放出新点
+    var want=Math.min(N,Math.floor(el/(CYCLE-5000)*N));
+    while(born<want){spawn(born);born++;}
+    for(var q=ps.length-1;q>=0;q--){
+      var p=ps[q];p.t+=p.v*dt*(p.stage===4?.7:1);
+      if(p.t>=1){
+        p.t=0;
+        if(p.stage===0){cnt[0]++;if(p.f==='done'){p.stage=2;p.path=TO_DONE;}else{p.stage=1;p.path=TO_DEC;}}
+        else if(p.stage===1){cnt[2]++;decide(p);if(p.f==='back'){p.stage=4;p.path=BACK;}else{p.stage=3;p.path=OUT;}}
+        else if(p.stage===2){cnt[1]++;ps.splice(q,1);continue;}
+        else if(p.stage===3){ps.splice(q,1);continue;}
+        else if(p.stage===4){cnt[3]++;rules++;rule.classList.add('on');setTimeout(function(){rule.classList.remove('on');},900);p.stage=5;p.path=RULE_HUB;}
+        else {ps.splice(q,1);continue;}
+      }
+      var xy=pt(p.path,p.t);
+      if(p.stage===2)dot(xy[0],xy[1],4.5,'#ffffff',.85*(1-Math.max(0,p.t-.7)/.3));
+      else if(p.stage===1||p.stage===3)dot(xy[0],xy[1],7,'#FFC56E',1);
+      else if(p.stage>=4)dot(xy[0],xy[1],7,'#E6DAFF',1);
+      else dot(xy[0],xy[1],4.5,'#ffffff',.9);
+    }
+    setN();
+    if(born>=N&&ps.length===0){holdT+=dt;if(holdT>HOLD){ps=[];born=0;cnt=[0,0,0,0];rules=0;holdT=0;t0=now;}}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
