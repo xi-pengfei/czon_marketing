@@ -195,7 +195,7 @@ T = {
     "Email address\xa0*": "电子邮箱 *",
     "By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our": "订阅即表示同意接收知远驭盛的邮件，可随时退订。请阅读",
     "Privacy Policy": "隐私政策", "Subscribe": "订阅",
-    "OpenAI © 2015–2026": "知远驭盛 © 2026", "Manage Cookies": "陕ICP备14003332号-1", "English": "简体中文", "United States": "中国",
+    "OpenAI © 2015–2026": "知远驭盛 © 2026", "Manage Cookies": "陕ICP备2026038840号", "English": "简体中文", "United States": "中国",
 }
 
 # ---------- 页脚：按原链接替换（None 表示删去这一项） ----------

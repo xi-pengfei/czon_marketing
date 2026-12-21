@@ -22,7 +22,7 @@ SITE = "https://czon.cn"
 UPDATED = "2026-12-07"
 TEL, TEL_HREF = "400 029 3718", "tel:4000293718"
 LEGAL = "知远驭盛"   # 版权署名；ICP 备案主体如与此不一致，上线前需按备案信息核对
-ICP = "陕ICP备14003332号-1"
+ICP = "陕ICP备2026038840号"
 REPO = "https://github.com/xi-pengfei/czon_agent"
 
 LANG = "zh"

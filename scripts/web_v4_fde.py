@@ -193,6 +193,9 @@ def build():
     s = s[:m0] + seg + s[m1:]
     s = re.sub(r'href="https?://(?:[a-z0-9-]+\.)*(?:openai\.com|chatgpt\.com|x\.com|youtube\.com|linkedin\.com|instagram\.com|tiktok\.com|discord\.gg|github\.com/openai|t-mobile\.com|wsj\.com|theneurondaily\.com|theedgesingapore\.com|eng-leadership\.com|hitachi\.com|forum\.openai\.com)[^"]*"', 'href="#"', s)
     s = s.replace('href="https://www.youtube.com/watch?v=cBD7_R-Cizg&amp;feature=youtu.be"', 'href="../deck-org/"')
+    # 页脚备案号（放在版权后面，样式同旁边的“管理 Cookie”）
+    s = s.replace('<span>知远驭盛 © 2026</span>', '<span>知远驭盛 © 2026</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" '
+                  'class="inline-flex items-center gap-1 underline decoration-gray-40 underline-offset-[0.125rem] hover:decoration-current dark:decoration-gray-60">陕ICP备2026038840号</a>', 1)
     return s
 
 
