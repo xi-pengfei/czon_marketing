@@ -193,6 +193,12 @@ def build():
     s = s[:m0] + seg + s[m1:]
     s = re.sub(r'href="https?://(?:[a-z0-9-]+\.)*(?:openai\.com|chatgpt\.com|x\.com|youtube\.com|linkedin\.com|instagram\.com|tiktok\.com|discord\.gg|github\.com/openai|t-mobile\.com|wsj\.com|theneurondaily\.com|theedgesingapore\.com|eng-leadership\.com|hitachi\.com|forum\.openai\.com)[^"]*"', 'href="#"', s)
     s = s.replace('href="https://www.youtube.com/watch?v=cBD7_R-Cizg&amp;feature=youtu.be"', 'href="../deck-org/"')
+    # 第二屏大图：原视频换成“本月事项流向”动画（docs/web/x/a1.html）；手机上换成竖版
+    s, n = re.subn(r'<div class="relative min-h-0 w-full" style="aspect-ratio:16/9"><div class="@container w-full"><div class="relative w-full toc-collision-target rounded-md bg-background" data-video-container="true" style="aspect-ratio:16/9"><img [^>]*><iframe src="https://player\.vimeo\.com/video/1235619942[^"]*"[^>]*></iframe></div>',
+                   '<div class="relative min-h-0 w-full czflow" style="aspect-ratio:16/9"><div class="@container w-full"><div class="relative w-full toc-collision-target rounded-md bg-background czflow" style="aspect-ratio:16/9">'
+                   '<iframe src="../x/a1.html" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit" title="本月事项流向" loading="lazy"></iframe></div>', s, count=1)
+    assert n == 1, "第二屏视频没找到"
+    s = s.replace("</head>", "<style>@media (max-width:640px){.czflow{aspect-ratio:800/1150!important}}</style></head>", 1)
     # 页脚备案号（放在版权后面，样式同旁边的“管理 Cookie”）
     s = s.replace('<span>知远驭盛 © 2026</span>', '<span>知远驭盛 © 2026</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" '
                   'class="inline-flex items-center gap-1 underline decoration-gray-40 underline-offset-[0.125rem] hover:decoration-current dark:decoration-gray-60">陕ICP备2026038840号</a>', 1)

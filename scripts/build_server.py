@@ -37,6 +37,9 @@ for f in OUT.rglob("*.html"):
         t2 = t2.replace("</head>", '<meta name="baidu-site-verification" content="codeva-rXeWm2qGkd" /></head>', 1)
     if t2 != t:
         f.write_text(t2)
+# 第二屏动画（嵌在首页里，本身不收录）
+(OUT / "x").mkdir()
+shutil.copy(WEB / "x/a1.html", OUT / "x/a1.html")
 pages = [""] + [f"v2/{p.name}" for p in sorted((OUT / "v2").glob("*.html"))] + ["book-fde/", "glossary/"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                  + "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in pages) + "</urlset>\n")
